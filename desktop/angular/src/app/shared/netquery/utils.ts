@@ -1,4 +1,6 @@
 import { Condition, Matcher } from "@safing/portmaster-api";
+import { TranslateService } from "@ngx-translate/core";
+import { translateOrDefault } from "../config/i18n-label";
 import { objKeys } from "../utils";
 
 export const connectionFieldTranslation: { [key: string]: string } = {
@@ -24,6 +26,20 @@ export const connectionFieldTranslation: { [key: string]: string } = {
   remote_port: 'Port',
   bytes_sent: 'Bytes Sent',
   bytes_received: 'Bytes Received'
+}
+
+/**
+ * Returns the connection field labels (the map above) translated for the
+ * language that is currently active, falling back to the English label.
+ */
+export function translateConnectionFields(translate: TranslateService | null | undefined): { [key: string]: string } {
+  const result: { [key: string]: string } = {};
+
+  for (const key of objKeys(connectionFieldTranslation)) {
+    result[key] = translateOrDefault(translate, "connectionFields." + key, connectionFieldTranslation[key]);
+  }
+
+  return result;
 }
 
 export function isMatcher(v: any | Matcher): v is Matcher {

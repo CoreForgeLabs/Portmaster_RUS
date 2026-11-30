@@ -1,10 +1,11 @@
-import { ChangeDetectionStrategy, Component, Inject } from "@angular/core";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Inject, inject } from "@angular/core";
+import { TranslateService } from "@ngx-translate/core";
 import { Router } from "@angular/router";
 import { SfngDialogRef, SFNG_DIALOG_REF } from "@safing/ui";
 import { objKeys } from "../../utils";
 import { NetqueryHelper } from "../connection-helper.service";
 import { SfngSearchbarFields } from "../searchbar";
-import { connectionFieldTranslation } from "../utils";
+import { connectionFieldTranslation, translateConnectionFields } from "../utils";
 
 @Component({
   selector: 'sfng-netquery-search-overlay',
@@ -27,7 +28,19 @@ import { connectionFieldTranslation } from "../utils";
   ]
 })
 export class SfngNetquerySearchOverlayComponent {
-  keyTranslation = connectionFieldTranslation;
+  private _keyTranslation: { [key: string]: string } = {};
+  private _keyTranslationDirty = true;
+  private changeDetector = inject(ChangeDetectorRef);
+
+  /** Field labels shown in the search bar, translated. */
+  get keyTranslation(): { [key: string]: string } {
+    if (this._keyTranslationDirty) {
+      this._keyTranslation = translateConnectionFields(this.translate);
+      this._keyTranslationDirty = false;
+    }
+
+    return this._keyTranslation;
+  }
 
   textSearch = '';
 
@@ -36,7 +49,17 @@ export class SfngNetquerySearchOverlayComponent {
   constructor(
     @Inject(SFNG_DIALOG_REF) private dialogRef: SfngDialogRef<any>,
     private router: Router,
-  ) { }
+    private translate: TranslateService,
+  ) {
+    this.translate.onLangChange.subscribe(() => this.invalidateFieldLabels());
+    this.translate.onTranslationChange.subscribe(() => this.invalidateFieldLabels());
+  }
+
+  /** Rebuilds the field labels after a language or translation change. */
+  private invalidateFieldLabels() {
+    this._keyTranslationDirty = true;
+    this.changeDetector.markForCheck();
+  }
 
   performSearch() {
     let query = "";

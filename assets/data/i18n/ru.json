@@ -1391,5 +1391,29 @@
     "days": "дней",
     "minutes": "минут",
     "hours": "часов"
+  },
+  "connectionFields": {
+    "domain": "Домен",
+    "profile": "Приложение",
+    "path": "Путь к файлу",
+    "scope": "Область",
+    "as_owner": "Провайдер",
+    "country": "Страна",
+    "direction": "Направление",
+    "started": "Начало",
+    "ended": "Завершение",
+    "remote_ip": "Удалённый IP",
+    "verdict": "Решение",
+    "encrypted": "Зашифровано",
+    "internal": "Внутреннее",
+    "asn": "ASN",
+    "tunneled": "SPN активно",
+    "active": "Активно",
+    "allowed": "Разрешено",
+    "from": "Источник",
+    "to": "Назначение",
+    "remote_port": "Порт",
+    "bytes_sent": "Отправлено",
+    "bytes_received": "Получено"
   }
 }

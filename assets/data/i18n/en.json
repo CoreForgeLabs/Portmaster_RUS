@@ -1391,5 +1391,29 @@
     "days": "days",
     "minutes": "minutes",
     "hours": "hours"
+  },
+  "connectionFields": {
+    "domain": "Domain",
+    "profile": "App",
+    "path": "Binary Path",
+    "scope": "Scope",
+    "as_owner": "Provider",
+    "country": "Country",
+    "direction": "Direction",
+    "started": "Started",
+    "ended": "Ended",
+    "remote_ip": "Remote IP",
+    "verdict": "Verdict",
+    "encrypted": "Encrypted",
+    "internal": "Internal",
+    "asn": "ASN",
+    "tunneled": "SPN Active",
+    "active": "Active",
+    "allowed": "Allowed",
+    "from": "From",
+    "to": "To",
+    "remote_port": "Port",
+    "bytes_sent": "Bytes Sent",
+    "bytes_received": "Bytes Received"
   }
 }

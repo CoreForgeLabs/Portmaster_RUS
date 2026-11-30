@@ -43,9 +43,26 @@ if (-not $ZipOnly)  { $jobs += @{ Src = $Core; Name = "portmaster-core.exe" } }
 foreach ($j in $jobs) { if (-not (Test-Path $j.Src)) { throw ("нет артефакта: " + $j.Src) } }
 
 # 1. остановить службу и приложение
+# Штатная остановка занимает до 30 с (ядро снимает фильтры драйвера). Жёсткое
+# убийство процесса оставляет драйвер «занятым», и следующий Start-Service
+# упирается в таймаут SCM (ошибка 7009), поэтому сначала ждём штатной остановки.
 $svc = Get-Service PortmasterCore -ErrorAction Ignore
-if ($svc -and $svc.Status -ne "Stopped") { Log "stop PortmasterCore"; Stop-Service PortmasterCore -Force -ErrorAction Continue }
-Get-Process portmaster,portmaster-core,pm-* -ErrorAction Ignore | ForEach-Object { Log ("kill " + $_.ProcessName + " pid=" + $_.Id); Stop-Process -Id $_.Id -Force -ErrorAction Continue }
+if ($svc -and $svc.Status -ne "Stopped") {
+  Log "stop PortmasterCore"
+  Stop-Service PortmasterCore -Force -ErrorAction Continue
+  for ($i = 0; $i -lt 30; $i++) {
+    Start-Sleep -Seconds 1
+    if ((Get-Service PortmasterCore).Status -eq "Stopped") { break }
+  }
+  Log ("service after stop = " + (Get-Service PortmasterCore).Status)
+}
+if ((Get-Service PortmasterCore -ErrorAction Ignore).Status -ne "Stopped") {
+  Get-Process portmaster,portmaster-core -ErrorAction Ignore | ForEach-Object { Log ("kill " + $_.ProcessName + " pid=" + $_.Id); Stop-Process -Id $_.Id -Force -ErrorAction Continue }
+  for ($i = 0; $i -lt 15; $i++) {
+    Start-Sleep -Seconds 1
+    if (-not (Get-Process portmaster-core -ErrorAction Ignore)) { break }
+  }
+}
 Start-Sleep -Seconds 2
 
 # 2. заменить файлы (с резервной копией)
@@ -66,16 +83,23 @@ foreach ($j in $jobs) {
 
 # 3. поднять службу
 if (-not $NoRestart) {
-  Start-Service PortmasterCore
   $up = $false
-  for ($i = 0; $i -lt 60; $i++) {
-    Start-Sleep -Seconds 2
-    try {
-      $r = Invoke-WebRequest -Uri "http://127.0.0.1:817/api/v1/config/options" -UseBasicParsing -TimeoutSec 3
-      if ($r.StatusCode -eq 200) { $up = $true; Log ("API поднялся через " + ($i * 2 + 2) + " с"); break }
-    } catch { }
+  for ($attempt = 1; $attempt -le 3; $attempt++) {
+    Log ("start attempt " + $attempt)
+    try { Start-Service PortmasterCore -ErrorAction Stop } catch { Log ("start error: " + $_.Exception.Message) }
+    for ($i = 0; $i -lt 30; $i++) {
+      Start-Sleep -Seconds 2
+      if ((Get-Service PortmasterCore).Status -ne "Running") { continue }
+      try {
+        $r = Invoke-WebRequest -Uri "http://127.0.0.1:817/api/v1/config/options" -UseBasicParsing -TimeoutSec 3
+        if ($r.StatusCode -eq 200) { $up = $true; Log ("API поднялся через " + ($i * 2 + 2) + " с (попытка " + $attempt + ")"); break }
+      } catch { }
+    }
+    if ($up) { break }
+    Log ("служба не поднялась с попытки " + $attempt + ", ждём 15 с")
+    Start-Sleep -Seconds 15
   }
-  if (-not $up) { Log "ВНИМАНИЕ: API не ответил за 120 с" }
+  if (-not $up) { Log "ВНИМАНИЕ: API не ответил за 3 попытки" }
 }
 
 # 4. итог

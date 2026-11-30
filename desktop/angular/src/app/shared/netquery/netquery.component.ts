@@ -15,9 +15,10 @@ import { IPScopeNames, LocalAppProfile, NetqueryHelper } from "./connection-help
 import { SfngSearchbarFields } from "./searchbar";
 import { SfngTagbarValue } from "./tag-bar";
 import { Parser } from "./textql";
-import { connectionFieldTranslation, mergeConditions } from "./utils";
+import { connectionFieldTranslation, mergeConditions, translateConnectionFields } from "./utils";
 import { DefaultBandwidthChartConfig } from "./line-chart/line-chart";
 import { TranslateService } from "@ngx-translate/core";
+import { translateOrDefault } from "../config/i18n-label";
 import { INTEGRATION_SERVICE } from "src/app/integration";
 
 interface Suggestion<T = any> extends PossilbeValue<T> {
@@ -558,7 +559,34 @@ export class SfngNetqueryViewer implements OnInit, OnDestroy, AfterViewInit {
   })
 
   /** Translations for the connection field names */
-  keyTranslation = connectionFieldTranslation;
+  private _keyTranslation: { [key: string]: string } = {};
+  private _keyTranslationDirty = true;
+
+  /** Field labels for the search bar and the column headers, translated. */
+  get keyTranslation(): { [key: string]: string } {
+    if (this._keyTranslationDirty) {
+      this._keyTranslation = translateConnectionFields(this.translate);
+      this._keyTranslationDirty = false;
+    }
+
+    return this._keyTranslation;
+  }
+
+  /**
+   * Rebuilds the field labels after a language or translation change. This is
+   * needed because the translations are loaded asynchronously: the first render
+   * may still fall back to the English labels of the core.
+   */
+  private invalidateFieldLabels() {
+    this._keyTranslationDirty = true;
+    this.cdr.markForCheck();
+  }
+
+  /** Placeholder of the value picker of a search condition. */
+  searchPlaceholder(key: string): string {
+    const label = this.keyTranslation[key] || key;
+    return translateOrDefault(this.translate, "common.search", "Search") + " " + label;
+  }
 
   /** A list of keys for group-by */
   groupByKeys: string[] = [];
@@ -567,6 +595,9 @@ export class SfngNetqueryViewer implements OnInit, OnDestroy, AfterViewInit {
   orderByKeys: string[] = [];
 
   ngOnInit(): void {
+    this.translate.onLangChange.subscribe(() => this.invalidateFieldLabels());
+    this.translate.onTranslationChange.subscribe(() => this.invalidateFieldLabels());
+
     // Prepare the datasource that is used to initialize the DynamicItemPaginator.
     // It basically has a "view" function that executes the current page query
     // but with page-number and page-size applied.
