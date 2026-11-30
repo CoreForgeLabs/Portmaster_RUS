@@ -28,6 +28,8 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { IntroModule } from './intro';
 import { NavigationComponent } from './layout/navigation/navigation';
+import { registerLocaleFor } from './shared/i18n/angular-locales';
+import { LANGUAGE_STORAGE_KEY } from './services/locale.service';
 import { SideDashComponent } from './layout/side-dash/side-dash';
 import { AppOverviewComponent, AppViewComponent, QuickSettingInternetButtonComponent } from './pages/app-view';
 import { QsHistoryComponent } from './pages/app-view/qs-history/qs-history.component';
@@ -84,53 +86,35 @@ export function HttpLoaderFactory(http: HttpClient) {
 
 function loadAndSetLocaleInitializer(configService: ConfigService) {
   return async function () {
-    let angularLocaleID = 'en-GB';
-    let nzLocaleID: string = 'en_GB';
+    // Язык интерфейса задаёт и строки, и формат дат: раньше даты жили отдельно
+    // (core/locale умеет только en-GB/en-US), из-за чего русский интерфейс
+    // показывал английские даты.
+    const uiLanguage = getStoredLanguage();
+    let localeKey = uiLanguage;
 
     try {
-      const setting = await firstValueFrom(configService.get("core/locale"))
+      const setting = await firstValueFrom(configService.get("core/locale"));
+      const coreValue = getActualValue(setting as StringSetting);
 
-      const currentValue = getActualValue(setting as StringSetting);
-      switch (currentValue) {
-        case 'en-US':
-          angularLocaleID = 'en-US'
-          nzLocaleID = 'en_US'
-          break;
-        case 'en-GB':
-          angularLocaleID = 'en-GB'
-          nzLocaleID = 'en_GB'
-          break;
-        case 'ru':
-        case 'ru-RU':
-          angularLocaleID = 'ru'
-          nzLocaleID = 'ru_RU'
-          break;
-
-        default:
-          console.error(`Unsupported locale value: ${currentValue}, defaulting to en-GB`)
+      if (coreValue === 'en-US') {
+        // явное переопределение формата дат для английского интерфейса
+        localeKey = 'en-US';
+      } else if (coreValue === 'en-GB' && uiLanguage.toLowerCase().startsWith('en')) {
+        localeKey = 'en-GB';
       }
     } catch (err) {
-      console.error(`failed to get locale setting, using default en-GB:`, err)
+      console.error(`failed to get locale setting, using the interface language instead:`, err);
     }
 
+    const entry = registerLocaleFor(localeKey);
+    localeConfig.localeId = entry.localeId;
+    localeConfig.nzLocale = entry.nzLocale;
+
     try {
-      // Get name of module.
-      let localeModuleID = angularLocaleID;
-      if (localeModuleID == "en-US") {
-        localeModuleID = "en";
-      }
-
-      /* webpackInclude: /(en|en-GB|ru)\.mjs$/ */
-      /* webpackChunkName: "./l10n-base/[request]"*/
-      await import(`../../node_modules/@angular/common/locales/${localeModuleID}.mjs`)
-        .then(locale => {
-          registerLocaleData(locale.default)
-
-          localeConfig.localeId = angularLocaleID;
-          localeConfig.nzLocale = (i18n as any)[nzLocaleID] || i18n.en_GB;
-        })
-    } catch (err) {
-      console.error(`failed to load locale module for ${angularLocaleID}:`, err)
+      document.documentElement.lang = uiLanguage;
+      document.documentElement.dir = entry.dir;
+    } catch {
+      // не критично
     }
   }
 }
@@ -138,7 +122,7 @@ function loadAndSetLocaleInitializer(configService: ConfigService) {
 // Get stored language for helptexts selection
 function getStoredLanguage(): string {
   try {
-    return localStorage.getItem('portmaster-language') || 'en';
+    return localStorage.getItem(LANGUAGE_STORAGE_KEY) || 'en';
   } catch {
     return 'en';
   }

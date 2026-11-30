@@ -90,12 +90,27 @@ Log ("out=" + $OutDir)
 Log ("go=" + $go)
 
 # 0. словари: канонический каталог -> desktop/angular/src/assets/i18n (каталог в .gitignore)
+#    Реестр языков (languages.json) генерируется по наличию словарей: положили
+#    assets/data/i18n/de.json — немецкий сразу появился в селекторе языка.
 $canon = Join-Path $repo "assets\data\i18n"
 $dst   = Join-Path $repo "desktop\angular\src\assets\i18n"
+
+$node = "C:\Program Files\nodejs\node.exe"
+if (-not (Test-Path $node)) {
+  $nodeCmd = Get-Command node -ErrorAction SilentlyContinue
+  if ($nodeCmd) { $node = $nodeCmd.Source }
+}
+
+& $node (Join-Path $repo "scripts\gen-language-index.mjs") --quiet
+if ($LASTEXITCODE -ne 0) { throw ("генерация реестра языков не удалась (exit " + $LASTEXITCODE + ")") }
+
 New-Item -ItemType Directory -Force -Path $dst | Out-Null
-Copy-Item (Join-Path $canon "en.json") $dst -Force
-Copy-Item (Join-Path $canon "ru.json") $dst -Force
-Log ("i18n synced: en=" + (Get-Item (Join-Path $dst "en.json")).Length + "b ru=" + (Get-Item (Join-Path $dst "ru.json")).Length + "b")
+$dicts = @(Get-ChildItem -Path $canon -Filter *.json -File)
+foreach ($d in $dicts) { Copy-Item $d.FullName $dst -Force }
+
+$langs = (Get-Content (Join-Path $dst "languages.json") -Raw | ConvertFrom-Json).languages
+$langList = ($langs | ForEach-Object { $_.code + " " + $_.coverage + "%" }) -join ", "
+Log ("i18n synced: " + $dicts.Count + " файлов; языки: " + $langList)
 
 $ng = Join-Path $repo "desktop\angular"
 $env:NODE_ENV = "production"

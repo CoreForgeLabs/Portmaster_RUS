@@ -92,7 +92,8 @@
     "copyFailed": "Failed to Copy to Clipboard",
     "urlCopiedToClipboard": "URL Copied To Clipboard",
     "maybeLater": "Maybe Later",
-    "restartPortmaster": "Restart Portmaster"
+    "restartPortmaster": "Restart Portmaster",
+    "reloadToApplyLanguage": "Reload the UI to apply the language to dates and help texts"
   },
   "search": {
     "placeholder": "Search for connections, press ENTER to apply",

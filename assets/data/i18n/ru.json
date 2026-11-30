@@ -92,7 +92,8 @@
     "copyFailed": "Не удалось скопировать в буфер обмена",
     "urlCopiedToClipboard": "URL скопирован в буфер обмена",
     "maybeLater": "Позже",
-    "restartPortmaster": "Перезапустить Portmaster"
+    "restartPortmaster": "Перезапустить Portmaster",
+    "reloadToApplyLanguage": "Перезагрузите интерфейс, чтобы применить язык к датам и подсказкам"
   },
   "search": {
     "placeholder": "Поиск соединений, нажмите ENTER для применения",
