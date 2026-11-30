@@ -1416,5 +1416,18 @@
     "remote_port": "Port",
     "bytes_sent": "Bytes Sent",
     "bytes_received": "Bytes Received"
+  },
+  "features": {
+    "secure_dns": "Secure DNS",
+    "privacy_filter": "Privacy Filter",
+    "network_history": "Network History",
+    "bandwidth_visibility": "Bandwidth Visibility",
+    "split_tunneling": "Split Tunneling",
+    "safing_privacy_network": "Safing Privacy Network",
+    "packages": {
+      "free": "Free",
+      "plus": "Plus",
+      "pro": "Pro"
+    }
   }
 }

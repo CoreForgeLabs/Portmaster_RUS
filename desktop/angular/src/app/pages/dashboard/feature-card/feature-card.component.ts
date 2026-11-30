@@ -2,7 +2,9 @@ import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnChanges, OnDestroy, SimpleChanges, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { BoolSetting, ConfigService, Feature } from '@safing/portmaster-api';
+import { TranslateService } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
+import { normalizeI18nKeySegment, translateOrDefault } from 'src/app/shared/config/i18n-label';
 import { INTEGRATION_SERVICE } from 'src/app/integration';
 
 @Component({
@@ -16,8 +18,10 @@ export class FeatureCardComponent implements OnChanges, OnDestroy {
   private readonly configService = inject(ConfigService);
   private readonly router = inject(Router);
   private readonly integration = inject(INTEGRATION_SERVICE);
+  private readonly translate = inject(TranslateService);
 
   private configValueSubscription = Subscription.EMPTY;
+  private langChangeSubscription = Subscription.EMPTY;
 
   @Input()
   set disabled(v: any) {
@@ -28,12 +32,32 @@ export class FeatureCardComponent implements OnChanges, OnDestroy {
 
   get comingSoon() { return this.feature?.ComingSoon || false }
 
+  /**
+   * Name of the feature. The core provides these names in English, so they are
+   * translated from the core name; unknown names are shown unchanged.
+   */
+  get featureName(): string {
+    const name = this.feature?.Name ?? '';
+    return translateOrDefault(this.translate, 'features.' + normalizeI18nKeySegment(name), name);
+  }
+
+  /** Name of the package the feature belongs to (Free, Plus, Pro). */
+  get packageName(): string {
+    const name = this.feature?.InPackage?.Name ?? '';
+    return translateOrDefault(this.translate, 'features.packages.' + normalizeI18nKeySegment(name), name);
+  }
+
   @Input()
   feature?: Feature;
 
   planColor: string | null = null;
 
   configValue: boolean | undefined = undefined;
+
+  constructor() {
+    // Feature names are translated on the fly, so re-render on language change.
+    this.langChangeSubscription = this.translate.onLangChange.subscribe(() => this.cdr.markForCheck());
+  }
 
   ngOnChanges(changes: SimpleChanges): void {
     if ('feature' in changes) {

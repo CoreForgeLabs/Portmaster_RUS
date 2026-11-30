@@ -1416,5 +1416,18 @@
     "remote_port": "Порт",
     "bytes_sent": "Отправлено",
     "bytes_received": "Получено"
+  },
+  "features": {
+    "secure_dns": "Безопасный DNS",
+    "privacy_filter": "Фильтр приватности",
+    "network_history": "История сети",
+    "bandwidth_visibility": "Видимость трафика",
+    "split_tunneling": "Разделённый туннель",
+    "safing_privacy_network": "Сеть конфиденциальности Safing",
+    "packages": {
+      "free": "Free",
+      "plus": "Plus",
+      "pro": "Pro"
+    }
   }
 }
