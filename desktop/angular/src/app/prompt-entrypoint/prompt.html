@@ -6,7 +6,7 @@
   </header>
 
   <div class="flex flex-col gap-2">
-    <label class="text-xxs font-light text-white">Some applications want to establish connections:</label>
+    <label class="text-xxs font-light text-white">{{ 'prompts.someAppsWantToConnect' | translate }}</label>
 
     <ng-container *ngFor="let prompt of prompts; trackBy: trackProfile">
 
@@ -26,7 +26,7 @@
               <ng-container *ngFor="let prompt of prompt.prompts; trackBy: trackPrompt; let last=last">
 
                 <tr>
-                  <td class="text-secondary p-1 w-16">Domain:</td>
+                  <td class="text-secondary p-1 w-16">{{ 'monitor.domain' | translate }}:</td>
                   <td class="p-1 text-left">
                     <span [appCountryFlags]="prompt.EventData?.Entity?.Country || ''"></span>
                     <span>

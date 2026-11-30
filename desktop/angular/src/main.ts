@@ -1,4 +1,4 @@
-import { enableProdMode, importProvidersFrom } from '@angular/core';
+import { APP_INITIALIZER, enableProdMode, importProvidersFrom } from '@angular/core';
 import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
 
 import { AppModule } from './app/app.module';
@@ -7,7 +7,9 @@ import { INTEGRATION_SERVICE, integrationServiceFactory } from './app/integratio
 import { bootstrapApplication } from '@angular/platform-browser';
 import { PromptWidgetComponent } from './app/shared/prompt-list';
 import { PromptEntryPointComponent } from './app/prompt-entrypoint/prompt-entrypoint';
-import { provideHttpClient } from '@angular/common/http';
+import { HttpClient, provideHttpClient } from '@angular/common/http';
+import { TranslateLoader, TranslateModule, TranslateService } from '@ngx-translate/core';
+import { HttpLoaderFactory } from './app/app.module';
 import { provideRouter } from '@angular/router';
 import { PortmasterAPIModule } from '@safing/portmaster-api';
 import { NotificationsService } from './app/services';
@@ -90,6 +92,29 @@ if (location.pathname !== "/prompt") {
         websocketAPI: "ws://localhost:817/api/database/v1",
         httpAPI: "http://localhost:817/api"
       })),
+      importProvidersFrom(TranslateModule.forRoot({
+        defaultLanguage: 'en',
+        loader: {
+          provide: TranslateLoader,
+          useFactory: HttpLoaderFactory,
+          deps: [HttpClient]
+        }
+      })),
+      {
+        provide: APP_INITIALIZER,
+        useFactory: (translate: TranslateService) => () => {
+          // Mirror LocaleService: the language choice is stored under the same key.
+          const stored = localStorage.getItem('portmaster-language');
+          const lang = stored || translate.getBrowserLang() || 'en';
+          const supported = ['en', 'ru'].indexOf(lang) !== -1 ? lang : 'en';
+          document.documentElement.lang = supported;
+          return new Promise<void>(resolve => {
+            translate.use(supported).subscribe({ next: () => resolve(), error: () => resolve(), complete: () => resolve() });
+          });
+        },
+        deps: [TranslateService],
+        multi: true,
+      },
       NotificationsService,
       {
         provide: INTEGRATION_SERVICE,

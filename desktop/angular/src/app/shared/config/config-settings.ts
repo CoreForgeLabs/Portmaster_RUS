@@ -1,4 +1,5 @@
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
+import { TranslateService } from '@ngx-translate/core';
 import { ScrollDispatcher } from '@angular/cdk/overlay';
 import {
   AfterViewInit,
@@ -204,7 +205,15 @@ export class ConfigSettingsViewComponent
     private actionIndicator: ActionIndicatorService,
     private portapi: PortapiService,
     private dialog: SfngDialogService,
+    private translate: TranslateService,
   ) { }
+
+  /** Returns the translated name of a subsystem, falling back to its built-in name. */
+  subsystemName(subsys: SubsystemWithExpertise): string {
+    const key = `settings.subsystem.${subsys.ID}.name`;
+    const translated = this.translate.instant(key);
+    return translated === key ? subsys.Name : translated;
+  }
 
   openImportDialog() {
     const importConfig: ImportConfig = {

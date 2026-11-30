@@ -17,6 +17,7 @@ import { SfngTagbarValue } from "./tag-bar";
 import { Parser } from "./textql";
 import { connectionFieldTranslation, mergeConditions } from "./utils";
 import { DefaultBandwidthChartConfig } from "./line-chart/line-chart";
+import { TranslateService } from "@ngx-translate/core";
 import { INTEGRATION_SERVICE } from "src/app/integration";
 
 interface Suggestion<T = any> extends PossilbeValue<T> {
@@ -142,6 +143,7 @@ export class SfngNetqueryViewer implements OnInit, OnDestroy, AfterViewInit {
   private localeId = inject(LOCALE_ID);
 
   private integration = inject(INTEGRATION_SERVICE);
+  private translate = inject(TranslateService);
 
   /** @private the date format for the nz-range-picker */
   dateFormat = getLocaleDateFormat(getLocaleId(this.localeId), FormatWidth.Medium)
@@ -672,8 +674,8 @@ export class SfngNetqueryViewer implements OnInit, OnDestroy, AfterViewInit {
                 .pipe(
                   catchError(err => {
                     this.actionIndicator.error(
-                      'Internal Error',
-                      'Failed to load chart: ' + this.actionIndicator.getErrorMessgae(err)
+                      this.translate.instant('monitor.internalError'),
+                      this.translate.instant('monitor.failedLoadChart') + this.actionIndicator.getErrorMessgae(err)
                     );
 
                     return of([] as ChartResult[]);
@@ -683,8 +685,8 @@ export class SfngNetqueryViewer implements OnInit, OnDestroy, AfterViewInit {
                 .pipe(
                   catchError(err => {
                     this.actionIndicator.error(
-                      'Internal Error',
-                      'Failed to load bandwidth chart: ' + this.actionIndicator.getErrorMessgae(err)
+                      this.translate.instant('monitor.internalError'),
+                      this.translate.instant('monitor.failedLoadBandwidthChart') + this.actionIndicator.getErrorMessgae(err)
                     );
 
                     return of([] as BandwidthChartResult<any>[]);

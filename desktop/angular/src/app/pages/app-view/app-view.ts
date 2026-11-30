@@ -47,6 +47,7 @@ import {
   switchMap,
   tap,
 } from 'rxjs/operators';
+import { TranslateService } from '@ngx-translate/core';
 import { INTEGRATION_SERVICE } from 'src/app/integration';
 import { SessionDataService } from 'src/app/services';
 import { ActionIndicatorService } from 'src/app/shared/action-indicator';
@@ -67,6 +68,7 @@ import { EditProfileDialog } from './../../shared/edit-profile-dialog/edit-profi
 })
 export class AppViewComponent implements OnInit, OnDestroy {
   private readonly integration = inject(INTEGRATION_SERVICE);
+  private readonly translate = inject(TranslateService);
 
   @ViewChild(SfngNetqueryViewer)
   netqueryViewer?: SfngNetqueryViewer;
@@ -393,8 +395,8 @@ export class AppViewComponent implements OnInit, OnDestroy {
                   complete: () => {
                     if (fingerprintsChanged) {
                       this.actionIndicator.info(
-                        'Profile ID Changed',
-                        'The fingerprint change caused the profile to be re-keyed. You can find the app in the app list to continue editing.'
+                        this.translate.instant('apps.profileIdChanged'),
+                        this.translate.instant('apps.profileRekeyed')
                       );
                     }
                     this.router.navigate(['/app/']);

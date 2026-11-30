@@ -4,9 +4,11 @@ import { FormsModule } from "@angular/forms";
 import { SfngSelectModule, SfngTipUpModule } from "@safing/ui";
 import { ExpertiseDirective } from "./expertise-directive";
 import { ExpertiseComponent } from "./expertise-switch";
+import { TranslateModule } from '@ngx-translate/core';
 
 @NgModule({
   imports: [
+    TranslateModule,
     SfngSelectModule,
     CommonModule,
     SfngTipUpModule,

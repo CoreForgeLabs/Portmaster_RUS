@@ -29,11 +29,11 @@
         <div class="expand" (click)="node.expanded = !node.expanded">
           <ng-container *ngIf="!node.expanded">
             <fa-icon icon="chevron-right"></fa-icon>
-            Expand
+            {{ 'common.expand' | translate }}
           </ng-container>
           <ng-container *ngIf="node.expanded">
             <fa-icon icon="chevron-down"></fa-icon>
-            Collapse
+            {{ 'common.collapse' | translate }}
           </ng-container>
         </div>
       </div>

@@ -1,0 +1,106 @@
+# Перенос локализации на Portmaster v2.2.9
+
+Дата переноса: 01.12.2026. База: тег `v2.2.9` (коммит `ba00f816`, 11.11.2026). Исходный коммит локализации: `5393d7e` (09.03.2026, поверх `v2.1.7`).
+
+## 1. Что изменилось в апстриме
+
+Между `v2.1.7` и `v2.2.9`: **249 файлов, +13 989 / −1 388 строк**.
+
+Из 77 файлов, затронутых коммитом локализации, апстрим изменил только **12** — остальные 65 файлов локализации легли на неизменённые версии:
+
+| Файл | +/− в апстриме | Суть изменения |
+|---|---|---|
+| `desktop/angular/package-lock.json` | +783 / −509 | обычный апдейт зависимостей |
+| `desktop/angular/package.json` | +6 / −1 | новые пакеты |
+| `desktop/angular/src/app/app.module.ts` | +5 / −1 | новые модули/провайдеры |
+| `layout/navigation/navigation.html` | +15 / −11 | новые пункты меню и описательные тултипы |
+| `pages/app-view/app-view.html` | +3 / −0 | новая разметка |
+| `pages/app-view/overview.html` | +1 / −0 | новая разметка |
+| `pages/dashboard/dashboard.component.html` | +5 / −1 | обработчик `(stackClick)="openProfile($event)"` |
+| `shared/config/generic-setting/generic-setting.ts` | +1 / −0 | новое поле |
+| `shared/config/rule-list/rule-list.html` | +1 / −0 | новая разметка |
+| `shared/edit-profile-dialog/edit-profile-dialog.html` | +5 / −1 | `type="button"` |
+| `shared/netquery/connection-details/conn-details.html` | +12 / −1 | новое условие `conn.scope === scopes.Global && !!conn.tunneled` и блок Split Tunnel |
+| `shared/notification-list/notification-list.component.html` | +5 / −3 | новая разметка |
+
+Функционально в 2.2.9 появились: подсистема **Split Tunnel** (новый компонент `qs-use-splittun`, настройки `splittun/*`), настройки хостинга SPN (`spn/publicHub/*`), расширенные подсказки в навигации, изменение условий отображения в деталях соединения.
+
+## 2. Конфликты и как они разрешены
+
+Cherry-pick `5393d7e` на `v2.2.9`: **72 файла смержились автоматически** (12 новых, 59 изменённых, 1 удалённый симлинк), **5 конфликтов**.
+
+| Файл | Решение |
+|---|---|
+| `desktop/angular/package-lock.json` | Взят lockfile из `v2.2.9`, затем `npm install` дописал `@ngx-translate/core ^15.0.0` и `@ngx-translate/http-loader ^8.0.0` (lockfileVersion 3, 1683 пакета). Конфликтный вариант сохранён вне репозитория. |
+| `layout/navigation/navigation.html` | Сохранена структура 2.2.9 (разделители, порядок, `sfng-tooltip`) + блок выбора языка и все пайпы `translate`. Новые тултипы 2.2.9 переведены: 11 ключей `nav.tooltip*` (`tooltipCheckUpdates`, `tooltipViewChangelog`, `tooltipReloadUI`, `tooltipShowIntro`, `tooltipReinitSPN`, `tooltipLogoutCompletely`, `tooltipResetBroadcast`, `tooltipClearDNS`, `tooltipCleanupHistory`, `tooltipOpenDataDir`, `tooltipCopyDebugInfo`). |
+| `pages/dashboard/dashboard.component.html` | Взяты локализованная подпись `[label]="'dashboard.recentTopConsumers' \| translate"` и новый обработчик 2.2.9; новых текстов в файле нет. |
+| `shared/edit-profile-dialog/edit-profile-dialog.html` | `type="button"` из 2.2.9 + локализованная подпись `{{ 'dialogs.addNew' \| translate }}` (ключ существовал). |
+| `shared/netquery/connection-details/conn-details.html` | Сохранено условие 2.2.9, локализован заголовок (`monitor.spnTunnel`), переведён новый блок Split Tunnel: `monitor.splitTunnel`, `monitor.routedThroughInterface`. |
+
+Проверка: маркеров конфликта в `desktop/angular/src` нет; шаблоны проходят `parseTemplate` (`@angular/compiler`), JS/TS — `transpileModule`.
+
+## 3. Что добавлено в переводе
+
+Словарь UI: **762 → 872 ключа (+110)**, групп 21. Наборы `en` и `ru` идентичны: 0 ключей без перевода, 0 лишних.
+
+| Источник | Что добавлено |
+|---|---|
+| Разрешение конфликтов | 11 тултипов навигации + 2 ключа Split Tunnel в деталях соединения |
+| Netquery (хвост с 2.1.7) | 99 непереведённых строк было в 22 шаблонах: 38 закрыты существующими ключами, остальные — новыми (`monitor.*`, `search.*`, `prompts.*`); крупнейшие файлы: `conn-details.html` (40), `netquery.component.html` (16), `conn-row.html` (7), `searchbar.html` (5) |
+| Новый split-tunnel | компонент `qs-use-splittun.html` переведён целиком |
+| ActionIndicator и TS | `navigation.ts`: 30 сообщений (пауза, перезагрузка UI, SPN, DNS, история, обновления, уведомления, отладка) через `TranslateService`; `app-view.ts`: `apps.profileIdChanged`, `apps.profileRekeyed`; `netquery.component.ts`: `monitor.internalError`, `monitor.failedLoad*`; `config-settings.ts`: `subsystemName()` (`settings.subsystem.<ID>.name` с fallback) |
+| Окно `/prompt` | `main.ts`: отдельный bootstrap с `TranslateModule` и логикой выбора языка (иначе окно оставалось английским) |
+| Ядро | `base/i18n/translations/ru.json`: 59 → **77** записей, покрыты все 77 опций 2.2.9 (`splittun/*`, `spn/publicHub/*`, `template/language`), добавлены русские `category` (63 записи) |
+
+Проверка покрытия: ни одна из 99 строк, найденных аудитом, больше не встречается в шаблонах как сырой текст.
+
+## 4. Что осталось английским и почему
+
+* **Технические значения** — IPv4/IPv6-адреса, `ID:`, ASN, порты, `ms`, `Mbit/s`: переводить нечего.
+* **Бренды и термины** — Portmaster, SPN, Tor, DNS, TLS, QUIC, DoH, CIDR.
+* **Горячие клавиши и имена полей API** — совпадают с тем, что видит пользователь в системе.
+* **Имена настроек в UI** — кроме `filter/*` приходят из БД (`config:<key>`), словарь ядра на них не влияет; архитектурное ограничение описано в [README-RU.md](../README-RU.md#ограничения).
+* **Мёртвые ключи** — в словаре остались неиспользуемые группы (`network`, `security`, `service`, часть `errors`/`time`); они не мешают, но при следующем переносе их можно вычистить.
+
+## 5. Артефакты сборки 2.2.9
+
+| Артефакт | Параметры |
+|---|---|
+| `portmaster.zip` (русский UI) | 1 960 448 б, **1164 записи** = 1162 файла официальной сборки 2.2.9 + `assets/i18n/en.json` + `assets/i18n/ru.json`; каталога `assets/` с иконками/картами внутри нет (они берутся из `assets.zip`) |
+| `portmaster-core.exe` | 43 665 920 б, `go1.26.3`, модуль `v1.6.36-0.20261111141113-ba00f816a40f+dirty` |
+| Проверка словарей в zip | SHA-256 `assets/i18n/{en,ru}.json` совпадает с `assets/data/i18n/{en,ru}.json`; оба — валидный JSON |
+
+## 6. Как проверить перенос
+
+1. `git diff --stat v2.1.7 v2.2.9` — увидеть объём изменений апстрима.
+2. Число ключей: `node -e "const f=o=>Object.values(o).flatMap(v=>v&&typeof v==='object'?f(v):[1]);const j=require('./assets/data/i18n/ru.json');console.log(f(j).length)"` → 872.
+3. Отсутствие маркеров: `git grep -nE '^(<<<<<<<|=======|>>>>>>>)' -- desktop/angular/src` → пусто.
+4. После установки: открыть Portmaster, переключить язык в навигации, проверить монитор соединений (кнопки и подписи), настройки → Split Tunnel, дашборд.
+
+## 7. Установка на этой машине (01.12.2026)
+
+* Установщик `Portmaster_2.2.9_x64-setup.exe /S` вернул **код 2** и не создал службу `PortmasterCore`: файлы и версия в реестре обновились (DisplayVersion 2.2.9, kext 2.1.2.0), но POSTINSTALL-хук [install_hooks.nsh](../desktop/tauri/src-tauri/templates/nsis/install_hooks.nsh) не выполнился. Итог: `sc query PortmasterCore` → службы нет, `portmaster.exe` запускает её через `ShellExecute runas` и без неё UI не открывается.
+* Служба создана вручную — эквивалент `SimpleSC::InstallService "PortmasterCore" ... 16 2 '"$INSTDIR\portmaster-core.exe" --log-dir=%PROGRAMDATA%\Portmaster\logs'`:
+
+  ```powershell
+  New-Service -Name PortmasterCore `
+    -BinaryPathName '"C:\Program Files\Portmaster\portmaster-core.exe" --log-dir=C:\ProgramData\Portmaster\logs' `
+    -DisplayName "Portmaster Core" -StartupType Automatic
+  sc.exe description PortmasterCore "Portmaster Application Firewall - Core Service"
+  Start-Service PortmasterCore
+  ```
+
+* Проверено после запуска:
+
+  | Что | Результат |
+  |---|---|
+  | Служба `PortmasterCore` | `Running`, ImagePath = `"C:\Program Files\Portmaster\portmaster-core.exe" --log-dir=C:\ProgramData\Portmaster\logs` |
+  | Драйвер `PortmasterKext` | `Running`, версия 2.1.2.0 |
+  | API | слушает `127.0.0.1:817` по **HTTP** (на 817 не TLS: schannel → `SEC_E_INVALID_TOKEN`, OpenSSL → `WRONG_VERSION_NUMBER`) |
+  | `/ui/modules/portmaster/assets/i18n/ru.json` | 200, `application/json`, **872** ключа, кириллица |
+  | `/ui/modules/portmaster/assets/i18n/en.json` | 200, **872** ключа |
+  | `/api/v1/config/options?lang=ru` | русские названия: `Автоматические Обновления ПО`, `DNS Серверы` — сборка ядра с русским `i18n` работает |
+  | `portmaster.exe` (лог `RUST_LOG=debug`) | `main window page loaded: http://127.0.0.1:817/ui/modules/portmaster/`, websocket к ядру подключён |
+
+* Грабли: `C:\ProgramData\Portmaster\config.json` нельзя записывать с BOM (`Out-File -Encoding UTF8` в PowerShell 5.1) — ядро не стартует; писать через `[IO.File]::WriteAllText($path, $json, [Text.UTF8Encoding]::new($false))`.
+* Авторизация API привязана к пути процесса: запросы не из `C:\Program Files\Portmaster\` получают `401 ... not authorized` (для отладки — `core/devMode`, после проверки возвращать `false`).

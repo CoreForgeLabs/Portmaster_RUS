@@ -1,0 +1,138 @@
+# Сборка на Windows
+
+Инструкция для машины, на которой переносилась локализация. Команды — PowerShell.
+
+## Тулчейн
+
+| Инструмент | Версия | Путь на этой машине |
+|---|---|---|
+| Node.js | v24.15.0 | `C:\Program Files\nodejs\node.exe` |
+| npm | 11.12.1 | `C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js` |
+| Go | go1.26.3 | `C:\Program Files\Go\bin\go.exe` |
+| Git | любая свежая | `HOME` и `USERPROFILE` должны быть заданы (см. ниже) |
+| Python | не требуется | — |
+
+Angular 16, TypeScript и `@ngx-translate/core 15` ставятся из `package.json` ([desktop/angular/package.json](../desktop/angular/package.json)) — отдельная установка CLI не нужна, используется `node_modules/@angular/cli`.
+
+```powershell
+$env:HOME        = "C:\Users\Low"
+$env:USERPROFILE = "C:\Users\Low"
+# если node/go нет в PATH — вызывайте по абсолютным путям из таблицы
+```
+
+## 1. Исходники
+
+```powershell
+git clone https://github.com/CoreForgeLabs/Portmaster_RUS.git
+cd Portmaster_RUS
+git checkout ru-i18n-v2.2.9      # ветка с локализацией, наложенной на тег v2.2.9
+```
+
+Если переносите локализацию на новую версию апстрима с нуля:
+
+```powershell
+git remote add upstream https://github.com/safing/portmaster.git
+git fetch upstream --tags
+git checkout -B ru-i18n-v<версия> v<версия>
+git cherry-pick <коммит-локализации>     # для v2.2.9 это 5393d7e
+```
+
+## 2. Каталог `src/assets` (обязательный шаг на Windows)
+
+В репозитории `desktop/angular/src/assets` — симлинк на `..\assets` (git-тип `120000`). Windows-версия git с `core.symlinks=false` его не разворачивает, а коммит локализации этот симлинк удаляет. Для сборки нужна **реальная папка** ровно с двумя файлами:
+
+```powershell
+$i18n = "desktop\angular\src\assets\i18n"
+New-Item -ItemType Directory -Force -Path $i18n | Out-Null
+Copy-Item "assets\data\i18n\en.json" $i18n -Force
+Copy-Item "assets\data\i18n\ru.json" $i18n -Force
+```
+
+`desktop/angular/src/assets` уже указан в [desktop/angular/.gitignore](../desktop/angular/.gitignore), в коммит не попадёт.
+
+Не копируйте сюда `assets/data/*` целиком: в 2.2.9 иконки, шрифты и карты отдаются из отдельного `assets.zip`, и лишние 400+ файлов только раздуют `portmaster.zip`.
+
+## 3. Зависимости
+
+```powershell
+cd desktop\angular
+npm install          # ~5 минут, ~1630 пакетов, создаёт package-lock.json
+```
+
+Если npm ругается на peer-зависимости: `npm install --legacy-peer-deps`.
+
+## 4. Библиотеки
+
+```powershell
+npm run build-libs   # ng build --configuration production @safing/ui и @safing/portmaster-api
+```
+
+Скрипт использует `cross-env`, поэтому `NODE_ENV=production` в нём работает и в cmd/PowerShell (≈14 с + ≈5 с).
+
+## 5. Приложение
+
+```powershell
+$env:NODE_ENV = "production"
+node node_modules/@angular/cli/bin/ng.js build --configuration production --base-href /ui/modules/portmaster/
+```
+
+Результат — `desktop/angular/dist`. Сборка занимает ≈90 с.
+
+Почему не `npm run build`: скрипт содержит `NODE_ENV=production ng build ...`, а такой синтаксис понимает только bash. В cmd/PowerShell строка упадёт — вызывайте `ng.js` напрямую (или `npx cross-env NODE_ENV=production ng build ...`).
+
+## 6. Упаковка `portmaster.zip`
+
+```powershell
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+Remove-Item "\path\to\portmaster.zip" -ErrorAction Ignore
+[IO.Compression.ZipFile]::CreateFromDirectory(
+  (Resolve-Path "desktop\angular\dist"),
+  "\path\to\portmaster.zip",
+  [IO.Compression.CompressionLevel]::Optimal,
+  $false)   # $false — не включать имя каталога dist в пути
+```
+
+Ожидаемый результат: **1164 записи** (1162 файла официальной сборки 2.2.9 + `assets/i18n/en.json` + `assets/i18n/ru.json`), размер ≈1,96 МБ.
+
+Обязательная проверка (сервер UI отдаёт `index.html` с кодом 200 вместо отсутствующего файла, поэтому проверять статус бесполезно):
+
+```powershell
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$z = [IO.Compression.ZipFile]::OpenRead("\path\to\portmaster.zip")
+$z.Entries | Where-Object { $_.FullName -like "assets/i18n/*" } | Select-Object FullName, Length
+$z.Dispose()
+```
+
+Должны быть ровно два файла; `ru.json` ≈55 КБ, `en.json` ≈37 КБ.
+
+## 7. Ядро (Go)
+
+```powershell
+cd C:\path\to\Portmaster_RUS
+go build ./cmds/portmaster-core
+```
+
+Создаст `portmaster-core.exe` в корне репозитория (≈43,7 МБ). CGO не нужен. Быстрая проверка i18n-пакетов:
+
+```powershell
+go vet ./base/i18n ./base/api ./service/firewall
+go version -m .\portmaster-core.exe | Select-Object -First 3
+```
+
+## 8. Установка собранного
+
+Порядок и откат описаны в [README-RU.md](../README-RU.md#установка): обновить Portmaster до 2.2.9, остановить службы, заменить `portmaster.zip` и `portmaster-core.exe` в `C:\Program Files\Portmaster`.
+
+## Типичные ошибки
+
+| Симптом | Причина | Решение |
+|---|---|---|
+| `node : Имя "node" не распознано` | node не в PATH | вызывать `C:\Program Files\nodejs\node.exe` и `...\npm-cli.js` напрямую |
+| `NODE_ENV=production : не является внутренней или внешней командой` | bash-синтаксис в `package.json` | вызывать `ng.js` напрямую или через `cross-env` |
+| Сборка падает на `src/assets` / `Cannot find assets` | симлинк не развернулся (`core.symlinks=false`) | создать реальную папку по шагу 2 |
+| `bundle initial exceeded maximum budget ... 4.87 MB` | бюджет 4 МБ в `angular.json` | **предупреждение, не ошибка**; можно поднять `budgets` или игнорировать |
+| `CommonJS ... js-yaml-loader` / `data-urls` | предупреждения webpack | игнорировать |
+| `go: module cache not found: neither GOMODCACHE nor GOPATH is set` | не задан `HOME`/`USERPROFILE` | `$env:HOME = "C:\Users\Low"` и повторить |
+| Установщик 2.2.9 в тихом режиме завис | живы служба/процесс Portmaster | `sc stop PortmasterCore`, `sc stop PortmasterKext`, `Stop-Process -Name portmaster*` перед запуском |
+| В UI вместо русского — сырые ключи `monitor.splitTunnel` | словари не попали в zip | пересобрать по шагам 2 и 6, проверить два файла внутри zip |
+| В UI пусто/белый экран после замены zip | битые бандлы или несовпадение версии UI и ядра | вернуть `portmaster.zip` из бэкапа, пересобрать из того же тега |
