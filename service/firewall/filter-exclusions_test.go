@@ -90,6 +90,8 @@ func TestIsExcludedPathRoot(t *testing.T) {
 		{sep, true},
 		{notRoot, false},
 		{".", false},
+		{`\\server\share`, true}, // UNC share roots are roots, too.
+		{`\\server\share\folder`, false},
 	} {
 		if got := isExcludedPathRoot(tc.path); got != tc.want {
 			t.Errorf("isExcludedPathRoot(%q) = %v, want %v", tc.path, got, tc.want)
@@ -112,6 +114,12 @@ func TestValidateExcludePaths(t *testing.T) {
 	}
 	if err := validateExcludePaths([]string{`D:\Games\Tools`, root}); err == nil {
 		t.Errorf("expected an error for the filesystem root %q", root)
+	}
+	if err := validateExcludePaths([]string{`relative\path`}); err == nil {
+		t.Error("expected an error for a relative path")
+	}
+	if err := validateExcludePaths([]string{`Games`}); err == nil {
+		t.Error("expected an error for a bare directory name")
 	}
 	if err := validateExcludePaths("not a list"); err == nil {
 		t.Error("expected an error for a wrong value type")

@@ -1344,7 +1344,8 @@
     "errorTitle": "Cannot open folder",
     "drives": "Drives",
     "browse": "Browse…",
-    "rootHint": "A whole drive cannot be excluded — open a folder inside it."
+    "rootHint": "A whole drive cannot be excluded — open a folder inside it.",
+    "truncated": "Showing the first 500 folders only — type the full path to open another one."
   },
   "ui": {
     "tipup": {

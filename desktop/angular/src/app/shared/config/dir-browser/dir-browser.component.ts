@@ -25,6 +25,8 @@ export interface DirListing {
   parent?: string;
   dirs: DirEntry[];
   error?: string;
+  /** True when the directory has more entries than the response contains. */
+  truncated?: boolean;
 }
 
 /** Data passed to the folder picker dialog. */
@@ -142,7 +144,7 @@ export class DirBrowserComponent implements OnInit {
    */
   get isRoot(): boolean {
     const path = this.currentPath;
-    return /^[a-zA-Z]:\\?$/.test(path) || path === '/' || path === '\\\\';
+    return /^[a-zA-Z]:\\?$/.test(path) || path === '/' || /^\\\\[^\\]+\\[^\\]+\\?$/.test(path);
   }
 
   /** Returns the currently opened folder to the caller. */
@@ -182,6 +184,7 @@ export class DirBrowserComponent implements OnInit {
       parent: listing.parent ?? '',
       dirs: listing.dirs ?? [],
       error: listing.error ?? '',
+      truncated: !!listing.truncated,
     };
     this.currentPath = this.listing.path ?? '';
     this.manualPath = manualPath ?? this.currentPath;

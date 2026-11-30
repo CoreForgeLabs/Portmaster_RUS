@@ -35,6 +35,10 @@
   </div>
 
   <ng-container *ngIf="!loading">
+    <div class="hint" *ngIf="listing.truncated">
+      {{ 'folderExclusions.truncated' | translate }}
+    </div>
+
     <div class="hint" *ngIf="listing.dirs.length === 0">
       {{ 'folderExclusions.empty' | translate }}
     </div>

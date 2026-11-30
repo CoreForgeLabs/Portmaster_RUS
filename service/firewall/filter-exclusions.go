@@ -37,15 +37,18 @@ func registerExcludePathsOption() error {
 		Key:  CfgOptionExcludePathsKey,
 		Description: "Programs started from these folders or their subfolders bypass " +
 			"the privacy filter completely: no prompts, no blocks and no DNS filtering.",
-		Help: "Connections of matching processes are neither filtered nor tunneled, " +
-			"and their DNS queries are neither intercepted nor filtered. They are " +
-			"accepted right away and are only shown in the user interface for " +
-			"transparency.\n\n" +
+		Help: "Connections of matching processes are neither filtered nor tunneled: " +
+			"they are accepted right away and are only shown in the user interface " +
+			"for transparency. DNS packets that such a process sends itself are not " +
+			"redirected to the Portmaster resolver and DNS responses are not filtered. " +
+			"Note that most applications resolve names through the DNS client service " +
+			"of the operating system; those queries are sent by a system process and " +
+			"are therefore handled by the regular rules.\n\n" +
 			"Paths are matched against the binary path of the process. A directory " +
 			"always includes all of its subdirectories. On Windows, matching is " +
-			"case-insensitive. Empty entries are ignored. Filesystem roots (e.g. " +
-			"\"C:\\\" or \"/\") must not be used, as they would exclude every process " +
-			"on the system.",
+			"case-insensitive. Empty entries are ignored. Paths must be absolute and " +
+			"must not be a filesystem root (e.g. \"C:\\\" or \"/\"), as that would " +
+			"exclude every process on the system.",
 		OptType:        config.OptTypeStringArray,
 		ExpertiseLevel: config.ExpertiseLevelExpert,
 		ReleaseLevel:   config.ReleaseLevelStable,
@@ -85,6 +88,12 @@ func validateExcludePaths(value interface{}) error {
 		// Never allow excluding a whole filesystem.
 		if isExcludedPathRoot(entry) {
 			return errors.New("filesystem roots cannot be excluded, please use a directory instead")
+		}
+
+		// Relative paths can never match a binary path and would silently do
+		// nothing, so they are rejected right away.
+		if !filepath.IsAbs(entry) {
+			return errors.New("path is not absolute: " + entry)
 		}
 	}
 

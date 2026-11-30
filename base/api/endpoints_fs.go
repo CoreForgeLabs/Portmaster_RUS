@@ -24,6 +24,8 @@ type DirListing struct {
 	Path   string     `json:"path,omitempty"`
 	Parent string     `json:"parent,omitempty"`
 	Dirs   []DirEntry `json:"dirs"`
+	// Truncated is true when the directory has more entries than are returned.
+	Truncated bool `json:"truncated,omitempty"`
 	Error  string     `json:"error,omitempty"`
 }
 
@@ -100,6 +102,7 @@ func listDirectories(w http.ResponseWriter, r *http.Request) {
 			Path: filepath.Join(clean, name),
 		})
 		if len(listing.Dirs) >= maxDirListingEntries {
+			listing.Truncated = true
 			break
 		}
 	}

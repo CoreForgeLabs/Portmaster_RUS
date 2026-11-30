@@ -585,7 +585,7 @@ export class SfngNetqueryViewer implements OnInit, OnDestroy, AfterViewInit {
   /** Placeholder of the value picker of a search condition. */
   searchPlaceholder(key: string): string {
     const label = this.keyTranslation[key] || key;
-    return translateOrDefault(this.translate, "common.search", "Search") + " " + label;
+    return translateOrDefault(this.translate, "common.search", "Search") + ": " + label;
   }
 
   /** A list of keys for group-by */
