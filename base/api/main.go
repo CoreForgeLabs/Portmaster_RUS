@@ -43,6 +43,9 @@ func prep() error {
 	if err := registerMetaEndpoints(); err != nil {
 		return err
 	}
+	if err := registerFSEndpoints(); err != nil {
+		return err
+	}
 
 	if exportEndpoints {
 		module.instance.SetCmdLineOperation(exportEndpointsCmd)

@@ -16,7 +16,7 @@
                 *appExpertiseLevel="cat.minimumExpertise; data: cat; overwrite: mustShowCategory"
                 (click)="scrollTo(subsys.ConfigKeySpace + ':' + cat.name, cat)">
                 <span class="relative">
-                  {{cat.name}}
+                  {{ categoryName(cat) }}
                   <span *ngIf="cat.hasUserDefinedValues && userSettingsMarker"
                     class="user-defined-value category"></span>
                 </span>
@@ -66,7 +66,7 @@
 
             <div (click)="cat.collapsed = !cat.collapsed" [attr.id]="subsys.ConfigKeySpace +':' + cat.name"
               class="flex items-center justify-between p-3 px-5 bg-gray-300 rounded cursor-pointer select-none">
-              <h4 class="text-md text-primary">{{cat.name}}</h4>
+              <h4 class="text-md text-primary">{{ categoryName(cat) }}</h4>
 
               <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 transition-transform duration-150 transform"
                 [class.rotate-90]="!cat.collapsed" fill="none" viewBox="0 0 24 24" stroke="currentColor">

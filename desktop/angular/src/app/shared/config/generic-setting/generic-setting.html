@@ -120,7 +120,7 @@
     <!-- Ordered string lists -->
     <ng-container *ngSwitchCase="optionHint.OrderedList">
       <app-ordered-list class="w-full mt-4" [ngModel]="_currentValue" (ngModelChange)="updateValue($event, true)"
-        [readonly]="disabled"></app-ordered-list>
+        [readonly]="disabled" [browse]="setting?.Key === 'filter/excludePaths'"></app-ordered-list>
 
       <div class="stacked-values" *ngIf="showStackable">
         <h4>{{ 'settings.stackedOnGlobal' | translate }} <a class="underline text-tertiary hover:text-primary"

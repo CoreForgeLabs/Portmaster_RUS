@@ -66,14 +66,14 @@ Cherry-pick `5393d7e` на `v2.2.9`: **72 файла смержились авт
 
 | Артефакт | Параметры |
 |---|---|
-| `portmaster.zip` (русский UI) | 1 960 448 б, **1164 записи** = 1162 файла официальной сборки 2.2.9 + `assets/i18n/en.json` + `assets/i18n/ru.json`; каталога `assets/` с иконками/картами внутри нет (они берутся из `assets.zip`) |
-| `portmaster-core.exe` | 43 665 920 б, `go1.26.3`, модуль `v1.6.36-0.20261111141113-ba00f816a40f+dirty` |
+| `portmaster.zip` (русский UI) | 1 975 438 б, **1164 записи** = 1162 файла официальной сборки 2.2.9 + `assets/i18n/en.json` + `assets/i18n/ru.json`; каталога `assets/` с иконками/картами внутри нет (они берутся из `assets.zip`); SHA-256 `BC0CD9FC5A6E69FF…` |
+| `portmaster-core.exe` | 43 683 840 б, `go1.26.3`, модуль `v1.6.36-0.20261111141113-ba00f816a40f+dirty` (сборка с доработкой «Исключённые папки»), SHA-256 `B253F1DB5BC4D018…` |
 | Проверка словарей в zip | SHA-256 `assets/i18n/{en,ru}.json` совпадает с `assets/data/i18n/{en,ru}.json`; оба — валидный JSON |
 
 ## 6. Как проверить перенос
 
 1. `git diff --stat v2.1.7 v2.2.9` — увидеть объём изменений апстрима.
-2. Число ключей: `node -e "const f=o=>Object.values(o).flatMap(v=>v&&typeof v==='object'?f(v):[1]);const j=require('./assets/data/i18n/ru.json');console.log(f(j).length)"` → 872.
+2. Число ключей: `node -e "const f=o=>Object.values(o).flatMap(v=>v&&typeof v==='object'?f(v):[1]);const j=require('./assets/data/i18n/ru.json');console.log(f(j).length)"` → 1087.
 3. Отсутствие маркеров: `git grep -nE '^(<<<<<<<|=======|>>>>>>>)' -- desktop/angular/src` → пусто.
 4. После установки: открыть Portmaster, переключить язык в навигации, проверить монитор соединений (кнопки и подписи), настройки → Split Tunnel, дашборд.
 
@@ -97,10 +97,40 @@ Cherry-pick `5393d7e` на `v2.2.9`: **72 файла смержились авт
   | Служба `PortmasterCore` | `Running`, ImagePath = `"C:\Program Files\Portmaster\portmaster-core.exe" --log-dir=C:\ProgramData\Portmaster\logs` |
   | Драйвер `PortmasterKext` | `Running`, версия 2.1.2.0 |
   | API | слушает `127.0.0.1:817` по **HTTP** (на 817 не TLS: schannel → `SEC_E_INVALID_TOKEN`, OpenSSL → `WRONG_VERSION_NUMBER`) |
-  | `/ui/modules/portmaster/assets/i18n/ru.json` | 200, `application/json`, **872** ключа, кириллица |
-  | `/ui/modules/portmaster/assets/i18n/en.json` | 200, **872** ключа |
+  | `/ui/modules/portmaster/assets/i18n/ru.json` | 200, `application/json`, **1087** ключа, кириллица |
+  | `/ui/modules/portmaster/assets/i18n/en.json` | 200, **1087** ключа |
   | `/api/v1/config/options?lang=ru` | русские названия: `Автоматические Обновления ПО`, `DNS Серверы` — сборка ядра с русским `i18n` работает |
   | `portmaster.exe` (лог `RUST_LOG=debug`) | `main window page loaded: http://127.0.0.1:817/ui/modules/portmaster/`, websocket к ядру подключён |
 
 * Грабли: `C:\ProgramData\Portmaster\config.json` нельзя записывать с BOM (`Out-File -Encoding UTF8` в PowerShell 5.1) — ядро не стартует; писать через `[IO.File]::WriteAllText($path, $json, [Text.UTF8Encoding]::new($false))`.
 * Авторизация API привязана к пути процесса: запросы не из `C:\Program Files\Portmaster\` получают `401 ... not authorized` (для отладки — `core/devMode`, после проверки возвращать `false`).
+
+## 8. Исключённые папки (доработка сверх апстрима)
+
+Настройка `filter/excludePaths` — список путей. Категория «Расширенные», уровень экспертизы «Эксперт».
+
+* Любой процесс, **запущенный из** указанной папки или любой её подпапки, полностью минует фильтр приватности: ядро не задаёт вопросов, ничего не блокирует и не перехватывает DNS этого процесса.
+* Сопоставление идёт по пути исполняемого файла (`Process().Path`, если пусто — `MatchingPath`), а не по текущему каталогу. Поэтому `C:\Games\Tools\game.exe`, запущенный ярлыком с рабочего стола, тоже исключается.
+* Решение видно в мониторе соединений и в логе: «process path is excluded from filtering» со ссылкой на ключ настройки — понятно, **почему** соединение не проверялось.
+* Пути сравниваются без учёта регистра и с обязательным завершающим разделителем: `D:\Games\Tools` не «поглощает» `D:\Games\Tools2`.
+* Корни дисков (`C:\`, `D:\`) запрещены дважды: в UI кнопка «Выбрать эту папку» в корне заблокирована и показывается подсказка, а ядро при любом другом способе сохранения отвечает `validation of filter/excludePaths failed: filesystem roots cannot be excluded, please use a directory instead`.
+
+| Слой | Файлы |
+|---|---|
+| Ядро | `service/firewall/filter-exclusions.go` (опция, валидация, `isExcludedProcessPath`, `isExcludedConnection`), `filter-exclusions_test.go`, вызовы в `packet_handler.go` и `dns.go`, регистрация в `module.go` |
+| API | `base/api/endpoints_fs.go` — `GET /api/v1/fs/dirs?path=…` для выбора папки (`PermitAdmin`; пустой `path` — список дисков A:–Z:) |
+| UI | `shared/config/dir-browser/*` (диалог выбора), кнопка «Обзор…» в `ordererd-list/item.html`, включение в `generic-setting.html` только для `filter/excludePaths` |
+| Локализация | `folderExclusions.*` в словарях UI, `config."filter/excludePaths"` в словарях ядра |
+
+Как включить: Настройки → «Исключённые папки» → «Добавить» → «Обзор…» (или вписать путь вручную) → «Выбрать эту папку» → сохранить. Изменения применяются без перезапуска службы.
+
+Проверено на этой машине 01.12.2026:
+
+| Что | Результат |
+|---|---|
+| `go test ./service/firewall` | ok (включая тесты сопоставления путей и валидации корней) |
+| `curl.exe` из `C:\PMExclTest` | 3 строки в логе: `filter: bypassing filtering for excluded connection ROUTER\Low:C:\PMExclTest\curl.exe:25276 to example.com.` и `accepted: process path is excluded from filtering` |
+| `curl.exe` из `C:\Windows\System32` в том же прогоне | 22 обычные строки, ни одного `excluded` |
+| Диалог выбора папки | список дисков A:–F:, переход внутрь папки, ручной ввод пути, «Выбрать эту папку» записывает значение и сохраняет его (`excludePaths: ["C:\\PMExclTest"]` в `config.json`) |
+| Корень диска | кнопка выбора заблокирована + подсказка «Целый диск исключить нельзя — откройте папку внутри него.»; при сохранении в обход UI ядро отвечает ошибкой валидации |
+| Состояние после проверки | `config.json` возвращён к исходному (966 б, без BOM), `core/devMode` выключен, служба и драйвер `Running`, kext 2.1.2.0 |

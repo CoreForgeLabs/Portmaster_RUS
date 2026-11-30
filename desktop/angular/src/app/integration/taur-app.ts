@@ -201,6 +201,16 @@ export class TauriIntegrationService implements IntegrationService {
         minimizable: false,
         maximizable: false,
         resizable: false,
+        // The title of the prompt window is intentionally kept in English:
+        // - the window is created with `decorations: false` and `skipTaskbar: true`,
+        //   so the title is never rendered to the user and only exists in the
+        //   window metadata,
+        // - it is set while the window is created, which may happen before the
+        //   translation dictionaries finished loading, and this service is also
+        //   instantiated outside of Angular's DI (integrationServiceFactory()),
+        //   so TranslateService is not available here.
+        // If the title ever becomes visible, translate it via the `prompt.title`
+        // key and make sure the dictionaries are loaded before the window opens.
         title: 'Portmaster Prompt',
         visible: false, // the prompt marks it self as visible.
         skipTaskbar: true,

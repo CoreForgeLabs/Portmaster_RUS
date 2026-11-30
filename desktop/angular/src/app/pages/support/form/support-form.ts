@@ -5,6 +5,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { DebugAPI } from '@safing/portmaster-api';
 import { ConfirmDialogConfig, SfngDialogService } from '@safing/ui';
 import { BehaviorSubject, Observable, of } from 'rxjs';
+import { TranslateService } from '@ngx-translate/core';
 import { debounceTime, mergeMap } from 'rxjs/operators';
 import { SessionDataService, StatusService } from 'src/app/services';
 import { Issue, SupportHubService } from 'src/app/services/supporthub.service';
@@ -55,6 +56,7 @@ export class SupportFormComponent implements OnInit {
     private supporthub: SupportHubService,
     private searchService: FuzzySearchService,
     private sessionService: SessionDataService,
+    private translate: TranslateService,
   ) { }
 
   ngOnInit() {
@@ -119,7 +121,7 @@ export class SupportFormComponent implements OnInit {
           this.debugapi.getCoreDebugInfo('github')
             .subscribe({
               next: data => this.debugData = data,
-              error: err => this.uai.error('Failed to get Debug Data', this.uai.getErrorMessgae(err))
+              error: err => this.uai.error(this.translate.instant('support.form.debugDataFailed'), this.uai.getErrorMessgae(err))
             })
         }
       })
@@ -144,8 +146,8 @@ export class SupportFormComponent implements OnInit {
 
   copyToClipboard(what: string) {
     this.integration.writeToClipboard(what)
-      .then(() => this.uai.success("Copied to Clipboard"))
-      .catch(() => this.uai.error('Failed to Copy to Clipboard'));
+      .then(() => this.uai.success(this.translate.instant('support.form.copiedToClipboard')))
+      .catch(() => this.uai.error(this.translate.instant('support.form.copyFailed')));
   }
 
   validate(): boolean {
@@ -163,7 +165,7 @@ export class SupportFormComponent implements OnInit {
       title: this.title,
       debugInfo: this.debugData,
       sections: this.page?.sections.map(section => ({
-        title: section.title,
+        title: this.translate.instant(section.title),
         body: this.form[section.title],
       })) || [],
     }
@@ -209,12 +211,12 @@ export class SupportFormComponent implements OnInit {
     if (genUrl === undefined) {
       this.dialog.confirm({
         canCancel: true,
-        caption: 'Caution',
-        header: 'Create Issue on GitHub',
-        message: 'You can easily create the issue with your own GitHub account. Or create the GitHub issue privately, but then we will have no way to communicate with you for further information.',
+        caption: this.translate.instant('support.form.dialog.githubCaption'),
+        header: this.translate.instant('support.form.dialog.githubHeader'),
+        message: this.translate.instant('support.form.dialog.githubMessage'),
         buttons: [
-          { id: 'createWithout', text: 'Create Without Account', class: 'outline' },
-          { id: 'openGithub', text: 'Use My Account' },
+          { id: 'createWithout', text: this.translate.instant('support.form.dialog.githubWithoutAccount'), class: 'outline' },
+          { id: 'openGithub', text: this.translate.instant('support.form.dialog.githubUseAccount') },
         ]
       })
         .onAction('openGithub', () => {
@@ -237,16 +239,16 @@ export class SupportFormComponent implements OnInit {
     }
 
     const opts: ConfirmDialogConfig = {
-      caption: 'Info',
+      caption: this.translate.instant('support.form.dialog.contactCaption'),
       canCancel: true,
-      header: 'How should we stay in touch?',
-      message: 'Please enter your email address so we can write back and forth until the issue is concluded.',
+      header: this.translate.instant('support.form.dialog.contactHeader'),
+      message: this.translate.instant('support.form.dialog.contactMessage'),
       inputModel: '',
-      inputPlaceholder: 'Optional Email',
+      inputPlaceholder: this.translate.instant('support.form.dialog.contactEmailPlaceholder'),
       inputType: 'text',
       buttons: [
-        { id: '', class: 'outline', text: 'Cancel' },
-        { id: 'create', text: 'Create Ticket' },
+        { id: '', class: 'outline', text: this.translate.instant('common.cancel') },
+        { id: 'create', text: this.translate.instant('support.form.dialog.contactCreate') },
       ],
     }
     this.dialog.confirm(opts)

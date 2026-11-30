@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import { AnimationEvent, animate, keyframes, style, transition, trigger } from '@angular/animations';
 import { CdkDrag, CdkDragHandle, CdkDragRelease } from '@angular/cdk/drag-drop';
 import { Overlay, OverlayRef, PositionStrategy } from '@angular/cdk/overlay';
@@ -163,6 +164,7 @@ export class PinOverlayComponent implements OnInit {
     private actionIndicator: ActionIndicatorService,
     private router: Router,
     private cdr: ChangeDetectorRef,
+    private translate: TranslateService,
   ) { }
 
   ngOnInit(): void {
@@ -185,6 +187,6 @@ export class PinOverlayComponent implements OnInit {
 
   async copyNodeID() {
     await this.integration.writeToClipboard(this.mapPin?.pin.ID)
-    this.actionIndicator.success("Copied to Clipboard")
+    this.actionIndicator.success(this.translate.instant('common.copiedToClipboard'))
   }
 }

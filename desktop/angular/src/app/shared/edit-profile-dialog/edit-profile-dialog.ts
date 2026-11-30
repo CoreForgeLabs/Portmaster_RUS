@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import {
   ChangeDetectorRef,
@@ -76,7 +77,8 @@ export class EditProfileDialog implements OnInit, OnDestroy {
     private actionIndicator: ActionIndicatorService,
     private dialog: SfngDialogService,
     private cdr: ChangeDetectorRef,
-    @Inject(PORTMASTER_HTTP_API_ENDPOINT) private httpAPI: string
+    @Inject(PORTMASTER_HTTP_API_ENDPOINT) private httpAPI: string,
+    private translate: TranslateService
   ) { }
 
   ngOnInit(): void {
@@ -188,19 +190,19 @@ export class EditProfileDialog implements OnInit, OnDestroy {
   deleteProfile() {
     this.dialog
       .confirm({
-        caption: 'Caution',
-        header: 'Confirm Profile Deletion',
-        message: 'Do you want to delete this profile?',
+        caption: this.translate.instant('common.caution'),
+        header: this.translate.instant('apps.confirmProfileDeletion'),
+        message: this.translate.instant('apps.confirmDeleteProfile'),
         buttons: [
           {
             id: 'delete',
             class: 'danger',
-            text: 'Delete',
+            text: this.translate.instant('common.delete'),
           },
           {
             id: 'abort',
             class: 'outline',
-            text: 'Cancel',
+            text: this.translate.instant('common.cancel'),
           },
         ],
       })
@@ -210,7 +212,7 @@ export class EditProfileDialog implements OnInit, OnDestroy {
           .subscribe({
             next: () => this.dialgoRef.close('deleted'),
             error: (err) => {
-              this.actionIndicator.error('Failed to delete profile', err);
+              this.actionIndicator.error(this.translate.instant('apps.failedDeleteProfile'), err);
             },
           });
       });
@@ -292,12 +294,12 @@ export class EditProfileDialog implements OnInit, OnDestroy {
         next: () => {
           this.actionIndicator.success(
             this.profile.Name!,
-            'Profile saved successfully'
+            this.translate.instant('apps.profileSaved')
           );
           this.dialgoRef.close('saved');
         },
         error: (err) => {
-          this.actionIndicator.error('Failed to save profile', err);
+          this.actionIndicator.error(this.translate.instant('apps.failedSaveProfile'), err);
         },
       });
   }
@@ -363,7 +365,7 @@ export class EditProfileDialog implements OnInit, OnDestroy {
 
         image.onerror = (err: any) => {
           this.actionIndicator.error(
-            'Failed to get image',
+            this.translate.instant('apps.failedGetImage'),
             this.actionIndicator.getErrorMessgae(err)
           );
         };
@@ -373,7 +375,7 @@ export class EditProfileDialog implements OnInit, OnDestroy {
 
       reader.onerror = (err: any) => {
         this.actionIndicator.error(
-          'Failed to get image',
+          this.translate.instant('apps.failedGetImage'),
           this.actionIndicator.getErrorMessgae(err)
         );
       };

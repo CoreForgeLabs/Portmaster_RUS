@@ -500,6 +500,14 @@ func filterHandler(conn *network.Connection, pkt packet.Packet) {
 		checkTunnel = false
 		log.Tracer(pkt.Ctx()).Infof("filter: granting own pre-authenticated proxied split tunnel connection %s", conn)
 
+	// Completely bypass filtering for processes that are started from an
+	// excluded path.
+	case isExcludedConnection(conn):
+		conn.Accept("process path is excluded from filtering", CfgOptionExcludePathsKey)
+		filterConnection = false
+		checkTunnel = false
+		log.Tracer(pkt.Ctx()).Infof("filter: bypassing filtering for excluded connection %s", conn)
+
 	// Redirect outbound DNS packets if enabled,
 	case dnsQueryInterception() &&
 		!module.instance.Resolver().IsDisabled() &&
@@ -571,6 +579,16 @@ func FilterConnection(ctx context.Context, conn *network.Connection, pkt packet.
 			checkTunnel = !skipTunnel
 			log.Tracer(ctx).Infof("filter: special verdict %s %q %s for connection", verdict, reason, conn)
 		}
+	}
+
+	// Completely bypass filtering and tunneling for processes that are started
+	// from an excluded path. This is checked after the external verdict handler,
+	// so that exclusions always take precedence.
+	if isExcludedConnection(conn) {
+		conn.Accept("process path is excluded from filtering", CfgOptionExcludePathsKey)
+		checkFilter = false
+		checkTunnel = false
+		log.Tracer(ctx).Infof("filter: bypassing filtering for excluded connection %s", conn)
 	}
 
 	if checkFilter {

@@ -1,0 +1,94 @@
+﻿#Requires -RunAsAdministrator
+<#
+  test-folder-exclusions.ps1 — функциональная проверка filter/excludePaths на живой установке.
+
+  Что делает:
+   1) создаёт тестовую папку и копирует туда curl.exe;
+   2) добавляет папку в filter/excludePaths в C:\ProgramData\Portmaster\config.json (без BOM),
+      временно включает уровень логов debug;
+   3) перезапускает службу PortmasterCore, ждёт API;
+   4) запускает curl.exe из тестовой папки (должен обойти фильтр) и контрольный curl.exe
+      из C:\Windows\System32 (должен фильтроваться как обычно);
+   5) ищет в логе ядра строку "bypassing filtering for excluded connection";
+   6) восстанавливает исходный config.json и перезапускает службу.
+
+  Запуск: powershell -NoProfile -ExecutionPolicy Bypass -File scripts\test-folder-exclusions.ps1
+#>
+param(
+  [string]$TestDir = "C:\PMExclTest",
+  [string]$ConfigPath = "C:\ProgramData\Portmaster\config.json",
+  [string]$LogDir = "C:\ProgramData\Portmaster\logs"
+)
+$ErrorActionPreference = "Stop"
+$repo = Split-Path $PSScriptRoot -Parent
+$work = Join-Path (Split-Path $repo -Parent) "work"
+New-Item -ItemType Directory -Force -Path $work, (Join-Path $work "backup") | Out-Null
+$report = Join-Path $work "exclusions-test.log"
+function Say($m) { $l = "[{0}] {1}" -f (Get-Date -Format HH:mm:ss), $m; Write-Host $l; Add-Content -Path $report -Value $l -Encoding utf8 }
+function Write-ConfigNoBom($obj) {
+  $json = $obj | ConvertTo-Json -Depth 20
+  [IO.File]::WriteAllText($ConfigPath, $json, (New-Object Text.UTF8Encoding($false)))
+}
+function Set-ConfValue($obj, $name, $value) {
+  # Имена ключей содержат "/", поэтому работаем через PSObject, а не через литералы свойств.
+  if ($obj.PSObject.Properties.Name -contains $name) { $obj.$name = $value }
+  else { $obj | Add-Member -NotePropertyName $name -NotePropertyValue $value -Force }
+}
+
+Say "=== проверка исключений по папке ==="
+New-Item -ItemType Directory -Force -Path $TestDir | Out-Null
+Copy-Item "C:\Windows\System32\curl.exe" (Join-Path $TestDir "curl.exe") -Force
+Say ("тестовый бинарь: " + (Join-Path $TestDir "curl.exe") + " (" + (Get-Item (Join-Path $TestDir "curl.exe")).Length + " b)")
+
+$backupCfg = Join-Path $work "backup\config.json.excl-test.bak"
+Copy-Item $ConfigPath $backupCfg -Force
+$conf = [IO.File]::ReadAllText($ConfigPath) | ConvertFrom-Json
+Set-ConfValue $conf "filter/excludePaths" @($TestDir)
+Set-ConfValue $conf "core/log/level" "debug"
+Stop-Service PortmasterCore -Force -ErrorAction Continue
+Start-Sleep -Seconds 2
+Write-ConfigNoBom $conf
+Say "config.json обновлён (BOM не пишется)"
+
+Start-Service PortmasterCore
+$up = $false
+for ($i = 0; $i -lt 60; $i++) {
+  Start-Sleep -Seconds 2
+  try {
+    $r = Invoke-WebRequest -Uri "http://127.0.0.1:817/api/v1/config/options" -UseBasicParsing -TimeoutSec 3
+    if ($r.StatusCode -eq 200) { $up = $true; Say ("API поднялся через " + ($i * 2 + 2) + " с"); break }
+  } catch { }
+}
+if (-not $up) { Say "API не ответил, восстанавливаю конфиг"; Copy-Item $backupCfg $ConfigPath -Force; Start-Service PortmasterCore -ErrorAction Continue; exit 1 }
+
+$logFile = Get-ChildItem $LogDir -Filter "*.log" -ErrorAction Ignore | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+if (-not $logFile) { Say ("нет файла лога в " + $LogDir); exit 1 }
+Say ("лог ядра: " + $logFile.FullName + " (" + $logFile.Length + " b)")
+$offset = $logFile.Length
+
+Say "запуск исключённого: curl.exe из тестовой папки"
+Start-Process -FilePath (Join-Path $TestDir "curl.exe") -ArgumentList "-s -m 10 -o NUL http://example.com" -NoNewWindow -Wait
+Say "запуск контрольного: System32\curl.exe"
+Start-Process -FilePath "C:\Windows\System32\curl.exe" -ArgumentList "-s -m 10 -o NUL http://example.org" -NoNewWindow -Wait
+Start-Sleep -Seconds 5
+
+$fs = [IO.File]::Open($logFile.FullName, "Open", "Read", "ReadWrite")
+$fs.Position = $offset
+$reader = New-Object IO.StreamReader($fs)
+$new = $reader.ReadToEnd()
+$reader.Close()
+$fs.Close()
+$hits = @(($new -split "\r?\n") | Where-Object { $_ -match "excluded" })
+Say ("строк про исключение в логе: " + $hits.Count)
+$hits | Select-Object -First 30 | ForEach-Object { Say ("  " + $_) }
+$ctrl = @(($new -split "\r?\n") | Where-Object { $_ -match "System32" })
+Say ("строк про System32 в том же промежутке: " + $ctrl.Count)
+$ctrl | Select-Object -First 10 | ForEach-Object { Say ("  " + $_) }
+
+Copy-Item $backupCfg $ConfigPath -Force
+[IO.File]::WriteAllText($ConfigPath, [IO.File]::ReadAllText($backupCfg), (New-Object Text.UTF8Encoding($false)))
+Stop-Service PortmasterCore -Force -ErrorAction Continue
+Start-Sleep -Seconds 2
+Start-Service PortmasterCore
+Say "config.json восстановлен, служба перезапущена"
+Say "=== готово ==="

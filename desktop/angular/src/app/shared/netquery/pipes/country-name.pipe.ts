@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import { HttpClient } from '@angular/common/http';
 import { Pipe, PipeTransform, Injectable, inject } from '@angular/core';
 import { GeoCoordinates, SPNService } from '@safing/portmaster-api';
@@ -23,6 +24,7 @@ export class CountryNameService {
   private readonly spn = inject(SPNService);
   private readonly http = inject(HttpClient);
   private readonly uai = inject(ActionIndicatorService);
+  private readonly translate = inject(TranslateService);
 
   private map: Map<string, string> = new Map();
 
@@ -36,7 +38,7 @@ export class CountryNameService {
             });
         },
         error: err => {
-          this.uai.error('Failed to fetch country data', this.uai.getErrorMessage(err));
+          this.uai.error(this.translate.instant('monitor.failedFetchCountryData'), this.uai.getErrorMessage(err));
         }
       })
   }

@@ -172,6 +172,13 @@ func FilterResolvedDNS(
 		return nil
 	}
 
+	// Completely bypass DNS filtering for processes that are started from an
+	// excluded path. The response is used as it is.
+	if isExcludedConnection(conn) {
+		conn.Accept("process path is excluded from filtering", CfgOptionExcludePathsKey)
+		return rrCache
+	}
+
 	// Don't filter env responses.
 	if rrCache.Resolver.Type == resolver.ServerTypeEnv {
 		return rrCache

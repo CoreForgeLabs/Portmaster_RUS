@@ -86,7 +86,13 @@
     "expand": "Развернуть",
     "collapse": "Свернуть",
     "seeNotifications": "Показать уведомления",
-    "requiresSubscription": "Для этой функции требуется подписка."
+    "requiresSubscription": "Для этой функции требуется подписка.",
+    "caution": "Внимание",
+    "copiedToClipboard": "Скопировано в буфер обмена",
+    "copyFailed": "Не удалось скопировать в буфер обмена",
+    "urlCopiedToClipboard": "URL скопирован в буфер обмена",
+    "maybeLater": "Позже",
+    "restartPortmaster": "Перезапустить Portmaster"
   },
   "search": {
     "placeholder": "Поиск соединений, нажмите ENTER для применения",
@@ -176,7 +182,14 @@
     "failedOpenDataDir": "Не удалось открыть каталог данных",
     "notificationsCleared": "Состояние уведомлений сброшено",
     "failedResetNotifications": "Не удалось сбросить состояние уведомлений.",
-    "failedLoadingDebugData": "Не удалось загрузить отладочные данные"
+    "failedLoadingDebugData": "Не удалось загрузить отладочные данные",
+    "connectingToPortmaster": "Подключение к Portmaster",
+    "shuttingDownPortmaster": "Остановка Portmaster",
+    "restartingPortmaster": "Перезапуск Portmaster",
+    "shutdownWarning": "Остановка Portmaster выключит все компоненты Portmaster и оставит вашу систему без защиты!",
+    "shutDownPortmaster": "Остановить Portmaster",
+    "shuttingDown": "Остановка ...",
+    "failedShutDown": "Не удалось остановить Portmaster"
   },
   "dashboard": {
     "title": "Панель управления",
@@ -309,7 +322,16 @@
     "proTipForceLoad": "чтобы принудительно загрузить подсказки.",
     "internalError": "Внутренняя ошибка",
     "failedLoadChart": "Не удалось загрузить график: ",
-    "failedLoadBandwidthChart": "Не удалось загрузить график пропускной способности: "
+    "failedLoadBandwidthChart": "Не удалось загрузить график пропускной способности: ",
+    "copiedValues": "Значение {{value}} скопировано в буфер обмена",
+    "queryCopied": "Запрос скопирован в буфер обмена",
+    "queryCopiedHint": "Можете поделиться своим запросом!",
+    "invalidSearchQuery": "Недопустимый поисковый запрос",
+    "columnNotAllowedGroupBy": "Столбец {{column}} нельзя использовать для группировки",
+    "columnNotAllowedOrderBy": "Столбец {{column}} нельзя использовать для сортировки",
+    "columnNotAllowedFilter": "Столбец {{column}} нельзя использовать для фильтрации",
+    "notConditionsUnsupported": "Условия NOT пока не поддерживаются",
+    "failedFetchCountryData": "Не удалось загрузить данные о стране"
   },
   "apps": {
     "title": "Приложения",
@@ -389,7 +411,35 @@
     "splittunSpnFullOverride": "SPN маршрутизирует весь трафик в обход разделённого туннеля",
     "splittunSpnPartialOverride": "SPN маршрутизирует соединения без исключений, частично в обход разделённого туннеля",
     "profileIdChanged": "Идентификатор профиля изменён",
-    "profileRekeyed": "Изменение отпечатка привело к пересозданию профиля. Найдите приложение в списке приложений, чтобы продолжить настройку."
+    "profileRekeyed": "Изменение отпечатка привело к пересозданию профиля. Найдите приложение в списке приложений, чтобы продолжить настройку.",
+    "historyRemoved": "История успешно удалена",
+    "failedRemoveHistory": "Не удалось удалить историю",
+    "failedGetProfile": "Не удалось получить профиль",
+    "deletingProfile": "Удаление профиля {{name}}",
+    "deleteProfileWarning": "Вы действительно хотите удалить этот профиль? Все настройки будут потеряны.",
+    "confirmDeleteProfile": "Вы хотите удалить этот профиль?",
+    "confirmProfileDeletion": "Подтверждение удаления профиля",
+    "yesDelete": "Да, удалить",
+    "profileDeleted": "Профиль удалён",
+    "profileDeletedDesc": "Профиль {{name}} успешно удалён",
+    "deleteSelectedProfiles": {
+      "one": "Вы уверены, что хотите удалить {{count}} выбранный профиль?",
+      "few": "Вы уверены, что хотите удалить {{count}} выбранных профиля?",
+      "many": "Вы уверены, что хотите удалить {{count}} выбранных профилей?",
+      "other": "Вы уверены, что хотите удалить {{count}} выбранных профилей?"
+    },
+    "selectedProfilesDeleted": "Профили удалены",
+    "selectedProfilesDeletedDesc": "Все выбранные профили удалены",
+    "failedDeleteProfiles": "Не удалось удалить профили",
+    "failedDeleteProfilesDesc": "При удалении некоторых профилей произошла ошибка: {{error}}",
+    "profilesMerged": "Профили успешно объединены",
+    "profilesMergedDesc": "Все выбранные профили объединены",
+    "failedMergeProfiles": "Не удалось объединить профили",
+    "failedDeleteProfile": "Не удалось удалить профиль",
+    "profileSaved": "Профиль успешно сохранён",
+    "failedSaveProfile": "Не удалось сохранить профиль",
+    "failedGetImage": "Не удалось загрузить изображение",
+    "failedChangeAppSettings": "Не удалось изменить настройки приложения"
   },
   "settings": {
     "title": "Глобальные настройки",
@@ -437,6 +487,27 @@
       "splittun": {
         "name": "Разделённый туннель"
       }
+    },
+    "failedSaveSetting": "Не удалось сохранить настройку",
+    "confirmRestart": "Вы хотите перезапустить Portmaster сейчас?",
+    "category": {
+      "general": "Общие",
+      "advanced": "Дополнительно",
+      "development": "Разработка",
+      "user_interface": "Интерфейс",
+      "updates": "Обновления",
+      "metrics": "Метрики",
+      "network_service": "Сетевой сервис",
+      "rules": "Правила",
+      "filter_lists": "Списки фильтров",
+      "dns_filtering": "Фильтрация DNS",
+      "network_scope": "Сетевой охват",
+      "connection_types": "Типы соединений",
+      "routing": "Маршрутизация",
+      "servers": "Серверы",
+      "resolving": "Разрешение имён",
+      "privacy_filter": "Фильтр приватности",
+      "other": "Прочее"
     }
   },
   "rules": {
@@ -446,7 +517,13 @@
     "applied": "применено",
     "fromGlobalSettings": "из глобальных настроек",
     "fromAppSettings": "из настроек приложения",
-    "selectedCount": "Выбрано правил: {{ count }}"
+    "selectedCount": "Выбрано правил: {{ count }}",
+    "deletion": "Удаление правил",
+    "confirmDeleteSelected": "Вы хотите удалить выбранные правила?",
+    "updated": "Правила обновлены",
+    "ruleCreated": "Новое правило успешно создано.",
+    "ruleRemoved": "Подходящее правило успешно удалено.",
+    "failedUpdate": "Не удалось обновить правила"
   },
   "spn": {
     "title": "Сеть конфиденциальности Safing",
@@ -559,7 +636,9 @@
       "opened": "открыт",
       "closed": "закрыт",
       "by": "от"
-    }
+    },
+    "loggingIn": "Вход в SPN",
+    "loggingOut": "Выход из SPN"
   },
   "support": {
     "title": "Поддержка",
@@ -588,7 +667,113 @@
     "closed": "закрыт",
     "debugInfoDescription": "Следующая отладочная информация будет отправлена вместе с вашим отчётом. Пожалуйста, проверьте её и удалите потенциально конфиденциальные данные. Отладочная информация сохраняется на pastebin-сервере Safing и доступна по созданной ссылке. Данные автоматически удаляются через один месяц.",
     "portmasterVersion": "Версия Portmaster",
-    "builtOn": "собрана"
+    "builtOn": "собрана",
+    "page": {
+      "sections": {
+        "resources": "Ресурсы",
+        "communities": "Сообщества и поддержка",
+        "makeReport": "Составить отчёт"
+      },
+      "wiki": {
+        "title": "📘 Вики и FAQ Portmaster",
+        "shortHelp": "Поиск по базе знаний и FAQ Portmaster."
+      },
+      "handbook": {
+        "title": "🔖 Справочник по настройкам",
+        "shortHelp": "Справочный документ по всем настройкам Portmaster."
+      },
+      "blog": {
+        "title": "📑 Блог Safing",
+        "shortHelp": "Наши записи в блоге и объявления."
+      },
+      "discord": {
+        "title": "Присоединяйтесь к нам в Discord",
+        "shortHelp": "Получите помощь от сообщества и нашего ИИ-бота в Discord."
+      },
+      "mastodon": {
+        "title": "Подпишитесь на нас в Mastodon",
+        "shortHelp": "Новости и шутки о приватности в Mastodon."
+      },
+      "twitter": {
+        "title": "Подпишитесь на нас в Twitter",
+        "shortHelp": "Новости и шутки о приватности в Twitter."
+      },
+      "email": {
+        "title": "Поддержка Safing по электронной почте",
+        "shortHelp": "Как подписчик вы можете связаться с командой Safing напрямую."
+      },
+      "reportBug": {
+        "title": "🐞 Сообщить об ошибке",
+        "shortHelp": "Нашли ошибку? Расскажите о ней и сделайте Portmaster лучше для всех.",
+        "repoHelp": "Где произошла ошибка?"
+      },
+      "feedback": {
+        "title": "💡 Предложить улучшение",
+        "shortHelp": "Предложите улучшение или новую функцию для Portmaster.",
+        "repoHelp": "Что бы вы хотели улучшить?"
+      },
+      "compatibility": {
+        "title": "📝 Составить отчёт о совместимости",
+        "shortHelp": "Сообщите о совместимости (или несовместимости) Portmaster с дистрибутивами Linux, VPN-клиентами и другим ПО."
+      }
+    },
+    "form": {
+      "reportBug": {
+        "whatHappened": {
+          "title": "Что произошло?",
+          "help": "Опишите подробно, что произошло"
+        },
+        "expected": {
+          "title": "Что должно было произойти?",
+          "help": "Опишите, что должно было произойти вместо этого"
+        },
+        "reproduce": {
+          "title": "Как это воспроизвести?",
+          "help": "Опишите, как воспроизвести проблему"
+        },
+        "additionalInfo": {
+          "title": "Дополнительная информация",
+          "help": "При необходимости укажите дополнительные сведения"
+        }
+      },
+      "feedback": {
+        "addOrChange": {
+          "title": "Что бы вы хотели добавить или изменить?"
+        },
+        "whyNeeded": {
+          "title": "Почему это нужно вам и другим?"
+        }
+      },
+      "compatibility": {
+        "whatWorked": {
+          "title": "Что работало?",
+          "help": "Опишите, что работало"
+        },
+        "whatDidntWork": {
+          "title": "Что не работало?",
+          "help": "Опишите подробно, что не работало"
+        },
+        "additionalInfo": {
+          "title": "Дополнительная информация",
+          "help": "При необходимости укажите дополнительные сведения"
+        }
+      },
+      "debugDataFailed": "Не удалось получить отладочные данные",
+      "copiedToClipboard": "Скопировано в буфер обмена",
+      "copyFailed": "Не удалось скопировать в буфер обмена",
+      "dialog": {
+        "githubCaption": "Внимание",
+        "githubHeader": "Создать обращение на GitHub",
+        "githubMessage": "Вы можете создать обращение со своей учётной записью GitHub. Или создать обращение на GitHub анонимно, но тогда мы не сможем связаться с вами для уточнения деталей.",
+        "githubWithoutAccount": "Создать без учётной записи",
+        "githubUseAccount": "Использовать мою учётную запись",
+        "contactCaption": "Информация",
+        "contactHeader": "Как с вами связаться?",
+        "contactMessage": "Укажите адрес электронной почты, чтобы мы могли переписываться до решения вопроса.",
+        "contactEmailPlaceholder": "Эл. почта (необязательно)",
+        "contactCreate": "Создать обращение"
+      }
+    }
   },
   "notifications": {
     "title": "Уведомления",
@@ -598,7 +783,9 @@
     "markAllRead": "Отметить все как прочитанные",
     "clearAll": "Очистить все",
     "new": "Новые",
-    "read": "Прочитанные"
+    "read": "Прочитанные",
+    "failedPerformAction": "Не удалось выполнить действие: {{error}}",
+    "cannotHandleActionType": "Неподдерживаемый тип действия: {{type}}"
   },
   "prompts": {
     "title": "Запросы соединений",
@@ -773,7 +960,8 @@
     "exportDialog": {
       "settingsExport": "Экспорт настроек",
       "profileExport": "Экспорт профиля",
-      "copyToClipboard": "Скопировать в буфер обмена"
+      "copyToClipboard": "Скопировать в буфер обмена",
+      "settingsExportHint": "Выберите настройки, которые хотите экспортировать, и нажмите «Сохранить», чтобы сформировать экспорт. Обратите внимание: настройки с системными значениями по умолчанию экспортировать нельзя, они скрыты."
     },
     "importDialog": {
       "importSettings": "Импорт настроек",
@@ -835,11 +1023,11 @@
   },
   "config": {
     "core/apiKeys": {
-      "name": "API Ключи",
+      "name": "API ключи",
       "description": "Определите API ключи для доступа к API"
     },
     "core/automaticIntelUpdates": {
-      "name": "Авто-обновления Данных",
+      "name": "Авто-обновления данных",
       "description": "Автоматически скачивать обновления данных"
     },
     "core/automaticUpdates": {
@@ -847,15 +1035,15 @@
       "description": "Автоматически скачивать обновления ПО"
     },
     "core/devMode": {
-      "name": "Режим Разработчика",
+      "name": "Режим разработчика",
       "description": "Снять ограничения безопасности для отладки"
     },
     "core/enableProcessDetection": {
-      "name": "Определение Процессов",
+      "name": "Определение процессов",
       "description": "Привязка сетевого трафика к процессам"
     },
     "core/expertiseLevel": {
-      "name": "Режим Интерфейса",
+      "name": "Режим интерфейса",
       "description": "Объём отображаемых настроек"
     },
     "core/listenAddress": {
@@ -863,35 +1051,35 @@
       "description": "IP и порт внутреннего API"
     },
     "core/locale": {
-      "name": "Формат Времени",
+      "name": "Формат времени",
       "description": "Формат времени и даты"
     },
     "core/log/level": {
-      "name": "Уровень Логирования",
+      "name": "Уровень логирования",
       "description": "Уровень детализации журнала"
     },
     "core/metrics/comment": {
-      "name": "Комментарий Метрик",
+      "name": "Комментарий метрик",
       "description": "Метка комментария метрик"
     },
     "core/metrics/instance": {
-      "name": "Экземпляр Метрик",
+      "name": "Экземпляр метрик",
       "description": "Имя экземпляра prometheus"
     },
     "core/metrics/push": {
-      "name": "Отправка Метрик",
+      "name": "Отправка метрик",
       "description": "URL для отправки метрик"
     },
     "core/networkService": {
-      "name": "Сетевой Сервис",
+      "name": "Сетевой сервис",
       "description": "Использовать как сетевой сервис"
     },
     "core/releaseChannel": {
-      "name": "Канал Релиза",
+      "name": "Канал релиза",
       "description": "Stable для стабильности, Beta для новых функций"
     },
     "core/releaseLevel": {
-      "name": "Стабильность Функций",
+      "name": "Стабильность функций",
       "description": "Экспериментировать с нестабильными функциями"
     },
     "core/useSystemNotifications": {
@@ -899,27 +1087,27 @@
       "description": "Отправлять уведомления на рабочий стол"
     },
     "dns/dontResolveSpecialDomains": {
-      "name": "Блокировать Спец. TLD",
+      "name": "Блокировать спец. TLD",
       "description": "Блокировать .onion, .i2p и др."
     },
     "dns/listenAddress": {
-      "name": "Адрес DNS Сервера",
+      "name": "Адрес DNS сервера",
       "description": "IP и порт внутреннего DNS"
     },
     "dns/nameserverRetryRate": {
-      "name": "Повтор DNS Серверов",
+      "name": "Повтор DNS серверов",
       "description": "Интервал повтора к отказавшим DNS"
     },
     "dns/nameservers": {
-      "name": "DNS Серверы",
+      "name": "DNS серверы",
       "description": "Серверы для разрешения DNS"
     },
     "dns/noAssignedNameservers": {
-      "name": "Игн. Системные DNS",
+      "name": "Игн. системные DNS",
       "description": "Игнорировать системные DNS"
     },
     "dns/noInsecureProtocols": {
-      "name": "Только Безопасные DNS",
+      "name": "Только безопасные DNS",
       "description": "Не использовать обычный DNS"
     },
     "dns/noMulticastDNS": {
@@ -927,23 +1115,23 @@
       "description": "Не использовать mDNS"
     },
     "dns/useStaleCache": {
-      "name": "Использовать DNS Кэш",
+      "name": "Использовать DNS кэш",
       "description": "Использовать кэш даже если истёк"
     },
     "filter/askTimeout": {
-      "name": "Таймаут Запроса",
+      "name": "Таймаут запроса",
       "description": "Время ожидания ответа на запрос"
     },
     "filter/askWithSystemNotifications": {
-      "name": "Запросы на Рабочий Стол",
+      "name": "Запросы на рабочий стол",
       "description": "Отправлять запросы на рабочий стол"
     },
     "filter/blockInbound": {
-      "name": "Блокировать Входящие",
+      "name": "Блокировать входящие",
       "description": "Блокировать входящие соединения"
     },
     "filter/blockInternet": {
-      "name": "Блокировать Интернет",
+      "name": "Блокировать интернет",
       "description": "Блокировать доступ в Интернет"
     },
     "filter/blockLAN": {
@@ -959,15 +1147,15 @@
       "description": "Блокировать прямые соединения"
     },
     "filter/customListFile": {
-      "name": "Свой Список Фильтров",
+      "name": "Свой список фильтров",
       "description": "Путь к файлу фильтров"
     },
     "filter/defaultAction": {
-      "name": "Действие по Умолчанию",
+      "name": "Действие по умолчанию",
       "description": "Действие когда ничего не подходит"
     },
     "filter/disableAutoPermit": {
-      "name": "Откл. Авто-Разрешение",
+      "name": "Откл. авто-разрешение",
       "description": "Отключить авторазрешение"
     },
     "filter/dnsQueryInterception": {
@@ -975,39 +1163,39 @@
       "description": "Перехват DNS запросов"
     },
     "filter/domainHeuristics": {
-      "name": "Эвристика Доменов",
+      "name": "Эвристика доменов",
       "description": "Блокировать подозрительные домены"
     },
     "filter/enable": {
-      "name": "Фильтр Приватности",
+      "name": "Фильтр приватности",
       "description": "Включить фильтр приватности"
     },
     "filter/endpoints": {
-      "name": "Исходящие Правила",
+      "name": "Исходящие правила",
       "description": "Правила для исходящих соединений"
     },
     "filter/includeCNAMEs": {
-      "name": "Блок. Алиасы Доменов",
+      "name": "Блок. алиасы доменов",
       "description": "Блокировать CNAME алиасы"
     },
     "filter/includeSubdomains": {
-      "name": "Блокировать Поддомены",
+      "name": "Блокировать поддомены",
       "description": "Блокировать поддомены из списков"
     },
     "filter/lists": {
-      "name": "Списки Фильтров",
+      "name": "Списки фильтров",
       "description": "Включить списки блокировки"
     },
     "filter/permanentVerdicts": {
-      "name": "Постоянные Вердикты",
+      "name": "Постоянные вердикты",
       "description": "Улучшить производительность"
     },
     "filter/preventBypassing": {
-      "name": "Защита от Обхода DNS",
+      "name": "Защита от обхода DNS",
       "description": "Предотвратить обход DNS"
     },
     "filter/removeBlockedDNS": {
-      "name": "Отклонять Блок. IP",
+      "name": "Отклонять блок. IP",
       "description": "Отклонять заблокированные IP"
     },
     "filter/removeOutOfScopeDNS": {
@@ -1015,19 +1203,19 @@
       "description": "Разделение глобальных/приватных DNS"
     },
     "filter/serviceEndpoints": {
-      "name": "Входящие Правила",
+      "name": "Входящие правила",
       "description": "Правила для входящих соединений"
     },
     "history/enable": {
-      "name": "История Сети",
+      "name": "История сети",
       "description": "Сохранять историю соединений"
     },
     "history/keep": {
-      "name": "Хранить Историю",
+      "name": "Хранить историю",
       "description": "Дней хранения истории"
     },
     "spn/dnsExitPolicy": {
-      "name": "Правила DNS Выхода",
+      "name": "Правила DNS выхода",
       "description": "Страны для DNS выходных узлов"
     },
     "spn/enable": {
@@ -1035,11 +1223,11 @@
       "description": "Включить SPN модуль"
     },
     "spn/exitHubPolicy": {
-      "name": "Правила Выхода",
+      "name": "Правила выхода",
       "description": "Страны для выходных узлов"
     },
     "spn/homePolicy": {
-      "name": "Правила Домашнего Узла",
+      "name": "Правила домашнего узла",
       "description": "Страны для домашнего узла"
     },
     "spn/routingAlgorithm": {
@@ -1047,15 +1235,15 @@
       "description": "Баланс скорости и приватности"
     },
     "spn/specialAccessCode": {
-      "name": "Код Доступа SPN",
+      "name": "Код доступа SPN",
       "description": "Код для тестового доступа"
     },
     "spn/transitHubPolicy": {
-      "name": "Транзитные Узлы",
+      "name": "Транзитные узлы",
       "description": "Страны для транзитных узлов"
     },
     "spn/trustNodes": {
-      "name": "Доверенные Узлы",
+      "name": "Доверенные узлы",
       "description": "Узлы сообщества для доверия"
     },
     "spn/usagePolicy": {
@@ -1067,8 +1255,141 @@
       "description": "Защитить трафик через SPN"
     },
     "spn/useCommunityNodes": {
-      "name": "Узлы Сообщества",
+      "name": "Узлы сообщества",
       "description": "Использовать узлы не от Safing"
+    },
+    "splittun/enable": {
+      "name": "Модуль Split Tunnel",
+      "description": "Запустить модуль Split Tunnel. Если выключено, функции Split Tunnel полностью отключаются на этом устройстве."
+    },
+    "splittun/use": {
+      "name": "Использовать Split Tunnel",
+      "description": "Направлять определённый трафик через другой сетевой интерфейс в обход системной маршрутизации (полезно, чтобы не пускать отдельные приложения через VPN). Если эта опция включена, а поле «Сетевой интерфейс» пустое, Portmaster попробует направить трафик через основной физический интерфейс. Важно: SPN имеет приоритет над Split Tunnel. Чтобы использовать Split Tunnel вместе с SPN, настройте SPN для отдельных приложений или задайте исключения, разрешающие Split Tunnel."
+    },
+    "splittun/networkInterface": {
+      "name": "Сетевой интерфейс",
+      "description": "Укажите сетевой интерфейс, через который направлять трафик Split Tunnel. Его можно задать по имени интерфейса («Ethernet», «Wi-Fi», «wlan0» и т. п.), по IP-адресу интерфейса («192.168.1.1», «10.0.0.1» и т. п.) или по MAC-адресу («00:1A:2B:3C:4D:5E», «01:23:45:67:89:AB» и т. п.). Оставьте поле пустым, чтобы Portmaster сам определил физический сетевой интерфейс и проигнорировал виртуальные интерфейсы VPN — это помогает обходить VPN-туннели. Если пустое значение не работает как ожидалось, укажите интерфейс вручную. Важно: соединение будет разорвано, если сетевой интерфейс не удаётся определить или он становится недоступным. Важно: SPN имеет приоритет над Split Tunnel. Чтобы использовать Split Tunnel вместе с SPN, настройте SPN для отдельных приложений или задайте исключения, разрешающие Split Tunnel."
+    },
+    "splittun/usagePolicy": {
+      "name": "Правила Split Tunnel",
+      "description": "Настройте правила, какие соединения направлять через Split Tunnel, а какие нет. Активно только при включённой опции «Использовать Split Tunnel». Важно: SPN имеет приоритет над Split Tunnel. Чтобы использовать Split Tunnel вместе с SPN, настройте SPN для отдельных приложений или задайте исключения, разрешающие Split Tunnel."
+    },
+    "spn/publicHub/name": {
+      "name": "Имя",
+      "description": "Понятное человеку имя узла (Hub)."
+    },
+    "spn/publicHub/group": {
+      "name": "Группа",
+      "description": "Название группы узлов, к которой относится этот узел."
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "Контактный адрес",
+      "description": "Контактный адрес, по которому можно связаться с оператором узла."
+    },
+    "spn/publicHub/contactService": {
+      "name": "Контактный сервис",
+      "description": "Название сервиса, которому соответствует контактный адрес, если это не электронная почта."
+    },
+    "spn/publicHub/hosters": {
+      "name": "Хостеры",
+      "description": "Список всех организаций и лиц, участвующих в размещении этого узла."
+    },
+    "spn/publicHub/datacenter": {
+      "name": "Дата-центр",
+      "description": "Идентификатор дата-центра, в котором размещён этот узел."
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "IPv4-адрес этого узла. Должен быть доступен глобально."
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "IPv6-адрес этого узла. Должен быть доступен глобально."
+    },
+    "spn/publicHub/transports": {
+      "name": "Транспорты",
+      "description": "Список транспортов, которые поддерживает этот узел."
+    },
+    "spn/publicHub/entry": {
+      "name": "Вход",
+      "description": "Определить политику входа. Формат такой же, как у списков эндпоинтов. По умолчанию — разрешать."
+    },
+    "spn/publicHub/exit": {
+      "name": "Выход",
+      "description": "Определить политику выхода. Формат такой же, как у списков эндпоинтов. По умолчанию — разрешать."
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "Разрешить незашифрованные соединения",
+      "description": "Объявлять, что этот узел доступен для обработки незашифрованных соединений (как определяют клиенты)."
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "Только с объявленных IP",
+      "description": "Подключаться (привязываться) только с объявленных IP-адресов."
+    },
+    "filter/excludePaths": {
+      "name": "Исключённые папки",
+      "description": "Программы, запущенные из этих папок или их подпапок, полностью обходят фильтр приватности: без запросов, блокировок и фильтрации DNS."
+    },
+    "failedGenerateExport": "Не удалось сформировать экспорт"
+  },
+  "folderExclusions": {
+    "title": "Выберите папку",
+    "select": "Выбрать эту папку",
+    "up": "Вверх",
+    "refresh": "Обновить",
+    "manualPath": "Или введите путь вручную",
+    "add": "Добавить",
+    "empty": "Подпапок нет",
+    "loading": "Загрузка…",
+    "errorTitle": "Не удалось открыть папку",
+    "drives": "Диски",
+    "browse": "Обзор…",
+    "rootHint": "Целый диск исключить нельзя — откройте папку внутри него."
+  },
+  "ui": {
+    "tipup": {
+      "tip": "Подсказка",
+      "next": "Далее",
+      "readMore": "Подробнее"
+    },
+    "pagination": {
+      "previous": "Назад",
+      "next": "Далее"
+    },
+    "select": {
+      "selectedCount": "Выбрано: {{count}}",
+      "add": "Добавить"
     }
+  },
+  "configValues": {
+    "allow": "Разрешить",
+    "block": "Блокировать",
+    "prompt": "Спросить",
+    "critical": "Критические",
+    "error": "Ошибки",
+    "warning": "Предупреждения",
+    "info": "Информация",
+    "debug": "Отладочные",
+    "trace": "Трассировка",
+    "simple_interface": "Простой интерфейс",
+    "advanced_interface": "Расширенный интерфейс",
+    "developer_interface": "Интерфейс разработчика",
+    "stable": "Стабильный",
+    "beta": "Бета",
+    "experimental": "Экспериментальный",
+    "support": "Поддержка",
+    "staging": "Staging",
+    "24h_dd_mm_yyyy": "24 ч, ДД-ММ-ГГГГ",
+    "12h_mm_dd_yyyy": "12 ч, ММ/ДД/ГГГГ",
+    "plain_vpn_mode": "Обычный режим VPN",
+    "speed_focused": "С приоритетом скорости",
+    "balanced": "Сбалансированный",
+    "privacy_focused": "С приоритетом приватности"
+  },
+  "configUnits": {
+    "seconds": "секунд",
+    "days": "дней",
+    "minutes": "минут",
+    "hours": "часов"
   }
 }

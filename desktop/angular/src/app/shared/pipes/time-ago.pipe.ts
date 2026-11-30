@@ -10,6 +10,11 @@ export class TimeAgoPipe implements PipeTransform {
   }
 }
 
+/**
+ * Thresholds (in seconds) of the old, hand-rolled formatter. They are
+ * still exported for backwards compatibility and drive the unit selection
+ * below.
+ */
 export const timeCeilings = [
   { ceiling: 1, text: "" },
   { ceiling: 60, text: "sec" },
@@ -20,37 +25,152 @@ export const timeCeilings = [
   { ceiling: Infinity, text: "year" }
 ]
 
-export function timeAgo(value: number | Date | string) {
-  if (typeof value === 'string') {
-    value = new Date(value)
+type RelativeTimeUnit = 'second' | 'minute' | 'hour' | 'day' | 'month' | 'year';
+type RelativeTimeNumeric = 'always' | 'auto';
+
+/**
+ * Structural subset of the `Intl.RelativeTimeFormat` API.
+ *
+ * The project is compiled against lib "es2018", which does not ship the type
+ * declarations for `Intl.RelativeTimeFormat` (those were added in
+ * lib.es2020.intl). Instead of widening the global `lib` setting we type the
+ * constructor structurally - this also keeps the runtime feature check below
+ * possible. WebView2 (Chromium) provides the implementation including the
+ * Russian locale data.
+ */
+interface RelativeTimeFormatter {
+  format(value: number, unit: RelativeTimeUnit): string;
+}
+
+interface RelativeTimeFormatConstructor {
+  new (locales?: string | string[], options?: { numeric?: RelativeTimeNumeric }): RelativeTimeFormatter;
+}
+
+const RelativeTimeFormat = (Intl as any).RelativeTimeFormat as RelativeTimeFormatConstructor | undefined;
+
+/** Cache of formatters, keyed by the language tag. */
+const formatterCache = new Map<string, { always: RelativeTimeFormatter, auto: RelativeTimeFormatter } | null>();
+
+/**
+ * Returns the language tag of the currently selected UI language.
+ *
+ * `LocaleService` sets `document.documentElement.lang` whenever the language
+ * is initialized or changed. Between the boot of the app and the creation of
+ * the LocaleService we fall back to the persisted language selection so that
+ * relative timestamps are localized from the very first render.
+ */
+export function currentLanguage(): string {
+  if (typeof document !== 'undefined' && !!document.documentElement && !!document.documentElement.lang) {
+    return document.documentElement.lang;
   }
 
-  if (value instanceof Date) {
-    value = value.valueOf() / 1000;
+  try {
+    const stored = localStorage.getItem('portmaster-language');
+    if (!!stored) {
+      return stored;
+    }
+  } catch (err) {
+    // localStorage may be unavailable, ignore and use the default.
   }
 
-  let suffix = 'ago'
+  return 'en';
+}
 
-  let diffInSeconds = Math.floor(((new Date()).valueOf() - (value * 1000)) / 1000);
-  if (diffInSeconds < 0) {
-    diffInSeconds = diffInSeconds * -1;
-    suffix = ''
+/** Returns a formatter for `locale`, or null if Intl does not support it. */
+function getFormatter(locale: string, numeric: RelativeTimeNumeric): RelativeTimeFormatter | null {
+  if (!RelativeTimeFormat) {
+    return null;
   }
 
-  for (let i = timeCeilings.length - 1; i >= 0; i--) {
-    const f = timeCeilings[i];
-    let n = Math.floor(diffInSeconds / f.ceiling);
-    if (n > 0) {
-      if (i < 1) {
-        return `< 1 min ` + suffix;
-      }
-      let text = timeCeilings[i + 1].text;
-      if (n > 1) {
-        text += 's';
-      }
-      return `${n} ${text} ` + suffix
+  if (!formatterCache.has(locale)) {
+    try {
+      formatterCache.set(locale, {
+        always: new RelativeTimeFormat(locale, { numeric: 'always' }),
+        auto: new RelativeTimeFormat(locale, { numeric: 'auto' }),
+      });
+    } catch (err) {
+      // Invalid/unsupported language tag - never break the UI because of this.
+      formatterCache.set(locale, null);
     }
   }
 
-  return "< 1 min " + suffix // actually just now (diffInSeconds == 0)
+  const entry = formatterCache.get(locale);
+  if (!entry) {
+    return null;
+  }
+
+  return numeric === 'always' ? entry.always : entry.auto;
+}
+
+/** English fallback if `Intl.RelativeTimeFormat` is not available at all. */
+function fallbackFormat(amount: number, unit: RelativeTimeUnit, inThePast: boolean): string {
+  const text = amount === 1 ? unit : unit + 's';
+  return inThePast ? `${amount} ${text} ago` : `in ${amount} ${text}`;
+}
+
+/**
+ * Formats `value` as a relative timestamp in the currently selected UI
+ * language, e.g. "2 days ago" or (in Russian) "2 дня назад".
+ *
+ * @param value A unix timestamp (seconds), a Date or a date string.
+ */
+export function timeAgo(value: number | Date | string): string {
+  let timestamp: number;
+
+  if (typeof value === 'string') {
+    timestamp = new Date(value).valueOf() / 1000;
+  } else if (value instanceof Date) {
+    timestamp = value.valueOf() / 1000;
+  } else {
+    timestamp = value;
+  }
+
+  if (!isFinite(timestamp)) {
+    return '';
+  }
+
+  const locale = currentLanguage();
+  const diffInSeconds = Math.floor((new Date()).valueOf() / 1000 - timestamp);
+  const inThePast = diffInSeconds >= 0;
+  const absDiff = Math.abs(diffInSeconds);
+
+  // Less than a second: "now" / "сейчас".
+  if (absDiff < 1) {
+    const nowFormatter = getFormatter(locale, 'auto');
+    if (!!nowFormatter) {
+      return nowFormatter.format(0, 'second');
+    }
+  }
+
+  let amount: number;
+  let unit: RelativeTimeUnit;
+
+  if (absDiff < 60) {
+    amount = Math.max(absDiff, 1);
+    unit = 'second';
+  } else if (absDiff < 3600) {
+    amount = Math.floor(absDiff / 60);
+    unit = 'minute';
+  } else if (absDiff < 86400) {
+    amount = Math.floor(absDiff / 3600);
+    unit = 'hour';
+  } else if (absDiff < 2629744) {
+    amount = Math.floor(absDiff / 86400);
+    unit = 'day';
+  } else if (absDiff < 31556926) {
+    amount = Math.floor(absDiff / 2629744);
+    unit = 'month';
+  } else {
+    amount = Math.floor(absDiff / 31556926);
+    unit = 'year';
+  }
+
+  // numeric: 'always' keeps the output uniform ("2 дня назад" instead of
+  // "позавчера") which matches the previous wording of the pipe.
+  const formatter = getFormatter(locale, 'always');
+  if (!formatter) {
+    return fallbackFormat(amount, unit, inThePast);
+  }
+
+  return formatter.format(inThePast ? -amount : amount, unit);
 }

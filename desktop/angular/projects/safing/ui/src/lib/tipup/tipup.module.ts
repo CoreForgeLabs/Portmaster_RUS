@@ -1,6 +1,7 @@
 import { CommonModule } from "@angular/common";
 import { ModuleWithProviders, NgModule, Type } from "@angular/core";
 import { MarkdownModule } from "ngx-markdown";
+import { TranslateModule } from "@ngx-translate/core";
 import { SfngDialogModule } from "../dialog";
 import { SfngTipUpAnchorDirective } from './anchor';
 import { SfngsfngTipUpTriggerDirective, SfngTipUpIconComponent } from './tipup';
@@ -13,6 +14,7 @@ import { SafePipe } from "./safe.pipe";
     CommonModule,
     MarkdownModule.forChild(),
     SfngDialogModule,
+    TranslateModule,
   ],
   declarations: [
     SfngTipUpIconComponent,

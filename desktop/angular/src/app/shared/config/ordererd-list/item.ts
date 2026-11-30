@@ -1,5 +1,8 @@
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { SfngDialogService } from '@safing/ui';
+import { take } from 'rxjs/operators';
+import { DirBrowserComponent } from '../dir-browser/dir-browser.component';
 
 @Component({
   selector: 'app-ordered-list-item',
@@ -47,6 +50,19 @@ export class OrderedListItemComponent implements OnInit {
   @Output()
   readonly editChange = new EventEmitter<boolean>();
 
+  /**
+   * If true a "browse" button is shown next to the input field that opens
+   * the folder picker dialog and fills in the selected path.
+   */
+  @Input()
+  set browse(v: any) {
+    this._browse = coerceBooleanProperty(v);
+  }
+  get browse() {
+    return this._browse;
+  }
+  _browse = false;
+
   ngOnInit() {
     if (this._value === '' && this._savedValue === '') {
       this.edit = true;
@@ -83,5 +99,30 @@ export class OrderedListItemComponent implements OnInit {
     this.delete.next();
   }
 
-  constructor(private changeDetectorRef: ChangeDetectorRef) { }
+  /** Opens the folder picker and stores the selected path in this entry. */
+  openBrowser() {
+    const dialogRef = this.dialog.create(DirBrowserComponent, {
+      data: { path: this._value.trim() },
+      autoclose: false,
+    });
+
+    dialogRef.onClose
+      .pipe(take(1))
+      .subscribe(path => {
+        if (!path) {
+          return;
+        }
+
+        this._value = path;
+        // make sure the new value is saved even if the entry is still in edit mode
+        this._savedValue = path;
+        this.valueChange.next(path);
+        this.changeDetectorRef.markForCheck();
+      });
+  }
+
+  constructor(
+    private changeDetectorRef: ChangeDetectorRef,
+    private dialog: SfngDialogService,
+  ) { }
 }

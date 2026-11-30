@@ -8,16 +8,16 @@
 <div class="list-container" [@fadeIn]="true">
   <div *ngFor="let section of supportTypes" class="page-section" [class.small]="section.style === 'small'">
     <div *ngIf="!!section.title" class="section-title">
-      <h4 class="text-lg text-primary -mt-1.5">{{section.title}}</h4>
+      <h4 class="text-lg text-primary -mt-1.5">{{ (section.title || '') | translate }}</h4>
     </div>
 
     <div class="option-list">
       <section *ngFor="let item of section.choices" (click)="openPage(item)" [@fadeInList]="section.choices.length">
         <fa-icon *ngIf="!!item.type" icon="external-link-alt"></fa-icon>
 
-        <h3>{{item.title}}</h3>
-        <label *ngIf="!item.type" class="secondary-text">{{ item.shortHelp || item.prologue}}</label>
-        <label *ngIf="item.type" class="secondary-text">{{ item.shortHelp}}</label>
+        <h3>{{ item.title | translate }}</h3>
+        <label *ngIf="!item.type" class="secondary-text">{{ (item.shortHelp || item.prologue || '') | translate }}</label>
+        <label *ngIf="item.type" class="secondary-text">{{ item.shortHelp | translate }}</label>
       </section>
     </div>
   </div>

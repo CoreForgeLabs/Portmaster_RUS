@@ -1,5 +1,6 @@
 import { CdkScrollableModule } from "@angular/cdk/scrolling";
 import { CommonModule } from "@angular/common";
+import { TranslateModule } from "@ngx-translate/core";
 import { NgModule } from "@angular/core";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { SfngDropDownModule } from "../dropdown";
@@ -10,6 +11,7 @@ import { SfngSelectComponent, SfngSelectRenderedItemDirective } from "./select";
 @NgModule({
   imports: [
     CommonModule,
+    TranslateModule,
     FormsModule,
     ReactiveFormsModule,
     SfngDropDownModule,

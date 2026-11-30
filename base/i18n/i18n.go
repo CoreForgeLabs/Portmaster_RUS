@@ -5,6 +5,7 @@ import (
 	"embed"
 	"encoding/json"
 	"fmt"
+	"strings"
 	"sync"
 
 	"github.com/safing/portmaster/base/log"
@@ -149,7 +150,79 @@ func GetConfigDescription(key, fallback string) string {
 
 // GetConfigCategory returns translated category for a config key.
 func GetConfigCategory(key, fallback string) string {
-	if t := GetConfigTranslation(key); t != nil && t.Category != "" {
+	return GetConfigCategoryFor(GetLanguage(), key, fallback)
+}
+
+// NormalizeLanguage returns a supported language code for the given language
+// tag and falls back to English. It accepts region and encoding suffixes, for
+// example "ru", "ru-RU", "ru_RU.UTF-8" or "RU". It never changes any state.
+func NormalizeLanguage(lang string) string {
+	lang = strings.ToLower(strings.TrimSpace(lang))
+	if lang == "" {
+		return "en"
+	}
+	// Cut region or encoding suffixes, eg. "ru-RU" or "ru_RU.UTF-8".
+	if idx := strings.IndexAny(lang, "-_.@"); idx > 0 {
+		lang = lang[:idx]
+	}
+
+	translationsMu.RLock()
+	defer translationsMu.RUnlock()
+	if _, ok := translations[lang]; ok {
+		return lang
+	}
+	return "en"
+}
+
+// GetConfigTranslationFor returns the translation for a config key in the given
+// language. In contrast to GetConfigTranslation it does not rely on - and does
+// not change - the globally selected language.
+func GetConfigTranslationFor(lang, key string) *Translation {
+	lang = NormalizeLanguage(lang)
+
+	translationsMu.RLock()
+	defer translationsMu.RUnlock()
+
+	if t, ok := translations[lang]; ok {
+		if val, ok := t.Config[key]; ok {
+			return &val
+		}
+	}
+
+	// Fallback to English, unless we already asked for it.
+	if lang != "en" {
+		if t, ok := translations["en"]; ok {
+			if val, ok := t.Config[key]; ok {
+				return &val
+			}
+		}
+	}
+
+	return nil
+}
+
+// GetConfigNameFor returns the translated name for a config key in the given
+// language, without changing the globally selected language.
+func GetConfigNameFor(lang, key, fallback string) string {
+	if t := GetConfigTranslationFor(lang, key); t != nil && t.Name != "" {
+		return t.Name
+	}
+	return fallback
+}
+
+// GetConfigDescriptionFor returns the translated description for a config key
+// in the given language, without changing the globally selected language.
+func GetConfigDescriptionFor(lang, key, fallback string) string {
+	if t := GetConfigTranslationFor(lang, key); t != nil && t.Description != "" {
+		return t.Description
+	}
+	return fallback
+}
+
+// GetConfigCategoryFor returns the translated category for a config key in the
+// given language, without changing the globally selected language.
+func GetConfigCategoryFor(lang, key, fallback string) string {
+	if t := GetConfigTranslationFor(lang, key); t != nil && t.Category != "" {
 		return t.Category
 	}
 	return fallback

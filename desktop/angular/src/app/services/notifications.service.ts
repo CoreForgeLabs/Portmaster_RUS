@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, TrackByFunction, inject } from '@angular/core';
 import { Params, Router } from '@angular/router';
@@ -15,6 +16,7 @@ import { INTEGRATION_SERVICE } from '../integration';
 })
 export class NotificationsService {
   private readonly integration = inject(INTEGRATION_SERVICE);
+  private readonly translate = inject(TranslateService);
 
   /**
    * A {@link TrackByFunction} from tracking notifications.
@@ -279,7 +281,7 @@ export class NotificationsService {
         }
       } catch (err: any) {
         const msg = this.actionIndicator.getErrorMessgae(err);
-        this.actionIndicator.error('Internal Error', 'Failed to perform action: ' + msg)
+        this.actionIndicator.error(this.translate.instant('monitor.internalError'), this.translate.instant('notifications.failedPerformAction', { error: msg }))
       }
     })
   }
@@ -292,7 +294,7 @@ export class NotificationsService {
         console.log(action);
         await handler(action);
       } else {
-        this.actionIndicator.error('Internal Error', 'Cannot handle action type ' + action.Type)
+        this.actionIndicator.error(this.translate.instant('monitor.internalError'), this.translate.instant('notifications.cannotHandleActionType', { type: action.Type }))
       }
     }
   }

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, Inject, OnInit } from "@angular/core";
+import { TranslateService } from "@ngx-translate/core";
 import { SfngDialogRef, SFNG_DIALOG_REF } from "../dialog";
 import { SfngTipUpService } from "./tipup";
 import { ActionRunner, Button, SFNG_TIP_UP_ACTION_RUNNER, TipUp } from './translations';
@@ -15,6 +16,7 @@ export class SfngTipUpComponent implements OnInit, TipUp<any> {
   nextKey?: string;
   buttons?: Button<any>[];
   url?: string;
+  /** Fallback text for the link, replaced by the translated version in ngOnInit(). */
   urlText: string = 'Read More';
 
   constructor(
@@ -22,14 +24,25 @@ export class SfngTipUpComponent implements OnInit, TipUp<any> {
     @Inject(SFNG_DIALOG_REF) private readonly dialogRef: SfngDialogRef<SfngTipUpComponent>,
     @Inject(SFNG_TIP_UP_ACTION_RUNNER) private runner: ActionRunner<any>,
     private tipupService: SfngTipUpService,
+    private translate: TranslateService,
   ) { }
 
   ngOnInit() {
+    // The link text has a sensible English default that is replaced by the
+    // translated version if a translation is available.
+    this.urlText = this.translateOrDefault('ui.tipup.readMore', this.urlText);
+
     const doc = this.tipupService.getTipUp(this.token);
     if (!!doc) {
       Object.assign(this, doc);
-      this.urlText = doc.urlText || 'Read More';
+      this.urlText = doc.urlText || this.translateOrDefault('ui.tipup.readMore', 'Read More');
     }
+  }
+
+  /** Returns the translation of `key` or `fallback` if there is none. */
+  private translateOrDefault(key: string, fallback: string): string {
+    const translated = this.translate.instant(key);
+    return !!translated && translated !== key ? translated : fallback;
   }
 
   async next() {

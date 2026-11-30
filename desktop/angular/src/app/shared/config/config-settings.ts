@@ -34,6 +34,7 @@ import {
 import { FuzzySearchService } from 'src/app/shared/fuzzySearch';
 import { ExpertiseLevelOverwrite } from '../expertise/expertise-directive';
 import { SaveSettingEvent } from './generic-setting/generic-setting';
+import { normalizeI18nKeySegment, translateOrDefault } from './i18n-label';
 import { ActionIndicatorService } from '../action-indicator';
 import { SfngDialogService } from '@safing/ui';
 import {
@@ -77,8 +78,20 @@ export class ConfigSettingsViewComponent
   activeCategory = '';
   loading = true;
 
+  private _resetLabelText: string | null = null;
+
   @Input()
-  resetLabelText = 'Reset to system default';
+  set resetLabelText(v: string | null) {
+    this._resetLabelText = v;
+  }
+
+  /**
+   * The label of the reset button. Falls back to a translated default when the
+   * parent component does not provide its own text.
+   */
+  get resetLabelText(): string {
+    return this._resetLabelText ?? this.translate.instant('settings.resetToDefault');
+  }
 
   @Input()
   set compactView(v: any) {
@@ -215,6 +228,21 @@ export class ConfigSettingsViewComponent
     return translated === key ? subsys.Name : translated;
   }
 
+  /**
+   * Returns the translated name of a setting category.
+   *
+   * The category names are delivered by the core in English (see the
+   * "safing/portbase:ui:category" annotation), they are translated via
+   * `settings.category.<normalized name>` and fall back to the original name.
+   */
+  categoryName(cat: Category): string {
+    return translateOrDefault(
+      this.translate,
+      `settings.category.${normalizeI18nKeySegment(cat.name)}`,
+      cat.name,
+    );
+  }
+
   openImportDialog() {
     const importConfig: ImportConfig = {
       type: 'setting',
@@ -232,8 +260,8 @@ export class ConfigSettingsViewComponent
 
     if (this.exportMode) {
       this.actionIndicator.info(
-        'Settings Export',
-        'Please select all settings you want to export and press "Save" to generate the export. Note that settings with system defaults cannot be exported and are hidden.'
+        this.translate.instant('dialogs.exportDialog.settingsExport'),
+        this.translate.instant('dialogs.exportDialog.settingsExportHint')
       );
     }
   }
@@ -281,7 +309,7 @@ export class ConfigSettingsViewComponent
       },
       error: (err) => {
         const msg = this.actionIndicator.getErrorMessgae(err);
-        this.actionIndicator.error('Failed To Generate Export', msg);
+        this.actionIndicator.error(this.translate.instant('config.failedGenerateExport'), msg);
       },
     });
   }

@@ -1036,7 +1036,7 @@ export class SfngNetqueryViewer implements OnInit, OnDestroy, AfterViewInit {
             }
 
             if (!allowedKeys.has(val as any)) {
-              this.actionIndicator.error("Invalid search query", "Column " + val + " is not allowed for groupby")
+              this.actionIndicator.error(this.translate.instant('monitor.invalidSearchQuery'), this.translate.instant('monitor.columnNotAllowedGroupBy', { column: val }))
               return false;
             }
             return true;
@@ -1049,7 +1049,7 @@ export class SfngNetqueryViewer implements OnInit, OnDestroy, AfterViewInit {
         this.orderByKeys = (fields.orderBy || this.orderByKeys)
           .filter(val => {
             if (!allowedKeys.has(val as any)) {
-              this.actionIndicator.error("Invalid search query", "Column " + val + " is not allowed for orderby")
+              this.actionIndicator.error(this.translate.instant('monitor.invalidSearchQuery'), this.translate.instant('monitor.columnNotAllowedOrderBy', { column: val }))
               return false;
             }
             return true;
@@ -1059,7 +1059,7 @@ export class SfngNetqueryViewer implements OnInit, OnDestroy, AfterViewInit {
       }
 
       if (!allowedKeys.has(key)) {
-        this.actionIndicator.error("Invalid search query", "Column " + key + " is not allowed for filtering");
+        this.actionIndicator.error(this.translate.instant('monitor.invalidSearchQuery'), this.translate.instant('monitor.columnNotAllowedFilter', { column: key }));
         return;
       }
 
@@ -1073,7 +1073,7 @@ export class SfngNetqueryViewer implements OnInit, OnDestroy, AfterViewInit {
           }
 
           if (typeof val === 'object' && '$ne' in val) {
-            this.actionIndicator.error("NOT conditions are not yet supported")
+            this.actionIndicator.error(this.translate.instant('monitor.notConditionsUnsupported'))
             return;
           }
 
@@ -1145,10 +1145,10 @@ export class SfngNetqueryViewer implements OnInit, OnDestroy, AfterViewInit {
   copyQuery() {
     this.integration.writeToClipboard(this.getQueryString())
       .then(() => {
-        this.actionIndicator.success("Query copied to clipboard", 'Go ahead and share your query!')
+        this.actionIndicator.success(this.translate.instant('monitor.queryCopied'), this.translate.instant('monitor.queryCopiedHint'))
       })
       .catch((err) => {
-        this.actionIndicator.error('Failed to copy to clipboard', this.actionIndicator.getErrorMessgae(err))
+        this.actionIndicator.error(this.translate.instant('common.copyFailed'), this.actionIndicator.getErrorMessgae(err))
       })
   }
 

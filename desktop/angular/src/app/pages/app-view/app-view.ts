@@ -247,7 +247,7 @@ export class AppViewComponent implements OnInit, OnDestroy {
         }
 
         console.error(err);
-        this.actionIndicator.error('Failed to save setting', err);
+        this.actionIndicator.error(this.translate.instant('settings.failedSaveSetting'), err);
       },
     });
   }
@@ -302,8 +302,8 @@ export class AppViewComponent implements OnInit, OnDestroy {
     }
 
     const observer = this.actionIndicator.httpObserver(
-      'History successfully removed',
-      'Failed to remove history'
+      this.translate.instant('apps.historyRemoved'),
+      this.translate.instant('apps.failedRemoveHistory')
     );
 
     this.netquery
@@ -364,7 +364,7 @@ export class AppViewComponent implements OnInit, OnDestroy {
             });
 
             this.actionIndicator.error(
-              'Failed To Get Profile',
+              this.translate.instant('apps.failedGetProfile'),
               this.actionIndicator.getErrorMessgae(err)
             );
 
@@ -643,7 +643,7 @@ export class AppViewComponent implements OnInit, OnDestroy {
         console.log(data);
         // Copy to clip-board if supported
         await this.integration.writeToClipboard(data);
-        this.actionIndicator.success('Copied to Clipboard');
+        this.actionIndicator.success(this.translate.instant('common.copiedToClipboard'));
       });
   }
 
@@ -663,21 +663,21 @@ export class AppViewComponent implements OnInit, OnDestroy {
     this.dialog
       .confirm({
         canCancel: true,
-        caption: 'Caution',
-        header: 'Deleting Profile ' + this.appProfile.Name,
+        caption: this.translate.instant('common.caution'),
+        header: this.translate.instant('apps.deletingProfile', { name: this.appProfile.Name }),
         message:
-          'Do you really want to delete this profile? All settings will be lost.',
+          this.translate.instant('apps.deleteProfileWarning'),
         buttons: [
-          { id: '', text: 'Cancel', class: 'outline' },
-          { id: 'delete', class: 'danger', text: 'Yes, delete it' },
+          { id: '', text: this.translate.instant('common.cancel'), class: 'outline' },
+          { id: 'delete', class: 'danger', text: this.translate.instant('apps.yesDelete') },
         ],
       })
       .onAction('delete', () => {
         this.profileService.deleteProfile(this.appProfile!).subscribe(() => {
           this.router.navigate(['/app/overview']);
           this.actionIndicator.success(
-            'Profile Deleted',
-            'Successfully deleted profile ' + this.appProfile?.Name
+            this.translate.instant('apps.profileDeleted'),
+            this.translate.instant('apps.profileDeletedDesc', { name: this.appProfile?.Name })
           );
         });
       });

@@ -6,8 +6,8 @@
       [class.cusor-move]="!readonly && !fixedOrder">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l4-4 4 4m0 6l-4 4-4-4" />
     </svg>
-    <app-ordered-list-item [readonly]="readonly" [value]="entry" (valueChange)="updateValue(index, $event)"
-      (delete)="deleteEntry(index)">
+    <app-ordered-list-item [readonly]="readonly" [browse]="browse" [value]="entry"
+      (valueChange)="updateValue(index, $event)" (delete)="deleteEntry(index)">
     </app-ordered-list-item>
   </div>
 </div>

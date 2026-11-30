@@ -123,6 +123,23 @@ go version -m .\portmaster-core.exe | Select-Object -First 3
 
 Порядок и откат описаны в [README-RU.md](../README-RU.md#установка): обновить Portmaster до 2.2.9, остановить службы, заменить `portmaster.zip` и `portmaster-core.exe` в `C:\Program Files\Portmaster`.
 
+## Быстрая пересборка одним скриптом
+
+В репозитории есть [scripts/build-all.ps1](../scripts/build-all.ps1) — он делает шаги 2, 4, 5, 6 и 7 подряд и складывает артефакты рядом с репозиторием (в `..\work`):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-all.ps1            # всё
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-all.ps1 -SkipLibs  # UI без библиотек
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-all.ps1 -SkipUi    # только ядро
+```
+
+Слияние фрагментов переводов (`i18n-frag-*.json`) в словари:
+
+```powershell
+node scripts\merge-i18n-frags.mjs ..\work
+node scripts\verify-i18n.mjs      # проверка симметрии en/ru, плейсхолдеров и неиспользуемых ключей
+```
+
 ## Типичные ошибки
 
 | Симптом | Причина | Решение |

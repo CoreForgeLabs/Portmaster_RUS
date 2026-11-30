@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, Inject, OnInit, Optional, inject } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { SPNService, UserProfile } from "@safing/portmaster-api";
@@ -26,6 +27,7 @@ export class SPNAccountDetailsComponent implements OnInit {
     private cdr: ChangeDetectorRef,
     private uai: ActionIndicatorService,
     @Inject(SFNG_DIALOG_REF) @Optional() public dialogRef: SfngDialogRef<any>,
+    private translate: TranslateService,
   ) { }
 
   /**
@@ -54,7 +56,7 @@ export class SPNAccountDetailsComponent implements OnInit {
   logout() {
     this.spnService.logout()
       .pipe(tap(() => this.dialogRef?.close()))
-      .subscribe(this.uai.httpObserver('SPN Logout', 'SPN Logout'))
+      .subscribe(this.uai.httpObserver(this.translate.instant('spn.loggingOut'), this.translate.instant('spn.loggingOut')))
   }
 
   ngOnInit(): void {

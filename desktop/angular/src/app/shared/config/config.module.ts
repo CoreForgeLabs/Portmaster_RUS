@@ -28,6 +28,7 @@ import { RuleListItemComponent } from './rule-list/list-item';
 import { RuleListComponent } from './rule-list/rule-list';
 import { SafePipe } from './safe.pipe';
 import { ExportDialogComponent } from './export-dialog/export-dialog.component';
+import { DirBrowserModule } from './dir-browser/dir-browser.module';
 import { ImportDialogComponent } from './import-dialog/import-dialog.component';
 import { SfngAppIconModule } from '../app-icon';
 
@@ -49,6 +50,7 @@ import { SfngAppIconModule } from '../app-icon';
     SfngToggleSwitchModule,
     MarkdownModule,
     SfngAppIconModule,
+    DirBrowserModule,
     TranslateModule
   ],
   declarations: [

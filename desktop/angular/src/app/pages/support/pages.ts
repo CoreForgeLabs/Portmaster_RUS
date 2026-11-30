@@ -26,92 +26,104 @@ export interface SupportPage {
 
 export interface ExternalLink {
   type: 'link',
-  url: string;
+  url: string,
   title: string;
   shortHelp: string;
 }
 
 export type SupportType = SupportPage | ExternalLink;
 
+/**
+ * All human readable texts in this file are i18n keys, not the texts
+ * themselves. They are resolved to the currently selected language in the
+ * templates (via the `translate` pipe) and - where the text is not rendered
+ * but sent to the Support Hub - via TranslateService in support-form.ts.
+ *
+ * Structure of the keys:
+ *   support.page.sections.<section>      section headline
+ *   support.page.<choice>.title|shortHelp|repoHelp
+ *   support.form.<choice>.<question>.title|help
+ *   support.form.dialog.<dialog>.*
+ */
 export const supportTypes: PageSections[] = [
   {
-    title: "Resources",
+    title: "support.page.sections.resources",
     choices: [
       {
         type: 'link',
-        title: '📘 Portmaster Wiki & FAQ',
+        title: 'support.page.wiki.title',
         url: 'https://wiki.safing.io/?source=Portmaster',
-        shortHelp: 'Search the Portmaster knowledge base and FAQ.',
+        shortHelp: 'support.page.wiki.shortHelp',
       },
       {
         type: 'link',
-        title: '🔖 Settings Handbook',
+        title: 'support.page.handbook.title',
         url: 'https://docs.safing.io/portmaster/settings?source=Portmaster',
-        shortHelp: 'A reference document of all Portmaster settings.'
+        shortHelp: 'support.page.handbook.shortHelp'
       },
       {
         type: 'link',
-        title: '📑 Safing Blog',
+        title: 'support.page.blog.title',
         url: 'https://safing.io/blog?source=Portmaster',
-        shortHelp: 'Read our blog posts and announcements.',
+        shortHelp: 'support.page.blog.shortHelp',
       }
     ]
   },
   {
-    title: "Communities & Support",
+    title: "support.page.sections.communities",
     style: 'small',
     choices: [
       {
         type: 'link',
-        title: 'Join us on Discord',
+        title: 'support.page.discord.title',
         url: 'https://safing.io/discord',
-        shortHelp: 'Get help from the community and our AI bot on Discord.'
+        shortHelp: 'support.page.discord.shortHelp'
       },
       {
         type: 'link',
-        title: 'Follow us on Mastodon',
+        title: 'support.page.mastodon.title',
         url: 'https://fosstodon.org/@safing',
-        shortHelp: 'Get updates and privacy jokes on Mastodon.'
+        shortHelp: 'support.page.mastodon.shortHelp'
       },
       {
         type: 'link',
-        title: 'Follow us on Twitter',
+        title: 'support.page.twitter.title',
         url: 'https://twitter.com/SafingIO',
-        shortHelp: 'Get updates and privacy jokes on Twitter.'
+        shortHelp: 'support.page.twitter.shortHelp'
       },
       {
         type: 'link',
-        title: 'Safing Support via Email',
+        title: 'support.page.email.title',
         url: 'mailto:support@safing.io',
-        shortHelp: 'As a subscriber, reach out to the Safing team directly.'
+        shortHelp: 'support.page.email.shortHelp'
       }
     ]
   },
   {
-    title: "Make a Report",
+    title: "support.page.sections.makeReport",
     style: 'small',
     choices: [
       {
         id: "report-bug",
-        title: "🐞 Report a Bug",
-        shortHelp: "Found a bug? Report your discovery and make the Portmaster better for everyone.",
-        repoHelp: "Where did the bug take place?",
+        title: "support.page.reportBug.title",
+        shortHelp: "support.page.reportBug.shortHelp",
+        repoHelp: "support.page.reportBug.repoHelp",
         sections: [
           {
-            title: "What happened?",
-            help: "Describe what happened in detail"
+            title: "support.form.reportBug.whatHappened.title",
+            help: "support.form.reportBug.whatHappened.help"
           },
           {
-            title: "What did you expect to happen?",
-            help: "Describe what you expected to happen instead"
+            title: "support.form.reportBug.expected.title",
+            help: "support.form.reportBug.expected.help"
           },
           {
-            title: "How did you reproduce it?",
-            help: "Describe how to reproduce the issue"
+            title: "support.form.reportBug.reproduce.title",
+            help: "support.form.reportBug.reproduce.help"
           },
           {
-            title: "Additional information",
-            help: "Provide extra details if needed"
+            title: "support.form.reportBug.additionalInfo.title",
+            help: "support.form.reportBug.additionalInfo.help"
           },
         ],
         includeDebugData: true,
@@ -121,15 +133,15 @@ export const supportTypes: PageSections[] = [
       },
       {
         id: "give-feedback",
-        title: "💡 Suggest an Improvement",
-        shortHelp: "Suggest an enhancement or a new feature for Portmaster.",
-        repoHelp: "What would you would like to improve?",
+        title: "support.page.feedback.title",
+        shortHelp: "support.page.feedback.shortHelp",
+        repoHelp: "support.page.feedback.repoHelp",
         sections: [
           {
-            title: "What would you like to add or change?",
+            title: "support.form.feedback.addOrChange.title",
           },
           {
-            title: "Why do you and others need this?"
+            title: "support.form.feedback.whyNeeded.title"
           }
         ],
         includeDebugData: false,
@@ -139,20 +151,20 @@ export const supportTypes: PageSections[] = [
       },
       {
         id: "compatibility-report",
-        title: "📝 Make a Compatibility Report",
-        shortHelp: "Report Portmaster in/compatibility with Linux Distros, VPN Clients or general Software.",
+        title: "support.page.compatibility.title",
+        shortHelp: "support.page.compatibility.shortHelp",
         sections: [
           {
-            title: "What worked?",
-            help: "Describe what worked"
+            title: "support.form.compatibility.whatWorked.title",
+            help: "support.form.compatibility.whatWorked.help"
           },
           {
-            title: "What did not work?",
-            help: "Describe what did not work in detail"
+            title: "support.form.compatibility.whatDidntWork.title",
+            help: "support.form.compatibility.whatDidntWork.help"
           },
           {
-            title: "Additional information",
-            help: "Provide extra details if needed"
+            title: "support.form.compatibility.additionalInfo.title",
+            help: "support.form.compatibility.additionalInfo.help"
           },
         ],
         includeDebugData: true,

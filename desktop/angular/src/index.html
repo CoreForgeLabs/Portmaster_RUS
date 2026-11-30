@@ -1,4 +1,10 @@
 <!doctype html>
+<!--
+  "en" is only the bootstrap default. The UI language is applied at runtime by
+  LocaleService.setLanguage() (src/app/services/locale.service.ts) which sets
+  document.documentElement.lang to the selected language. That attribute is also
+  used for localized relative timestamps (src/app/shared/pipes/time-ago.pipe.ts).
+-->
 <html lang="en">
 
 <head>

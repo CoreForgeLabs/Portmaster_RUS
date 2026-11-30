@@ -25,6 +25,21 @@ div.value {
       @apply shadow-none;
     }
 
+    button.browse {
+      flex-shrink: 0;
+      align-self: stretch;
+      border: none;
+      @apply px-2;
+      @apply text-xxs;
+      @apply bg-buttons-light;
+      @apply text-primary;
+      cursor: pointer;
+
+      &:hover {
+        @apply bg-buttons-dark;
+      }
+    }
+
     input:focus+.buttons {
       @apply bg-gray-500 border-gray-600 bg-opacity-75 border-opacity-75;
     }

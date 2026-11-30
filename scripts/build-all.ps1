@@ -1,0 +1,126 @@
+﻿<#
+  build-all.ps1 — пересборка UI (portmaster.zip) и ядра (portmaster-core.exe) из этого репозитория.
+
+  Запуск из корня репозитория или из scripts\:
+    powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-all.ps1
+    powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-all.ps1 -SkipLibs   # UI без пересборки библиотек
+    powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-all.ps1 -SkipUi     # только ядро
+
+  Артефакты кладутся в ..\work (рядом с репозиторием):
+    work\portmaster-ru-2.2.9.zip        — UI для C:\Program Files\Portmaster\portmaster.zip
+    work\portmaster-core-2.2.9-ru.exe   — ядро для C:\Program Files\Portmaster\portmaster-core.exe
+  Лог: work\build-<дата>.log
+#>
+param(
+  [switch]$SkipLibs,
+  [switch]$SkipUi,
+  [switch]$SkipCore,
+  [string]$OutDir = ""
+)
+$ErrorActionPreference = "Stop"
+# Окружение: дочерние процессы могут получить пустой env (например при запуске из агента),
+# поэтому выставляем обязательные для go и git переменные явно.
+if (-not $env:USERPROFILE) { $env:USERPROFILE = "C:\Users\" + [Environment]::UserName }
+if (-not $env:HOME) { $env:HOME = $env:USERPROFILE }
+if (-not $env:LOCALAPPDATA) { $env:LOCALAPPDATA = Join-Path $env:USERPROFILE "AppData\Local" }
+if (-not $env:GOPATH) { $env:GOPATH = Join-Path $env:USERPROFILE "go" }
+if (-not $env:GOMODCACHE) { $env:GOMODCACHE = Join-Path $env:GOPATH "pkg\mod" }
+if (-not $env:GOCACHE) { $env:GOCACHE = Join-Path $env:LOCALAPPDATA "go-build" }
+# Без PATHEXT cmd.exe/npm не находят .cmd-обёртки (cross-env, ng) — при пустом окружении задаём явно.
+if (-not $env:PATHEXT) { $env:PATHEXT = ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC" }
+if (-not $env:ComSpec) { $env:ComSpec = "C:\Windows\System32\cmd.exe" }
+if (-not $env:TEMP) { $env:TEMP = Join-Path $env:LOCALAPPDATA "Temp" }
+if (-not $env:PATH) { $env:PATH = "C:\Windows\system32;C:\Windows" }
+$repo = Split-Path $PSScriptRoot -Parent
+if (-not (Test-Path (Join-Path $repo "desktop\angular\package.json"))) { $repo = (Get-Location).Path }
+if (-not $OutDir) { $OutDir = Join-Path (Split-Path $repo -Parent) "work" }
+New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
+$node  = (Get-Command node -ErrorAction SilentlyContinue).Source
+if (-not $node) { $node = "C:\Program Files\nodejs\node.exe" }
+# Выбор Go: go.mod требует toolchain go1.26.3, а установленный в системе может быть старее.
+# Тогда go пробует переключиться на скачанный toolchain и на Windows это иногда падает
+# с "executable file not found in %PATH%". Поэтому сначала ищем toolchain в кеше модулей.
+$go = ""
+if ($env:GOMODCACHE) {
+  $wanted = ""
+$goModPath = Join-Path $repo "go.mod"
+if (Test-Path $goModPath) {
+  $m = Select-String -Path $goModPath -Pattern "^toolchain\s+(go[0-9.]+)" -ErrorAction Ignore | Select-Object -First 1
+  if ($m) { $wanted = $m.Matches[0].Groups[1].Value }
+}
+$cached = Get-ChildItem (Join-Path $env:GOMODCACHE "golang.org") -Directory -Filter "toolchain@*" -ErrorAction Ignore |
+    Where-Object { Test-Path (Join-Path $_.FullName "bin\go.exe") } |
+    ForEach-Object { [pscustomobject]@{ Dir = $_; Name = $_.Name; Wanted = ($wanted -and $_.Name -like "*$wanted*") } } |
+    Sort-Object @{ Expression = "Wanted"; Descending = $true }, @{ Expression = "Name"; Descending = $true } |
+    Select-Object -First 1 | ForEach-Object { $_.Dir }
+  if ($cached) { $go = Join-Path $cached.FullName "bin\go.exe" }
+}
+if (-not $go) {
+  $cmd = Get-Command go -ErrorAction Ignore
+  if ($cmd) { $go = $cmd.Source } else { $go = "C:\Program Files\Go\bin\go.exe" }
+}
+$log   = Join-Path $OutDir ("build-" + (Get-Date -Format "yyyyMMdd-HHmmss") + ".log")
+function Log($m) { $l = "[{0}] {1}" -f (Get-Date -Format HH:mm:ss), $m; Write-Host $l; Add-Content -Path $log -Value $l -Encoding utf8 }
+function Run($exe, $argv, $cwd) {
+  Log ("run: " + (Split-Path $exe -Leaf) + " " + ($argv -join " ") + "  (cwd=" + $cwd + ")")
+  # Запускаем через Start-Process: оператор вызова & в этом окружении молча ничего не
+  # выполняет (ни вывода, ни $LASTEXITCODE). Start-Process склеивает массив аргументов
+  # без кавычек, поэтому пути с пробелами ("C:\Program Files\...") квотируем сами.
+  $quoted = ($argv | ForEach-Object {
+    $arg = "$_"
+    if ($arg -match "\s" -or $arg -eq "") { [char]34 + $arg + [char]34 } else { $arg }
+  }) -join " "
+  $so = Join-Path $OutDir "build-stdout.txt"
+  $se = Join-Path $OutDir "build-stderr.txt"
+  $p = Start-Process -FilePath $exe -ArgumentList $quoted -WorkingDirectory $cwd -NoNewWindow -PassThru -Wait -RedirectStandardOutput $so -RedirectStandardError $se
+  $out = Get-Content $so -Raw -ErrorAction Ignore
+  $err = Get-Content $se -Raw -ErrorAction Ignore
+  if ($out) { Add-Content -Path $log -Value $out.TrimEnd() -Encoding utf8 }
+  if ($err) { Add-Content -Path $log -Value ("STDERR: " + $err.TrimEnd()) -Encoding utf8 }
+  Log ("exit=" + $p.ExitCode)
+  if ($p.ExitCode -ne 0) {
+    $all = ("$out" + [Environment]::NewLine + "$err").Trim()
+    if ($all.Length -gt 800) { $all = $all.Substring($all.Length - 800) }
+    throw ("failed: " + (Split-Path $exe -Leaf) + " exit=" + $p.ExitCode + [Environment]::NewLine + $all)
+  }
+}
+
+Log ("repo=" + $repo)
+Log ("out=" + $OutDir)
+Log ("go=" + $go)
+
+# 0. словари: канонический каталог -> desktop/angular/src/assets/i18n (каталог в .gitignore)
+$canon = Join-Path $repo "assets\data\i18n"
+$dst   = Join-Path $repo "desktop\angular\src\assets\i18n"
+New-Item -ItemType Directory -Force -Path $dst | Out-Null
+Copy-Item (Join-Path $canon "en.json") $dst -Force
+Copy-Item (Join-Path $canon "ru.json") $dst -Force
+Log ("i18n synced: en=" + (Get-Item (Join-Path $dst "en.json")).Length + "b ru=" + (Get-Item (Join-Path $dst "ru.json")).Length + "b")
+
+$ng = Join-Path $repo "desktop\angular"
+$env:NODE_ENV = "production"
+
+if (-not $SkipLibs) {
+  # npm-скрипт build-libs использует cross-env, который в окружении без PATH к
+  # node_modules\.bin не находится. Собираем библиотеки напрямую через ng.js.
+  $ngCli = Join-Path $ng "node_modules\@angular\cli\bin\ng.js"
+  Run $node @($ngCli, "build", "--configuration", "production", "@safing/ui") $ng
+  Run $node @($ngCli, "build", "--configuration", "production", "@safing/portmaster-api") $ng
+}
+
+if (-not $SkipUi) {
+  if (Test-Path (Join-Path $ng "dist")) { Remove-Item (Join-Path $ng "dist") -Recurse -Force -ErrorAction Ignore }
+  Run $node @((Join-Path $ng "node_modules\@angular\cli\bin\ng.js"), "build", "--configuration", "production", "--base-href", "/ui/modules/portmaster/") $ng
+  $zipOut = Join-Path $OutDir "portmaster-ru-2.2.9.zip"
+  if (Test-Path $zipOut) { Remove-Item $zipOut -Force }
+  Run "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", (Join-Path $repo "scripts\\pack-ui.ps1"), "-Out", $zipOut) $repo
+  Log ("zip: " + $zipOut + " size=" + (Get-Item $zipOut).Length)
+}
+
+if (-not $SkipCore) {
+  $coreOut = Join-Path $OutDir "portmaster-core-2.2.9-ru.exe"
+  Run $go @("build", "-o", $coreOut, "./cmds/portmaster-core") $repo
+  Log ("core: " + $coreOut + " size=" + (Get-Item $coreOut).Length)
+  Log ("core sha256-16=" + (Get-FileHash $coreOut -Algorithm SHA256).Hash.Substring(0,16))
+}
+Log "=== build done ==="

@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import { KeyValue } from "@angular/common";
 import { AfterContentInit, AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, OnInit, QueryList, TrackByFunction, ViewChild, ViewChildren, forwardRef, inject } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
@@ -64,6 +65,7 @@ export class DashboardPageComponent implements OnInit, AfterViewInit {
   private readonly netquery = inject(Netquery);
   private readonly spn = inject(SPNService);
   private readonly actionIndicator = inject(ActionIndicatorService);
+  private readonly translate = inject(TranslateService);
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly dialog = inject(SfngDialogService);
   private readonly portapi = inject(PortapiService)
@@ -500,8 +502,8 @@ export class DashboardPageComponent implements OnInit, AfterViewInit {
   logoutCompletely(_: Event) {
     this.spn.logout(true)
       .subscribe(this.actionIndicator.httpObserver(
-        'Logout',
-        'You have been logged out of the SPN completely.'
+        this.translate.instant('nav.logout'),
+        this.translate.instant('nav.loggedOutSpn')
       ))
   }
 }

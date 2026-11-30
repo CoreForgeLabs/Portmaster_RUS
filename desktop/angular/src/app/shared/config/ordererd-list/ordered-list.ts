@@ -35,6 +35,16 @@ export class OrderedListComponent implements ControlValueAccessor {
   }
   _readonly = false;
 
+  /** If true each entry offers a "browse" button that opens the folder picker. */
+  @Input()
+  set browse(v: any) {
+    this._browse = coerceBooleanProperty(v);
+  }
+  get browse() {
+    return this._browse;
+  }
+  _browse = false;
+
   @Input()
   set fixedOrder(v: any) {
     this._fixedOrder = coerceBooleanProperty(v);

@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import { ChangeDetectorRef, Directive, HostBinding, HostListener, Input, OnDestroy, OnInit, inject } from "@angular/core";
 import { NetqueryConnection } from "@safing/portmaster-api";
 import { Subscription, combineLatest } from "rxjs";
@@ -11,6 +12,7 @@ import { INTEGRATION_SERVICE } from "src/app/integration";
 export class SfngNetqueryAddToFilterDirective implements OnInit, OnDestroy {
   private subscription = Subscription.EMPTY;
   private readonly integration = inject(INTEGRATION_SERVICE);
+  private readonly translate = inject(TranslateService);
 
   @Input('sfngAddToFilter')
   key: keyof NetqueryConnection | null = null;
@@ -37,10 +39,10 @@ export class SfngNetqueryAddToFilterDirective implements OnInit, OnDestroy {
     } else if (evt.ctrlKey) {
       this.integration.writeToClipboard(this._values.join(', '))
         .then(() => {
-          this.uai.success("Copied to clipboard", "Successfully copied " + this._values.join(", ") + " to your clipboard")
+          this.uai.success(this.translate.instant('common.copiedToClipboard'), this.translate.instant('monitor.copiedValues', { value: this._values.join(', ') }))
         })
         .catch(err => {
-          this.uai.error("Failed to copy to clipboard", this.uai.getErrorMessgae(err))
+          this.uai.error(this.translate.instant('common.copyFailed'), this.uai.getErrorMessgae(err))
         })
 
       prevent = true

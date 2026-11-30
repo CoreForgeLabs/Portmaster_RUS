@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import { coerceBooleanProperty } from "@angular/cdk/coercion";
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, Input, OnInit, inject } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
@@ -33,7 +34,8 @@ export class SPNLoginComponent implements OnInit {
   constructor(
     private spnService: SPNService,
     private uai: ActionIndicatorService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private translate: TranslateService
   ) { }
 
   login(): void {
@@ -48,7 +50,7 @@ export class SPNLoginComponent implements OnInit {
       .pipe(finalize(() => {
         this.password = '';
       }))
-      .subscribe(this.uai.httpObserver('SPN Login', 'SPN Login'))
+      .subscribe(this.uai.httpObserver(this.translate.instant('spn.loggingIn'), this.translate.instant('spn.loggingIn')))
   }
 
   ngOnInit(): void {

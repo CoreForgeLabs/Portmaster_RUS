@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import { ComponentPortal } from "@angular/cdk/portal";
 import { HttpErrorResponse } from "@angular/common/http";
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ComponentRef, EventEmitter, OnInit, inject } from "@angular/core";
@@ -59,6 +60,7 @@ export class SupportProgressDialogComponent implements OnInit {
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly supporthub = inject(SupportHubService);
   private readonly uai = inject(ActionIndicatorService);
+  private readonly translate = inject(TranslateService);
 
   readonly integration = inject(INTEGRATION_SERVICE);
 
@@ -167,7 +169,7 @@ export class SupportProgressDialogComponent implements OnInit {
     }
 
     this.integration.writeToClipboard(this.url)
-      .then(() => this.uai.success('URL Copied To Clipboard'))
-      .catch(err => this.uai.error('Failed to Copy To Clipboard', this.uai.getErrorMessage(err)))
+      .then(() => this.uai.success(this.translate.instant('common.urlCopiedToClipboard')))
+      .catch(err => this.uai.error(this.translate.instant('common.copyFailed'), this.uai.getErrorMessage(err)))
   }
 }

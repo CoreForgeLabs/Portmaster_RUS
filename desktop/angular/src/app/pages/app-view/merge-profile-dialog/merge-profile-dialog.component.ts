@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import { AppProfile } from './../../../../../dist-lib/safing/portmaster-api/lib/app-profile.types.d';
 import { ChangeDetectionStrategy, Component, OnInit, TrackByFunction, inject } from "@angular/core";
 import { Router } from '@angular/router';
@@ -21,6 +22,7 @@ export class MergeProfileDialogComponent implements OnInit {
   private readonly portapi = inject(PortapiService);
   private readonly router = inject(Router);
   private readonly uai = inject(ActionIndicatorService);
+  private readonly translate = inject(TranslateService);
 
   get profiles(): AppProfile[] {
     return this.dialogRef.data;
@@ -50,12 +52,12 @@ export class MergeProfileDialogComponent implements OnInit {
       .subscribe({
         next: newID => {
           this.router.navigate(['/app/' + newID])
-          this.uai.success('Profiles Merged Successfully', 'All selected profiles have been merged')
+          this.uai.success(this.translate.instant('apps.profilesMerged'), this.translate.instant('apps.profilesMergedDesc'))
 
           this.dialogRef.close()
         },
         error: err => {
-          this.uai.error('Failed To Merge Profiles', this.uai.getErrorMessgae(err))
+          this.uai.error(this.translate.instant('apps.failedMergeProfiles'), this.uai.getErrorMessgae(err))
         }
       })
   }

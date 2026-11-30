@@ -152,6 +152,10 @@ func New(instance instance) (*Firewall, error) {
 		return nil, err
 	}
 
+	if err := registerExcludePathsOption(); err != nil {
+		return nil, err
+	}
+
 	if err := registerConfig(); err != nil {
 		return nil, err
 	}

@@ -1,3 +1,5 @@
+import { TranslateService } from '@ngx-translate/core';
+import { pluralForm } from 'src/app/shared/i18n/plural-form';
 import {
   ChangeDetectorRef,
   Component,
@@ -96,7 +98,8 @@ export class AppOverviewComponent implements OnInit, OnDestroy {
     private netquery: Netquery,
     private dialog: SfngDialogService,
     private actionIndicator: ActionIndicatorService,
-    private router: Router
+    private router: Router,
+    private translate: TranslateService
   ) { }
 
   handleProfileClick(profile: LocalAppProfile, event: MouseEvent) {
@@ -158,18 +161,18 @@ export class AppOverviewComponent implements OnInit, OnDestroy {
   deleteSelectedProfiles() {
     this.dialog
       .confirm({
-        header: 'Confirm Profile Deletion',
-        message: `Are you sure you want to delete all ${this.selectedProfileCount} selected profiles?`,
-        caption: 'Attention',
+        header: this.translate.instant('apps.confirmProfileDeletion'),
+        message: this.translate.instant('apps.deleteSelectedProfiles.' + pluralForm(this.selectedProfileCount, this.translate.currentLang), { count: this.selectedProfileCount }),
+        caption: this.translate.instant('common.caution'),
         buttons: [
           {
             id: 'no',
-            text: 'Cancel',
+            text: this.translate.instant('common.cancel'),
             class: 'outline',
           },
           {
             id: 'yes',
-            text: 'Delete',
+            text: this.translate.instant('common.delete'),
             class: 'danger',
           },
         ],
@@ -182,16 +185,14 @@ export class AppOverviewComponent implements OnInit, OnDestroy {
         ).subscribe({
           next: () => {
             this.actionIndicator.success(
-              'Selected Profiles Delete',
-              'All selected profiles have been deleted'
+              this.translate.instant('apps.selectedProfilesDeleted'),
+              this.translate.instant('apps.selectedProfilesDeletedDesc')
             );
           },
           error: (err) => {
             this.actionIndicator.error(
-              'Failed To Delete Profiles',
-              `An error occured while deleting some profiles: ${this.actionIndicator.getErrorMessgae(
-                err
-              )}`
+              this.translate.instant('apps.failedDeleteProfiles'),
+              this.translate.instant('apps.failedDeleteProfilesDesc', { error: this.actionIndicator.getErrorMessgae(err) })
             );
           },
         });

@@ -1,0 +1,109 @@
+:host {
+  @apply flex flex-col gap-2 overflow-hidden;
+  min-height: 24rem;
+  min-width: 24rem;
+  max-height: 32rem;
+  max-width: 40rem;
+}
+
+.toolbar {
+  @apply flex flex-row items-center gap-2;
+
+  .current-path {
+    @apply flex-grow;
+    @apply bg-gray-300;
+  }
+
+  button {
+    flex-shrink: 0;
+  }
+
+  button:disabled {
+    @apply opacity-50;
+    cursor: default;
+  }
+}
+
+.error {
+  @apply flex flex-col;
+  @apply p-2;
+  @apply rounded;
+  @apply bg-red;
+  @apply bg-opacity-25;
+  @apply border;
+  @apply border-red;
+  @apply text-sm;
+  max-height: 6rem;
+  overflow-y: auto;
+
+  strong {
+    @apply font-medium;
+  }
+}
+
+.listing {
+  @apply flex flex-col gap-1;
+  @apply overflow-y-auto;
+  flex-grow: 1;
+  min-height: 6rem;
+  @apply p-1;
+  @apply rounded;
+  @apply bg-cards-secondary;
+
+  .hint {
+    @apply p-2;
+    @apply text-tertiary;
+    @apply text-sm;
+  }
+
+  .dir {
+    @apply flex flex-row items-center gap-2;
+    @apply w-full;
+    @apply p-1;
+    @apply px-2;
+    @apply rounded;
+    @apply text-left;
+    @apply bg-transparent;
+    @apply text-secondary;
+
+    &:hover {
+      @apply bg-gray-400;
+      @apply text-primary;
+    }
+  }
+}
+
+.manual {
+  @apply flex flex-col gap-1;
+
+  label {
+    @apply text-tertiary;
+    @apply text-sm;
+  }
+
+  .manual-row {
+    @apply flex flex-row items-center gap-2;
+
+    input {
+      @apply flex-grow;
+    }
+
+    button {
+      flex-shrink: 0;
+    }
+  }
+}
+
+.actions {
+  @apply flex flex-row justify-end;
+
+  .primary {
+    @apply bg-blue;
+    @apply text-white;
+  }
+
+  .primary:disabled {
+    @apply opacity-50;
+    cursor: default;
+  }
+}

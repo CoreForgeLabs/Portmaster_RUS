@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import { DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -40,6 +41,7 @@ export class ExportDialogComponent implements OnInit {
   private readonly elementRef: ElementRef<HTMLElement> = inject(ElementRef);
   private readonly document = inject(DOCUMENT);
   private readonly uai = inject(ActionIndicatorService);
+  private readonly translate = inject(TranslateService);
   private readonly integration = inject(INTEGRATION_SERVICE);
 
   content = '';
@@ -61,7 +63,7 @@ export class ExportDialogComponent implements OnInit {
 
   copyToClipboard() {
     this.integration.writeToClipboard(this.dialogRef.data.content)
-      .then(() => this.uai.success('Copied to Clipboard'))
-      .catch(() => this.uai.error('Failed to Copy to Clipboard'));
+      .then(() => this.uai.success(this.translate.instant('common.copiedToClipboard')))
+      .catch(() => this.uai.error(this.translate.instant('common.copyFailed')));
   }
 }

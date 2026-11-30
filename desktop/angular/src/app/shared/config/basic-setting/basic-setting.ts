@@ -1,8 +1,11 @@
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import { DOCUMENT } from '@angular/common';
-import { AfterViewChecked, ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, EventEmitter, forwardRef, Inject, Input, Output, ViewChild } from '@angular/core';
+import { AfterViewChecked, ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, EventEmitter, forwardRef, Inject, inject, Input, Optional, Output, ViewChild } from '@angular/core';
 import { AbstractControl, ControlValueAccessor, NgModel, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors, Validator } from '@angular/forms';
-import { BaseSetting, ExternalOptionHint, OptionType, parseSupportedValues, SettingValueType, WellKnown } from '@safing/portmaster-api';
+import { BaseSetting, ExternalOptionHint, OptionType, parseSupportedValues, PossilbeValue, SettingValueType, WellKnown } from '@safing/portmaster-api';
+import { TranslateService } from '@ngx-translate/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { normalizeI18nKeySegment, translateOrDefault } from '../i18n-label';
 
 @Component({
   selector: 'app-basic-setting',
@@ -29,6 +32,8 @@ export class BasicSettingComponent<S extends BaseSetting<any, any>> implements C
   /** @private template-access to parseSupportedValues */
   readonly parseSupportedValues = parseSupportedValues;
 
+  private readonly destroyRef = inject(DestroyRef);
+
   @ViewChild('suffixElement', { static: false, read: ElementRef })
   suffixElement?: ElementRef<HTMLSpanElement>;
 
@@ -38,6 +43,27 @@ export class BasicSettingComponent<S extends BaseSetting<any, any>> implements C
   /** Returns the value of external-option hint annotation */
   externalOptType(opt: S): ExternalOptionHint | null {
     return opt.Annotations?.["safing/portbase:ui:display-hint"] || null;
+  }
+
+  /**
+   * Returns the translated display name of a possible value of the setting.
+   *
+   * Lookup order:
+   *   1. `config.<setting key>.values.<value>` - per-setting override,
+   *   2. `configValues.<normalized name>` - general dictionary for values like
+   *      "Critical", "Stable" or "Plain VPN Mode",
+   *   3. the English name as delivered by the core (fallback).
+   */
+  optionLabel(opt: PossilbeValue): string {
+    if (!this.setting) {
+      return opt.Name;
+    }
+
+    return translateOrDefault(
+      this.translate,
+      `config.${this.setting.Key}.values.${opt.Value}`,
+      translateOrDefault(this.translate, `configValues.${normalizeI18nKeySegment(opt.Name)}`, opt.Name),
+    );
   }
 
   /** Whether or not the input should be currently disabled. */
@@ -68,6 +94,15 @@ export class BasicSettingComponent<S extends BaseSetting<any, any>> implements C
       return '';
     }
     return this.setting.Annotations[WellKnown.Unit] || '';
+  }
+
+  /** The unit of the setting, translated when a translation is available. */
+  get unitLabel(): string {
+    const unit = this.unit;
+    if (!unit) {
+      return '';
+    }
+    return translateOrDefault(this.translate, 'configUnits.' + normalizeI18nKeySegment(unit), unit);
   }
 
   /**
@@ -120,8 +155,14 @@ export class BasicSettingComponent<S extends BaseSetting<any, any>> implements C
   // Using the changeDetectorRef we can take care of that ourself.
   constructor(
     @Inject(DOCUMENT) private document: Document,
-    private _changeDetectorRef: ChangeDetectorRef
-  ) { }
+    private _changeDetectorRef: ChangeDetectorRef,
+    @Optional() private translate: TranslateService | null,
+  ) {
+    // Re-render the option labels when the user switches the language.
+    this.translate?.onLangChange
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this._changeDetectorRef.markForCheck());
+  }
 
   ngAfterViewChecked() {
     // update the suffix position everytime angular has

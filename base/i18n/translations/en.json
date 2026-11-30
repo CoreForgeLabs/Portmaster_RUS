@@ -192,6 +192,22 @@
       "name": "Keep Network History",
       "description": "Specify how many days the network history data should be kept."
     },
+    "splittun/enable": {
+      "name": "Split Tunnel Module",
+      "description": "Start the Split Tunnel module. If turned off, the Split Tunnel functionality is fully disabled on this device."
+    },
+    "splittun/networkInterface": {
+      "name": "Network Interface",
+      "description": "Specify the network interface to route Split Tunnel traffic through. You can define it by:\n- Interface name: \"Ethernet\", \"Wi-Fi\", \"wlan0\", etc.\n- Interface IP address: \"192.168.1.1\", \"10.0.0.1\", etc.\n- Interface MAC address: \"00:1A:2B:3C:4D:5E\", \"01:23:45:67:89:AB\", etc.\n\nLeave empty to let Portmaster detect the physical network interface and ignore virtual VPN interfaces. This helps bypass VPN tunnels. For better reliability, you can specify the interface manually if empty value does not work as expected.\n\nImportant: The connection will be dropped if the network interface cannot be detected or becomes unavailable.\n\nImportant: SPN takes precedence over Split Tunnel. To use Split Tunnel with SPN, configure SPN on a per-app basis or define exceptions that allow Split Tunnel to take effect."
+    },
+    "splittun/usagePolicy": {
+      "name": "Split Tunnel Rules",
+      "description": "Customize rules which connections should or should not be routed through the Split Tunnel. Only active if \"Use Split Tunnel\" is enabled.\n\nImportant: SPN takes precedence over Split Tunnel. To use Split Tunnel with SPN, configure SPN on a per-app basis or define exceptions that allow Split Tunnel to take effect."
+    },
+    "splittun/use": {
+      "name": "Use Split Tunnel",
+      "description": "Route specific traffic through a different network interface, bypassing default system routing (useful for avoiding VPNs for certain apps).\n\nWhen you enable this and the Network Interface option is empty, Portmaster will try to route your traffic through the default physical network interface.\n\nImportant: SPN takes precedence over Split Tunnel. To use Split Tunnel with SPN, configure SPN on a per-app basis or define exceptions that allow Split Tunnel to take effect."
+    },
     "spn/dnsExitPolicy": {
       "name": "DNS Exit Node Rules",
       "description": "Customize which countries should be used as DNS Exit Nodes."
@@ -207,6 +223,58 @@
     "spn/homePolicy": {
       "name": "Home Node Rules",
       "description": "Customize which countries should be used for your Home Node."
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "Allow Unencrypted Connections",
+      "description": "Advertise that this Hub is available for handling unencrypted connections, as detected by clients."
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "Connect From Advertised IPs Only",
+      "description": "Only connect from (bind to) the advertised IP addresses."
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "Contact Address",
+      "description": "Contact address where the Hub operator can be reached."
+    },
+    "spn/publicHub/contactService": {
+      "name": "Contact Service",
+      "description": "Name of the service the contact address corresponds to, if not email."
+    },
+    "spn/publicHub/datacenter": {
+      "name": "Datacenter",
+      "description": "Identifier of the datacenter this Hub is hosted in."
+    },
+    "spn/publicHub/entry": {
+      "name": "Entry",
+      "description": "Define an entry policy. The format is the same for the endpoint lists. Default is permit."
+    },
+    "spn/publicHub/exit": {
+      "name": "Exit",
+      "description": "Define an exit policy. The format is the same for the endpoint lists. Default is permit."
+    },
+    "spn/publicHub/group": {
+      "name": "Group",
+      "description": "Name of the hub group this Hub belongs to."
+    },
+    "spn/publicHub/hosters": {
+      "name": "Hosters",
+      "description": "List of all involved entities and organisations that are involved in hosting this Hub."
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "IPv4 address of this Hub. Must be globally reachable."
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "IPv6 address of this Hub. Must be globally reachable."
+    },
+    "spn/publicHub/name": {
+      "name": "Name",
+      "description": "Human readable name of the Hub."
+    },
+    "spn/publicHub/transports": {
+      "name": "Transports",
+      "description": "List of transports this Hub supports."
     },
     "spn/routingAlgorithm": {
       "name": "Select SPN Routing Algorithm",
@@ -235,6 +303,14 @@
     "spn/useCommunityNodes": {
       "name": "Use Community Nodes",
       "description": "Use nodes (servers) not operated by Safing themselves."
+    },
+    "template/language": {
+      "name": "Language",
+      "description": "Sets the language for the template [TEMPLATE]"
+    },
+    "filter/excludePaths": {
+      "name": "Excluded Folders",
+      "description": "Programs started from these folders or their subfolders bypass the privacy filter completely: no prompts, no blocks and no DNS filtering."
     }
   },
   "ui": {}

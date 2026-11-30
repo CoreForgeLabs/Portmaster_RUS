@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import { DOCUMENT } from '@angular/common';
 import { Inject, Injectable, Renderer2, inject } from '@angular/core';
 import { Router } from '@angular/router';
@@ -49,6 +50,7 @@ export class NetqueryHelper {
     private renderer: Renderer2,
     private spnService: SPNService,
     @Inject(DOCUMENT) private document: Document,
+    private translate: TranslateService,
   ) {
     const cleanupKeyDown = this.renderer.listen(this.document, 'keydown', (event: KeyboardEvent) => {
       if (event.shiftKey) {
@@ -418,9 +420,9 @@ export class NetqueryHelper {
     // Copy to clip-board if supported
     try {
       await this.integration.writeToClipboard(JSON.stringify(conn, undefined, "    "))
-      this.actionIndicator.info("Copied to Clipboard")
+      this.actionIndicator.info(this.translate.instant('common.copiedToClipboard'))
     } catch (err: any) {
-      this.actionIndicator.error("Copy to Clipboard Failed", err?.message || JSON.stringify(err))
+      this.actionIndicator.error(this.translate.instant('common.copyFailed'), err?.message || JSON.stringify(err))
     }
   }
 
@@ -500,13 +502,13 @@ export class NetqueryHelper {
       .subscribe({
         next: () => {
           if (add) {
-            this.actionIndicator.success('Rules Updated', 'Successfully created a new rule.')
+            this.actionIndicator.success(this.translate.instant('rules.updated'), this.translate.instant('rules.ruleCreated'))
           } else {
-            this.actionIndicator.success('Rules Updated', 'Successfully removed matching rule.')
+            this.actionIndicator.success(this.translate.instant('rules.updated'), this.translate.instant('rules.ruleRemoved'))
           }
         },
         error: err => {
-          this.actionIndicator.error('Failed to update rules', JSON.stringify(err))
+          this.actionIndicator.error(this.translate.instant('rules.failedUpdate'), JSON.stringify(err))
         }
       });
   }

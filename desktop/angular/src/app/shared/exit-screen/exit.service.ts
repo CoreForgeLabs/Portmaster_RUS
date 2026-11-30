@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import { IntegrationService } from './../../integration/integration';
 import { Injectable, inject } from '@angular/core';
 import { PortapiService } from '@safing/portmaster-api';
@@ -9,9 +10,12 @@ import { ActionIndicatorService } from '../action-indicator';
 import { ExitScreenComponent } from './exit-screen';
 import { INTEGRATION_SERVICE } from 'src/app/integration';
 
-const MessageConnecting = 'Connecting to Portmaster';
-const MessageShutdown = 'Shutting Down Portmaster';
-const MessageRestart = 'Restarting Portmaster';
+// The overlay messages are translation keys that are rendered through the
+// `translate` pipe in app.component.html. They must stay unique so that the
+// service can still compare them by identity.
+const MessageConnecting = 'nav.connectingToPortmaster';
+const MessageShutdown = 'nav.shuttingDownPortmaster';
+const MessageRestart = 'nav.restartingPortmaster';
 const MessageHidden = '';
 
 export type OverlayMessage = typeof MessageConnecting
@@ -39,6 +43,7 @@ export class ExitService {
     private portapi: PortapiService,
     private dialog: SfngDialogService,
     private uai: ActionIndicatorService,
+    private translate: TranslateService,
   ) {
 
     this.portapi.connected$
@@ -87,8 +92,8 @@ export class ExitService {
               })
             )
             .subscribe(this.uai.httpObserver(
-              'Reloading UI ...',
-              'Failed to Reload UI',
+              this.translate.instant('nav.reloadingUi'),
+              this.translate.instant('nav.failedReloadUi'),
             ))
         }
       })
@@ -124,22 +129,22 @@ export class ExitService {
   shutdownPortmaster() {
     this.dialog.confirm({
       canCancel: true,
-      header: 'Shutting Down Portmaster',
-      message: 'Shutting down the Portmaster will stop all Portmaster components and will leave your system unprotected!',
-      caption: 'Caution',
+      header: this.translate.instant('nav.shuttingDownPortmaster'),
+      message: this.translate.instant('nav.shutdownWarning'),
+      caption: this.translate.instant('common.caution'),
       buttons: [
         {
           id: 'shutdown',
           class: 'danger',
-          text: 'Shut Down Portmaster'
+          text: this.translate.instant('nav.shutDownPortmaster')
         }
       ]
     })
       .onAction('shutdown', () => {
         this.portapi.shutdownPortmaster()
           .subscribe(this.uai.httpObserver(
-            'Shutting Down ...',
-            'Failed to Shut Down',
+            this.translate.instant('nav.shuttingDown'),
+            this.translate.instant('nav.failedShutDown'),
           ))
       })
   }

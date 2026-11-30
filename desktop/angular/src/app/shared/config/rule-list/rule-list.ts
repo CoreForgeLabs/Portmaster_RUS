@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, forwardRef, HostBinding, HostListener, Input } from '@angular/core';
@@ -39,10 +40,19 @@ export class RuleListComponent implements ControlValueAccessor {
     this.onTouch();
   }
 
+  private _symbolMap: { [key: string]: string } | null = null;
+
   @Input()
-  symbolMap = {
-    '+': 'Allow',
-    '-': 'Block',
+  set symbolMap(v: { [key: string]: string } | null) {
+    this._symbolMap = v;
+  }
+
+  /** Verdict labels used for "+" and "-" rules. */
+  get symbolMap(): { [key: string]: string } {
+    return this._symbolMap ?? {
+      '+': this.translate.instant('configValues.allow'),
+      '-': this.translate.instant('configValues.block'),
+    };
   }
 
   /**
@@ -65,7 +75,8 @@ export class RuleListComponent implements ControlValueAccessor {
 
   constructor(
     private changeDetector: ChangeDetectorRef,
-    private dialog: SfngDialogService
+    private dialog: SfngDialogService,
+    private translate: TranslateService
   ) { }
 
   /**
@@ -167,19 +178,19 @@ export class RuleListComponent implements ControlValueAccessor {
       buttons: [
         {
           id: 'abort',
-          text: 'Cancel',
+          text: this.translate.instant('common.cancel'),
           class: 'outline'
         },
         {
           id: 'delete',
-          text: 'Delete Rules',
+          text: this.translate.instant('rules.removeRules'),
           class: 'danger'
         }
       ],
       canCancel: true,
-      caption: 'Caution',
-      header: 'Rule Deletion',
-      message: 'Do you want to delete the selected rules'
+      caption: this.translate.instant('common.caution'),
+      header: this.translate.instant('rules.deletion'),
+      message: this.translate.instant('rules.confirmDeleteSelected')
     })
       .onAction('delete', () => {
         this.entries = this.entries.filter((_, idx: number) => !this.selectedItems.includes(idx))

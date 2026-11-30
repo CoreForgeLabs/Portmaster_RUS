@@ -5,6 +5,10 @@
 
   <ng-template #editValue>
     <input type="text" [(ngModel)]="_value">
+
+    <button type="button" class="browse" *ngIf="browse && !readonly" (click)="openBrowser()">
+      {{ 'folderExclusions.browse' | translate }}
+    </button>
   </ng-template>
 
   <div class="buttons" *ngIf="!readonly">

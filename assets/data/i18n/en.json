@@ -86,7 +86,13 @@
     "expand": "Expand",
     "collapse": "Collapse",
     "seeNotifications": "See Notifications",
-    "requiresSubscription": "This feature requires a subscription."
+    "requiresSubscription": "This feature requires a subscription.",
+    "caution": "Caution",
+    "copiedToClipboard": "Copied to Clipboard",
+    "copyFailed": "Failed to Copy to Clipboard",
+    "urlCopiedToClipboard": "URL Copied To Clipboard",
+    "maybeLater": "Maybe Later",
+    "restartPortmaster": "Restart Portmaster"
   },
   "search": {
     "placeholder": "Search for connections, press ENTER to apply",
@@ -176,7 +182,14 @@
     "failedOpenDataDir": "Failed to open data directory",
     "notificationsCleared": "Notifications State Cleared",
     "failedResetNotifications": "Failed to Reset Notifications State.",
-    "failedLoadingDebugData": "Failed loading debug data"
+    "failedLoadingDebugData": "Failed loading debug data",
+    "connectingToPortmaster": "Connecting to Portmaster",
+    "shuttingDownPortmaster": "Shutting Down Portmaster",
+    "restartingPortmaster": "Restarting Portmaster",
+    "shutdownWarning": "Shutting down the Portmaster will stop all Portmaster components and will leave your system unprotected!",
+    "shutDownPortmaster": "Shut Down Portmaster",
+    "shuttingDown": "Shutting Down ...",
+    "failedShutDown": "Failed to Shut Down"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -309,7 +322,16 @@
     "proTipForceLoad": "to force loading suggestions.",
     "internalError": "Internal Error",
     "failedLoadChart": "Failed to load chart: ",
-    "failedLoadBandwidthChart": "Failed to load bandwidth chart: "
+    "failedLoadBandwidthChart": "Failed to load bandwidth chart: ",
+    "copiedValues": "Successfully copied {{value}} to your clipboard",
+    "queryCopied": "Query copied to clipboard",
+    "queryCopiedHint": "Go ahead and share your query!",
+    "invalidSearchQuery": "Invalid search query",
+    "columnNotAllowedGroupBy": "Column {{column}} is not allowed for groupby",
+    "columnNotAllowedOrderBy": "Column {{column}} is not allowed for orderby",
+    "columnNotAllowedFilter": "Column {{column}} is not allowed for filtering",
+    "notConditionsUnsupported": "NOT conditions are not yet supported",
+    "failedFetchCountryData": "Failed to fetch country data"
   },
   "apps": {
     "title": "Applications",
@@ -389,7 +411,35 @@
     "splittunSpnFullOverride": "SPN is routing all traffic, fully bypassing Split Tunnel",
     "splittunSpnPartialOverride": "SPN is routing non-excluded connections, partially bypassing Split Tunnel",
     "profileIdChanged": "Profile ID Changed",
-    "profileRekeyed": "The fingerprint change caused the profile to be re-keyed. You can find the app in the app list to continue editing."
+    "profileRekeyed": "The fingerprint change caused the profile to be re-keyed. You can find the app in the app list to continue editing.",
+    "historyRemoved": "History successfully removed",
+    "failedRemoveHistory": "Failed to remove history",
+    "failedGetProfile": "Failed To Get Profile",
+    "deletingProfile": "Deleting Profile {{name}}",
+    "deleteProfileWarning": "Do you really want to delete this profile? All settings will be lost.",
+    "confirmDeleteProfile": "Do you want to delete this profile?",
+    "confirmProfileDeletion": "Confirm Profile Deletion",
+    "yesDelete": "Yes, delete it",
+    "profileDeleted": "Profile Deleted",
+    "profileDeletedDesc": "Successfully deleted profile {{name}}",
+    "deleteSelectedProfiles": {
+      "one": "Are you sure you want to delete {{count}} selected profile?",
+      "few": "Are you sure you want to delete {{count}} selected profiles?",
+      "many": "Are you sure you want to delete {{count}} selected profiles?",
+      "other": "Are you sure you want to delete {{count}} selected profiles?"
+    },
+    "selectedProfilesDeleted": "Profiles Deleted",
+    "selectedProfilesDeletedDesc": "All selected profiles have been deleted",
+    "failedDeleteProfiles": "Failed To Delete Profiles",
+    "failedDeleteProfilesDesc": "An error occured while deleting some profiles: {{error}}",
+    "profilesMerged": "Profiles Merged Successfully",
+    "profilesMergedDesc": "All selected profiles have been merged",
+    "failedMergeProfiles": "Failed To Merge Profiles",
+    "failedDeleteProfile": "Failed to delete profile",
+    "profileSaved": "Profile saved successfully",
+    "failedSaveProfile": "Failed to save profile",
+    "failedGetImage": "Failed to get image",
+    "failedChangeAppSettings": "Failed to change App Settings"
   },
   "settings": {
     "title": "Global Settings",
@@ -437,6 +487,27 @@
       "splittun": {
         "name": "Split Tunnel"
       }
+    },
+    "failedSaveSetting": "Failed to save setting",
+    "confirmRestart": "Do you want to restart the Portmaster now?",
+    "category": {
+      "general": "General",
+      "advanced": "Advanced",
+      "development": "Development",
+      "user_interface": "User Interface",
+      "updates": "Updates",
+      "metrics": "Metrics",
+      "network_service": "Network Service",
+      "rules": "Rules",
+      "filter_lists": "Filter Lists",
+      "dns_filtering": "DNS Filtering",
+      "network_scope": "Network Scope",
+      "connection_types": "Connection Types",
+      "routing": "Routing",
+      "servers": "Servers",
+      "resolving": "Resolving",
+      "privacy_filter": "Privacy Filter",
+      "other": "other"
     }
   },
   "rules": {
@@ -446,7 +517,13 @@
     "applied": "applied",
     "fromGlobalSettings": "from Global Settings",
     "fromAppSettings": "from Application Settings",
-    "selectedCount": "{{ count }} rule(s) selected"
+    "selectedCount": "{{ count }} rule(s) selected",
+    "deletion": "Rule Deletion",
+    "confirmDeleteSelected": "Do you want to delete the selected rules",
+    "updated": "Rules Updated",
+    "ruleCreated": "Successfully created a new rule.",
+    "ruleRemoved": "Successfully removed matching rule.",
+    "failedUpdate": "Failed to update rules"
   },
   "spn": {
     "title": "Safing Privacy Network",
@@ -559,7 +636,9 @@
       "opened": "opened",
       "closed": "closed",
       "by": "by"
-    }
+    },
+    "loggingIn": "SPN Login",
+    "loggingOut": "SPN Logout"
   },
   "support": {
     "title": "Support",
@@ -588,7 +667,113 @@
     "closed": "closed",
     "debugInfoDescription": "The following debug information will be sent together with your report. Please check it and remove potentially sensitive information. The debug information sent with your reports will be saved on Safing's self-hosted pastebin server and is viewable via its created url. The data is automatically destroyed after one month.",
     "portmasterVersion": "Portmaster Version",
-    "builtOn": "built on"
+    "builtOn": "built on",
+    "page": {
+      "sections": {
+        "resources": "Resources",
+        "communities": "Communities & Support",
+        "makeReport": "Make a Report"
+      },
+      "wiki": {
+        "title": "📘 Portmaster Wiki & FAQ",
+        "shortHelp": "Search the Portmaster knowledge base and FAQ."
+      },
+      "handbook": {
+        "title": "🔖 Settings Handbook",
+        "shortHelp": "A reference document of all Portmaster settings."
+      },
+      "blog": {
+        "title": "📑 Safing Blog",
+        "shortHelp": "Read our blog posts and announcements."
+      },
+      "discord": {
+        "title": "Join us on Discord",
+        "shortHelp": "Get help from the community and our AI bot on Discord."
+      },
+      "mastodon": {
+        "title": "Follow us on Mastodon",
+        "shortHelp": "Get updates and privacy jokes on Mastodon."
+      },
+      "twitter": {
+        "title": "Follow us on Twitter",
+        "shortHelp": "Get updates and privacy jokes on Twitter."
+      },
+      "email": {
+        "title": "Safing Support via Email",
+        "shortHelp": "As a subscriber, reach out to the Safing team directly."
+      },
+      "reportBug": {
+        "title": "🐞 Report a Bug",
+        "shortHelp": "Found a bug? Report your discovery and make the Portmaster better for everyone.",
+        "repoHelp": "Where did the bug take place?"
+      },
+      "feedback": {
+        "title": "💡 Suggest an Improvement",
+        "shortHelp": "Suggest an enhancement or a new feature for Portmaster.",
+        "repoHelp": "What would you would like to improve?"
+      },
+      "compatibility": {
+        "title": "📝 Make a Compatibility Report",
+        "shortHelp": "Report Portmaster in/compatibility with Linux Distros, VPN Clients or general Software."
+      }
+    },
+    "form": {
+      "reportBug": {
+        "whatHappened": {
+          "title": "What happened?",
+          "help": "Describe what happened in detail"
+        },
+        "expected": {
+          "title": "What did you expect to happen?",
+          "help": "Describe what you expected to happen instead"
+        },
+        "reproduce": {
+          "title": "How did you reproduce it?",
+          "help": "Describe how to reproduce the issue"
+        },
+        "additionalInfo": {
+          "title": "Additional information",
+          "help": "Provide extra details if needed"
+        }
+      },
+      "feedback": {
+        "addOrChange": {
+          "title": "What would you like to add or change?"
+        },
+        "whyNeeded": {
+          "title": "Why do you and others need this?"
+        }
+      },
+      "compatibility": {
+        "whatWorked": {
+          "title": "What worked?",
+          "help": "Describe what worked"
+        },
+        "whatDidntWork": {
+          "title": "What did not work?",
+          "help": "Describe what did not work in detail"
+        },
+        "additionalInfo": {
+          "title": "Additional information",
+          "help": "Provide extra details if needed"
+        }
+      },
+      "debugDataFailed": "Failed to get Debug Data",
+      "copiedToClipboard": "Copied to Clipboard",
+      "copyFailed": "Failed to Copy to Clipboard",
+      "dialog": {
+        "githubCaption": "Caution",
+        "githubHeader": "Create Issue on GitHub",
+        "githubMessage": "You can easily create the issue with your own GitHub account. Or create the GitHub issue privately, but then we will have no way to communicate with you for further information.",
+        "githubWithoutAccount": "Create Without Account",
+        "githubUseAccount": "Use My Account",
+        "contactCaption": "Info",
+        "contactHeader": "How should we stay in touch?",
+        "contactMessage": "Please enter your email address so we can write back and forth until the issue is concluded.",
+        "contactEmailPlaceholder": "Optional Email",
+        "contactCreate": "Create Ticket"
+      }
+    }
   },
   "notifications": {
     "title": "Notifications",
@@ -598,7 +783,9 @@
     "markAllRead": "Mark all as read",
     "clearAll": "Clear all",
     "new": "New",
-    "read": "Read"
+    "read": "Read",
+    "failedPerformAction": "Failed to perform action: {{error}}",
+    "cannotHandleActionType": "Cannot handle action type {{type}}"
   },
   "prompts": {
     "title": "Connection Prompts",
@@ -773,7 +960,8 @@
     "exportDialog": {
       "settingsExport": "Settings Export",
       "profileExport": "Profile Export",
-      "copyToClipboard": "Copy To Clipboard"
+      "copyToClipboard": "Copy To Clipboard",
+      "settingsExportHint": "Please select all settings you want to export and press \"Save\" to generate the export. Note that settings with system defaults cannot be exported and are hidden."
     },
     "importDialog": {
       "importSettings": "Import Settings",
@@ -1069,6 +1257,139 @@
     "spn/useCommunityNodes": {
       "name": "Community Nodes",
       "description": "Use non-Safing nodes"
+    },
+    "splittun/enable": {
+      "name": "Split Tunnel Module",
+      "description": "Start the Split Tunnel module. If turned off, the Split Tunnel functionality is fully disabled on this device."
+    },
+    "splittun/use": {
+      "name": "Use Split Tunnel",
+      "description": "Route specific traffic through a different network interface, bypassing default system routing (useful for avoiding VPNs for certain apps).\n\nWhen you enable this and the Network Interface option is empty, Portmaster will try to route your traffic through the default physical network interface.\n\nImportant: SPN takes precedence over Split Tunnel. To use Split Tunnel with SPN, configure SPN on a per-app basis or define exceptions that allow Split Tunnel to take effect."
+    },
+    "splittun/networkInterface": {
+      "name": "Network Interface",
+      "description": "Specify the network interface to route Split Tunnel traffic through. You can define it by:\n- Interface name: \"Ethernet\", \"Wi-Fi\", \"wlan0\", etc.\n- Interface IP address: \"192.168.1.1\", \"10.0.0.1\", etc.\n- Interface MAC address: \"00:1A:2B:3C:4D:5E\", \"01:23:45:67:89:AB\", etc.\n\nLeave empty to let Portmaster detect the physical network interface and ignore virtual VPN interfaces. This helps bypass VPN tunnels. For better reliability, you can specify the interface manually if empty value does not work as expected.\n\nImportant: The connection will be dropped if the network interface cannot be detected or becomes unavailable.\n\nImportant: SPN takes precedence over Split Tunnel. To use Split Tunnel with SPN, configure SPN on a per-app basis or define exceptions that allow Split Tunnel to take effect."
+    },
+    "splittun/usagePolicy": {
+      "name": "Split Tunnel Rules",
+      "description": "Customize rules which connections should or should not be routed through the Split Tunnel. Only active if \"Use Split Tunnel\" is enabled.\n\nImportant: SPN takes precedence over Split Tunnel. To use Split Tunnel with SPN, configure SPN on a per-app basis or define exceptions that allow Split Tunnel to take effect."
+    },
+    "spn/publicHub/name": {
+      "name": "Name",
+      "description": "Human readable name of the Hub."
+    },
+    "spn/publicHub/group": {
+      "name": "Group",
+      "description": "Name of the hub group this Hub belongs to."
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "Contact Address",
+      "description": "Contact address where the Hub operator can be reached."
+    },
+    "spn/publicHub/contactService": {
+      "name": "Contact Service",
+      "description": "Name of the service the contact address corresponds to, if not email."
+    },
+    "spn/publicHub/hosters": {
+      "name": "Hosters",
+      "description": "List of all involved entities and organisations that are involved in hosting this Hub."
+    },
+    "spn/publicHub/datacenter": {
+      "name": "Datacenter",
+      "description": "Identifier of the datacenter this Hub is hosted in."
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "IPv4 address of this Hub. Must be globally reachable."
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "IPv6 address of this Hub. Must be globally reachable."
+    },
+    "spn/publicHub/transports": {
+      "name": "Transports",
+      "description": "List of transports this Hub supports."
+    },
+    "spn/publicHub/entry": {
+      "name": "Entry",
+      "description": "Define an entry policy. The format is the same for the endpoint lists. Default is permit."
+    },
+    "spn/publicHub/exit": {
+      "name": "Exit",
+      "description": "Define an exit policy. The format is the same for the endpoint lists. Default is permit."
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "Allow Unencrypted Connections",
+      "description": "Advertise that this Hub is available for handling unencrypted connections, as detected by clients."
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "Connect From Advertised IPs Only",
+      "description": "Only connect from (bind to) the advertised IP addresses."
+    },
+    "filter/excludePaths": {
+      "name": "Excluded Folders",
+      "description": "Programs started from these folders or their subfolders bypass the privacy filter completely: no prompts, no blocks and no DNS filtering."
+    },
+    "failedGenerateExport": "Failed To Generate Export"
+  },
+  "folderExclusions": {
+    "title": "Choose a folder",
+    "select": "Select this folder",
+    "up": "Up",
+    "refresh": "Refresh",
+    "manualPath": "Or enter the path manually",
+    "add": "Add",
+    "empty": "No subfolders",
+    "loading": "Loading…",
+    "errorTitle": "Cannot open folder",
+    "drives": "Drives",
+    "browse": "Browse…",
+    "rootHint": "A whole drive cannot be excluded — open a folder inside it."
+  },
+  "ui": {
+    "tipup": {
+      "tip": "Tip",
+      "next": "Next",
+      "readMore": "Read More"
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "select": {
+      "selectedCount": "{{count}} selected",
+      "add": "Add"
     }
+  },
+  "configValues": {
+    "allow": "Allow",
+    "block": "Block",
+    "prompt": "Prompt",
+    "critical": "Critical",
+    "error": "Error",
+    "warning": "Warning",
+    "info": "Info",
+    "debug": "Debug",
+    "trace": "Trace",
+    "simple_interface": "Simple Interface",
+    "advanced_interface": "Advanced Interface",
+    "developer_interface": "Developer Interface",
+    "stable": "Stable",
+    "beta": "Beta",
+    "experimental": "Experimental",
+    "support": "Support",
+    "staging": "Staging",
+    "24h_dd_mm_yyyy": "24h DD-MM-YYYY",
+    "12h_mm_dd_yyyy": "12h MM/DD/YYYY",
+    "plain_vpn_mode": "Plain VPN Mode",
+    "speed_focused": "Speed Focused",
+    "balanced": "Balanced",
+    "privacy_focused": "Privacy Focused"
+  },
+  "configUnits": {
+    "seconds": "seconds",
+    "days": "days",
+    "minutes": "minutes",
+    "hours": "hours"
   }
 }

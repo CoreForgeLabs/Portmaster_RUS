@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, HostBinding, OnDestroy, OnInit, TrackByFunction } from '@angular/core';
 import { AppProfile, AppProfileService, deepClone, setAppSetting } from '@safing/portmaster-api';
 import { combineLatest, forkJoin, Observable, Subscription } from 'rxjs';
@@ -54,7 +55,8 @@ export class PromptListComponent implements OnInit, OnDestroy {
     private changeDetectorRef: ChangeDetectorRef,
     private profileService: AppProfileService,
     public notifService: NotificationsService,
-    public uai: ActionIndicatorService
+    public uai: ActionIndicatorService,
+    private translate: TranslateService
   ) { }
 
   trackPrompts: TrackByFunction<ExtendedConnectionPrompt> = this.notifService.trackBy;
@@ -202,7 +204,7 @@ export class PromptListComponent implements OnInit, OnDestroy {
       )
       .subscribe({
         error: (err) => {
-          this.uai.error('Failed to change App Settings', this.uai.getErrorMessage(err));
+          this.uai.error(this.translate.instant('apps.failedChangeAppSettings'), this.uai.getErrorMessage(err));
         }
       })
 

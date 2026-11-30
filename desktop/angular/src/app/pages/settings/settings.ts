@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ConfigService, Setting } from '@safing/portmaster-api';
@@ -39,6 +40,7 @@ export class SettingsComponent implements OnInit, OnDestroy {
     public statusService: StatusService,
     private actionIndicator: ActionIndicatorService,
     private route: ActivatedRoute,
+    private translate: TranslateService,
   ) { }
 
   ngOnInit(): void {
@@ -125,7 +127,7 @@ export class SettingsComponent implements OnInit, OnDestroy {
             event.rejected(err);
           }
 
-          this.actionIndicator.error('Failed to save setting', err);
+          this.actionIndicator.error(this.translate.instant('settings.failedSaveSetting'), err);
           console.error(err);
         }
       })

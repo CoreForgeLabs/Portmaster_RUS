@@ -2,7 +2,7 @@
   <h4 class="breadcrumbs">
     <span routerLink="../">{{ 'support.getHelp' | translate }}</span>
     <fa-icon icon="chevron-right" [@moveInOut]></fa-icon>
-    <span [@moveInOut]>{{ page?.title }}</span>
+    <span [@moveInOut]>{{ (page?.title || '') | translate }}</span>
   </h4>
   <app-expertise></app-expertise>
 </div>
@@ -10,15 +10,15 @@
 <div class=" scroll-container" cdkScrollable [@fadeIn]="true">
   <div class="form-wrapper">
     <div class="page-title">
-      <h1>{{ page?.title }}</h1>
+      <h1>{{ (page?.title || '') | translate }}</h1>
     </div>
 
     <p class="prologue secondary-text" *ngIf="page?.prologue || page?.shortHelp">
-      {{ page?.prologue || page?.shortHelp }}
+      {{ (page?.prologue || page?.shortHelp || '') | translate }}
     </p>
 
     <div class="repo-list" *ngIf="page?.repositories?.length">
-      <h4>{{ page?.repoHelp }}</h4>
+      <h4>{{ (page?.repoHelp || '') | translate }}</h4>
       <button *ngFor="let repo of page?.repositories" [attr.id]="repo.repo"
         [class.selected]="selectedRepo === repo.repo" (click)="selectRepo(repo.repo)">
         {{ repo.name }}
@@ -33,10 +33,10 @@
     </div>
 
     <section *ngFor="let section of page?.sections">
-      <h3>{{section.title}}</h3>
+      <h3>{{ section.title | translate }}</h3>
       <div class="input-wrapper">
         <textarea [(ngModel)]="form[section.title]" (ngModelChange)="onModelChange()" rows="4"
-          [placeholder]="section.help || ''"></textarea>
+          [placeholder]="!!section.help ? (section.help | translate) : ''"></textarea>
         <span class="copy-button" (click)="copyToClipboard(form[section.title])">{{ 'common.copy' | translate }}</span>
       </div>
       <!--
