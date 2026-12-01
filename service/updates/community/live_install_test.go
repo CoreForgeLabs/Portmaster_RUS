@@ -105,8 +105,26 @@ func TestLiveCommunityInstall(t *testing.T) {
 		t.Fatalf("Install: %s", err)
 	}
 	t.Logf("установлено %s за %s, бэкап в %s", result.Version, time.Since(started).Round(time.Second), result.BackupDir)
-	if result.Version != status.AvailableVersion {
-		t.Errorf("установлена версия %q, ожидалась %q", result.Version, status.AvailableVersion)
+	// Проверяем не равенство, а направление: сразу после публикации край CDN ещё
+	// отдаёт прошлый /releases/latest, поэтому Check мог показать более старую
+	// версию, чем та, которую поставил Install (он идёт мимо кэша). Ошибочно ровно
+	// обратное: установить старше того, что показано пользователю.
+	installedVer, err := ParseVersion(result.Version)
+	if err != nil {
+		t.Fatalf("версия установленного релиза %q не разбирается: %s", result.Version, err)
+	}
+	offeredVer, err := ParseVersion(status.AvailableVersion)
+	if err != nil {
+		t.Fatalf("версия из статуса %q не разбирается: %s", status.AvailableVersion, err)
+	}
+	if installedVer.Number.Compare(offeredVer.Number) < 0 {
+		t.Errorf("установлена версия %q, а пользователю предлагалась более новая %q", result.Version, status.AvailableVersion)
+	}
+	if installedVer.Revision < offeredVer.Revision {
+		t.Errorf("установлена ревизия %q, а предлагалась более новая %q", result.Version, status.AvailableVersion)
+	}
+	if installedVer.Revision > offeredVer.Revision {
+		t.Logf("сеть отстала: показана %s, установлена %s (установка идёт мимо кэша)", status.AvailableVersion, result.Version)
 	}
 	if !result.RestartRequired {
 		t.Error("RestartRequired не выставлен")

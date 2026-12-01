@@ -521,12 +521,20 @@ if (-not $SkipVerify) {
       Write-Log ("ОШИБКА: релиз " + $Tag + " опубликован, но проверка не прошла (код " + $verifyCode + "). Смотри FAIL выше.")
       exit 15
     }
-    # тег на GitHub должен указывать на тот же коммит, из которого собраны артефакты
-$remoteTag = ""
-try { $remoteTag = (& $script:GitExe -C $Repo ls-remote --tags origin ("refs/tags/" + $Tag) 2>$null) } catch { $remoteTag = "" }
-try { $localHead = (& $script:GitExe -C $Repo rev-parse ($Tag + "^{commit}") 2>$null) } catch { $localHead = "" }
-if (-not ($remoteTag -match [regex]::Escape($Commitish.Substring(0,7)))) {
-  throw ("тег " + $Tag + " на origin не содержит коммит " + $Commitish.Substring(0,7) + ": релиз помечен не тем кодом")
+    # Тег на GitHub должен указывать на тот же коммит, из которого собраны артефакты.
+# У аннотированного тега ls-remote отдаёт SHA объекта тега, а не коммита, поэтому
+# спрашиваем сразу разыменованный ref (refs/tags/<tag>^{}) и только если его нет —
+# берём обычный, чтобы сравнить хотя бы с объектом тега.
+$remotePeeled = ""
+$remoteRaw = ""
+try { $remotePeeled = (& $script:GitExe -C $Repo ls-remote origin ("refs/tags/" + $Tag + "^{}") 2>$null) } catch { $remotePeeled = "" }
+try { $remoteRaw = (& $script:GitExe -C $Repo ls-remote --tags origin ("refs/tags/" + $Tag) 2>$null) } catch { $remoteRaw = "" }
+$remoteCommit = ""
+if ($remotePeeled) { $remoteCommit = (([string]$remotePeeled).Trim() -split "\s+")[0] }
+elseif ($remoteRaw) { $remoteCommit = (([string]$remoteRaw).Trim() -split "\s+")[0] }
+if (-not $remoteCommit) { throw ("тег " + $Tag + " не найден на origin") }
+if (-not $remoteCommit.StartsWith($Commitish.Substring(0,7))) {
+  throw ("тег " + $Tag + " на origin указывает на " + $remoteCommit.Substring(0,7) + ", а собран из " + $Commitish.Substring(0,7))
 }
 Write-Log ("  тег " + $Tag + " -> коммит " + $Commitish.Substring(0,7) + " (аннотированный, на origin)")
 
