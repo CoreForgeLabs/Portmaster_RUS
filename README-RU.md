@@ -219,7 +219,13 @@ go build ./cmds/portmaster-core        # из корня репозитория
    ```
 
 5. Запустить Portmaster и проверить язык (переключатель в навигации, выбор сохраняется в `localStorage`).
-6. Быстрая проверка без UI: `curl http://127.0.0.1:817/ui/modules/portmaster/assets/i18n/ru.json` — API слушает **HTTP** (не HTTPS) и должен вернуть JSON с 1166 ключами; `.../assets/i18n/languages.json` — реестр языков (если вместо JSON пришёл `index.html`, значит zip собран с обратными слэшами).
+6. Проверить установленное одной командой:
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\verify-install.ps1 -ExpectVersion 2.2.9-r9
+   ```
+
+   Скрипт только читает: сверяет SHA-256 файлов (если задан `-Manifest`), печатает версию ядра из `portmaster-core.exe version`, состояние служб и порта 817, ответ `/api/v1/updates/community` (версия и `isNewer`), наличие ключей `core/updateChannel` и `filter/excludePaths`, перевод подписей ядра на `?lang=ru`/`zh-CN`, реестр из 22 языков и словари в установленном UI, перечисление каталогов для выбора папок. Коды выхода: 0 — всё сходится, 2 — API не отвечает, 3 — расхождения. Ручная проверка по одному адресу, если нужно: `curl http://127.0.0.1:817/ui/modules/portmaster/assets/i18n/ru.json` — API слушает **HTTP** (не HTTPS) и должен вернуть JSON с 1166 ключами; `.../assets/i18n/languages.json` — реестр языков (если вместо JSON пришёл `index.html`, значит zip собран с обратными слэшами).
 
 7. Дальше версии можно не собирать руками: еженедельная задача `\PortmasterRUS\SyncUpstream` (регистрируется `powershell -ExecutionPolicy Bypass -File scripts\install-task.ps1`, проверка — с `-WhatIf`) сама проверяет новый тег апстрима, собирает и публикует нашу сборку с тегом `v<версия апстрима>-rN` в нашем репозитории. Приложение забирает её через канал `community` — кнопкой «Проверить обновления» в меню навигации (автопроверки по расписанию на нашем канале пока нет), с бэкапом в `%ProgramData%\Portmaster\ru-backup\<версия>\`.
 
