@@ -1333,7 +1333,16 @@
       "name": "Dossiers exclus",
       "description": "Les programmes lancés depuis ces dossiers ou leurs sous-dossiers contournent entièrement le filtre de confidentialité : aucune demande, aucun blocage et aucun filtrage DNS."
     },
-    "failedGenerateExport": "Échec de la génération de l'exportation"
+    "failedGenerateExport": "Échec de la génération de l'exportation",
+    "core/updateChannel": {
+      "name": "Canal de mise à jour",
+      "description": "Choisissez la provenance des mises à jour du logiciel. « Communauté » installe les versions traduites du dépôt Portmaster RUS, « Officiel » laisse le programme de mise à jour d'origine installer les versions Safing (ce qui supprime la traduction) et « Désactivé » coupe entièrement la recherche de mises à jour.",
+      "values": {
+        "community": "Communauté",
+        "official": "Officiel (Safing)",
+        "off": "Désactivé"
+      }
+    }
   },
   "folderExclusions": {
     "title": "Choisir un dossier",
@@ -1404,7 +1413,10 @@
     "plain_vpn_mode": "Mode VPN simple",
     "speed_focused": "Priorité vitesse",
     "balanced": "Équilibré",
-    "privacy_focused": "Priorité confidentialité"
+    "privacy_focused": "Priorité confidentialité",
+    "community": "Communauté",
+    "official": "Officiel (Safing)",
+    "off": "Désactivé"
   },
   "configUnits": {
     "seconds": "secondes",

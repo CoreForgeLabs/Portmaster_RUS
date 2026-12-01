@@ -1333,7 +1333,16 @@
       "name": "Carpetas excluidas",
       "description": "Los programas iniciados desde estas carpetas o sus subcarpetas omiten por completo el filtro de privacidad: sin avisos, sin bloqueos y sin filtrado DNS."
     },
-    "failedGenerateExport": "No se pudo generar la exportación"
+    "failedGenerateExport": "No se pudo generar la exportación",
+    "core/updateChannel": {
+      "name": "Canal de actualizaciones",
+      "description": "Elige de dónde vienen las actualizaciones del software. «Comunidad» instala las versiones traducidas del repositorio de Portmaster RUS, «Oficial» permite que el actualizador original instale las compilaciones de Safing (esto elimina la traducción) y «Desactivado» desactiva por completo la búsqueda de actualizaciones.",
+      "values": {
+        "community": "Comunidad",
+        "official": "Oficial (Safing)",
+        "off": "Desactivado"
+      }
+    }
   },
   "folderExclusions": {
     "title": "Elegir una carpeta",
@@ -1404,7 +1413,10 @@
     "plain_vpn_mode": "Modo VPN simple",
     "speed_focused": "Centrado en velocidad",
     "balanced": "Equilibrado",
-    "privacy_focused": "Centrado en privacidad"
+    "privacy_focused": "Centrado en privacidad",
+    "community": "Comunidad",
+    "official": "Oficial (Safing)",
+    "off": "Desactivado"
   },
   "configUnits": {
     "seconds": "segundos",

@@ -1333,7 +1333,16 @@
       "name": "Uitgesloten mappen",
       "description": "Programma's die vanuit deze mappen of hun submappen worden gestart, omzeilen het privacyfilter volledig: geen vragen, geen blokkeringen en geen DNS-filtering."
     },
-    "failedGenerateExport": "Exporteren mislukt"
+    "failedGenerateExport": "Exporteren mislukt",
+    "core/updateChannel": {
+      "name": "Updatekanaal",
+      "description": "Kies waar software-updates vandaan komen. \"Community\" installeert de gelokaliseerde releases van de Portmaster RUS-repository, \"Officieel\" laat de upstream-updater Safing-builds installeren (dit verwijdert de vertaling), \"Uit\" schakelt updatecontroles volledig uit.",
+      "values": {
+        "community": "Community",
+        "official": "Officieel (Safing)",
+        "off": "Uit"
+      }
+    }
   },
   "folderExclusions": {
     "title": "Kies een map",
@@ -1404,7 +1413,10 @@
     "plain_vpn_mode": "Eenvoudige VPN-modus",
     "speed_focused": "Gericht op snelheid",
     "balanced": "Gebalanceerd",
-    "privacy_focused": "Gericht op privacy"
+    "privacy_focused": "Gericht op privacy",
+    "community": "Community",
+    "official": "Officieel (Safing)",
+    "off": "Uit"
   },
   "configUnits": {
     "seconds": "seconden",

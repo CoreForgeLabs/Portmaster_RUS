@@ -1333,7 +1333,16 @@
       "name": "Hariç tutulan klasörler",
       "description": "Bu klasörlerden veya alt klasörlerinden başlatılan programlar gizlilik filtresini tamamen atlar: soru yok, engelleme yok ve DNS filtreleme yok."
     },
-    "failedGenerateExport": "Dışa aktarma oluşturulamadı"
+    "failedGenerateExport": "Dışa aktarma oluşturulamadı",
+    "core/updateChannel": {
+      "name": "Güncelleme kanalı",
+      "description": "Yazılım güncellemelerinin nereden geleceğini seçin. \"Topluluk\", Portmaster RUS deposundaki yerelleştirilmiş sürümleri kurar; \"Resmî\" ise üst kaynak güncelleyicisinin Safing derlemelerini kurmasına izin verir (bu, yerelleştirmeyi kaldırır). \"Kapalı\" güncelleme denetimlerini tamamen devre dışı bırakır.",
+      "values": {
+        "community": "Topluluk",
+        "official": "Resmî (Safing)",
+        "off": "Kapalı"
+      }
+    }
   },
   "folderExclusions": {
     "title": "Bir klasör seçin",
@@ -1404,7 +1413,10 @@
     "plain_vpn_mode": "Düz VPN modu",
     "speed_focused": "Hıza odaklı",
     "balanced": "Dengeli",
-    "privacy_focused": "Gizliliğe odaklı"
+    "privacy_focused": "Gizliliğe odaklı",
+    "community": "Topluluk",
+    "official": "Resmî (Safing)",
+    "off": "Kapalı"
   },
   "configUnits": {
     "seconds": "saniye",

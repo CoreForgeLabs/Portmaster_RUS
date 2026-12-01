@@ -1333,7 +1333,16 @@
       "name": "Undantagna mappar",
       "description": "Program som startas från dessa mappar eller deras undermappar förbigår integritetsfiltret helt: inga frågor, inga blockeringar och ingen DNS-filtrering."
     },
-    "failedGenerateExport": "Kunde inte skapa exporten"
+    "failedGenerateExport": "Kunde inte skapa exporten",
+    "core/updateChannel": {
+      "name": "Uppdateringskanal",
+      "description": "Välj var programuppdateringar hämtas från. \"Community\" installerar de översatta utgåvorna från Portmaster RUS-förrådet, \"Officiell\" låter uppströmsuppdateraren installera Safing-byggen (detta tar bort översättningen) och \"Av\" stänger av uppdateringskontrollerna helt.",
+      "values": {
+        "community": "Community",
+        "official": "Officiell (Safing)",
+        "off": "Av"
+      }
+    }
   },
   "folderExclusions": {
     "title": "Välj en mapp",
@@ -1404,7 +1413,10 @@
     "plain_vpn_mode": "Plain VPN-läge",
     "speed_focused": "Hastighetsfokuserad",
     "balanced": "Balanserad",
-    "privacy_focused": "Integritetsfokuserad"
+    "privacy_focused": "Integritetsfokuserad",
+    "community": "Community",
+    "official": "Officiell (Safing)",
+    "off": "Av"
   },
   "configUnits": {
     "seconds": "sekunder",

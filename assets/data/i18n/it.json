@@ -1333,7 +1333,16 @@
       "name": "Cartelle escluse",
       "description": "I programmi avviati da queste cartelle o dalle loro sottocartelle aggirano completamente il filtro privacy: nessuna richiesta, nessun blocco e nessun filtro DNS."
     },
-    "failedGenerateExport": "Generazione dell'esportazione non riuscita"
+    "failedGenerateExport": "Generazione dell'esportazione non riuscita",
+    "core/updateChannel": {
+      "name": "Canale di aggiornamento",
+      "description": "Scegli da dove arrivano gli aggiornamenti del software. «Community» installa le versioni tradotte dal repository di Portmaster RUS, «Ufficiale» lascia che l'aggiornatore upstream installi le build di Safing (così però la traduzione viene rimossa) e «Disattivato» disattiva del tutto il controllo degli aggiornamenti.",
+      "values": {
+        "community": "Community",
+        "official": "Ufficiale (Safing)",
+        "off": "Disattivato"
+      }
+    }
   },
   "folderExclusions": {
     "title": "Scegli una cartella",
@@ -1404,7 +1413,10 @@
     "plain_vpn_mode": "Modalità VPN semplice",
     "speed_focused": "Orientato alla velocità",
     "balanced": "Bilanciato",
-    "privacy_focused": "Orientato alla privacy"
+    "privacy_focused": "Orientato alla privacy",
+    "community": "Community",
+    "official": "Ufficiale (Safing)",
+    "off": "Disattivato"
   },
   "configUnits": {
     "seconds": "secondi",

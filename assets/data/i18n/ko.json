@@ -1333,7 +1333,16 @@
       "name": "제외된 폴더",
       "description": "이 폴더 또는 하위 폴더에서 시작된 프로그램은 프라이버시 필터를 완전히 우회합니다. 프롬프트, 차단, DNS 필터링이 적용되지 않습니다."
     },
-    "failedGenerateExport": "내보내기를 생성하지 못했습니다"
+    "failedGenerateExport": "내보내기를 생성하지 못했습니다",
+    "core/updateChannel": {
+      "name": "업데이트 채널",
+      "description": "소프트웨어 업데이트를 어디서 받을지 선택합니다. \"커뮤니티\"는 Portmaster RUS 저장소의 한글화된 릴리스를 설치하고, \"공식\"은 업스트림 업데이터가 Safing 빌드를 설치합니다(한글화가 제거됨). \"끔\"은 업데이트 확인을 완전히 비활성화합니다.",
+      "values": {
+        "community": "커뮤니티",
+        "official": "공식 (Safing)",
+        "off": "끔"
+      }
+    }
   },
   "folderExclusions": {
     "title": "폴더 선택",
@@ -1404,7 +1413,10 @@
     "plain_vpn_mode": "일반 VPN 모드",
     "speed_focused": "속도 중심",
     "balanced": "균형",
-    "privacy_focused": "프라이버시 중심"
+    "privacy_focused": "프라이버시 중심",
+    "community": "커뮤니티",
+    "official": "공식 (Safing)",
+    "off": "끔"
   },
   "configUnits": {
     "seconds": "초",

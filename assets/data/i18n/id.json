@@ -1333,7 +1333,16 @@
       "name": "Folder Dikecualikan",
       "description": "Program yang dijalankan dari folder ini atau subfoldernya sepenuhnya melewati filter privasi: tanpa permintaan, tanpa pemblokiran, dan tanpa pemfilteran DNS."
     },
-    "failedGenerateExport": "Gagal Membuat Ekspor"
+    "failedGenerateExport": "Gagal Membuat Ekspor",
+    "core/updateChannel": {
+      "name": "Kanal Pembaruan",
+      "description": "Pilih dari mana pembaruan perangkat lunak diambil. \"Komunitas\" memasang rilis terlokalisasi dari repositori Portmaster RUS, \"Resmi\" membiarkan pembaru upstream memasang build Safing (ini menghapus lokalisasi), dan \"Nonaktif\" mematikan sepenuhnya pemeriksaan pembaruan.",
+      "values": {
+        "community": "Komunitas",
+        "official": "Resmi (Safing)",
+        "off": "Nonaktif"
+      }
+    }
   },
   "folderExclusions": {
     "title": "Pilih folder",
@@ -1404,7 +1413,10 @@
     "plain_vpn_mode": "Mode VPN Biasa",
     "speed_focused": "Berfokus Kecepatan",
     "balanced": "Seimbang",
-    "privacy_focused": "Berfokus Privasi"
+    "privacy_focused": "Berfokus Privasi",
+    "community": "Komunitas",
+    "official": "Resmi (Safing)",
+    "off": "Nonaktif"
   },
   "configUnits": {
     "seconds": "detik",

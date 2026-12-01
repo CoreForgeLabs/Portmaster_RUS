@@ -1333,7 +1333,16 @@
       "name": "Ausgeschlossene Ordner",
       "description": "Programme, die aus diesen Ordnern oder ihren Unterordnern gestartet werden, umgehen den Privatsphäre-Filter vollständig: keine Abfragen, keine Blockierungen und keine DNS-Filterung."
     },
-    "failedGenerateExport": "Export konnte nicht erstellt werden"
+    "failedGenerateExport": "Export konnte nicht erstellt werden",
+    "core/updateChannel": {
+      "name": "Update-Kanal",
+      "description": "Legen Sie fest, woher Software-Updates kommen. „Community“ installiert die lokalisierten Versionen aus dem Portmaster-RUS-Repository, „Offiziell“ lässt den Upstream-Updater Safing-Builds installieren (dabei geht die Übersetzung verloren), und „Aus“ schaltet die Update-Prüfung komplett ab.",
+      "values": {
+        "community": "Community",
+        "official": "Offiziell (Safing)",
+        "off": "Aus"
+      }
+    }
   },
   "folderExclusions": {
     "title": "Ordner auswählen",
@@ -1404,7 +1413,10 @@
     "plain_vpn_mode": "Einfacher VPN-Modus",
     "speed_focused": "Geschwindigkeitsorientiert",
     "balanced": "Ausgewogen",
-    "privacy_focused": "Datenschutzorientiert"
+    "privacy_focused": "Datenschutzorientiert",
+    "community": "Community",
+    "official": "Offiziell (Safing)",
+    "off": "Aus"
   },
   "configUnits": {
     "seconds": "Sekunden",

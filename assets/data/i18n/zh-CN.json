@@ -1333,7 +1333,16 @@
       "name": "排除的文件夹",
       "description": "从这些文件夹或其子文件夹启动的程序将完全绕过隐私过滤器：不提示、不阻止，也不进行 DNS 过滤。"
     },
-    "failedGenerateExport": "生成导出内容失败"
+    "failedGenerateExport": "生成导出内容失败",
+    "core/updateChannel": {
+      "name": "更新通道",
+      "description": "选择软件更新的来源。“社区”会安装 Portmaster RUS 仓库中的本地化版本，“官方”则由上游更新程序安装 Safing 构建版本（这会移除本地化），“关闭”将完全禁用更新检查。",
+      "values": {
+        "community": "社区",
+        "official": "官方 (Safing)",
+        "off": "关闭"
+      }
+    }
   },
   "folderExclusions": {
     "title": "选择文件夹",
@@ -1404,7 +1413,10 @@
     "plain_vpn_mode": "纯 VPN 模式",
     "speed_focused": "偏向速度",
     "balanced": "均衡",
-    "privacy_focused": "偏向隐私"
+    "privacy_focused": "偏向隐私",
+    "community": "社区",
+    "official": "官方 (Safing)",
+    "off": "关闭"
   },
   "configUnits": {
     "seconds": "秒",

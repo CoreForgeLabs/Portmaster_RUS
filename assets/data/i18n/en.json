@@ -1333,7 +1333,16 @@
       "name": "Excluded Folders",
       "description": "Programs started from these folders or their subfolders bypass the privacy filter completely: no prompts, no blocks and no DNS filtering."
     },
-    "failedGenerateExport": "Failed To Generate Export"
+    "failedGenerateExport": "Failed To Generate Export",
+    "core/updateChannel": {
+      "name": "Update Channel",
+      "description": "Choose where software updates come from. \"Community\" installs the localized releases of the Portmaster RUS repository, \"Official\" lets the upstream updater install Safing builds (this removes the localization), \"Off\" disables update checks entirely.",
+      "values": {
+        "community": "Community",
+        "official": "Official",
+        "off": "Off"
+      }
+    }
   },
   "folderExclusions": {
     "title": "Choose a folder",
@@ -1404,7 +1413,10 @@
     "plain_vpn_mode": "Plain VPN Mode",
     "speed_focused": "Speed Focused",
     "balanced": "Balanced",
-    "privacy_focused": "Privacy Focused"
+    "privacy_focused": "Privacy Focused",
+    "community": "Community",
+    "official": "Official",
+    "off": "Off"
   },
   "configUnits": {
     "seconds": "seconds",

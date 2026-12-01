@@ -32,7 +32,7 @@ if (!fs.existsSync(script)) {
   console.error("нет " + script);
   process.exit(2);
 }
-const res = spawnSync(process.execPath, [script], { cwd: repo, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
+const res = spawnSync(process.execPath, [script, "--json"], { cwd: repo, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
 if (res.status !== 0) {
   console.error("verify-i18n.mjs упал: " + (res.stderr || res.stdout));
   process.exit(2);
@@ -44,6 +44,24 @@ try {
   console.error("не удалось разобрать JSON от verify-i18n.mjs: " + err.message);
   process.exit(2);
 }
+
+// verify-i18n.mjs отдаёт отчёт с массивом languages[]; плоских счётчиков по ru в нём нет,
+// поэтому считаем сводку здесь (плейсхолдеры - по всем языкам, остальное - по ru).
+const langs = data.languages || [];
+const ruLang = langs.find((l) => l.code === "ru") || {};
+const sumBy = (field) => langs.reduce((acc, l) => acc + (l[field] || 0), 0);
+data.en = ((langs.find((l) => l.code === "en") || {}).keys) || 0;
+data.ru = ruLang.keys || 0;
+data.missingInRuCount = ruLang.missingCount || 0;
+data.missingInRu = ruLang.missing || [];
+data.extraInRuCount = ruLang.extraCount || 0;
+data.extraInRu = ruLang.extra || [];
+data.emptyRuCount = ruLang.emptyCount || 0;
+data.identicalCount = ruLang.identicalCount || 0;
+data.placeholderMismatchCount = sumBy("placeholderMismatchCount");
+data.placeholderMismatch = langs.flatMap((l) => (l.placeholderMismatch || []).map((x) => l.code + ": " + x));
+data.referencedButMissing = data.referencedButMissing || [];
+data.referencedButMissingCount = data.referencedButMissing.length;
 
 const problems = [];
 function must(cond, message) { if (!cond) problems.push(message); }

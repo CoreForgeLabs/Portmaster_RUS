@@ -1333,7 +1333,16 @@
       "name": "Foldere excluse",
       "description": "Programele pornite din aceste foldere sau din subfolderele lor ocolesc complet filtrul de confidențialitate: fără solicitări, fără blocări și fără filtrare DNS."
     },
-    "failedGenerateExport": "Generarea exportului a eșuat"
+    "failedGenerateExport": "Generarea exportului a eșuat",
+    "core/updateChannel": {
+      "name": "Canal de actualizări",
+      "description": "Alegeți de unde provin actualizările software. „Comunitate” instalează versiunile traduse din depozitul Portmaster RUS, „Oficial” permite actualizatorului upstream să instaleze versiunile Safing (ceea ce elimină traducerea), iar „Dezactivat” oprește complet verificarea actualizărilor.",
+      "values": {
+        "community": "Comunitate",
+        "official": "Oficial (Safing)",
+        "off": "Dezactivat"
+      }
+    }
   },
   "folderExclusions": {
     "title": "Alege un folder",
@@ -1404,7 +1413,10 @@
     "plain_vpn_mode": "Mod VPN simplu",
     "speed_focused": "Orientat spre viteză",
     "balanced": "Echilibrat",
-    "privacy_focused": "Orientat spre confidențialitate"
+    "privacy_focused": "Orientat spre confidențialitate",
+    "community": "Comunitate",
+    "official": "Oficial (Safing)",
+    "off": "Dezactivat"
   },
   "configUnits": {
     "seconds": "secunde",

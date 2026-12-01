@@ -1333,7 +1333,16 @@
       "name": "Wykluczone foldery",
       "description": "Programy uruchomione z tych folderów lub ich podfolderów całkowicie omijają filtr prywatności: brak pytań, brak blokad i brak filtrowania DNS."
     },
-    "failedGenerateExport": "Nie udało się wygenerować eksportu"
+    "failedGenerateExport": "Nie udało się wygenerować eksportu",
+    "core/updateChannel": {
+      "name": "Kanał aktualizacji",
+      "description": "Wybierz, skąd mają pochodzić aktualizacje oprogramowania. „Społeczność” instaluje spolszczone wydania z repozytorium Portmaster RUS, „Oficjalny” pozwala aktualizatorowi upstream instalować kompilacje Safing (usuwa to polską lokalizację), a „Wyłączony” całkowicie wyłącza sprawdzanie aktualizacji.",
+      "values": {
+        "community": "Społeczność",
+        "official": "Oficjalny (Safing)",
+        "off": "Wyłączony"
+      }
+    }
   },
   "folderExclusions": {
     "title": "Wybierz folder",
@@ -1404,7 +1413,10 @@
     "plain_vpn_mode": "Tryb zwykłego VPN",
     "speed_focused": "Nastawiony na szybkość",
     "balanced": "Zrównoważony",
-    "privacy_focused": "Nastawiony na prywatność"
+    "privacy_focused": "Nastawiony na prywatność",
+    "community": "Społeczność",
+    "official": "Oficjalny (Safing)",
+    "off": "Wyłączony"
   },
   "configUnits": {
     "seconds": "sekund",

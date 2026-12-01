@@ -1333,7 +1333,16 @@
       "name": "除外フォルダ",
       "description": "これらのフォルダまたはそのサブフォルダから起動されたプログラムは、プライバシーフィルターを完全にバイパスします。プロンプトもブロックも DNS フィルタリングも行われません。"
     },
-    "failedGenerateExport": "エクスポートの生成に失敗"
+    "failedGenerateExport": "エクスポートの生成に失敗",
+    "core/updateChannel": {
+      "name": "アップデートチャンネル",
+      "description": "ソフトウェアのアップデートをどこから受け取るかを選びます。「コミュニティ」は Portmaster RUS リポジトリの日本語版リリースをインストールし、「公式」はアップストリームの更新ツールに Safing のビルドをインストールさせます（これにより日本語化は失われます）。「オフ」はアップデートの確認を完全に停止します。",
+      "values": {
+        "community": "コミュニティ",
+        "official": "公式 (Safing)",
+        "off": "オフ"
+      }
+    }
   },
   "folderExclusions": {
     "title": "フォルダを選択",
@@ -1404,7 +1413,10 @@
     "plain_vpn_mode": "プレーン VPN モード",
     "speed_focused": "速度優先",
     "balanced": "バランス",
-    "privacy_focused": "プライバシー優先"
+    "privacy_focused": "プライバシー優先",
+    "community": "コミュニティ",
+    "official": "公式 (Safing)",
+    "off": "オフ"
   },
   "configUnits": {
     "seconds": "秒",

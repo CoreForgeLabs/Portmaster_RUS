@@ -1333,7 +1333,16 @@
       "name": "Thư mục loại trừ",
       "description": "Các chương trình chạy từ những thư mục này hoặc thư mục con của chúng sẽ bỏ qua hoàn toàn bộ lọc quyền riêng tư: không lời nhắc, không chặn và không lọc DNS."
     },
-    "failedGenerateExport": "Không tạo được bản xuất"
+    "failedGenerateExport": "Không tạo được bản xuất",
+    "core/updateChannel": {
+      "name": "Kênh cập nhật",
+      "description": "Chọn nơi nhận các bản cập nhật phần mềm. \"Cộng đồng\" cài đặt các bản phát hành đã bản địa hóa từ kho Portmaster RUS, \"Chính thức\" để trình cập nhật của nhà phát triển gốc cài đặt bản dựng Safing (việc này sẽ gỡ bỏ phần bản địa hóa), còn \"Tắt\" sẽ vô hiệu hóa hoàn toàn việc kiểm tra cập nhật.",
+      "values": {
+        "community": "Cộng đồng",
+        "official": "Chính thức (Safing)",
+        "off": "Tắt"
+      }
+    }
   },
   "folderExclusions": {
     "title": "Chọn một thư mục",
@@ -1404,7 +1413,10 @@
     "plain_vpn_mode": "Chế độ VPN thuần",
     "speed_focused": "Ưu tiên tốc độ",
     "balanced": "Cân bằng",
-    "privacy_focused": "Ưu tiên quyền riêng tư"
+    "privacy_focused": "Ưu tiên quyền riêng tư",
+    "community": "Cộng đồng",
+    "official": "Chính thức (Safing)",
+    "off": "Tắt"
   },
   "configUnits": {
     "seconds": "giây",

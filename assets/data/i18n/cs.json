@@ -1333,7 +1333,16 @@
       "name": "Vyloučené složky",
       "description": "Programy spuštěné z těchto složek nebo jejich podsložek zcela obcházejí filtr soukromí: žádné dotazy, žádné blokování a žádné filtrování DNS."
     },
-    "failedGenerateExport": "Export se nepodařilo vygenerovat"
+    "failedGenerateExport": "Export se nepodařilo vygenerovat",
+    "core/updateChannel": {
+      "name": "Kanál aktualizací",
+      "description": "Zvolte, odkud se mají stahovat aktualizace softwaru. „Komunita“ instaluje lokalizovaná vydání z repozitáře Portmaster RUS, „Oficiální“ nechá upstreamový aktualizátor nainstalovat buildy od Safing (tím se lokalizace odstraní) a „Vypnuto“ úplně vypne kontrolu aktualizací.",
+      "values": {
+        "community": "Komunita",
+        "official": "Oficiální (Safing)",
+        "off": "Vypnuto"
+      }
+    }
   },
   "folderExclusions": {
     "title": "Vyberte složku",
@@ -1404,7 +1413,10 @@
     "plain_vpn_mode": "Režim prosté VPN",
     "speed_focused": "Zaměřeno na rychlost",
     "balanced": "Vyvážené",
-    "privacy_focused": "Zaměřeno na soukromí"
+    "privacy_focused": "Zaměřeno na soukromí",
+    "community": "Komunita",
+    "official": "Oficiální (Safing)",
+    "off": "Vypnuto"
   },
   "configUnits": {
     "seconds": "sekund",
