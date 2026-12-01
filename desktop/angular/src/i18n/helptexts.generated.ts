@@ -1,7 +1,7 @@
 /* eslint-disable */
 // ФАЙЛ СГЕНЕРИРОВАН: scripts/build-helptexts-ts.mjs из assets/data/helptexts/*.json.
 // Руками не править. Правьте JSON (или YAML-источник en/ru) и запустите скрипт заново.
-// Сгенерировано: 2026-12-01T07:13:56Z, языков: 22
+// Сгенерировано: scripts/build-helptexts-ts.mjs, языков: 22
 export type HelpTextEntry = { title?: string; content?: string; url?: string; urlText?: string; nextKey?: string; [key: string]: any };
 export type HelpTextsMap = { [topic: string]: HelpTextEntry };
 

@@ -72,7 +72,7 @@ const body = [
   "/* eslint-disable */",
   "// ФАЙЛ СГЕНЕРИРОВАН: scripts/build-helptexts-ts.mjs из assets/data/helptexts/*.json.",
   "// Руками не править. Правьте JSON (или YAML-источник en/ru) и запустите скрипт заново.",
-  "// Сгенерировано: " + new Date().toISOString().slice(0, 19) + "Z, языков: " + langs.length,
+  "// Сгенерировано: scripts/build-helptexts-ts.mjs, языков: " + langs.length,
   "export type HelpTextEntry = { title?: string; content?: string; url?: string; urlText?: string; nextKey?: string; [key: string]: any };",
   "export type HelpTextsMap = { [topic: string]: HelpTextEntry };",
   "",
