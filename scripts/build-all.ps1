@@ -15,7 +15,10 @@ param(
   [switch]$SkipLibs,
   [switch]$SkipUi,
   [switch]$SkipCore,
-  [string]$OutDir = ""
+  [string]$OutDir = "",
+  # Русская ревизия сборки (8 для v2.2.9-r8). Попадает в ядро через ldflags: без неё
+  # канал обновлений считает свежую сборку «2.2.9» и предлагает установить её же.
+  [int]$Revision = 0
 )
 $ErrorActionPreference = "Stop"
 # Окружение: дочерние процессы могут получить пустой env (например при запуске из агента),
@@ -183,6 +186,10 @@ if (-not $SkipCore) {
     # Version metadata is injected via ldflags, otherwise base/info reports "0.0.0"
     # and the community update channel can not compare versions.
     $coreLdFlags = "-X github.com/safing/portmaster/base/info.version=$coreVersion -X github.com/safing/portmaster/base/info.buildSource=$($coreBuildSource -replace ' ','_') -X github.com/safing/portmaster/base/info.buildTime=$($coreBuildTime -replace ' ','_')"
+    if ($Revision -gt 0) {
+      $coreLdFlags += " -X github.com/safing/portmaster/base/info.revision=$Revision"
+      Log ("core revision: " + $Revision)
+    }
     Run $go @("build", "-ldflags", $coreLdFlags, "-o", $coreOut, "./cmds/portmaster-core") $repo
   Log ("core: " + $coreOut + " size=" + (Get-Item $coreOut).Length)
   Log ("core sha256-16=" + (Get-FileHash $coreOut -Algorithm SHA256).Hash.Substring(0,16))

@@ -16,8 +16,13 @@ var (
 
 	version       = "dev build"
 	versionNumber = "0.0.0"
-	buildSource   = "unknown"
-	buildTime     = "unknown"
+	// revision is the RUS revision of this build ("8" for the release v2.2.9-r8),
+	// injected via ldflags. It is kept apart from version on purpose: upstream code
+	// keeps seeing plain semver ("2.2.9"), while the community update channel compares
+	// the full "2.2.9-r8" and therefore does not offer the same release again.
+	revision    = ""
+	buildSource = "unknown"
+	buildTime   = "unknown"
 
 	info     *Info
 	loadInfo sync.Once
@@ -43,8 +48,15 @@ func init() {
 	}
 
 	// Add "dev build" to version if repo is dirty.
-	if buildSettings["vcs.modified"] == "true" &&
-		!strings.HasSuffix(version, "dev build") {
+	dirty := buildSettings["vcs.modified"] == "true" && !strings.HasSuffix(version, "dev build")
+
+	// Показать русскую ревизию в версии: собранное из тега v2.2.9-r8 ядро сообщает
+	// "2.2.9-r8". versionNumber при этом остаётся чистым semver ("2.2.9"), чтобы
+	// не менять поведение кода апстрима.
+	if rev := strings.TrimSpace(revision); rev != "" && rev != "0" {
+		version = versionNumber + "-r" + strings.TrimPrefix(rev, "r")
+	}
+	if dirty {
 		version += " dev build"
 	}
 }
@@ -120,6 +132,18 @@ func Version() string {
 // VersionNumber returns the version number only.
 func VersionNumber() string {
 	return versionNumber
+}
+
+// VersionWithRevision returns the version number with the RUS revision appended,
+// for example "2.2.9-r8". Without a revision it returns the plain version number.
+// The community update channel uses this form, so that a build that already carries
+// the latest release is not offered that release as an update.
+func VersionWithRevision() string {
+	rev := strings.TrimSpace(revision)
+	if rev == "" || rev == "0" {
+		return versionNumber
+	}
+	return versionNumber + "-r" + strings.TrimPrefix(rev, "r")
 }
 
 // FullVersion returns the full and detailed version string.

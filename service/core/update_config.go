@@ -206,7 +206,7 @@ func configureUpdates() {
 		// GitHub, а при 403/429 канал показывает последнюю известную версию
 		// вместо ошибки.
 		CacheFile:      filepath.Join(module.instance.DataDir(), "ru-update-cache.json"),
-		CurrentVersion: info.VersionNumber(),
+		CurrentVersion: info.VersionWithRevision(),
 	})
 	if err != nil {
 		log.Warningf("core: failed to configure the community update channel: %s", err)

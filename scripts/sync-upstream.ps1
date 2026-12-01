@@ -544,7 +544,7 @@ if (-not $NoBuild) {
   if (-not (Test-Path $buildScript)) { Fail 13 ("нет " + $buildScript) }
   Write-Step "сборка UI и ядра (scripts\build-all.ps1)"
   $ps51 = Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\powershell.exe"
-  [void](Invoke-Tool $ps51 @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $buildScript, "-OutDir", $artifacts) "build-all.ps1" 13)
+  [void](Invoke-Tool $ps51 @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $buildScript, "-OutDir", $artifacts, "-Revision", ("" + $rev)) "build-all.ps1" 13)
 
   # build-all.ps1 зашивает версию 2.2.9 в имена файлов - переименовываем в нашу версию.
   $uiSrc   = Join-Path $artifacts ("portmaster-ru-" + $upVersion + ".zip")
