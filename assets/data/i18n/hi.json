@@ -1,0 +1,1434 @@
+{
+  "common": {
+    "save": "सहेजें",
+    "cancel": "रद्द करें",
+    "close": "बंद करें",
+    "delete": "हटाएँ",
+    "edit": "संपादित करें",
+    "add": "जोड़ें",
+    "remove": "निकालें",
+    "confirm": "पुष्टि करें",
+    "yes": "हाँ",
+    "no": "नहीं",
+    "ok": "ठीक है",
+    "loading": "लोड हो रहा है...",
+    "search": "खोजें",
+    "filter": "फ़िल्टर",
+    "clear": "साफ़ करें",
+    "reset": "रीसेट करें",
+    "apply": "लागू करें",
+    "back": "पीछे",
+    "next": "अगला",
+    "previous": "पिछला",
+    "enabled": "सक्षम",
+    "enable": "सक्षम करें",
+    "disabled": "अक्षम",
+    "active": "सक्रिय",
+    "inactive": "निष्क्रिय",
+    "all": "सभी",
+    "none": "कोई नहीं",
+    "other": "अन्य",
+    "unknown": "अज्ञात",
+    "never": "कभी नहीं",
+    "now": "अभी",
+    "today": "आज",
+    "yesterday": "कल",
+    "error": "त्रुटि",
+    "warning": "चेतावनी",
+    "info": "जानकारी",
+    "success": "सफल",
+    "import": "आयात करें",
+    "customize": "अनुकूलित करें",
+    "custom": "कस्टम",
+    "tip": "सुझाव",
+    "status": "स्थिति",
+    "apps": "ऐप्स",
+    "copy": "कॉपी करें",
+    "title": "शीर्षक",
+    "faq": "सामान्य प्रश्न",
+    "where": "कहाँ",
+    "by": "द्वारा",
+    "beta": "बीटा",
+    "experimental": "प्रयोगात्मक",
+    "advanced": "उन्नत",
+    "developer": "डेवलपर",
+    "home": "होम",
+    "exit": "बाहर निकलें",
+    "noLocation": "कोई स्थान नहीं",
+    "community": "समुदाय",
+    "prompting": "प्रॉम्प्टिंग",
+    "destination": "गंतव्य",
+    "interferingSettings": "निम्न सक्षम सेटिंग्स बाधा डाल सकती हैं",
+    "groupBy": "समूहबद्ध करें",
+    "sort": "क्रमबद्ध करें",
+    "automatic": "स्वचालित",
+    "getPro": "Pro प्राप्त करें",
+    "yourDevice": "आपका डिवाइस",
+    "asOrgNotInDB": "AS संगठन DB में नहीं है",
+    "logout": "लॉग आउट",
+    "refresh": "रीफ़्रेश करें",
+    "reload": "पुनः लोड करें",
+    "clearAll": "सभी साफ़ करें",
+    "openAccountPage": "खाता पृष्ठ खोलें",
+    "saved": "सहेजा गया",
+    "restartRequired": "पुनः आरंभ आवश्यक",
+    "reloadRequired": "पुनः लोड आवश्यक",
+    "invalidValue": "अमान्य मान",
+    "lastReload": "अंतिम पुनः लोड",
+    "showMore": "और पहचान दिखाएँ",
+    "showLess": "कम पहचान दिखाएँ",
+    "more": "और",
+    "comingSoon": "जल्द आ रहा है",
+    "availableIn": "उपलब्ध है",
+    "upgrade": "अपग्रेड करें",
+    "in": "में",
+    "via": "के माध्यम से",
+    "expand": "विस्तारित करें",
+    "collapse": "संक्षिप्त करें",
+    "seeNotifications": "सूचनाएँ देखें",
+    "requiresSubscription": "इस सुविधा के लिए सदस्यता आवश्यक है।",
+    "caution": "सावधान",
+    "copiedToClipboard": "क्लिपबोर्ड पर कॉपी किया गया",
+    "copyFailed": "क्लिपबोर्ड पर कॉपी करने में विफल",
+    "urlCopiedToClipboard": "URL क्लिपबोर्ड पर कॉपी किया गया",
+    "maybeLater": "शायद बाद में",
+    "restartPortmaster": "Portmaster पुनः आरंभ करें",
+    "reloadToApplyLanguage": "दिनांकों और सहायता पाठों पर भाषा लागू करने के लिए UI को पुनः लोड करें"
+  },
+  "search": {
+    "placeholder": "कनेक्शन खोजें, लागू करने के लिए ENTER दबाएँ",
+    "fullTextSearch": "पूर्ण-पाठ खोज",
+    "filterBy": "इसके अनुसार फ़िल्टर करें",
+    "searchFaqs": "FAQ खोजें",
+    "summarizeReport": "अपनी रिपोर्ट का सारांश बनाएँ",
+    "loadingSuggestions": "सुझाव लोड हो रहे हैं ...",
+    "noSuggestions": "आपकी क्वेरी के लिए कोई सुझाव नहीं है। दबाएँ",
+    "toPerformFullTextSearch": "पूर्ण पाठ खोज करने के लिए।"
+  },
+  "nav": {
+    "dashboard": "डैशबोर्ड",
+    "networkActivity": "नेटवर्क गतिविधि",
+    "appsAndProfiles": "ऐप्स और प्रोफ़ाइल",
+    "spn": "Safing गोपनीयता नेटवर्क",
+    "globalSettings": "वैश्विक सेटिंग्स",
+    "getHelp": "सहायता प्राप्त करें",
+    "versionAndTools": "संस्करण और उपकरण",
+    "version": "संस्करण",
+    "releaseChannel": "रिलीज़ चैनल",
+    "shutdown": "बंद करें",
+    "restart": "पुनः आरंभ करें",
+    "pause": "रोकें",
+    "resume": "फिर शुरू करें",
+    "pauseSpn": "SPN रोकें",
+    "pauseAll": "सभी सुरक्षा रोकें",
+    "notifications": "सूचनाएँ",
+    "language": "भाषा",
+    "checkUpdates": "अपडेट जाँचें",
+    "viewChangelog": "बदलाव सूची देखें",
+    "reloadUI": "UI पुनः लोड करें",
+    "showIntro": "परिचय स्क्रीन दिखाएँ",
+    "reinitSPN": "SPN फिर से आरंभ करें",
+    "logoutCompletely": "पूरी तरह लॉग आउट करें",
+    "resetBroadcast": "प्रसारण स्थिति रीसेट करें",
+    "clearDNS": "DNS कैश साफ़ करें",
+    "openDataDir": "डेटा निर्देशिका खोलें",
+    "copyDebugInfo": "डीबग जानकारी कॉपी करें",
+    "cleanupHistory": "नेटवर्क इतिहास साफ़ करें",
+    "pauseSpn5min": "SPN 5 मिनट के लिए रोकें",
+    "pauseSpn15min": "SPN 15 मिनट के लिए रोकें",
+    "pauseSpn1hour": "SPN 1 घंटे के लिए रोकें",
+    "pause5min": "5 मिनट के लिए रोकें",
+    "pause15min": "15 मिनट के लिए रोकें",
+    "pause1hour": "1 घंटे के लिए रोकें",
+    "resumeNow": "अभी फिर शुरू करें",
+    "pauseAndResume": "रोकें और फिर शुरू करें",
+    "shutdownAndRestart": "बंद करें और पुनः आरंभ करें",
+    "tooltipCheckUpdates": "Portmaster और इंटेलिजेंस अपडेट के लिए जाँच शुरू करें",
+    "tooltipViewChangelog": "GitHub पर Portmaster के सभी रिलीज़ नोट्स देखें",
+    "tooltipReloadUI": "सेवा पुनः आरंभ किए बिना Portmaster UI पुनः लोड करें",
+    "tooltipShowIntro": "स्वागत परिचय स्क्रीन फिर से चलाएँ",
+    "tooltipReinitSPN": "SPN रोकें, सभी कैश साफ़ करें और इसे फिर से आरंभ करें; खाता और सेटिंग्स अपरिवर्तित रहते हैं",
+    "tooltipLogoutCompletely": "साइन आउट करें और इस डिवाइस से सभी स्थानीय SPN खाता डेटा हटाएँ",
+    "tooltipResetBroadcast": "खारिज स्थिति साफ़ करें ताकि सभी सूचनाएँ फिर दिखाई दें",
+    "tooltipClearDNS": "स्थानीय DNS रिज़ॉल्वर कैश खाली करें",
+    "tooltipCleanupHistory": "पुराने कनेक्शन रिकॉर्ड हटाने के लिए इतिहास प्रतिधारण सेटिंग्स लागू करें",
+    "tooltipOpenDataDir": "वह फ़ोल्डर खोलें जहाँ Portmaster अपना डेटा रखता है",
+    "tooltipCopyDebugInfo": "सहायता के लिए नैदानिक जानकारी क्लिपबोर्ड पर कॉपी करें",
+    "pausedBoth": "Portmaster और SPN रोके गए हैं",
+    "pausedPortmaster": "Portmaster रोका गया है",
+    "pausedSpn": "SPN रोका गया है",
+    "reloadingUi": "UI पुनः लोड हो रहा है ...",
+    "failedReloadUi": "UI पुनः लोड करने में विफल",
+    "spnReinitialized": "SPN फिर से आरंभ किया गया",
+    "failedSpnReinit": "SPN फिर से आरंभ करने में विफल",
+    "logout": "लॉग आउट",
+    "loggedOutSpn": "आपको SPN से पूरी तरह लॉग आउट कर दिया गया है।",
+    "dnsCacheCleared": "DNS कैश साफ़ किया गया",
+    "failedDnsClear": "DNS कैश साफ़ करने में विफल।",
+    "historyCleaned": "नेटवर्क इतिहास साफ़ किया गया",
+    "failedHistoryCleanup": "नेटवर्क इतिहास साफ़ करने में विफल।",
+    "downloadingUpdates": "अपडेट डाउनलोड हो रहे हैं ...",
+    "failedCheckUpdates": "अपडेट जाँचने में विफल",
+    "restarting": "पुनः आरंभ हो रहा है ...",
+    "failedRestart": "पुनः आरंभ करने में विफल",
+    "pausing": "रोका जा रहा है ...",
+    "failedPause": "रोकने में विफल",
+    "pausingSpn": "SPN रोका जा रहा है...",
+    "failedPauseSpn": "SPN रोकने में विफल",
+    "resuming": "फिर शुरू हो रहा है ...",
+    "resumingBoth": "Portmaster और SPN फिर शुरू हो रहे हैं ...",
+    "resumingPortmaster": "Portmaster फिर शुरू हो रहा है ...",
+    "resumingSpn": "SPN फिर शुरू हो रहा है ...",
+    "failedResume": "फिर शुरू करने में विफल",
+    "failedOpenDataDir": "डेटा निर्देशिका खोलने में विफल",
+    "notificationsCleared": "सूचना स्थिति साफ़ की गई",
+    "failedResetNotifications": "सूचना स्थिति रीसेट करने में विफल।",
+    "failedLoadingDebugData": "डीबग डेटा लोड करने में विफल",
+    "connectingToPortmaster": "Portmaster से कनेक्ट हो रहा है",
+    "shuttingDownPortmaster": "Portmaster बंद हो रहा है",
+    "restartingPortmaster": "Portmaster पुनः आरंभ हो रहा है",
+    "shutdownWarning": "Portmaster बंद करने पर Portmaster के सभी घटक रुक जाएँगे और आपका सिस्टम असुरक्षित रहेगा!",
+    "shutDownPortmaster": "Portmaster बंद करें",
+    "shuttingDown": "बंद हो रहा है ...",
+    "failedShutDown": "बंद करने में विफल"
+  },
+  "dashboard": {
+    "title": "डैशबोर्ड",
+    "welcomeBack": "वापसी पर स्वागत है",
+    "welcomeBackUser": "वापसी पर स्वागत है, {{username}}!",
+    "currentPlan": "आपकी वर्तमान योजना है",
+    "portmasterFree": "Portmaster मुफ़्त",
+    "endsIn": "और समाप्त होगी",
+    "endsNever": "कभी नहीं",
+    "autoRenewsIn": "और स्वतः नवीनीकृत होगी",
+    "accountDetails": "खाता विवरण",
+    "loginSubscribe": "लॉग इन / सदस्यता लें",
+    "features": "सुविधाएँ",
+    "recentActivity": "हाल की गतिविधि",
+    "connectionsBlocked": "अवरुद्ध कनेक्शन",
+    "activeConnections": "सक्रिय कनेक्शन",
+    "activeApps": "सक्रिय ऐप्स",
+    "dataReceived": "प्राप्त डेटा",
+    "dataSent": "भेजा गया डेटा",
+    "spnIdentities": "SPN पहचान",
+    "availableInPlus": "Portmaster Plus में उपलब्ध",
+    "availableInPro": "Portmaster Pro में उपलब्ध",
+    "activeBlockedConnections": "सक्रिय/अवरुद्ध कनेक्शन",
+    "connectionsTunneledSpn": "SPN के माध्यम से टनल किए गए कनेक्शन",
+    "recentConnectionsPerCountry": "प्रति देश हाल के कनेक्शन",
+    "recentlyBlockedApps": "हाल में अवरुद्ध ऐप्स",
+    "noBlockedApps": "पिछले 10 मिनट में कोई ऐप अवरुद्ध नहीं हुआ।",
+    "recentConnectionCountries": "हाल के कनेक्शन देश",
+    "recentTopConsumers": "हाल के शीर्ष उपभोक्ता",
+    "recentBandwidthUsage": "हाल का बैंडविड्थ उपयोग",
+    "news": "समाचार",
+    "newsUnavailable": "समाचार केवल तभी उपलब्ध हैं जब इंटेलिजेंस डेटा अपडेट सक्षम हों",
+    "newsLoading": "एक क्षण, हम नवीनतम समाचार लोड कर रहे हैं..."
+  },
+  "monitor": {
+    "title": "नेटवर्क मॉनिटर",
+    "networkActivity": "नेटवर्क गतिविधि",
+    "connections": "कनेक्शन",
+    "historyAvailable": "नेटवर्क इतिहास डेटा उपलब्ध सीमा:",
+    "noHistoryData": "कोई नेटवर्क इतिहास डेटा उपलब्ध नहीं है।",
+    "searchHint": "पिछले 10 मिनट के नेटवर्क ट्रैफ़िक को खोजने और फ़िल्टर करने के लिए खोज बार और ड्रॉप-डाउन का उपयोग करें। सक्षम होने पर पूरे नेटवर्क इतिहास डेटा में भी खोजें।",
+    "blocked": "अवरुद्ध",
+    "allowed": "अनुमत",
+    "failed": "विफल",
+    "tunneled": "टनल से गुज़रा",
+    "encrypted": "एन्क्रिप्टेड",
+    "internal": "आंतरिक",
+    "details": "विवरण",
+    "process": "प्रोसेस",
+    "domain": "डोमेन",
+    "ip": "IP पता",
+    "port": "पोर्ट",
+    "protocol": "प्रोटोकॉल",
+    "country": "देश",
+    "started": "आरंभ",
+    "ended": "समाप्त",
+    "duration": "अवधि",
+    "bytesIn": "प्राप्त बाइट्स",
+    "bytesOut": "भेजी गई बाइट्स",
+    "verdict": "निर्णय",
+    "reason": "कारण",
+    "profile": "प्रोफ़ाइल",
+    "scope": "क्षेत्र",
+    "exitNode": "एग्ज़िट नोड",
+    "entryNode": "एंट्री नोड",
+    "route": "मार्ग",
+    "dataUsage": "डेटा उपयोग",
+    "copyJSON": "JSON कॉपी करें",
+    "internetPeerToPeer": "इंटरनेट पीयर-टू-पीयर",
+    "internetMulticast": "इंटरनेट मल्टीकास्ट",
+    "deviceLocal": "डिवाइस-स्थानीय",
+    "lanPeerToPeer": "LAN पीयर-टू-पीयर",
+    "lanMulticast": "LAN मल्टीकास्ट",
+    "spnTunnel": "SPN टनल",
+    "results": "परिणाम",
+    "ofTotalConnections": "कुल {{count}} कनेक्शन में से",
+    "useAsFilter": "फ़िल्टर के रूप में उपयोग करें",
+    "copyQueryToClipboard": "क्वेरी क्लिपबोर्ड पर कॉपी करें",
+    "internalConnectionsDevMode": "आंतरिक कनेक्शन केवल डेवलपर मोड में दिखाए जाते हैं",
+    "app": "ऐप",
+    "global": "वैश्विक",
+    "proTipShiftClick": "वर्तमान फ़िल्टर में कनेक्शन विशेषताएँ जोड़ने के लिए <pre>Shift + Click</pre> का उपयोग करें।",
+    "proTipShiftHighlight": "फ़िल्टर में उपयोग हो सकने वाली विशेषताओं को हाइलाइट करने के लिए <pre>Shift</pre> दबाए रखें।",
+    "proTipCtrlCopy": "विशेषताओं को क्लिपबोर्ड पर कॉपी करने के लिए <pre>CTRL</pre> दबाए रखें और उन पर क्लिक करें।",
+    "splitTunnel": "स्प्लिट टनल",
+    "routedThroughInterface": "यह कनेक्शन इस इंटरफ़ेस से रूट किया गया है",
+    "profileRevision": "प्रोफ़ाइल संशोधन",
+    "connectionId": "कनेक्शन ID",
+    "internalConnection": "आंतरिक कनेक्शन",
+    "localAddress": "स्थानीय पता",
+    "direction": "दिशा",
+    "spnProtected": "SPN सुरक्षित",
+    "tlsVersion": "TLS संस्करण",
+    "tlsSni": "TLS SNI (सर्वर नाम)",
+    "tlsCertificate": "TLS प्रमाणपत्र",
+    "trustChain": "ट्रस्ट-चेन",
+    "query": "क्वेरी",
+    "response": "प्रतिक्रिया",
+    "servedFromCache": "कैश से दिया गया",
+    "expires": "समाप्ति",
+    "remotePeer": "दूरस्थ पीयर",
+    "asOrg": "AS संगठन",
+    "binaryPath": "बाइनरी पथ",
+    "appliedSetting": "लागू सेटिंग",
+    "appSetting": "ऐप सेटिंग",
+    "globalSetting": "वैश्विक सेटिंग",
+    "fromAppSettings": "ऐप सेटिंग्स से",
+    "fromGlobalSettings": "वैश्विक सेटिंग्स से",
+    "notRoutedThroughSpn": "यह कनेक्शन Safing Privacy Network से रूट नहीं किया गया है।",
+    "tunnelInfoUnavailable": "कनेक्शन Safing Privacy Network से रूट किया गया था, लेकिन टनल जानकारी उपलब्ध नहीं है। कनेक्शन फिर से लोड करने का प्रयास करें।",
+    "pathCosts": "मार्ग लागतें",
+    "routingAlgorithm": "रूटिंग एल्गोरिदम",
+    "incoming": "आवक",
+    "outgoing": "जावक",
+    "dnsRequest": "DNS अनुरोध",
+    "endedLower": "समाप्त हुआ",
+    "startedLower": "आरंभ हुआ",
+    "startedAt": "{{time}} पर आरंभ",
+    "searchHistory": "खोज इतिहास",
+    "loadingChart": "चार्ट लोड हो रहा है",
+    "inSeconds": "({{interval}} सेकंड में)",
+    "allConnectionsRemoved": "सभी कनेक्शन 10 मिनट से अधिक समय पहले समाप्त हो गए और हटा दिए गए हैं।",
+    "loadingConnections": "कनेक्शन लोड हो रहे हैं ...",
+    "proTipPress": "दबाएँ",
+    "proTipQuickSearch": "किसी भी पृष्ठ पर त्वरित खोज बॉक्स खोलने के लिए।",
+    "proTipKeyboardNav": "खोज सुझावों में नेविगेट करने के लिए अपने कीबोर्ड तीरों का उपयोग करें। दबाएँ",
+    "proTipEnterSearch": "सुझाव पर खोजने के लिए दबाएँ, या इसका उपयोग करें",
+    "proTipShiftEnterAdd": "इसे खोज टेक्स्ट में जोड़ने के लिए।",
+    "proTipInsideSearchUse": "खोज बॉक्स के अंदर, उपयोग करें",
+    "proTipForceLoad": "सुझावों को ज़बरदस्ती लोड करने के लिए।",
+    "internalError": "आंतरिक त्रुटि",
+    "failedLoadChart": "चार्ट लोड करने में विफल: ",
+    "failedLoadBandwidthChart": "बैंडविड्थ चार्ट लोड करने में विफल: ",
+    "copiedValues": "{{value}} आपके क्लिपबोर्ड पर सफलतापूर्वक कॉपी किया गया",
+    "queryCopied": "क्वेरी क्लिपबोर्ड पर कॉपी की गई",
+    "queryCopiedHint": "आगे बढ़ें और अपनी क्वेरी साझा करें!",
+    "invalidSearchQuery": "अमान्य खोज क्वेरी",
+    "columnNotAllowedGroupBy": "कॉलम {{column}} को groupby के लिए अनुमति नहीं है",
+    "columnNotAllowedOrderBy": "कॉलम {{column}} को orderby के लिए अनुमति नहीं है",
+    "columnNotAllowedFilter": "कॉलम {{column}} को फ़िल्टरिंग के लिए अनुमति नहीं है",
+    "notConditionsUnsupported": "NOT शर्तें अभी समर्थित नहीं हैं",
+    "failedFetchCountryData": "देश डेटा प्राप्त करने में विफल"
+  },
+  "apps": {
+    "title": "एप्लिकेशन",
+    "overview": "अवलोकन",
+    "settings": "सेटिंग्स",
+    "history": "इतिहास",
+    "active": "सक्रिय",
+    "recentlyUsed": "हाल में उपयोग किए गए",
+    "recentlyEdited": "हाल में संपादित",
+    "other": "अन्य",
+    "allApps": "सभी ऐप",
+    "noApps": "कोई एप्लिकेशन नहीं मिला",
+    "noAppsMatch": "आपके खोज शब्द से कोई एप्लिकेशन मेल नहीं खाता।",
+    "blockConnections": "कनेक्शन अवरुद्ध करें",
+    "useSPN": "SPN का उपयोग करें",
+    "keepHistory": "इतिहास रखें",
+    "viewActive": "सक्रिय देखें",
+    "viewAll": "सभी देखें",
+    "quickSettings": "त्वरित सेटिंग्स",
+    "appSettings": "ऐप सेटिंग्स",
+    "globalDefault": "वैश्विक डिफ़ॉल्ट",
+    "appSpecific": "ऐप-विशिष्ट",
+    "createProfile": "प्रोफ़ाइल बनाएँ",
+    "importProfile": "प्रोफ़ाइल आयात करें",
+    "mergeOrDelete": "प्रोफ़ाइल मिलाएँ या हटाएँ",
+    "manage": "प्रबंधित करें",
+    "mergeProfiles": "प्रोफ़ाइलें मिलाएँ",
+    "deleteProfiles": "प्रोफ़ाइलें हटाएँ",
+    "selected": "चयनित",
+    "settingsEdited": "सेटिंग्स संपादित",
+    "connections": "कनेक्शन",
+    "dataUsage": "डेटा उपयोग",
+    "countries": "देश",
+    "blocked": "अवरुद्ध",
+    "received": "प्राप्त",
+    "sent": "भेजा गया",
+    "availableInPlus": "Plus में उपलब्ध",
+    "more": "अधिक",
+    "editAppProfile": "ऐप प्रोफ़ाइल संपादित करें",
+    "exportAppProfile": "ऐप प्रोफ़ाइल निर्यात करें",
+    "deleteAppProfile": "ऐप प्रोफ़ाइल हटाएँ",
+    "searchSettings": "सेटिंग्स खोजें",
+    "getHelp": "सहायता प्राप्त करें",
+    "sortBy": "क्रमबद्ध करें",
+    "appSpecificSettings": "ऐप-विशिष्ट सेटिंग्स",
+    "usingGlobalSettings": "पूरी तरह वैश्विक सेटिंग्स का उपयोग कर रहा है।",
+    "startCreatingExceptions": "अभी इसके लिए अपवाद बनाना शुरू करें।",
+    "editSettings": "सेटिंग्स संपादित करें",
+    "details": "विवरण",
+    "name": "नाम",
+    "path": "पथ",
+    "binary": "बाइनरी",
+    "activeConnections": "सक्रिय कनेक्शन",
+    "networkHistory": "नेटवर्क इतिहास",
+    "asOf": "इस समय तक",
+    "removeConnections": "सभी हटाएँ",
+    "none": "कोई नहीं",
+    "networkHistoryTooltip": "नेटवर्क इतिहास सुविधा Portmaster Plus में उपलब्ध है",
+    "internal": "आंतरिक",
+    "source": "स्रोत",
+    "revision": "संशोधन",
+    "layers": "परतें",
+    "description": "विवरण",
+    "fingerprints": "फ़िंगरप्रिंट",
+    "fingerprintsDescription": "यह प्रोफ़ाइल उन प्रोसेस पर लागू होगी जो निम्न में से किसी एक फ़िंगरप्रिंट से मेल खाते हैं:",
+    "deleteProfile": "प्रोफ़ाइल हटाएँ",
+    "deleteProfileDescription": "किसी भी सेटिंग से छुटकारा पाने के लिए आप इस प्रोफ़ाइल को पूरी तरह हटा सकते हैं। जैसे ही एप्लिकेशन नेटवर्क का उपयोग शुरू करेगा, प्रोफ़ाइल डिफ़ॉल्ट सेटिंग्स के साथ स्वतः फिर से बन जाएगी।",
+    "debugging": "डीबगिंग",
+    "debuggingDescription": "इस ऐप से संबंधित समस्या की रिपोर्ट करते समय कृपया निम्न डीबग जानकारी अवश्य शामिल करें:",
+    "copyDebugInfo": "डीबग जानकारी कॉपी करें",
+    "insights": "अंतर्दृष्टि",
+    "delete": "हटाएँ",
+    "updated": "अद्यतन किया गया",
+    "getPlus": "Plus प्राप्त करें",
+    "enableSplitTunnelingToUse": "उपयोग के लिए स्प्लिट टनलिंग सक्षम करें।",
+    "splittunInterfering": "ऐसी सेटिंग्स जो स्प्लिट टनल में बाधा डाल सकती हैं:",
+    "splittunSpnFullOverride": "SPN सारा ट्रैफ़िक रूट कर रहा है और स्प्लिट टनल को पूरी तरह बायपास कर रहा है",
+    "splittunSpnPartialOverride": "SPN गैर-अपवादित कनेक्शन रूट कर रहा है और स्प्लिट टनल को आंशिक रूप से बायपास कर रहा है",
+    "profileIdChanged": "प्रोफ़ाइल ID बदली गई",
+    "profileRekeyed": "फ़िंगरप्रिंट परिवर्तन के कारण प्रोफ़ाइल फिर से कुंजीबद्ध की गई। संपादन जारी रखने के लिए आप ऐप सूची में यह ऐप पा सकते हैं।",
+    "historyRemoved": "इतिहास सफलतापूर्वक हटाया गया",
+    "failedRemoveHistory": "इतिहास हटाने में विफल",
+    "failedGetProfile": "प्रोफ़ाइल प्राप्त करने में विफल",
+    "deletingProfile": "प्रोफ़ाइल {{name}} हटाई जा रही है",
+    "deleteProfileWarning": "क्या आप वाकई यह प्रोफ़ाइल हटाना चाहते हैं? सभी सेटिंग्स खो जाएँगी।",
+    "confirmDeleteProfile": "क्या आप यह प्रोफ़ाइल हटाना चाहते हैं?",
+    "confirmProfileDeletion": "प्रोफ़ाइल हटाने की पुष्टि करें",
+    "yesDelete": "हाँ, इसे हटाएँ",
+    "profileDeleted": "प्रोफ़ाइल हटाई गई",
+    "profileDeletedDesc": "प्रोफ़ाइल {{name}} सफलतापूर्वक हटाई गई",
+    "deleteSelectedProfiles": {
+      "one": "क्या आप वाकई {{count}} चयनित प्रोफ़ाइल हटाना चाहते हैं?",
+      "few": "क्या आप वाकई {{count}} चयनित प्रोफ़ाइलें हटाना चाहते हैं?",
+      "many": "क्या आप वाकई {{count}} चयनित प्रोफ़ाइलें हटाना चाहते हैं?",
+      "other": "क्या आप वाकई {{count}} चयनित प्रोफ़ाइलें हटाना चाहते हैं?"
+    },
+    "selectedProfilesDeleted": "प्रोफ़ाइलें हटाई गईं",
+    "selectedProfilesDeletedDesc": "सभी चयनित प्रोफ़ाइलें हटा दी गई हैं",
+    "failedDeleteProfiles": "प्रोफ़ाइलें हटाने में विफल",
+    "failedDeleteProfilesDesc": "कुछ प्रोफ़ाइलें हटाते समय त्रुटि हुई: {{error}}",
+    "profilesMerged": "प्रोफ़ाइलें सफलतापूर्वक मिलाई गईं",
+    "profilesMergedDesc": "सभी चयनित प्रोफ़ाइलें मिला दी गई हैं",
+    "failedMergeProfiles": "प्रोफ़ाइलें मिलाने में विफल",
+    "failedDeleteProfile": "प्रोफ़ाइल हटाने में विफल",
+    "profileSaved": "प्रोफ़ाइल सफलतापूर्वक सहेजी गई",
+    "failedSaveProfile": "प्रोफ़ाइल सहेजने में विफल",
+    "failedGetImage": "छवि प्राप्त करने में विफल",
+    "failedChangeAppSettings": "ऐप सेटिंग्स बदलने में विफल"
+  },
+  "settings": {
+    "title": "वैश्विक सेटिंग्स",
+    "general": "सामान्य",
+    "privacy": "गोपनीयता",
+    "security": "सुरक्षा",
+    "network": "नेटवर्क",
+    "dns": "DNS सर्वर",
+    "connections": "कनेक्शन",
+    "filter": "फ़िल्टर",
+    "spn": "SPN नेटवर्क",
+    "advanced": "उन्नत",
+    "resetToDefault": "डिफ़ॉल्ट पर रीसेट करें",
+    "importSettings": "सेटिंग्स आयात करें",
+    "exportSettings": "सेटिंग्स निर्यात करें",
+    "searchSettings": "सेटिंग्स खोजें...",
+    "openSettings": "सेटिंग्स खोलें",
+    "useGlobalSetting": "वैश्विक सेटिंग का उपयोग करें",
+    "cancelExport": "निर्यात रद्द करें",
+    "quickSettings": "त्वरित सेटिंग्स",
+    "globalSettings": "वैश्विक सेटिंग्स",
+    "stackedOnGlobal": "यह सेटिंग निम्न के ऊपर जुड़ती है",
+    "globalSetting": "वैश्विक सेटिंग",
+    "inheritedFromGlobal": "यहाँ से विरासत में मिला:",
+    "appSpecificConfig": "ऐप-विशिष्ट कॉन्फ़िगरेशन",
+    "interfaceSimple": "सरल इंटरफ़ेस",
+    "interfaceAdvanced": "उन्नत इंटरफ़ेस",
+    "interfaceDeveloper": "डेवलपर इंटरफ़ेस",
+    "subsystem": {
+      "core": {
+        "name": "कोर"
+      },
+      "dns": {
+        "name": "सुरक्षित DNS"
+      },
+      "filter": {
+        "name": "गोपनीयता फ़िल्टर"
+      },
+      "history": {
+        "name": "नेटवर्क इतिहास"
+      },
+      "spn": {
+        "name": "SPN नेटवर्क"
+      },
+      "splittun": {
+        "name": "स्प्लिट टनल"
+      }
+    },
+    "failedSaveSetting": "सेटिंग सहेजने में विफल",
+    "confirmRestart": "क्या आप अभी Portmaster पुनः आरंभ करना चाहते हैं?",
+    "category": {
+      "general": "सामान्य",
+      "advanced": "उन्नत",
+      "development": "डेवलपमेंट",
+      "user_interface": "उपयोगकर्ता इंटरफ़ेस",
+      "updates": "अद्यतन",
+      "metrics": "मेट्रिक्स",
+      "network_service": "नेटवर्क सेवा",
+      "rules": "नियम",
+      "filter_lists": "फ़िल्टर सूचियाँ",
+      "dns_filtering": "DNS फ़िल्टरिंग",
+      "network_scope": "नेटवर्क क्षेत्र",
+      "connection_types": "कनेक्शन प्रकार",
+      "routing": "रूटिंग",
+      "servers": "सर्वर",
+      "resolving": "रेज़ॉल्विंग",
+      "privacy_filter": "गोपनीयता फ़िल्टर",
+      "other": "अन्य"
+    }
+  },
+  "rules": {
+    "addRule": "नियम जोड़ें",
+    "removeRules": "नियम हटाएँ",
+    "noEntries": "कोई प्रविष्टि उपलब्ध नहीं",
+    "applied": "लागू",
+    "fromGlobalSettings": "वैश्विक सेटिंग्स से",
+    "fromAppSettings": "एप्लिकेशन सेटिंग्स से",
+    "selectedCount": "{{ count }} नियम चयनित",
+    "deletion": "नियम हटाना",
+    "confirmDeleteSelected": "क्या आप चयनित नियम हटाना चाहते हैं",
+    "updated": "नियम अद्यतन किए गए",
+    "ruleCreated": "नया नियम सफलतापूर्वक बनाया गया।",
+    "ruleRemoved": "मेल खाता नियम सफलतापूर्वक हटाया गया।",
+    "failedUpdate": "नियम अद्यतन करने में विफल"
+  },
+  "spn": {
+    "title": "Safing Privacy Network — निजी नेटवर्क",
+    "status": "स्थिति",
+    "connected": "जुड़ा हुआ",
+    "disconnected": "कटा हुआ",
+    "connecting": "जुड़ रहा है",
+    "disabled": "अक्षम",
+    "enableToStart": "उपयोग शुरू करने के लिए SPN सक्षम करें।",
+    "exit": "SPN एग्ज़िट",
+    "increaseProtection": "गोपनीयता सुरक्षा बढ़ाएँ",
+    "youreProtected": "आप सुरक्षित हैं",
+    "connectingToSPN": "SPN से जुड़ रहा है ...",
+    "map": "मानचित्र",
+    "nodes": "नोड",
+    "routes": "मार्ग",
+    "identities": "पहचान",
+    "home": "होम",
+    "exitNode": "एग्ज़िट नोड",
+    "entryNode": "एंट्री नोड",
+    "transit": "ट्रांज़िट",
+    "load": "लोड",
+    "latency": "विलंबता",
+    "countries": "देश",
+    "loadingData": "डेटा लोड हो रहा है, कृपया प्रतीक्षा करें ...",
+    "login": "लॉगिन",
+    "enableSPN": "SPN सक्षम करें",
+    "pricing": "मूल्य निर्धारण",
+    "proTip": "प्रो टिप",
+    "statistics": "आंकड़े",
+    "totalNodes": "कुल नोड",
+    "bySafing": "Safing द्वारा",
+    "byCommunity": "समुदाय द्वारा",
+    "safingNodes": "Safing नोड",
+    "communityNodes": "समुदाय नोड",
+    "usedAsTransit": "ट्रांज़िट के रूप में उपयोग",
+    "usedAsExit": "एग्ज़िट के रूप में उपयोग",
+    "clickCountryForDetails": "विवरण के लिए देश पर क्लिक करें",
+    "exitNodes": "एग्ज़िट नोड",
+    "nodesInUse": "उपयोग में नोड",
+    "appsExitingInCountry": "निम्न ऐप्स के कनेक्शन SPN से रूट होते हैं और {{countryName}} ({{countryCode}}) में एग्ज़िट नोड का उपयोग करते हैं:",
+    "connections": "कनेक्शन",
+    "name": "नाम",
+    "operator": "ऑपरेटर",
+    "usedAs": "उपयोग",
+    "capacity": "क्षमता",
+    "homeNode": "होम नोड",
+    "transitNode": "ट्रांज़िट नोड",
+    "showDetails": "विवरण दिखाएँ",
+    "showExitConnections": "एग्ज़िट कनेक्शन दिखाएँ",
+    "copyNodeID": "नोड ID कॉपी करें",
+    "runBy": "चलाने वाला",
+    "nodeRunBy": "यह SPN नोड इनके द्वारा चलाया जाता है",
+    "verifiedOperator": "सत्यापित ऑपरेटर: {{owner}}",
+    "community": "समुदाय",
+    "nodeOffline": "नोड ऑफ़लाइन है",
+    "nodeHasIssues": "नोड में समस्याएँ हैं",
+    "details": "विवरण",
+    "verifiedOwner": "सत्यापित स्वामी",
+    "firstSeen": "पहली बार देखा गया",
+    "states": "स्थितियाँ",
+    "sessionActive": "सत्र सक्रिय",
+    "hopDistance": "हॉप दूरी",
+    "hops": "हॉप",
+    "exitConnections": "एग्ज़िट कनेक्शन",
+    "showExitInMonitor": "मॉनिटर में एग्ज़िट कनेक्शन दिखाएँ।",
+    "route": "मार्ग",
+    "connectedNodes": "जुड़े नोड",
+    "homeNodeHelp": "यह नोड आपके कनेक्शनों के गंतव्य नहीं जानता, लेकिन यह जान सकता है कि आप कहाँ हैं",
+    "exitNodeHelp": "यह नोड नहीं जानता कि आप कौन हैं, लेकिन उन कनेक्शनों का गंतव्य जानता है जिनके लिए इसे एग्ज़िट नोड के रूप में उपयोग किया जाता है",
+    "transitNodeHelp": "यह नोड न तो जानता है कि आप कौन हैं और न ही यह कि आप कहाँ जुड़ रहे हैं",
+    "failsafeBlocking": "फ़ेल-सेफ़ ब्लॉकिंग सक्षम है",
+    "failedToConnect": "SPN जुड़ने में विफल",
+    "homeEntryNode": "SPN होम (एंट्री) नोड",
+    "connectedTo": "इससे जुड़ा:",
+    "uplinkEncrypted": "अपलिंक हमेशा एन्क्रिप्टेड रहता है",
+    "builtWithTransport": "ट्रांसपोर्ट/डिकॉय के साथ बनाया गया",
+    "tips": {
+      "ctrlClick": "मानचित्र पर किसी नोड पर क्लिक करते समय <b><pre>CTRL</pre></b> कुंजी दबाए रखें, ताकि नोड विवरण संवाद तुरंत खुल जाए।",
+      "shiftClick": "नोड आइकन पर क्लिक करते समय एक से अधिक नोड ओवरले खोलने के लिए <b><pre>SHIFT</pre></b> कुंजी दबाए रखें।",
+      "moveOverlay": "नोड ओवरले खुले रखने के लिए उन्हें मूव आइकन से खिसकाएँ। मानचित्र पर ओवरले की पुरानी स्थिति पर लौटने के लिए डबल क्लिक करें।",
+      "countryClick": "किसी देश पर क्लिक करके उस देश के सभी नोड के बारे में अधिक जानकारी और उन ऐप्स की सूची पाएँ जो इस देश के नोड को पहचान के रूप में उपयोग करते हैं।"
+    },
+    "carousel": {
+      "multipleIdentities": "हर ऐप के लिए कई पहचान प्राप्त करें",
+      "multipleIdentitiesDesc": "स्वचालित रूप से ढेर सारी पहचानें (IP पते) प्राप्त करें। SPN गोपनीयता नेटवर्क से होकर हर कनेक्शन के लिए अलग मार्ग निकालता है। बिना कोई प्रयास किए अपने कनेक्शन दुनिया भर में फैलाएँ।",
+      "accessRegional": "क्षेत्रीय सामग्री तक आसानी से पहुँचें",
+      "accessRegionalDesc": "क्या आपके देश में कोई वेबसाइट अवरुद्ध या प्रतिबंधित है? चूँकि SPN उस कनेक्शन को गंतव्य सर्वर के पास एग्ज़िट कराता है, सामग्री अपने आप अनब्लॉक हो जाती है। यूरोप और उत्तरी अमेरिका में SPN की कवरेज सबसे अच्छी है।",
+      "adjustPrivacy": "आसानी से समायोजित करें",
+      "yourPrivacy": "अपनी गोपनीयता",
+      "adjustPrivacyDesc": "SPN खुद काम करता है और आपके लिए भारी काम करता है। लेकिन निश्चित रूप से आप सेटिंग्स आसानी से कॉन्फ़िगर कर सकते हैं ताकि वे आपकी आवश्यकताओं पर खरी उतरें: कुछ ऐप और डोमेन को SPN से बाहर रखें। या कुछ देशों में कभी एग्ज़िट न करें। और भी बहुत कुछ...",
+      "builtFromScratch": "शुरू से बनाया गया, इनके लिए",
+      "builtFromScratchDesc": "SPN को शून्य से निर्मित किया गया है। गोपनीयता इसमें बुनकर डाली गई है। Tor से प्रेरित, इसमें ऑनियन रूटिंग और अत्याधुनिक एन्क्रिप्शन है। पूरी तरह ओपन सोर्स, इसलिए हमारे सभी दावे सत्यापित किए जा सकते हैं।",
+      "byeByeVpns": "VPNs को अलविदा",
+      "byeByeVpnsDesc": "VPN तकनीक उपयोगकर्ता की गोपनीयता के लिए नहीं, बल्कि कंपनी की सुरक्षा के लिए बनाई गई थी। इसलिए आप केवल किसी VPN प्रदाता की नीति पर भरोसा कर सकते हैं — और कई प्रदाता उपयोगकर्ता डेटा का दुरुपयोग करते पकड़े गए हैं। सच कहें तो सबसे अच्छा रास्ता: पुरानी तकनीक के लिए भुगतान करना बंद कर दें।",
+      "mostVpns": "ज़्यादातर VPN",
+      "readComparisonBlog": "तुलना ब्लॉग पढ़ें",
+      "multipleIdentitiesSimultaneous": "कई पहचान (एक साथ)",
+      "individualAppsSettings": "अलग-अलग ऐप सेटिंग्स",
+      "easySetup": "आसान सेटअप",
+      "browserOnly": "केवल ब्राउज़र",
+      "availability": "उपलब्धता",
+      "openSource": "ओपन सोर्स",
+      "builtForPrivacy": "गोपनीयता के लिए बनाया गया"
+    },
+    "networkStatus": {
+      "title": "नेटवर्क स्थिति",
+      "loading": "नेटवर्क स्थिति लोड हो रही है ...",
+      "openOnGithub": "GitHub पर खोलें",
+      "opened": "खोला गया",
+      "closed": "बंद",
+      "by": "द्वारा"
+    },
+    "loggingIn": "SPN लॉगिन",
+    "loggingOut": "SPN लॉगआउट"
+  },
+  "support": {
+    "title": "सहायता",
+    "getHelp": "सहायता प्राप्त करें",
+    "reportBug": "बग रिपोर्ट करें",
+    "documentation": "दस्तावेज़",
+    "community": "समुदाय",
+    "email": "ईमेल सहायता",
+    "github": "GitHub इश्यूज़",
+    "discord": "Discord (समुदाय)",
+    "includedDebugInfo": "शामिल डीबग जानकारी",
+    "ticket": "सहायता टिकट",
+    "submitTicket": "टिकट जमा करें",
+    "debugInfo": "डीबग जानकारी",
+    "systemInfo": "सिस्टम जानकारी",
+    "logs": "लॉग",
+    "copyToClipboard": "क्लिपबोर्ड पर कॉपी करें",
+    "downloadLogs": "लॉग डाउनलोड करें",
+    "openOnGithub": "GitHub पर खोलें",
+    "createOnGithub": "GitHub पर बनाएँ",
+    "sendPrivateTicket": "निजी टिकट भेजें",
+    "relatedIssues": "संबंधित इश्यूज़",
+    "publicIssuesRelated": "आपके शीर्षक से संबंधित सार्वजनिक इश्यूज़:",
+    "noRelatedIssuesFound": "कोई संबंधित इश्यू नहीं मिला।",
+    "opened": "खोला गया",
+    "closed": "बंद",
+    "debugInfoDescription": "निम्न डीबग जानकारी आपकी रिपोर्ट के साथ भेजी जाएगी। कृपया इसे जाँचें और संभावित संवेदनशील जानकारी हटाएँ। आपकी रिपोर्ट के साथ भेजी गई डीबग जानकारी Safing के स्व-होस्टेड pastebin सर्वर पर सहेजी जाती है और उसके बनाए गए url से देखी जा सकती है। डेटा एक महीने बाद स्वतः नष्ट हो जाता है।",
+    "portmasterVersion": "Portmaster संस्करण",
+    "builtOn": "इस पर बना",
+    "page": {
+      "sections": {
+        "resources": "संसाधन",
+        "communities": "समुदाय और सहायता",
+        "makeReport": "रिपोर्ट बनाएँ"
+      },
+      "wiki": {
+        "title": "📘 Portmaster विकी और FAQ",
+        "shortHelp": "Portmaster ज्ञानकोश और FAQ खोजें।"
+      },
+      "handbook": {
+        "title": "🔖 सेटिंग्स हैंडबुक",
+        "shortHelp": "सभी Portmaster सेटिंग्स का संदर्भ दस्तावेज़।"
+      },
+      "blog": {
+        "title": "📑 Safing ब्लॉग",
+        "shortHelp": "हमारी ब्लॉग पोस्ट और घोषणाएँ पढ़ें।"
+      },
+      "discord": {
+        "title": "Discord पर हमसे जुड़ें",
+        "shortHelp": "Discord पर समुदाय और हमारे AI बॉट से सहायता प्राप्त करें।"
+      },
+      "mastodon": {
+        "title": "Mastodon पर हमें फ़ॉलो करें",
+        "shortHelp": "Mastodon पर अपडेट और गोपनीयता के चुटकुले पाएँ।"
+      },
+      "twitter": {
+        "title": "Twitter पर हमें फ़ॉलो करें",
+        "shortHelp": "Twitter पर अपडेट और गोपनीयता के चुटकुले पाएँ।"
+      },
+      "email": {
+        "title": "ईमेल के ज़रिए Safing सहायता",
+        "shortHelp": "सब्सक्राइबर होने के नाते, Safing टीम से सीधे संपर्क करें।"
+      },
+      "reportBug": {
+        "title": "🐞 बग रिपोर्ट करें",
+        "shortHelp": "बग मिला? अपनी खोज की रिपोर्ट करें और Portmaster को सभी के लिए बेहतर बनाएँ।",
+        "repoHelp": "बग कहाँ हुआ?"
+      },
+      "feedback": {
+        "title": "💡 सुधार सुझाएँ",
+        "shortHelp": "Portmaster के लिए कोई सुधार या नई सुविधा सुझाएँ।",
+        "repoHelp": "आप क्या बेहतर करना चाहेंगे?"
+      },
+      "compatibility": {
+        "title": "📝 संगतता रिपोर्ट बनाएँ",
+        "shortHelp": "Linux डिस्ट्रो, VPN क्लाइंट या सामान्य सॉफ़्टवेयर के साथ Portmaster की संगतता रिपोर्ट करें।"
+      }
+    },
+    "form": {
+      "reportBug": {
+        "whatHappened": {
+          "title": "क्या हुआ?",
+          "help": "विस्तार से बताएँ कि क्या हुआ"
+        },
+        "expected": {
+          "title": "आपको क्या होने की अपेक्षा थी?",
+          "help": "बताएँ कि इसके बजाय आपको क्या होने की अपेक्षा थी"
+        },
+        "reproduce": {
+          "title": "आपने इसे कैसे दोहराया?",
+          "help": "बताएँ कि समस्या कैसे दोहराई जाए"
+        },
+        "additionalInfo": {
+          "title": "अतिरिक्त जानकारी",
+          "help": "यदि आवश्यक हो तो अतिरिक्त विवरण दें"
+        }
+      },
+      "feedback": {
+        "addOrChange": {
+          "title": "आप क्या जोड़ना या बदलना चाहेंगे?"
+        },
+        "whyNeeded": {
+          "title": "आपको और दूसरों को इसकी आवश्यकता क्यों है?"
+        }
+      },
+      "compatibility": {
+        "whatWorked": {
+          "title": "क्या काम किया?",
+          "help": "बताएँ कि क्या काम किया"
+        },
+        "whatDidntWork": {
+          "title": "क्या काम नहीं किया?",
+          "help": "विस्तार से बताएँ कि क्या काम नहीं किया"
+        },
+        "additionalInfo": {
+          "title": "अतिरिक्त जानकारी",
+          "help": "यदि आवश्यक हो तो अतिरिक्त विवरण दें"
+        }
+      },
+      "debugDataFailed": "डीबग डेटा प्राप्त करने में विफल",
+      "copiedToClipboard": "क्लिपबोर्ड पर कॉपी किया गया",
+      "copyFailed": "क्लिपबोर्ड पर कॉपी करने में विफल",
+      "dialog": {
+        "githubCaption": "सावधानी",
+        "githubHeader": "GitHub पर इश्यू बनाएँ",
+        "githubMessage": "आप अपने GitHub खाते से आसानी से इश्यू बना सकते हैं। या GitHub इश्यू निजी रूप से बनाएँ, लेकिन फिर अधिक जानकारी के लिए हमारे पास आपसे संवाद करने का कोई तरीका नहीं होगा।",
+        "githubWithoutAccount": "बिना खाता बनाएँ",
+        "githubUseAccount": "मेरा खाता उपयोग करें",
+        "contactCaption": "जानकारी",
+        "contactHeader": "हम कैसे संपर्क में रहें?",
+        "contactMessage": "कृपया अपना ईमेल पता दर्ज करें ताकि समस्या हल होने तक हम आगे-पीछे लिख सकें।",
+        "contactEmailPlaceholder": "वैकल्पिक ईमेल",
+        "contactCreate": "टिकट बनाएँ"
+      }
+    }
+  },
+  "notifications": {
+    "title": "सूचनाएँ",
+    "notification": "सूचना",
+    "broadcastNotification": "प्रसारण सूचना",
+    "noNotifications": "कोई सूचना नहीं",
+    "markAllRead": "सभी को पढ़ा हुआ चिह्नित करें",
+    "clearAll": "सभी साफ़ करें",
+    "new": "नया",
+    "read": "पढ़ा गया",
+    "failedPerformAction": "क्रिया करने में विफल: {{error}}",
+    "cannotHandleActionType": "क्रिया प्रकार {{type}} संभाला नहीं जा सकता"
+  },
+  "prompts": {
+    "title": "कनेक्शन प्रॉम्प्ट",
+    "noPrompts": "कोई प्रॉम्प्ट नहीं",
+    "allow": "अनुमति दें",
+    "block": "अवरुद्ध करें",
+    "allowOnce": "एक बार अनुमति दें",
+    "blockOnce": "एक बार अवरुद्ध करें",
+    "allowAlways": "हमेशा अनुमति दें",
+    "blockAlways": "हमेशा अवरुद्ध करें",
+    "remember": "यह चयन याद रखें",
+    "perConnection": "प्रति कनेक्शन",
+    "allowAll": "सभी को अनुमति दें",
+    "blockAll": "सभी को अवरुद्ध करें",
+    "defaultAction": "डिफ़ॉल्ट क्रिया",
+    "allowApp": "ऐप को अनुमति दें",
+    "blockApp": "ऐप को अवरुद्ध करें",
+    "changeDefault": "डिफ़ॉल्ट बदलें",
+    "more": "अधिक",
+    "showLess": "कम दिखाएँ",
+    "allowDomain": "डोमेन को अनुमति दें",
+    "allowIp": "IP को अनुमति दें",
+    "blockDomain": "डोमेन अवरुद्ध करें",
+    "blockIp": "IP अवरुद्ध करें",
+    "someAppsWantToConnect": "कुछ एप्लिकेशन कनेक्शन स्थापित करना चाहते हैं:"
+  },
+  "network": {
+    "rating": "नेटवर्क रेटिंग",
+    "trusted": "विश्वसनीय",
+    "untrusted": "अविश्वसनीय",
+    "danger": "खतरा",
+    "home": "होम",
+    "public": "सार्वजनिक",
+    "unknown": "अज्ञात",
+    "notRoutedThroughSpn": "{{ app }} के कनेक्शन SPN से रूट नहीं किए गए हैं।"
+  },
+  "security": {
+    "status": "सुरक्षा स्थिति",
+    "secure": "सुरक्षित",
+    "warning": "चेतावनी",
+    "critical": "गंभीर",
+    "protection": "सुरक्षा",
+    "enabled": "सक्षम",
+    "disabled": "अक्षम",
+    "paused": "रोका गया"
+  },
+  "time": {
+    "created": "बनाया गया",
+    "lastEdited": "अंतिम संपादन",
+    "seconds": "{{count}} सेकंड",
+    "minutes": "{{count}} मिनट",
+    "hours": "{{count}} घंटे",
+    "days": "{{count}} दिन",
+    "weeks": "{{count}} सप्ताह",
+    "months": "{{count}} महीने",
+    "years": "{{count}} वर्ष",
+    "ago": "पहले",
+    "in": "में"
+  },
+  "account": {
+    "details": "खाता विवरण",
+    "yourPackage": "आपका पैकेज",
+    "accessUntil": "पहुँच तक",
+    "yourSubscription": "आपकी सदस्यता",
+    "nextPaymentDate": "अगली भुगतान तिथि",
+    "accessPaidUntil": "पहुँच का भुगतान तक",
+    "username": "उपयोगकर्ता नाम",
+    "password": "पासवर्ड",
+    "deviceName": "डिवाइस नाम",
+    "accountState": "खाता स्थिति",
+    "features": "सुविधाएँ",
+    "deviceID": "डिवाइस ID",
+    "loggedInSince": "इस समय से लॉग इन",
+    "login": {
+      "title": "Safing खाता लॉगिन",
+      "unlockFeatures": "शक्तिशाली सुविधाएँ अनलॉक करें।",
+      "forcedLogout": "आपको खाता सर्वर द्वारा लॉग आउट कर दिया गया है।",
+      "checkAccount": "कृपया अपना खाता जाँचें।",
+      "yourAccount": "आपका खाता",
+      "signIn": "साइन इन करें",
+      "signUpSubscribe": "साइन अप करें और सब्सक्राइब करें"
+    }
+  },
+  "errors": {
+    "connectionFailed": "कनेक्शन विफल",
+    "loadingFailed": "डेटा लोड करने में विफल",
+    "saveFailed": "सहेजने में विफल",
+    "unknownError": "अज्ञात त्रुटि हुई",
+    "networkError": "नेटवर्क त्रुटि",
+    "serverError": "सर्वर त्रुटि",
+    "notFound": "नहीं मिला",
+    "unauthorized": "अनधिकृत",
+    "forbidden": "निषिद्ध"
+  },
+  "service": {
+    "connecting": "सिस्टम सेवा से जुड़ रहा है ...",
+    "notRunning": "Portmaster सिस्टम सेवा नहीं चल रही है:",
+    "startNow": "अभी आरंभ करें",
+    "notFound": "Portmaster सिस्टम सेवा नहीं मिली।",
+    "reinstall": "कृपया एप्लिकेशन पुनः इंस्टॉल करें।",
+    "getHelp": "सहायता प्राप्त करें",
+    "unsupportedManager": "आपका सिस्टम सेवा प्रबंधक समर्थित नहीं है। कृपया सुनिश्चित करें कि Portmaster चल रहा है।",
+    "unknownError": "अज्ञात त्रुटि:"
+  },
+  "intro": {
+    "step1": {
+      "title": "Portmaster आपकी गोपनीयता की रक्षा करता है",
+      "description": "Portmaster शक्तिशाली डिफ़ॉल्ट सेटिंग्स के साथ आपकी गोपनीयता बढ़ाता है - कोई कॉन्फ़िगरेशन आवश्यक नहीं! बेशक आप सब कुछ अपनी विशिष्ट आवश्यकताओं के अनुसार अनुकूलित कर सकते हैं।",
+      "quickSetup": "त्वरित सेटअप"
+    },
+    "step2": {
+      "title": "ट्रैकर पूरे सिस्टम पर अवरुद्ध होते हैं",
+      "description": "Portmaster आपके पूरे डिवाइस पर विज्ञापन, ट्रैकर और मैलवेयर होस्ट को स्वचालित रूप से अवरुद्ध करता है। Portmaster विश्वसनीय डोमेन सूचियों से जानता है कि क्या अवरुद्ध करना है, जिनका उपयोग ब्राउज़रों में विज्ञापन-ब्लॉकर भी करते हैं। आप इसे सेटिंग्स में हमेशा अनुकूलित कर सकते हैं।"
+    },
+    "step3": {
+      "title": "सभी कनेक्शनों के लिए सुरक्षित DNS",
+      "description": "Portmaster आपकी सभी DNS क्वेरीज़ को स्वचालित रूप से एन्क्रिप्ट करता है ताकि वे पैनी नज़रों से सुरक्षित रहें। Portmaster एक डिफ़ॉल्ट प्रदाता सेट करता है, लेकिन आप वैश्विक सेटिंग्स में हमेशा कस्टम DNS-over-TLS प्रदाता पर स्विच कर सकते हैं।"
+    },
+    "step4": {
+      "title": "खोजते हुए और जानें",
+      "description": "Portmaster के पास और भी बहुत कुछ है। जब आप गहराई में जाने का निर्णय लें, तो किसी विशेष सुविधा के बारे में अधिक जानने के लिए आप हमेशा सूचना आइकन पर क्लिक कर सकते हैं। उन पर ध्यान दें!",
+      "clickMe": "मुझ पर क्लिक करें!"
+    }
+  },
+  "dialogs": {
+    "mergeProfileDescription": "कृपया प्राथमिक प्रोफ़ाइल चुनें। अन्य सभी चयनित प्रोफ़ाइल के मेटाडेटा, फ़िंगरप्रिंट और आइकन एक नई प्रोफ़ाइल में कॉपी करके उन्हें प्राथमिक प्रोफ़ाइल में मिला दिया जाएगा। केवल प्राथमिक प्रोफ़ाइल की सेटिंग्स रखी जाएँगी।",
+    "primaryProfile": "प्राथमिक प्रोफ़ाइल",
+    "newProfileName": "नई प्रोफ़ाइल का नाम",
+    "newProfileNamePlaceholder": "नई प्रोफ़ाइल का नाम",
+    "merge": "मिलाएँ",
+    "editAppProfile": "ऐप प्रोफ़ाइल संपादित करें",
+    "createNewAppProfile": "नई ऐप प्रोफ़ाइल बनाएँ",
+    "general": "सामान्य",
+    "processMatching": "प्रोसेस मिलान",
+    "configureBasicInfo": "प्रोफ़ाइल का नाम, उसका विवरण और वैकल्पिक रूप से प्रोफ़ाइल आइकन जैसी मूल जानकारी कॉन्फ़िगर करें।",
+    "chooseIcon": "आइकन चुनें",
+    "resetIcon": "आइकन रीसेट करें",
+    "iconRequirements": "आइकन 10kB से छोटा होना चाहिए और उसका आकार 512x512 px से अधिक नहीं होना चाहिए। केवल JPG और PNG फ़ाइलें समर्थित हैं।",
+    "fingerprintDescription": "यह प्रोफ़ाइल उन प्रोसेस पर लागू होगी जो निम्न में से किसी एक फ़िंगरप्रिंट से मेल खाते हैं:",
+    "noFingerprints": "कोई फ़िंगरप्रिंट कॉन्फ़िगर नहीं है। शुरू करने के लिए 'नया जोड़ें' दबाएँ।",
+    "addNew": "नया जोड़ें",
+    "save": "सहेजें",
+    "cancel": "रद्द करें",
+    "confirmDelete": "क्या आप वाकई इसे हटाना चाहते हैं?",
+    "import": "आयात",
+    "export": "निर्यात",
+    "importSettings": "सेटिंग्स आयात करें",
+    "exportSettings": "सेटिंग्स निर्यात करें",
+    "selectFile": "फ़ाइल चुनें",
+    "downloadFile": "फ़ाइल डाउनलोड करें",
+    "closeUI": "उपयोगकर्ता इंटरफ़ेस बंद करें",
+    "closeUIMessage": "उपयोगकर्ता इंटरफ़ेस बंद करने से Portmaster बंद नहीं होता। आप Portmaster को सेटिंग्स या ट्रे नोटिफ़ायर से बंद कर सकते हैं।",
+    "neverShowAgain": "दोबारा न दिखाएँ",
+    "closeUIButton": "UI बंद करें",
+    "progress": {
+      "status": "स्थिति",
+      "uploadingDebug": "डीबग डेटा अपलोड हो रहा है ...",
+      "creatingIssue": "GitHub इश्यू बनाया जा रहा है ...",
+      "creatingTicket": "निजी सहायता टिकट बनाया जा रहा है ...",
+      "ticketPrepared": "टिकट सफलतापूर्वक तैयार किया गया",
+      "ticketCreated": "टिकट सफलतापूर्वक बनाया गया!",
+      "useButtonToOpen": "पहले से भरे GitHub इश्यू फ़ॉर्म को खोलने के लिए निम्न बटन का उपयोग करें:",
+      "createIssue": "इश्यू बनाएँ",
+      "issueCreatedSuccess": "हमने आपके लिए GitHub पर इश्यू सफलतापूर्वक बना दिया है।",
+      "useFollowingLink": "अपडेट जाँचने के लिए निम्न लिंक का उपयोग करें:",
+      "willContactYou": "हम जल्द से जल्द आपसे संपर्क करेंगे।",
+      "failedToCreate": "सहायता टिकट बनाने में विफल",
+      "errorOccurred": "आपका सहायता टिकट बनाते समय त्रुटि हुई:",
+      "openIssue": "इश्यू खोलें",
+      "copyUrl": "URL कॉपी करें"
+    },
+    "exportDialog": {
+      "settingsExport": "सेटिंग्स निर्यात",
+      "profileExport": "प्रोफ़ाइल निर्यात",
+      "copyToClipboard": "क्लिपबोर्ड पर कॉपी करें",
+      "settingsExportHint": "कृपया वे सभी सेटिंग्स चुनें जिन्हें आप निर्यात करना चाहते हैं और निर्यात बनाने के लिए \"सहेजें\" दबाएँ। ध्यान दें कि सिस्टम डिफ़ॉल्ट वाली सेटिंग्स निर्यात नहीं की जा सकतीं और छिपी रहती हैं।"
+    },
+    "importDialog": {
+      "importSettings": "सेटिंग्स आयात करें",
+      "importProfile": "प्रोफ़ाइल आयात करें",
+      "pasteContent": "कृपया \"निर्यात सामग्री\" पेस्ट करें या अपनी हार्ड डिस्क से चुनने के लिए \"फ़ाइल चुनें\" का उपयोग करें।",
+      "configuration": "कॉन्फ़िगरेशन",
+      "resetSettings": "आयात करने से पहले सभी सेटिंग्स को डिफ़ॉल्ट पर रीसेट करें",
+      "allowUnknown": "अज्ञात सेटिंग्स की अनुमति दें",
+      "allowReplace": "मौजूदा प्रोफ़ाइल बदलने की अनुमति दें",
+      "autoRestart": "सफल आयात के बाद Portmaster स्वतः पुनः आरंभ करें",
+      "warningUnknown": "इस निर्यात में अज्ञात सेटिंग्स हैं। इसे आयात करने के लिए आपको \"अज्ञात सेटिंग्स की अनुमति दें\" सक्षम करना होगा।",
+      "warningOverwriteSettings": "यह निर्यात उन सेटिंग्स को अधिलेखित कर देगा जिन्हें आपने बदला है।",
+      "warningOverwriteProfile": "यह निर्यात मौजूदा प्रोफ़ाइल को अधिलेखित कर देगा।",
+      "deleteMergedProfiles": "और {{count}} पहले मिलाई गई प्रोफ़ाइल(ें) हटा देता है",
+      "warningRestart": "इस निर्यात के प्रभावी होने के लिए Portmaster को पुनः आरंभ करना होगा।",
+      "chooseFile": "फ़ाइल चुनें"
+    },
+    "processDetails": {
+      "title": "प्रोसेस विवरण",
+      "general": "सामान्य",
+      "name": "नाम",
+      "user": "उपयोगकर्ता",
+      "processId": "प्रोसेस ID",
+      "processGroupId": "प्रोसेस समूह ID",
+      "parentProcessId": "मूल प्रोसेस ID",
+      "path": "पथ",
+      "createProfileForPath": "इस पथ वाले सभी प्रोसेस के लिए नई प्रोफ़ाइल बनाएँ",
+      "executableName": "निष्पादन योग्य का नाम",
+      "commandLine": "कमांड लाइन",
+      "createProfileForCmdline": "इस कमांड लाइन वाले सभी प्रोसेस के लिए नई प्रोफ़ाइल बनाएँ",
+      "tags": "टैग",
+      "noTags": "इस प्रोसेस में कोई टैग नहीं है।",
+      "environment": "एनवायरनमेंट",
+      "noEnvVars": "इस प्रोसेस में कोई एनवायरनमेंट वेरिएबल नहीं है।",
+      "createProfileForEnv": "इस एनवायरनमेंट वेरिएबल वाले सभी प्रोसेस के लिए नई प्रोफ़ाइल बनाएँ"
+    },
+    "edit": {
+      "idPlaceholder": "प्रोफ़ाइल के लिए एक अद्वितीय पहचानकर्ता। रैंडम एक बनाने के लिए इसे खाली छोड़ें।",
+      "name": "नाम",
+      "namePlaceholder": "प्रोफ़ाइल के लिए एक नाम",
+      "description": "विवरण",
+      "descriptionPlaceholder": "प्रोफ़ाइल का वैकल्पिक विवरण",
+      "icon": "आइकन",
+      "tag": "टैग",
+      "commandLine": "कमांड लाइन",
+      "environment": "एनवायरनमेंट",
+      "path": "पथ",
+      "key": "कुंजी",
+      "equals": "बराबर है",
+      "prefix": "उपसर्ग",
+      "regex": "रेगेक्स",
+      "value": "मान",
+      "copySettings": "सेटिंग्स कॉपी करें",
+      "selectProfileToCopy": "जिससे सेटिंग्स कॉपी करनी हैं वह प्रोफ़ाइल चुनें:",
+      "searchProfiles": "प्रोफ़ाइल खोजें",
+      "add": "जोड़ें",
+      "copySettingsInfo": "सभी निर्दिष्ट प्रोफ़ाइल से सेटिंग्स क्रम से कॉपी की जाएँगी, जिसमें ऊपर की प्रोफ़ाइल की सेटिंग्स प्राथमिकता लेंगी। मौजूदा सेटिंग्स अधिलेखित हो सकती हैं।"
+    }
+  },
+  "config": {
+    "core/apiKeys": {
+      "name": "API कुंजियाँ",
+      "description": "विशेषाधिकार प्राप्त पहुँच के लिए API कुंजियाँ परिभाषित करें"
+    },
+    "core/automaticIntelUpdates": {
+      "name": "स्वतः इंटेल अद्यतन",
+      "description": "इंटेलिजेंस डेटा स्वचालित रूप से डाउनलोड करें"
+    },
+    "core/automaticUpdates": {
+      "name": "स्वतः सॉफ़्टवेयर अद्यतन",
+      "description": "सॉफ़्टवेयर अद्यतन स्वचालित रूप से डाउनलोड करें"
+    },
+    "core/devMode": {
+      "name": "डेवलपमेंट मोड",
+      "description": "डीबगिंग के लिए सुरक्षा प्रतिबंध हटाएँ"
+    },
+    "core/enableProcessDetection": {
+      "name": "प्रोसेस पहचान",
+      "description": "नेटवर्क ट्रैफ़िक को प्रोसेस से जोड़ें"
+    },
+    "core/expertiseLevel": {
+      "name": "UI मोड",
+      "description": "दिखाई जाने वाली सेटिंग्स की मात्रा"
+    },
+    "core/listenAddress": {
+      "name": "API पता",
+      "description": "आंतरिक API के लिए IP और पोर्ट"
+    },
+    "core/locale": {
+      "name": "समय प्रारूप",
+      "description": "समय और तिथि प्रारूप"
+    },
+    "core/log/level": {
+      "name": "लॉग स्तर",
+      "description": "लॉगिंग विवरण स्तर"
+    },
+    "core/metrics/comment": {
+      "name": "मेट्रिक्स टिप्पणी",
+      "description": "मेट्रिक्स टिप्पणी लेबल"
+    },
+    "core/metrics/instance": {
+      "name": "मेट्रिक्स इंस्टेंस",
+      "description": "Prometheus इंस्टेंस नाम"
+    },
+    "core/metrics/push": {
+      "name": "मेट्रिक्स पुश करें",
+      "description": "मेट्रिक्स पुश के लिए URL"
+    },
+    "core/networkService": {
+      "name": "नेटवर्क सेवा",
+      "description": "नेटवर्क सेवा के रूप में उपयोग करें"
+    },
+    "core/releaseChannel": {
+      "name": "रिलीज़ चैनल",
+      "description": "स्थिरता के लिए Stable, नई सुविधाओं के लिए Beta"
+    },
+    "core/releaseLevel": {
+      "name": "सुविधा स्थिरता",
+      "description": "अस्थिर सुविधाओं के साथ प्रयोग करें"
+    },
+    "core/useSystemNotifications": {
+      "name": "सूचनाएँ",
+      "description": "डेस्कटॉप सूचनाएँ भेजें"
+    },
+    "dns/dontResolveSpecialDomains": {
+      "name": "विशेष TLD अवरुद्ध करें",
+      "description": ".onion, .i2p आदि अवरुद्ध करें"
+    },
+    "dns/listenAddress": {
+      "name": "DNS सर्वर पता",
+      "description": "आंतरिक DNS के लिए IP और पोर्ट"
+    },
+    "dns/nameserverRetryRate": {
+      "name": "DNS सर्वर पुनः प्रयास",
+      "description": "विफल DNS के लिए पुनः प्रयास अंतराल"
+    },
+    "dns/nameservers": {
+      "name": "DNS सर्वर",
+      "description": "DNS रेज़ॉल्यूशन के लिए सर्वर"
+    },
+    "dns/noAssignedNameservers": {
+      "name": "सिस्टम DNS अनदेखा करें",
+      "description": "सिस्टम DNS सर्वर अनदेखा करें"
+    },
+    "dns/noInsecureProtocols": {
+      "name": "केवल सुरक्षित DNS",
+      "description": "सादा DNS का उपयोग न करें"
+    },
+    "dns/noMulticastDNS": {
+      "name": "मल्टीकास्ट DNS अनदेखा करें",
+      "description": "mDNS का उपयोग न करें"
+    },
+    "dns/useStaleCache": {
+      "name": "DNS कैश का उपयोग करें",
+      "description": "कैश समाप्त होने पर भी उपयोग करें"
+    },
+    "filter/askTimeout": {
+      "name": "प्रॉम्प्ट समय-सीमा",
+      "description": "प्रॉम्प्ट उत्तर की प्रतीक्षा का समय"
+    },
+    "filter/askWithSystemNotifications": {
+      "name": "डेस्कटॉप प्रॉम्प्ट",
+      "description": "डेस्कटॉप पर प्रॉम्प्ट भेजें"
+    },
+    "filter/blockInbound": {
+      "name": "आवक अवरुद्ध करें",
+      "description": "आवक कनेक्शन अवरुद्ध करें"
+    },
+    "filter/blockInternet": {
+      "name": "इंटरनेट अवरुद्ध करें",
+      "description": "इंटरनेट पहुँच अवरुद्ध करें"
+    },
+    "filter/blockLAN": {
+      "name": "LAN अवरुद्ध करें",
+      "description": "स्थानीय नेटवर्क अवरुद्ध करें"
+    },
+    "filter/blockLocal": {
+      "name": "लोकलहोस्ट अवरुद्ध करें",
+      "description": "आंतरिक कनेक्शन अवरुद्ध करें"
+    },
+    "filter/blockP2P": {
+      "name": "P2P अवरुद्ध करें",
+      "description": "सीधे कनेक्शन अवरुद्ध करें"
+    },
+    "filter/customListFile": {
+      "name": "कस्टम फ़िल्टर सूची",
+      "description": "फ़िल्टर फ़ाइल का पथ"
+    },
+    "filter/defaultAction": {
+      "name": "डिफ़ॉल्ट क्रिया",
+      "description": "कोई नियम न मिलने पर क्रिया"
+    },
+    "filter/disableAutoPermit": {
+      "name": "स्वतः अनुमति अक्षम करें",
+      "description": "स्वचालित अनुमति अक्षम करें"
+    },
+    "filter/dnsQueryInterception": {
+      "name": "सहज DNS",
+      "description": "DNS क्वेरीज़ इंटरसेप्ट करें"
+    },
+    "filter/domainHeuristics": {
+      "name": "डोमेन ह्यूरिस्टिक्स",
+      "description": "संदिग्ध डोमेन अवरुद्ध करें"
+    },
+    "filter/enable": {
+      "name": "गोपनीयता फ़िल्टर",
+      "description": "गोपनीयता फ़िल्टर सक्षम करें"
+    },
+    "filter/endpoints": {
+      "name": "जावक नियम",
+      "description": "जावक कनेक्शन के लिए नियम"
+    },
+    "filter/includeCNAMEs": {
+      "name": "डोमेन उपनाम अवरुद्ध करें",
+      "description": "CNAME उपनाम अवरुद्ध करें"
+    },
+    "filter/includeSubdomains": {
+      "name": "उपडोमेन अवरुद्ध करें",
+      "description": "सूचियों से उपडोमेन अवरुद्ध करें"
+    },
+    "filter/lists": {
+      "name": "फ़िल्टर सूचियाँ",
+      "description": "फ़िल्टर सूचियाँ सक्षम करें"
+    },
+    "filter/permanentVerdicts": {
+      "name": "स्थायी निर्णय",
+      "description": "प्रदर्शन सुधारें"
+    },
+    "filter/preventBypassing": {
+      "name": "DNS बायपास रोकें",
+      "description": "DNS बायपास रोकें"
+    },
+    "filter/removeBlockedDNS": {
+      "name": "अवरुद्ध IP अस्वीकार करें",
+      "description": "अवरुद्ध IP पतों को अस्वीकार करें"
+    },
+    "filter/removeOutOfScopeDNS": {
+      "name": "स्प्लिट-व्यू DNS",
+      "description": "वैश्विक/निजी DNS अलग करें"
+    },
+    "filter/serviceEndpoints": {
+      "name": "आवक नियम",
+      "description": "आवक कनेक्शन के लिए नियम"
+    },
+    "history/enable": {
+      "name": "नेटवर्क इतिहास",
+      "description": "कनेक्शन इतिहास सहेजें"
+    },
+    "history/keep": {
+      "name": "इतिहास रखें",
+      "description": "इतिहास रखने के दिन"
+    },
+    "spn/dnsExitPolicy": {
+      "name": "DNS एग्ज़िट नियम",
+      "description": "DNS एग्ज़िट नोड के लिए देश"
+    },
+    "spn/enable": {
+      "name": "SPN मॉड्यूल",
+      "description": "SPN मॉड्यूल सक्षम करें"
+    },
+    "spn/exitHubPolicy": {
+      "name": "एग्ज़िट नियम",
+      "description": "एग्ज़िट नोड के लिए देश"
+    },
+    "spn/homePolicy": {
+      "name": "होम नोड नियम",
+      "description": "होम नोड के लिए देश"
+    },
+    "spn/routingAlgorithm": {
+      "name": "SPN एल्गोरिदम",
+      "description": "गति और गोपनीयता में संतुलन"
+    },
+    "spn/specialAccessCode": {
+      "name": "SPN एक्सेस कोड",
+      "description": "परीक्षण पहुँच के लिए कोड"
+    },
+    "spn/transitHubPolicy": {
+      "name": "ट्रांज़िट नोड",
+      "description": "ट्रांज़िट नोड के लिए देश"
+    },
+    "spn/trustNodes": {
+      "name": "विश्वसनीय नोड",
+      "description": "भरोसा करने योग्य समुदाय नोड"
+    },
+    "spn/usagePolicy": {
+      "name": "SPN नियम",
+      "description": "SPN से रूट करने योग्य साइटें"
+    },
+    "spn/use": {
+      "name": "SPN का उपयोग करें",
+      "description": "SPN से ट्रैफ़िक सुरक्षित करें"
+    },
+    "spn/useCommunityNodes": {
+      "name": "समुदाय नोड",
+      "description": "गैर-Safing नोड का उपयोग करें"
+    },
+    "splittun/enable": {
+      "name": "स्प्लिट टनल मॉड्यूल",
+      "description": "स्प्लिट टनल मॉड्यूल आरंभ करें। बंद होने पर, इस डिवाइस पर स्प्लिट टनल कार्यक्षमता पूरी तरह अक्षम रहती है।"
+    },
+    "splittun/use": {
+      "name": "स्प्लिट टनल का उपयोग करें",
+      "description": "विशिष्ट ट्रैफ़िक को डिफ़ॉल्ट सिस्टम रूटिंग को बायपास करते हुए किसी भिन्न नेटवर्क इंटरफ़ेस से रूट करें (कुछ ऐप्स के लिए VPN से बचने में उपयोगी)।\n\nजब आप इसे सक्षम करते हैं और नेटवर्क इंटरफ़ेस विकल्प खाली होता है, तो Portmaster आपके ट्रैफ़िक को डिफ़ॉल्ट फ़िज़िकल नेटवर्क इंटरफ़ेस से रूट करने का प्रयास करेगा।\n\nमहत्वपूर्ण: SPN को स्प्लिट टनल पर प्राथमिकता है। SPN के साथ स्प्लिट टनल का उपयोग करने के लिए, SPN को प्रति-ऐप आधार पर कॉन्फ़िगर करें या ऐसे अपवाद परिभाषित करें जो स्प्लिट टनल को प्रभावी होने दें।"
+    },
+    "splittun/networkInterface": {
+      "name": "नेटवर्क इंटरफ़ेस",
+      "description": "स्प्लिट टनल ट्रैफ़िक को रूट करने के लिए नेटवर्क इंटरफ़ेस निर्दिष्ट करें। आप इसे इस प्रकार परिभाषित कर सकते हैं:\n- इंटरफ़ेस नाम: \"Ethernet\", \"Wi-Fi\", \"wlan0\", आदि।\n- इंटरफ़ेस IP पता: \"192.168.1.1\", \"10.0.0.1\", आदि।\n- इंटरफ़ेस MAC पता: \"00:1A:2B:3C:4D:5E\", \"01:23:45:67:89:AB\", आदि।\n\nPortmaster को फ़िज़िकल नेटवर्क इंटरफ़ेस का पता लगाने और वर्चुअल VPN इंटरफ़ेस अनदेखा करने देने के लिए खाली छोड़ें। यह VPN टनल को बायपास करने में मदद करता है। बेहतर विश्वसनीयता के लिए, यदि खाली मान अपेक्षा के अनुसार काम न करे तो आप इंटरफ़ेस मैन्युअली निर्दिष्ट कर सकते हैं।\n\nमहत्वपूर्ण: यदि नेटवर्क इंटरफ़ेस का पता नहीं लगाया जा सकता या वह अनुपलब्ध हो जाता है तो कनेक्शन गिरा दिया जाएगा।\n\nमहत्वपूर्ण: SPN को स्प्लिट टनल पर प्राथमिकता है। SPN के साथ स्प्लिट टनल का उपयोग करने के लिए, SPN को प्रति-ऐप आधार पर कॉन्फ़िगर करें या ऐसे अपवाद परिभाषित करें जो स्प्लिट टनल को प्रभावी होने दें।"
+    },
+    "splittun/usagePolicy": {
+      "name": "स्प्लिट टनल नियम",
+      "description": "कौन से कनेक्शन स्प्लिट टनल से रूट होने चाहिए या नहीं, इसके नियम अनुकूलित करें। केवल तब सक्रिय जब \"स्प्लिट टनल का उपयोग करें\" सक्षम हो।\n\nमहत्वपूर्ण: SPN को स्प्लिट टनल पर प्राथमिकता है। SPN के साथ स्प्लिट टनल का उपयोग करने के लिए, SPN को प्रति-ऐप आधार पर कॉन्फ़िगर करें या ऐसे अपवाद परिभाषित करें जो स्प्लिट टनल को प्रभावी होने दें।"
+    },
+    "spn/publicHub/name": {
+      "name": "नाम",
+      "description": "Hub का मानव-पठनीय नाम।"
+    },
+    "spn/publicHub/group": {
+      "name": "समूह",
+      "description": "उस हब समूह का नाम जिससे यह Hub संबंधित है।"
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "संपर्क पता",
+      "description": "संपर्क पता जहाँ Hub ऑपरेटर से संपर्क किया जा सकता है।"
+    },
+    "spn/publicHub/contactService": {
+      "name": "संपर्क सेवा",
+      "description": "उस सेवा का नाम जिससे संपर्क पता संबंधित है, यदि ईमेल न हो।"
+    },
+    "spn/publicHub/hosters": {
+      "name": "होस्टर",
+      "description": "इस Hub को होस्ट करने में शामिल सभी संस्थाओं और संगठनों की सूची।"
+    },
+    "spn/publicHub/datacenter": {
+      "name": "डेटासेंटर",
+      "description": "उस डेटासेंटर का पहचानकर्ता जिसमें यह Hub होस्ट है।"
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4 पता",
+      "description": "इस Hub का IPv4 पता। यह वैश्विक रूप से पहुँच योग्य होना चाहिए।"
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6 पता",
+      "description": "इस Hub का IPv6 पता। यह वैश्विक रूप से पहुँच योग्य होना चाहिए।"
+    },
+    "spn/publicHub/transports": {
+      "name": "ट्रांसपोर्ट",
+      "description": "इस Hub द्वारा समर्थित ट्रांसपोर्ट की सूची।"
+    },
+    "spn/publicHub/entry": {
+      "name": "एंट्री",
+      "description": "एंट्री नीति परिभाषित करें। प्रारूप एंडपॉइंट सूचियों जैसा ही है। डिफ़ॉल्ट अनुमति है।"
+    },
+    "spn/publicHub/exit": {
+      "name": "एग्ज़िट",
+      "description": "एग्ज़िट नीति परिभाषित करें। प्रारूप एंडपॉइंट सूचियों जैसा ही है। डिफ़ॉल्ट अनुमति है।"
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "एन्क्रिप्टेड-रहित कनेक्शन की अनुमति दें",
+      "description": "यह घोषित करें कि यह Hub एन्क्रिप्टेड-रहित कनेक्शन संभालने के लिए उपलब्ध है, जैसा क्लाइंट द्वारा पहचाना जाता है।"
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "केवल विज्ञापित IP से जुड़ें",
+      "description": "केवल विज्ञापित IP पतों से जुड़ें (उन्हीं पर बाइंड करें)।"
+    },
+    "filter/excludePaths": {
+      "name": "बहिष्कृत फ़ोल्डर",
+      "description": "इन फ़ोल्डरों या उनके उपफ़ोल्डरों से शुरू किए गए प्रोग्राम गोपनीयता फ़िल्टर को पूरी तरह बायपास करते हैं: न प्रॉम्प्ट, न ब्लॉक और न DNS फ़िल्टरिंग।"
+    },
+    "failedGenerateExport": "निर्यात बनाने में विफल"
+  },
+  "folderExclusions": {
+    "title": "फ़ोल्डर चुनें",
+    "select": "यह फ़ोल्डर चुनें",
+    "up": "ऊपर",
+    "refresh": "रीफ़्रेश करें",
+    "manualPath": "या मैन्युअली पथ दर्ज करें",
+    "add": "जोड़ें",
+    "empty": "कोई उपफ़ोल्डर नहीं",
+    "loading": "लोड हो रहा है…",
+    "errorTitle": "फ़ोल्डर खोल नहीं सका",
+    "drives": "ड्राइव",
+    "browse": "ब्राउज़ करें…",
+    "rootHint": "पूरी ड्राइव को बहिष्कृत नहीं किया जा सकता — उसके अंदर कोई फ़ोल्डर खोलें।",
+    "truncated": "केवल पहले 500 फ़ोल्डर दिखाए जा रहे हैं — दूसरा खोलने के लिए पूरा पथ लिखें।"
+  },
+  "ui": {
+    "tipup": {
+      "tip": "टिप",
+      "next": "अगला",
+      "readMore": "और पढ़ें"
+    },
+    "pagination": {
+      "previous": "पिछला",
+      "next": "अगला"
+    },
+    "select": {
+      "selectedCount": "{{count}} चयनित",
+      "add": "जोड़ें"
+    }
+  },
+  "configValues": {
+    "allow": "अनुमति दें",
+    "block": "अवरुद्ध करें",
+    "prompt": "प्रॉम्प्ट",
+    "critical": "गंभीर",
+    "error": "त्रुटि",
+    "warning": "चेतावनी",
+    "info": "जानकारी",
+    "debug": "डीबग",
+    "trace": "ट्रेस",
+    "simple_interface": "सरल इंटरफ़ेस",
+    "advanced_interface": "उन्नत इंटरफ़ेस",
+    "developer_interface": "डेवलपर इंटरफ़ेस",
+    "stable": "स्थिर",
+    "beta": "बीटा",
+    "experimental": "प्रयोगात्मक",
+    "support": "सहायता",
+    "staging": "स्टेजिंग",
+    "24h_dd_mm_yyyy": "24 घंटे DD-MM-YYYY",
+    "12h_mm_dd_yyyy": "12 घंटे MM/DD/YYYY",
+    "plain_vpn_mode": "सादा VPN मोड",
+    "speed_focused": "गति-केंद्रित",
+    "balanced": "संतुलित",
+    "privacy_focused": "गोपनीयता-केंद्रित"
+  },
+  "configUnits": {
+    "seconds": "सेकंड",
+    "days": "दिन",
+    "minutes": "मिनट",
+    "hours": "घंटे"
+  },
+  "connectionFields": {
+    "domain": "डोमेन",
+    "profile": "ऐप",
+    "path": "बाइनरी पथ",
+    "scope": "क्षेत्र",
+    "as_owner": "प्रदाता",
+    "country": "देश",
+    "direction": "दिशा",
+    "started": "आरंभ",
+    "ended": "समाप्त",
+    "remote_ip": "दूरस्थ IP",
+    "verdict": "निर्णय",
+    "encrypted": "एन्क्रिप्टेड",
+    "internal": "आंतरिक",
+    "asn": "AS संख्या (ASN)",
+    "tunneled": "SPN सक्रिय",
+    "active": "सक्रिय",
+    "allowed": "अनुमत",
+    "from": "से",
+    "to": "तक",
+    "remote_port": "पोर्ट",
+    "bytes_sent": "भेजी गई बाइट्स",
+    "bytes_received": "प्राप्त बाइट्स"
+  },
+  "features": {
+    "secure_dns": "सुरक्षित DNS",
+    "privacy_filter": "गोपनीयता फ़िल्टर",
+    "network_history": "नेटवर्क इतिहास",
+    "bandwidth_visibility": "बैंडविड्थ दृश्यता",
+    "split_tunneling": "स्प्लिट टनलिंग",
+    "safing_privacy_network": "Safing Privacy Network (निजी नेटवर्क)",
+    "packages": {
+      "free": "मुफ़्त",
+      "plus": "Plus (प्लस)",
+      "pro": "Pro (प्रो)"
+    }
+  }
+}
