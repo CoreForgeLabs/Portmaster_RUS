@@ -261,8 +261,8 @@ if ($already.Count -gt 0 -and -not $Force) {
   $rel = $already[$already.Count - 1].releaseTag
   $tagExists = (Invoke-Git @("rev-parse", "-q", "--verify", ("refs/tags/" + $rel)) -AllowFail -Quiet).Code -eq 0
   if ($tagExists) {
-    Write-Log ("для " + $target.Tag + " уже есть наша сборка " + $rel + " - синхронизация не нужна")
-    exit 2
+    Write-Log ("для " + $target.Tag + " уже есть наша сборка " + $rel + " - синхронизация не нужна, выходим без ошибки (код 0)")
+    exit 0
   }
 }
 
@@ -391,10 +391,10 @@ if ($merge.Code -ne 0) {
   Fail 10 ("конфликт слияния в " + $list.Count + " файлах: " + (($list | Select-Object -First 5) -join ", ") + " (отчёт: " + $report + ")")
 }
 if ($merge.Output -match "Already up to date") {
-  Write-Log "апстрим уже влит, изменений нет"
+  Write-Log "апстрим уже влит, изменений нет, выходим без ошибки (код 0)"
   [void](Invoke-Git @("switch", $Branch) -AllowFail -Quiet)
   [void](Invoke-Git @("branch", "-D", $syncBranch) -AllowFail -Quiet)
-  exit 2
+  exit 0
 }
 
 # ------------------------------------- 5. новые ключи словарей (обнаружение + мерж)

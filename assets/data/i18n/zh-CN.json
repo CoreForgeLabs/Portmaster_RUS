@@ -213,8 +213,8 @@
     "dataReceived": "接收数据",
     "dataSent": "发送数据",
     "spnIdentities": "SPN 身份",
-    "availableInPlus": "Portmaster Plus 版可用",
-    "availableInPro": "在 Portmaster Pro 中可用",
+    "availableInPlus": "可用于 Portmaster Plus",
+    "availableInPro": "可用于 Portmaster Pro",
     "activeBlockedConnections": "活动 / 已阻止连接",
     "connectionsTunneledSpn": "通过 SPN 隧道的连接",
     "recentConnectionsPerCountry": "各国家/地区的近期连接",
@@ -371,7 +371,7 @@
     "blocked": "已阻止",
     "received": "已接收",
     "sent": "已发送",
-    "availableInPlus": "Plus 版可用",
+    "availableInPlus": "可用于 Plus",
     "more": "更多",
     "editAppProfile": "编辑应用配置档案",
     "exportAppProfile": "导出应用配置档案",
@@ -411,8 +411,8 @@
     "getPlus": "获取 Plus",
     "enableSplitTunnelingToUse": "请先启用分流隧道。",
     "splittunInterfering": "可能干扰分流隧道的设置：",
-    "splittunSpnFullOverride": "SPN 正在路由所有流量，完全绕过分割隧道",
-    "splittunSpnPartialOverride": "SPN 正在路由未排除的连接，部分绕过分割隧道",
+    "splittunSpnFullOverride": "SPN 正在路由全部流量，分流隧道被完全绕过",
+    "splittunSpnPartialOverride": "SPN 正在路由未排除的连接，分流隧道被部分绕过",
     "profileIdChanged": "配置档案 ID 已更改",
     "profileRekeyed": "指纹变更导致配置档案重新生成了标识。请在应用列表中重新打开该应用以继续编辑。",
     "historyRemoved": "历史记录已成功删除",
@@ -1262,20 +1262,20 @@
       "description": "使用非 Safing 节点"
     },
     "splittun/enable": {
-      "name": "分割隧道模块",
-      "description": "启动分割隧道模块。若关闭，此设备上的分割隧道功能将完全禁用。"
+      "name": "分流隧道模块",
+      "description": "启动分流隧道模块。若关闭，此设备上的分流隧道功能将完全禁用。"
     },
     "splittun/use": {
-      "name": "使用分割隧道",
-      "description": "将特定流量通过其他网络接口路由，从而绕过系统默认路由（适用于让某些应用避开 VPN）。\n\n启用此项且网络接口选项为空时，Portmaster 会尝试通过默认的物理网络接口路由您的流量。\n\n重要：SPN 优先于分割隧道。要将分割隧道与 SPN 一起使用，请按应用配置 SPN，或定义例外以使分割隧道生效。"
+      "name": "使用分流隧道",
+      "description": "将特定流量通过其他网络接口路由，从而绕过系统默认路由（适用于让某些应用避开 VPN）。\n\n启用此项且网络接口选项为空时，Portmaster 会尝试通过默认的物理网络接口路由您的流量。\n\n重要：SPN 优先于分流隧道。要将分流隧道与 SPN 一起使用，请按应用配置 SPN，或定义例外以使分流隧道生效。"
     },
     "splittun/networkInterface": {
       "name": "网络接口",
-      "description": "指定分割隧道流量所经由的网络接口。您可以通过以下方式定义：\n- 接口名称：“Ethernet”、“Wi-Fi”、“wlan0” 等。\n- 接口 IP 地址：“192.168.1.1”、“10.0.0.1” 等。\n- 接口 MAC 地址：“00:1A:2B:3C:4D:5E”、“01:23:45:67:89:AB” 等。\n\n留空可让 Portmaster 自动检测物理网络接口并忽略虚拟 VPN 接口。这有助于绕过 VPN 隧道。若留空时未按预期工作，为更可靠起见可手动指定接口。\n\n重要：如果无法检测到该网络接口或该接口变得不可用，连接将被断开。\n\n重要：SPN 优先于分割隧道。要将分割隧道与 SPN 一起使用，请按应用配置 SPN，或定义例外以使分割隧道生效。"
+      "description": "指定分流隧道流量所经由的网络接口。您可以通过以下方式定义：\n- 接口名称：“Ethernet”、“Wi-Fi”、“wlan0” 等。\n- 接口 IP 地址：“192.168.1.1”、“10.0.0.1” 等。\n- 接口 MAC 地址：“00:1A:2B:3C:4D:5E”、“01:23:45:67:89:AB” 等。\n\n留空可让 Portmaster 自动检测物理网络接口并忽略虚拟 VPN 接口。这有助于绕过 VPN 隧道。若留空时未按预期工作，为更可靠起见可手动指定接口。\n\n重要：如果无法检测到该网络接口或该接口变得不可用，连接将被断开。\n\n重要：SPN 优先于分流隧道。要将分流隧道与 SPN 一起使用，请按应用配置 SPN，或定义例外以使分流隧道生效。"
     },
     "splittun/usagePolicy": {
-      "name": "分割隧道规则",
-      "description": "自定义哪些连接应或不应经过分割隧道路由。仅在启用“使用分割隧道”时生效。\n\n重要：SPN 优先于分割隧道。要将分割隧道与 SPN 一起使用，请按应用配置 SPN，或定义例外以使分割隧道生效。"
+      "name": "分流隧道规则",
+      "description": "自定义哪些连接应或不应经过分流隧道路由。仅在启用“使用分流隧道”时生效。\n\n重要：SPN 优先于分流隧道。要将分流隧道与 SPN 一起使用，请按应用配置 SPN，或定义例外以使分流隧道生效。"
     },
     "spn/publicHub/name": {
       "name": "名称",
@@ -1453,7 +1453,7 @@
     "privacy_filter": "隐私过滤器",
     "network_history": "网络历史：",
     "bandwidth_visibility": "带宽可见性",
-    "split_tunneling": "分割隧道",
+    "split_tunneling": "分流隧道",
     "safing_privacy_network": "Safing Privacy Network",
     "packages": {
       "free": "Free",
