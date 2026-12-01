@@ -54,6 +54,24 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+
+# --- git ---------------------------------------------------------------------
+# Путь к git определяем явно: в служебном контексте (Task Scheduler, сервисный
+# запуск) переменная PATHEXT может быть пуста, и тогда простое "git" не находится,
+# хотя git.exe на месте. Все вызовы ниже идут через $script:GitExe.
+$script:GitExe = ""
+$__git = Get-Command git -CommandType Application -ErrorAction SilentlyContinue
+if ($__git) { $script:GitExe = $__git.Source }
+if (-not $script:GitExe) {
+  $__cands = @(
+    (Join-Path $env:ProgramFiles "Git\cmd\git.exe"),
+    (Join-Path ${env:ProgramFiles(x86)} "Git\cmd\git.exe"),
+    (Join-Path $env:LOCALAPPDATA "Programs\Git\cmd\git.exe")
+  )
+  foreach ($__c in $__cands) { if ($__c -and (Test-Path $__c)) { $script:GitExe = $__c; break } }
+}
+if (-not $script:GitExe) { throw "не найден git.exe: установите Git for Windows" }
+
 $ProgressPreference    = "SilentlyContinue"
 
 # ---------------------------------------------------------------- окружение --
@@ -124,7 +142,7 @@ function Fail([int]$Code, [string]$Message) {
 
 function Invoke-Git {
   param([string[]]$GitArgs, [switch]$AllowFail, [switch]$Quiet)
-  $out  = & git -C $Repo @GitArgs 2>&1
+  $out  = & $script:GitExe -C $Repo @GitArgs 2>&1
   $code = $LASTEXITCODE
   if (-not $Quiet) {
     foreach ($line in @($out)) { if ($null -ne $line) { Write-Log ("  git " + ($GitArgs -join " ") + " -> " + $line) } }

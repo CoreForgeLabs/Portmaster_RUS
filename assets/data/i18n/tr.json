@@ -1,0 +1,1434 @@
+{
+  "common": {
+    "save": "Kaydet",
+    "cancel": "İptal",
+    "close": "Kapat",
+    "delete": "Sil",
+    "edit": "Düzenle",
+    "add": "Ekle",
+    "remove": "Kaldır",
+    "confirm": "Onayla",
+    "yes": "Evet",
+    "no": "Hayır",
+    "ok": "Tamam",
+    "loading": "Yükleniyor...",
+    "search": "Ara",
+    "filter": "Filtre",
+    "clear": "Temizle",
+    "reset": "Sıfırla",
+    "apply": "Uygula",
+    "back": "Geri",
+    "next": "İleri",
+    "previous": "Önceki",
+    "enabled": "Etkin",
+    "enable": "Etkinleştir",
+    "disabled": "Devre dışı",
+    "active": "Aktif",
+    "inactive": "Etkin değil",
+    "all": "Tümü",
+    "none": "Hiçbiri",
+    "other": "Diğer",
+    "unknown": "Bilinmiyor",
+    "never": "asla",
+    "now": "şimdi",
+    "today": "bugün",
+    "yesterday": "dün",
+    "error": "Hata",
+    "warning": "Uyarı",
+    "info": "Bilgi",
+    "success": "Başarılı",
+    "import": "İçe aktar",
+    "customize": "Özelleştir",
+    "custom": "Özel",
+    "tip": "İpucu",
+    "status": "Durum",
+    "apps": "Uygulamalar",
+    "copy": "Kopyala",
+    "title": "Başlık",
+    "faq": "SSS",
+    "where": "nerede",
+    "by": "tarafından",
+    "beta": "Beta",
+    "experimental": "Deneysel",
+    "advanced": "Gelişmiş",
+    "developer": "Geliştirici",
+    "home": "Ana sayfa",
+    "exit": "Çıkış",
+    "noLocation": "Konum yok",
+    "community": "Topluluk",
+    "prompting": "Sorgu",
+    "destination": "Hedef",
+    "interferingSettings": "Aşağıdaki etkin ayarlar çakışabilir",
+    "groupBy": "Grupla",
+    "sort": "Sırala",
+    "automatic": "Otomatik",
+    "getPro": "Pro al",
+    "yourDevice": "Cihazınız",
+    "asOrgNotInDB": "AS kuruluşu veritabanında yok",
+    "logout": "Çıkış yap",
+    "refresh": "Yenile",
+    "reload": "Yeniden yükle",
+    "clearAll": "Tümünü temizle",
+    "openAccountPage": "Hesap sayfasını aç",
+    "saved": "Kaydedildi",
+    "restartRequired": "Yeniden başlatma gerekli",
+    "reloadRequired": "Yeniden yükleme gerekli",
+    "invalidValue": "Geçersiz değer",
+    "lastReload": "Son yeniden yükleme",
+    "showMore": "Daha fazla kimlik göster",
+    "showLess": "Daha az kimlik göster",
+    "more": "Daha fazla",
+    "comingSoon": "yakında",
+    "availableIn": "Şunlarda mevcut",
+    "upgrade": "Yükselt",
+    "in": "içinde",
+    "via": "üzerinden",
+    "expand": "Genişlet",
+    "collapse": "Daralt",
+    "seeNotifications": "Bildirimleri gör",
+    "requiresSubscription": "Bu özellik bir abonelik gerektirir.",
+    "caution": "Dikkat",
+    "copiedToClipboard": "Panoya kopyalandı",
+    "copyFailed": "Panoya kopyalanamadı",
+    "urlCopiedToClipboard": "URL panoya kopyalandı",
+    "maybeLater": "Belki sonra",
+    "restartPortmaster": "Portmaster'ı yeniden başlat",
+    "reloadToApplyLanguage": "Dilin tarihlere ve yardım metinlerine uygulanması için arayüzü yeniden yükleyin"
+  },
+  "search": {
+    "placeholder": "Bağlantı arayın, uygulamak için ENTER'a basın",
+    "fullTextSearch": "Tam metin araması",
+    "filterBy": "Şuna göre filtrele",
+    "searchFaqs": "SSS'lerde ara",
+    "summarizeReport": "Raporunuzu özetleyin",
+    "loadingSuggestions": "Öneriler yükleniyor ...",
+    "noSuggestions": "Sorgunuz için öneri yok. Basın",
+    "toPerformFullTextSearch": "tam metin araması yapmak için."
+  },
+  "nav": {
+    "dashboard": "Kontrol paneli",
+    "networkActivity": "Ağ etkinliği",
+    "appsAndProfiles": "Uygulamalar ve profiller",
+    "spn": "Safing Gizlilik Ağı",
+    "globalSettings": "Genel ayarlar",
+    "getHelp": "Yardım al",
+    "versionAndTools": "Sürüm ve araçlar",
+    "version": "Sürüm",
+    "releaseChannel": "Sürüm kanalı",
+    "shutdown": "Kapat",
+    "restart": "Yeniden başlat",
+    "pause": "Duraklat",
+    "resume": "Devam ettir",
+    "pauseSpn": "SPN'yi duraklat",
+    "pauseAll": "Tüm korumayı duraklat",
+    "notifications": "Bildirimler",
+    "language": "Dil",
+    "checkUpdates": "Güncellemeleri denetle",
+    "viewChangelog": "Değişiklik günlüğünü görüntüle",
+    "reloadUI": "Arayüzü yeniden yükle",
+    "showIntro": "Tanıtım ekranını göster",
+    "reinitSPN": "SPN'yi yeniden ilkle",
+    "logoutCompletely": "Tamamen çıkış yap",
+    "resetBroadcast": "Yayın durumunu sıfırla",
+    "clearDNS": "DNS önbelleğini temizle",
+    "openDataDir": "Veri dizinini aç",
+    "copyDebugInfo": "Hata ayıklama bilgilerini kopyala",
+    "cleanupHistory": "Ağ geçmişini temizle",
+    "pauseSpn5min": "SPN'yi 5 dakika duraklat",
+    "pauseSpn15min": "SPN'yi 15 dakika duraklat",
+    "pauseSpn1hour": "SPN'yi 1 saat duraklat",
+    "pause5min": "5 dakika duraklat",
+    "pause15min": "15 dakika duraklat",
+    "pause1hour": "1 saat duraklat",
+    "resumeNow": "Şimdi devam ettir",
+    "pauseAndResume": "Duraklat ve devam ettir",
+    "shutdownAndRestart": "Kapat ve yeniden başlat",
+    "tooltipCheckUpdates": "Kullanılabilir Portmaster ve tehdit istihbaratı güncellemelerinin denetimini tetikle",
+    "tooltipViewChangelog": "Tüm Portmaster sürüm notlarına GitHub'da göz at",
+    "tooltipReloadUI": "Portmaster hizmetini yeniden başlatmadan arayüzü yeniden yükle",
+    "tooltipShowIntro": "Karşılama tanıtım ekranlarını yeniden oynat",
+    "tooltipReinitSPN": "SPN'yi durdur, tüm önbellekleri temizle ve yeniden başlat; hesap ve ayarlar değişmez",
+    "tooltipLogoutCompletely": "Oturumu kapat ve tüm yerel SPN hesap verilerini bu cihazdan sil",
+    "tooltipResetBroadcast": "Kapatılan bildirimlerin durumunu temizle, böylece hepsi yeniden görünür",
+    "tooltipClearDNS": "Yerel DNS çözümleyici önbelleğini boşalt",
+    "tooltipCleanupHistory": "Geçmiş saklama ayarlarını uygulayarak eski bağlantı kayıtlarını kaldır",
+    "tooltipOpenDataDir": "Portmaster'ın verilerini sakladığı klasörü aç",
+    "tooltipCopyDebugInfo": "Destek için tanılama bilgilerini panoya kopyala",
+    "pausedBoth": "Portmaster ve SPN duraklatıldı",
+    "pausedPortmaster": "Portmaster duraklatıldı",
+    "pausedSpn": "SPN duraklatıldı",
+    "reloadingUi": "Arayüz yeniden yükleniyor ...",
+    "failedReloadUi": "Arayüz yeniden yüklenemedi",
+    "spnReinitialized": "SPN yeniden ilklendi",
+    "failedSpnReinit": "SPN yeniden ilklenemedi",
+    "logout": "Çıkış yap",
+    "loggedOutSpn": "SPN oturumunuz tamamen kapatıldı.",
+    "dnsCacheCleared": "DNS önbelleği temizlendi",
+    "failedDnsClear": "DNS önbelleği temizlenemedi.",
+    "historyCleaned": "Ağ geçmişi temizlendi",
+    "failedHistoryCleanup": "Ağ geçmişi temizlenemedi.",
+    "downloadingUpdates": "Güncellemeler indiriliyor ...",
+    "failedCheckUpdates": "Güncellemeler denetlenemedi",
+    "restarting": "Yeniden başlatılıyor ...",
+    "failedRestart": "Yeniden başlatılamadı",
+    "pausing": "Duraklatılıyor ...",
+    "failedPause": "Duraklatılamadı",
+    "pausingSpn": "SPN duraklatılıyor...",
+    "failedPauseSpn": "SPN duraklatılamadı",
+    "resuming": "Devam ettiriliyor ...",
+    "resumingBoth": "Portmaster ve SPN devam ettiriliyor ...",
+    "resumingPortmaster": "Portmaster devam ettiriliyor ...",
+    "resumingSpn": "SPN devam ettiriliyor ...",
+    "failedResume": "Devam ettirilemedi",
+    "failedOpenDataDir": "Veri dizini açılamadı",
+    "notificationsCleared": "Bildirim durumu temizlendi",
+    "failedResetNotifications": "Bildirim durumu sıfırlanamadı.",
+    "failedLoadingDebugData": "Hata ayıklama verileri yüklenemedi",
+    "connectingToPortmaster": "Portmaster'a bağlanılıyor",
+    "shuttingDownPortmaster": "Portmaster kapatılıyor",
+    "restartingPortmaster": "Portmaster yeniden başlatılıyor",
+    "shutdownWarning": "Portmaster'ı kapatmak tüm Portmaster bileşenlerini durdurur ve sisteminizi korumasız bırakır!",
+    "shutDownPortmaster": "Portmaster'ı kapat",
+    "shuttingDown": "Kapatılıyor ...",
+    "failedShutDown": "Kapatılamadı"
+  },
+  "dashboard": {
+    "title": "Kontrol paneli",
+    "welcomeBack": "Tekrar hoş geldiniz",
+    "welcomeBackUser": "Tekrar hoş geldiniz, {{username}}!",
+    "currentPlan": "Mevcut planınız",
+    "portmasterFree": "Portmaster Free",
+    "endsIn": "ve bitiş",
+    "endsNever": "asla",
+    "autoRenewsIn": "ve otomatik yenilenme",
+    "accountDetails": "Hesap ayrıntıları",
+    "loginSubscribe": "Giriş yap / Abone ol",
+    "features": "Özellikler",
+    "recentActivity": "Son etkinlik",
+    "connectionsBlocked": "Engellenen bağlantılar",
+    "activeConnections": "Aktif bağlantılar",
+    "activeApps": "Aktif uygulamalar",
+    "dataReceived": "Alınan veri",
+    "dataSent": "Gönderilen veri",
+    "spnIdentities": "SPN kimlikleri",
+    "availableInPlus": "Portmaster Plus'ta mevcut",
+    "availableInPro": "Portmaster Pro'da mevcut",
+    "activeBlockedConnections": "Aktif/engellenen bağlantılar",
+    "connectionsTunneledSpn": "SPN üzerinden tünellenen bağlantılar",
+    "recentConnectionsPerCountry": "Ülkeye göre son bağlantılar",
+    "recentlyBlockedApps": "Son engellenen uygulamalar",
+    "noBlockedApps": "Son 10 dakikada hiçbir uygulama engellenmedi.",
+    "recentConnectionCountries": "Son bağlantı ülkeleri",
+    "recentTopConsumers": "Son en çok tüketenler",
+    "recentBandwidthUsage": "Son bant genişliği kullanımı",
+    "news": "Haberler",
+    "newsUnavailable": "Haberler yalnızca istihbarat verisi güncellemeleri etkinse kullanılabilir",
+    "newsLoading": "Bir saniye, en son haberleri yüklüyoruz..."
+  },
+  "monitor": {
+    "title": "Ağ izleyicisi",
+    "networkActivity": "Ağ etkinliği",
+    "connections": "bağlantı",
+    "historyAvailable": "Ağ geçmişi verileri şu tarihe kadar mevcut",
+    "noHistoryData": "Ağ geçmişi verisi yok.",
+    "searchHint": "Son 10 dakikalık ağ trafiğini aramak ve filtrelemek için arama çubuğunu ve açılır menüleri kullanın. İsteğe bağlı olarak, etkinse tüm ağ geçmişi verilerinde arama yapın.",
+    "blocked": "Engellendi",
+    "allowed": "İzin verildi",
+    "failed": "Başarısız",
+    "tunneled": "Tünellendi",
+    "encrypted": "Şifrelendi",
+    "internal": "Dahili",
+    "details": "Ayrıntılar",
+    "process": "Süreç",
+    "domain": "Etki alanı",
+    "ip": "IP adresi",
+    "port": "Bağlantı noktası",
+    "protocol": "Protokol",
+    "country": "Ülke",
+    "started": "Başladı",
+    "ended": "Bitti",
+    "duration": "Süre",
+    "bytesIn": "Gelen bayt",
+    "bytesOut": "Giden bayt",
+    "verdict": "Karar",
+    "reason": "Neden",
+    "profile": "Profil",
+    "scope": "Kapsam",
+    "exitNode": "Çıkış düğümü",
+    "entryNode": "Giriş düğümü",
+    "route": "Rota",
+    "dataUsage": "Veri kullanımı",
+    "copyJSON": "JSON kopyala",
+    "internetPeerToPeer": "İnternet eşler arası",
+    "internetMulticast": "İnternet çoklu yayın",
+    "deviceLocal": "Cihaz yerel",
+    "lanPeerToPeer": "LAN eşler arası",
+    "lanMulticast": "LAN çoklu yayın",
+    "spnTunnel": "SPN tüneli",
+    "results": "Sonuçlar",
+    "ofTotalConnections": "{{count}} toplam bağlantıdan",
+    "useAsFilter": "Filtre olarak kullan",
+    "copyQueryToClipboard": "Sorguyu panoya kopyala",
+    "internalConnectionsDevMode": "Dahili bağlantılar yalnızca Geliştirici Modunda gösterilir",
+    "app": "Uygulama",
+    "global": "Genel",
+    "proTipShiftClick": "Geçerli filtreye bağlantı öznitelikleri eklemek için <pre>Shift + Tıklama</pre> kullanın.",
+    "proTipShiftHighlight": "Filtrede kullanılabilecek öznitelikleri vurgulamak için <pre>Shift</pre> tuşunu basılı tutun.",
+    "proTipCtrlCopy": "Öznitelikleri panoya kopyalamak için <pre>CTRL</pre> tuşunu basılı tutup özniteliklere tıklayın.",
+    "splitTunnel": "Bölünmüş tünel",
+    "routedThroughInterface": "Bu bağlantı şu arabirim üzerinden yönlendiriliyor",
+    "profileRevision": "Profil revizyonu",
+    "connectionId": "Bağlantı kimliği",
+    "internalConnection": "Dahili bağlantı",
+    "localAddress": "Yerel adres",
+    "direction": "Yön",
+    "spnProtected": "SPN korumalı",
+    "tlsVersion": "TLS sürümü",
+    "tlsSni": "TLS SNI",
+    "tlsCertificate": "TLS sertifikası",
+    "trustChain": "Güven zinciri",
+    "query": "Sorgu",
+    "response": "Yanıt",
+    "servedFromCache": "Önbellekten sunuldu",
+    "expires": "Sona eriyor",
+    "remotePeer": "Uzak eş",
+    "asOrg": "AS kuruluşu",
+    "binaryPath": "İkili dosya yolu",
+    "appliedSetting": "Uygulanan ayar",
+    "appSetting": "Uygulama ayarı",
+    "globalSetting": "Genel ayar",
+    "fromAppSettings": "Uygulama ayarlarından",
+    "fromGlobalSettings": "Genel ayarlardan",
+    "notRoutedThroughSpn": "Bu bağlantı Safing Gizlilik Ağı üzerinden yönlendirilmedi.",
+    "tunnelInfoUnavailable": "Bağlantı Safing Gizlilik Ağı üzerinden yönlendirildi ancak tünel bilgileri kullanılamıyor. Bağlantıları yeniden yüklemeyi deneyin.",
+    "pathCosts": "Yol maliyetleri",
+    "routingAlgorithm": "Yönlendirme algoritması",
+    "incoming": "Gelen",
+    "outgoing": "Giden",
+    "dnsRequest": "DNS isteği",
+    "endedLower": "bitti",
+    "startedLower": "başladı",
+    "startedAt": "{{time}} başladı",
+    "searchHistory": "Arama geçmişi",
+    "loadingChart": "Grafik yükleniyor",
+    "inSeconds": "({{interval}} sn içinde)",
+    "allConnectionsRemoved": "10 dakikadan uzun süre önce biten tüm bağlantılar kaldırıldı.",
+    "loadingConnections": "Bağlantılar yükleniyor ...",
+    "proTipPress": "Herhangi bir sayfada hızlı arama kutusunu açmak için",
+    "proTipQuickSearch": "basın.",
+    "proTipKeyboardNav": "Arama önerilerinde gezinmek için klavye oklarınızı kullanın. Öneriyi aramak için",
+    "proTipEnterSearch": "veya arama metnine eklemek için",
+    "proTipShiftEnterAdd": "kullanın.",
+    "proTipInsideSearchUse": "Arama kutusunda, önerileri zorla yüklemek için",
+    "proTipForceLoad": "kullanın.",
+    "internalError": "Dahili hata",
+    "failedLoadChart": "Grafik yüklenemedi: ",
+    "failedLoadBandwidthChart": "Bant genişliği grafiği yüklenemedi: ",
+    "copiedValues": "{{value}} panonuza kopyalandı",
+    "queryCopied": "Sorgu panoya kopyalandı",
+    "queryCopiedHint": "Sorgunuzu paylaşmaktan çekinmeyin!",
+    "invalidSearchQuery": "Geçersiz arama sorgusu",
+    "columnNotAllowedGroupBy": "{{column}} sütununa gruplama için izin verilmiyor",
+    "columnNotAllowedOrderBy": "{{column}} sütununa sıralama için izin verilmiyor",
+    "columnNotAllowedFilter": "{{column}} sütununa filtreleme için izin verilmiyor",
+    "notConditionsUnsupported": "NOT koşulları henüz desteklenmiyor",
+    "failedFetchCountryData": "Ülke verileri alınamadı"
+  },
+  "apps": {
+    "title": "Uygulamalar",
+    "overview": "Genel bakış",
+    "settings": "Ayarlar",
+    "history": "Geçmiş",
+    "active": "Aktif",
+    "recentlyUsed": "Son kullanılanlar",
+    "recentlyEdited": "Son düzenlenenler",
+    "other": "Diğer",
+    "allApps": "Tüm uygulamalar",
+    "noApps": "Uygulama bulunamadı",
+    "noAppsMatch": "Arama teriminizle eşleşen uygulama yok.",
+    "blockConnections": "Bağlantıları engelle",
+    "useSPN": "SPN kullan",
+    "keepHistory": "Geçmişi tut",
+    "viewActive": "Aktifleri görüntüle",
+    "viewAll": "Tümünü görüntüle",
+    "quickSettings": "Hızlı ayarlar",
+    "appSettings": "Uygulama ayarları",
+    "globalDefault": "Genel varsayılan",
+    "appSpecific": "Uygulamaya özel",
+    "createProfile": "Profil oluştur",
+    "importProfile": "Profil içe aktar",
+    "mergeOrDelete": "Profilleri birleştir veya sil",
+    "manage": "Yönet",
+    "mergeProfiles": "Profilleri birleştir",
+    "deleteProfiles": "Profilleri sil",
+    "selected": "seçildi",
+    "settingsEdited": "Ayarlar düzenlendi",
+    "connections": "Bağlantılar",
+    "dataUsage": "Veri kullanımı",
+    "countries": "Ülkeler",
+    "blocked": "Engellendi",
+    "received": "Alınan",
+    "sent": "Gönderilen",
+    "availableInPlus": "Plus'ta mevcut",
+    "more": "Daha fazla",
+    "editAppProfile": "Uygulama profilini düzenle",
+    "exportAppProfile": "Uygulama profilini dışa aktar",
+    "deleteAppProfile": "Uygulama profilini sil",
+    "searchSettings": "Ayarlarda ara",
+    "getHelp": "Yardım al",
+    "sortBy": "Sıralama ölçütü",
+    "appSpecificSettings": "Uygulamaya özel ayarlar",
+    "usingGlobalSettings": "genel ayarları tamamen kullanıyor.",
+    "startCreatingExceptions": "Şimdi bunun için istisnalar oluşturmaya başlayın.",
+    "editSettings": "Ayarları düzenle",
+    "details": "Ayrıntılar",
+    "name": "Ad",
+    "path": "Yol",
+    "binary": "İkili dosya",
+    "activeConnections": "Aktif bağlantılar",
+    "networkHistory": "Ağ geçmişi",
+    "asOf": "Şu tarih itibarıyla",
+    "removeConnections": "Tümünü kaldır",
+    "none": "Hiçbiri",
+    "networkHistoryTooltip": "Ağ geçmişi özelliği Portmaster Plus'ta mevcuttur",
+    "internal": "Dahili",
+    "source": "Kaynak",
+    "revision": "Revizyon",
+    "layers": "Katmanlar",
+    "description": "Açıklama",
+    "fingerprints": "Parmak izleri",
+    "fingerprintsDescription": "Bu profil, aşağıdaki parmak izlerinden biriyle eşleşen süreçlere uygulanır:",
+    "deleteProfile": "Profili sil",
+    "deleteProfileDescription": "Herhangi bir ayardan kurtulmak için bu profili tamamen silebilirsiniz. Uygulama ağı kullanmaya başladığında profil varsayılan ayarlarla otomatik olarak yeniden oluşturulur.",
+    "debugging": "Hata ayıklama",
+    "debuggingDescription": "Bu uygulamayla ilgili sorunları bildirirken lütfen aşağıdaki hata ayıklama bilgilerini eklediğinizden emin olun:",
+    "copyDebugInfo": "Hata ayıklama bilgilerini kopyala",
+    "insights": "Analizler",
+    "delete": "Sil",
+    "updated": "güncellendi",
+    "getPlus": "Plus al",
+    "enableSplitTunnelingToUse": "Kullanmak için Bölünmüş Tüneli etkinleştirin.",
+    "splittunInterfering": "Bölünmüş Tünelle çakışabilecek ayarlar:",
+    "splittunSpnFullOverride": "SPN tüm trafiği yönlendiriyor, Bölünmüş Tüneli tamamen atlıyor",
+    "splittunSpnPartialOverride": "SPN hariç tutulmayan bağlantıları yönlendiriyor, Bölünmüş Tüneli kısmen atlıyor",
+    "profileIdChanged": "Profil kimliği değişti",
+    "profileRekeyed": "Parmak izi değişikliği profilin yeniden anahtarlanmasına neden oldu. Düzenlemeye devam etmek için uygulamayı uygulama listesinde bulabilirsiniz.",
+    "historyRemoved": "Geçmiş başarıyla kaldırıldı",
+    "failedRemoveHistory": "Geçmiş kaldırılamadı",
+    "failedGetProfile": "Profil alınamadı",
+    "deletingProfile": "{{name}} profili siliniyor",
+    "deleteProfileWarning": "Bu profili gerçekten silmek istiyor musunuz? Tüm ayarlar kaybolacak.",
+    "confirmDeleteProfile": "Bu profil silinsin mi?",
+    "confirmProfileDeletion": "Profil silmeyi onayla",
+    "yesDelete": "Evet, sil",
+    "profileDeleted": "Profil silindi",
+    "profileDeletedDesc": "{{name}} profili başarıyla silindi",
+    "deleteSelectedProfiles": {
+      "one": "{{count}} seçili profil silinsin mi?",
+      "few": "{{count}} seçili profil silinsin mi?",
+      "many": "{{count}} seçili profil silinsin mi?",
+      "other": "{{count}} seçili profil silinsin mi?"
+    },
+    "selectedProfilesDeleted": "Profiller silindi",
+    "selectedProfilesDeletedDesc": "Seçili tüm profiller silindi",
+    "failedDeleteProfiles": "Profiller silinemedi",
+    "failedDeleteProfilesDesc": "Bazı profiller silinirken bir hata oluştu: {{error}}",
+    "profilesMerged": "Profiller başarıyla birleştirildi",
+    "profilesMergedDesc": "Seçili tüm profiller birleştirildi",
+    "failedMergeProfiles": "Profiller birleştirilemedi",
+    "failedDeleteProfile": "Profil silinemedi",
+    "profileSaved": "Profil başarıyla kaydedildi",
+    "failedSaveProfile": "Profil kaydedilemedi",
+    "failedGetImage": "Görüntü alınamadı",
+    "failedChangeAppSettings": "Uygulama ayarları değiştirilemedi"
+  },
+  "settings": {
+    "title": "Genel ayarlar",
+    "general": "Genel",
+    "privacy": "Gizlilik",
+    "security": "Güvenlik",
+    "network": "Ağ",
+    "dns": "DNS",
+    "connections": "Bağlantılar",
+    "filter": "Filtre",
+    "spn": "SPN",
+    "advanced": "Gelişmiş",
+    "resetToDefault": "Varsayılana sıfırla",
+    "importSettings": "Ayarları içe aktar",
+    "exportSettings": "Ayarları dışa aktar",
+    "searchSettings": "Ayarlarda ara...",
+    "openSettings": "Ayarları aç",
+    "useGlobalSetting": "Genel ayarı kullan",
+    "cancelExport": "Dışa aktarmayı iptal et",
+    "quickSettings": "Hızlı ayarlar",
+    "globalSettings": "Genel ayarlar",
+    "stackedOnGlobal": "Bu ayar şunun üzerine eklenir",
+    "globalSetting": "genel ayar",
+    "inheritedFromGlobal": "Şuradan devralındı",
+    "appSpecificConfig": "Uygulamaya özel yapılandırma",
+    "interfaceSimple": "Basit arayüz",
+    "interfaceAdvanced": "Gelişmiş arayüz",
+    "interfaceDeveloper": "Geliştirici arayüzü",
+    "subsystem": {
+      "core": {
+        "name": "Çekirdek"
+      },
+      "dns": {
+        "name": "Güvenli DNS"
+      },
+      "filter": {
+        "name": "Gizlilik filtresi"
+      },
+      "history": {
+        "name": "Ağ geçmişi"
+      },
+      "spn": {
+        "name": "SPN"
+      },
+      "splittun": {
+        "name": "Bölünmüş tünel"
+      }
+    },
+    "failedSaveSetting": "Ayar kaydedilemedi",
+    "confirmRestart": "Portmaster şimdi yeniden başlatılsın mı?",
+    "category": {
+      "general": "Genel",
+      "advanced": "Gelişmiş",
+      "development": "Geliştirme",
+      "user_interface": "Kullanıcı arayüzü",
+      "updates": "Güncellemeler",
+      "metrics": "Ölçümler",
+      "network_service": "Ağ hizmeti",
+      "rules": "Kurallar",
+      "filter_lists": "Filtre listeleri",
+      "dns_filtering": "DNS filtreleme",
+      "network_scope": "Ağ kapsamı",
+      "connection_types": "Bağlantı türleri",
+      "routing": "Yönlendirme",
+      "servers": "Sunucular",
+      "resolving": "Çözümleme",
+      "privacy_filter": "Gizlilik filtresi",
+      "other": "diğer"
+    }
+  },
+  "rules": {
+    "addRule": "Kural ekle",
+    "removeRules": "Kuralları kaldır",
+    "noEntries": "Kayıt yok",
+    "applied": "uygulandı",
+    "fromGlobalSettings": "Genel ayarlardan",
+    "fromAppSettings": "Uygulama ayarlarından",
+    "selectedCount": "{{ count }} kural seçildi",
+    "deletion": "Kural silme",
+    "confirmDeleteSelected": "Seçili kurallar silinsin mi",
+    "updated": "Kurallar güncellendi",
+    "ruleCreated": "Yeni kural başarıyla oluşturuldu.",
+    "ruleRemoved": "Eşleşen kural başarıyla kaldırıldı.",
+    "failedUpdate": "Kurallar güncellenemedi"
+  },
+  "spn": {
+    "title": "Safing Gizlilik Ağı",
+    "status": "Durum",
+    "connected": "Bağlı",
+    "disconnected": "Bağlı değil",
+    "connecting": "Bağlanıyor",
+    "disabled": "Devre dışı",
+    "enableToStart": "Kullanmaya başlamak için SPN'yi etkinleştirin.",
+    "exit": "SPN çıkışı",
+    "increaseProtection": "Gizlilik korumasını artır",
+    "youreProtected": "Korunuyorsunuz",
+    "connectingToSPN": "SPN'ye bağlanılıyor ...",
+    "map": "Harita",
+    "nodes": "Düğümler",
+    "routes": "Rotalar",
+    "identities": "Kimlikler",
+    "home": "Ev",
+    "exitNode": "Çıkış düğümü",
+    "entryNode": "Giriş düğümü",
+    "transit": "Transit",
+    "load": "Yük",
+    "latency": "Gecikme",
+    "countries": "Ülkeler",
+    "loadingData": "Veriler yükleniyor, lütfen bekleyin ...",
+    "login": "Giriş yap",
+    "enableSPN": "SPN'yi etkinleştir",
+    "pricing": "Fiyatlandırma",
+    "proTip": "Profesyonel ipucu",
+    "statistics": "İstatistikler",
+    "totalNodes": "Toplam düğüm",
+    "bySafing": "Safing tarafından",
+    "byCommunity": "Topluluk tarafından",
+    "safingNodes": "Safing düğümleri",
+    "communityNodes": "Topluluk düğümleri",
+    "usedAsTransit": "transit olarak kullanılıyor",
+    "usedAsExit": "çıkış olarak kullanılıyor",
+    "clickCountryForDetails": "Ayrıntılar için ülkeye tıklayın",
+    "exitNodes": "Çıkış düğümleri",
+    "nodesInUse": "Kullanımdaki düğümler",
+    "appsExitingInCountry": "Aşağıdaki uygulamaların bağlantıları SPN üzerinden yönlendiriliyor ve {{countryName}} ({{countryCode}}) içindeki bir çıkış düğümünü kullanıyor:",
+    "connections": "bağlantı",
+    "name": "Ad",
+    "operator": "Operatör",
+    "usedAs": "Kullanım",
+    "capacity": "Kapasite",
+    "homeNode": "Ev düğümü",
+    "transitNode": "Transit düğümü",
+    "showDetails": "Ayrıntıları göster",
+    "showExitConnections": "Çıkış bağlantılarını göster",
+    "copyNodeID": "Düğüm kimliğini kopyala",
+    "runBy": "Çalıştıran",
+    "nodeRunBy": "Bu SPN düğümünü şu kişi çalıştırıyor",
+    "verifiedOperator": "Doğrulanmış operatör: {{owner}}",
+    "community": "Topluluk",
+    "nodeOffline": "Düğüm çevrimdışı",
+    "nodeHasIssues": "Düğümde sorunlar var",
+    "details": "Ayrıntılar",
+    "verifiedOwner": "Doğrulanmış sahip",
+    "firstSeen": "İlk görülme",
+    "states": "Durumlar",
+    "sessionActive": "Oturum etkin",
+    "hopDistance": "Sıçrama mesafesi",
+    "hops": "SIÇRAMALAR",
+    "exitConnections": "Çıkış bağlantıları",
+    "showExitInMonitor": "Çıkış bağlantılarını izleyicide göster.",
+    "route": "Rota",
+    "connectedNodes": "Bağlı düğümler",
+    "homeNodeHelp": "Bu düğüm bağlantılarınızın hedeflerini bilmez ancak nerede olduğunuzu bilebilir",
+    "exitNodeHelp": "Bu düğüm kim olduğunuzu bilmez ancak çıkış düğümü olarak kullanıldığı bağlantıların hedeflerini bilir",
+    "transitNodeHelp": "Bu düğüm kim olduğunuzu ve nereye bağlandığınızı bilmez",
+    "failsafeBlocking": "Güvenli mod engellemesi etkin",
+    "failedToConnect": "SPN bağlanamadı",
+    "homeEntryNode": "SPN ev (giriş) düğümü",
+    "connectedTo": "Şuna bağlı",
+    "uplinkEncrypted": "Yukarı bağlantı her zaman şifrelidir",
+    "builtWithTransport": "Taşıma/aldatma ile oluşturulmuş",
+    "tips": {
+      "ctrlClick": "Düğüm ayrıntıları penceresini hemen açmak için <b><pre>CTRL</pre></b> tuşunu basılı tutup haritadaki bir düğüme tıklayın.",
+      "shiftClick": "Düğüm simgesine tıklarken birden fazla düğüm katmanı açmak için <b><pre>SHIFT</pre></b> tuşunu basılı tutun.",
+      "moveOverlay": "Düğüm katmanlarını açık tutmak için taşıma simgesiyle taşıyın. Katman konumunu haritada eski haline getirmek için çift tıklayın.",
+      "countryClick": "Bir ülkedeki tüm düğümler ve o ülkedeki düğümleri kimlik olarak kullanan uygulamalar listesi hakkında daha fazla bilgi almak için bir ülkeye tıklayın."
+    },
+    "carousel": {
+      "multipleIdentities": "Her uygulama için birden çok kimlik edinin",
+      "multipleIdentitiesDesc": "Otomatik olarak çok sayıda kimlik (IP adresi) edinin. SPN, gizlilik ağı üzerinden her bağlantı için ayrı bir yol hesaplar. Bağlantılarınızı zahmetsizce tüm dünyaya yayın.",
+      "accessRegional": "Bölgesel içeriğe kolayca erişin",
+      "accessRegionalDesc": "Bir web sitesi ülkenizde engelli veya kısıtlı mı? SPN bu bağlantıyı hedef sunucunun yakınından çıkardığı için içeriğin kilidi otomatik olarak açılır. SPN en iyi kapsama alanına Avrupa ve Kuzey Amerika'da sahiptir.",
+      "adjustPrivacy": "Kolayca ayarlayın",
+      "yourPrivacy": "Gizliliğiniz",
+      "adjustPrivacyDesc": "SPN sadece çalışır ve zor işi sizin için yapar. Ama elbette ayarları ihtiyaçlarınıza göre kolayca yapılandırabilirsiniz: Belirli uygulamaları ve etki alanlarını SPN'den hariç tutun. Ya da belirli ülkelerden asla çıkış yapmayın. Ve çok daha fazlası...",
+      "builtFromScratch": "Sıfırdan, şunun için tasarlandı:",
+      "builtFromScratchDesc": "SPN sıfırdan inşa edildi. Gizlilik doğrudan içine işlendi. Tor'dan esinlenen SPN, soğan yönlendirme ve en son şifreleme teknolojisiyle gelir. Tamamen açık kaynak, böylece tüm iddialarımız doğrulanabilir.",
+      "byeByeVpns": "VPN'lere veda",
+      "byeByeVpnsDesc": "VPN teknolojisi kullanıcı gizliliği için DEĞİL, şirket güvenliği için tasarlandı. Bu nedenle yalnızca bir VPN sağlayıcısının politikasına güvenebilirsiniz - ve birçoğu kullanıcı verilerini kötüye kullanırken yakalandı. Dürüst olmak gerekirse en iyi yol: eski teknolojiye para ödemeyi bırakın.",
+      "mostVpns": "Çoğu VPN",
+      "readComparisonBlog": "Karşılaştırma blogunu oku",
+      "multipleIdentitiesSimultaneous": "Birden çok kimlik (eşzamanlı)",
+      "individualAppsSettings": "Uygulamaya özel ayarlar",
+      "easySetup": "Kolay kurulum",
+      "browserOnly": "Yalnızca tarayıcı",
+      "availability": "Kullanılabilirlik",
+      "openSource": "Açık kaynak",
+      "builtForPrivacy": "Gizlilik için tasarlandı"
+    },
+    "networkStatus": {
+      "title": "Ağ durumu",
+      "loading": "Ağ durumu yükleniyor ...",
+      "openOnGithub": "GitHub'da aç",
+      "opened": "açık",
+      "closed": "kapalı",
+      "by": "tarafından"
+    },
+    "loggingIn": "SPN girişi",
+    "loggingOut": "SPN çıkışı"
+  },
+  "support": {
+    "title": "Destek",
+    "getHelp": "Yardım al",
+    "reportBug": "Hata bildir",
+    "documentation": "Belgeler",
+    "community": "Topluluk",
+    "email": "E-posta desteği",
+    "github": "GitHub sorunları",
+    "discord": "Discord",
+    "includedDebugInfo": "Eklenen hata ayıklama bilgileri",
+    "ticket": "Destek bileti",
+    "submitTicket": "Bilet gönder",
+    "debugInfo": "Hata ayıklama bilgileri",
+    "systemInfo": "Sistem bilgileri",
+    "logs": "Günlükler",
+    "copyToClipboard": "Panoya kopyala",
+    "downloadLogs": "Günlükleri indir",
+    "openOnGithub": "GitHub'da aç",
+    "createOnGithub": "GitHub'da oluştur",
+    "sendPrivateTicket": "Özel bilet gönder",
+    "relatedIssues": "İlgili sorunlar",
+    "publicIssuesRelated": "Başlığınızla ilgili herkese açık sorunlar:",
+    "noRelatedIssuesFound": "İlgili sorun bulunamadı.",
+    "opened": "açık",
+    "closed": "kapalı",
+    "debugInfoDescription": "Aşağıdaki hata ayıklama bilgileri raporunuzla birlikte gönderilecek. Lütfen bunları denetleyin ve olası hassas bilgileri kaldırın. Raporlarınızla gönderilen hata ayıklama bilgileri Safing'in kendi barındırdığı pastebin sunucusunda saklanır ve oluşturulan URL üzerinden görüntülenebilir. Veriler bir ay sonra otomatik olarak yok edilir.",
+    "portmasterVersion": "Portmaster sürümü",
+    "builtOn": "şu tarihte derlendi",
+    "page": {
+      "sections": {
+        "resources": "Kaynaklar",
+        "communities": "Topluluklar ve destek",
+        "makeReport": "Rapor oluştur"
+      },
+      "wiki": {
+        "title": "📘 Portmaster Wiki ve SSS",
+        "shortHelp": "Portmaster bilgi bankasında ve SSS'de arama yapın."
+      },
+      "handbook": {
+        "title": "🔖 Ayarlar el kitabı",
+        "shortHelp": "Tüm Portmaster ayarları için başvuru belgesi."
+      },
+      "blog": {
+        "title": "📑 Safing blogu",
+        "shortHelp": "Blog yazılarımızı ve duyurularımızı okuyun."
+      },
+      "discord": {
+        "title": "Discord'da bize katılın",
+        "shortHelp": "Discord'da topluluktan ve yapay zeka botumuzdan yardım alın."
+      },
+      "mastodon": {
+        "title": "Mastodon'da bizi takip edin",
+        "shortHelp": "Mastodon'da güncellemeleri ve gizlilik esprilerini alın."
+      },
+      "twitter": {
+        "title": "Twitter'da bizi takip edin",
+        "shortHelp": "Twitter'da güncellemeleri ve gizlilik esprilerini alın."
+      },
+      "email": {
+        "title": "Safing desteğine e-posta ile ulaşın",
+        "shortHelp": "Abone olarak Safing ekibiyle doğrudan iletişime geçin."
+      },
+      "reportBug": {
+        "title": "🐞 Hata bildir",
+        "shortHelp": "Bir hata mı buldunuz? Keşfinizi bildirin ve Portmaster'ı herkes için daha iyi hale getirin.",
+        "repoHelp": "Hata nerede gerçekleşti?"
+      },
+      "feedback": {
+        "title": "💡 İyileştirme önerin",
+        "shortHelp": "Portmaster için bir iyileştirme veya yeni bir özellik önerin.",
+        "repoHelp": "Neyi geliştirmek istersiniz?"
+      },
+      "compatibility": {
+        "title": "📝 Uyumluluk raporu oluştur",
+        "shortHelp": "Portmaster'ın Linux dağıtımları, VPN istemcileri veya genel yazılımlarla uyumluluğunu bildirin."
+      }
+    },
+    "form": {
+      "reportBug": {
+        "whatHappened": {
+          "title": "Ne oldu?",
+          "help": "Ne olduğunu ayrıntılı olarak açıklayın"
+        },
+        "expected": {
+          "title": "Ne olmasını bekliyordunuz?",
+          "help": "Bunun yerine ne olmasını beklediğinizi açıklayın"
+        },
+        "reproduce": {
+          "title": "Nasıl yeniden ürettiniz?",
+          "help": "Sorunun nasıl yeniden üretileceğini açıklayın"
+        },
+        "additionalInfo": {
+          "title": "Ek bilgiler",
+          "help": "Gerekirse ek ayrıntılar sağlayın"
+        }
+      },
+      "feedback": {
+        "addOrChange": {
+          "title": "Ne eklemek veya değiştirmek istersiniz?"
+        },
+        "whyNeeded": {
+          "title": "Buna siz ve başkaları neden ihtiyaç duyuyor?"
+        }
+      },
+      "compatibility": {
+        "whatWorked": {
+          "title": "Ne çalıştı?",
+          "help": "Ne çalıştığını açıklayın"
+        },
+        "whatDidntWork": {
+          "title": "Ne çalışmadı?",
+          "help": "Ne çalışmadığını ayrıntılı olarak açıklayın"
+        },
+        "additionalInfo": {
+          "title": "Ek bilgiler",
+          "help": "Gerekirse ek ayrıntılar sağlayın"
+        }
+      },
+      "debugDataFailed": "Hata ayıklama verileri alınamadı",
+      "copiedToClipboard": "Panoya kopyalandı",
+      "copyFailed": "Panoya kopyalanamadı",
+      "dialog": {
+        "githubCaption": "Dikkat",
+        "githubHeader": "GitHub'da sorun oluştur",
+        "githubMessage": "Sorunu kendi GitHub hesabınızla kolayca oluşturabilirsiniz. Ya da GitHub sorununu özel olarak oluşturun, ancak o zaman sizinle daha fazla bilgi için iletişim kurmanın hiçbir yolu olmaz.",
+        "githubWithoutAccount": "Hesap olmadan oluştur",
+        "githubUseAccount": "Hesabımı kullan",
+        "contactCaption": "Bilgi",
+        "contactHeader": "Nasıl iletişimde kalalım?",
+        "contactMessage": "Sorun çözülene kadar yazışabilmemiz için lütfen e-posta adresinizi girin.",
+        "contactEmailPlaceholder": "İsteğe bağlı e-posta",
+        "contactCreate": "Bilet oluştur"
+      }
+    }
+  },
+  "notifications": {
+    "title": "Bildirimler",
+    "notification": "Bildirim",
+    "broadcastNotification": "Yayın bildirimi",
+    "noNotifications": "Bildirim yok",
+    "markAllRead": "Tümünü okundu olarak işaretle",
+    "clearAll": "Tümünü temizle",
+    "new": "Yeni",
+    "read": "Okundu",
+    "failedPerformAction": "Eylem gerçekleştirilemedi: {{error}}",
+    "cannotHandleActionType": "{{type}} eylem türü işlenemiyor"
+  },
+  "prompts": {
+    "title": "Bağlantı soruları",
+    "noPrompts": "Soru yok",
+    "allow": "İzin ver",
+    "block": "Engelle",
+    "allowOnce": "Bir kez izin ver",
+    "blockOnce": "Bir kez engelle",
+    "allowAlways": "Her zaman izin ver",
+    "blockAlways": "Her zaman engelle",
+    "remember": "Bu seçimi hatırla",
+    "perConnection": "Bağlantı başına",
+    "allowAll": "Tümüne izin ver",
+    "blockAll": "Tümünü engelle",
+    "defaultAction": "Varsayılan eylem",
+    "allowApp": "Uygulamaya izin ver",
+    "blockApp": "Uygulamayı engelle",
+    "changeDefault": "Varsayılanı değiştir",
+    "more": "daha fazla",
+    "showLess": "Daha az göster",
+    "allowDomain": "Etki alanına izin ver",
+    "allowIp": "IP adresine izin ver",
+    "blockDomain": "Etki alanını engelle",
+    "blockIp": "IP adresini engelle",
+    "someAppsWantToConnect": "Bazı uygulamalar bağlantı kurmak istiyor:"
+  },
+  "network": {
+    "rating": "Ağ derecelendirmesi",
+    "trusted": "Güvenilir",
+    "untrusted": "Güvenilmez",
+    "danger": "Tehlikeli",
+    "home": "Ev",
+    "public": "Ortak",
+    "unknown": "Bilinmiyor",
+    "notRoutedThroughSpn": "{{ app }} uygulamasının bağlantıları SPN üzerinden yönlendirilmedi."
+  },
+  "security": {
+    "status": "Güvenlik durumu",
+    "secure": "Güvenli",
+    "warning": "Uyarı",
+    "critical": "Kritik",
+    "protection": "Koruma",
+    "enabled": "Etkin",
+    "disabled": "Devre dışı",
+    "paused": "Duraklatıldı"
+  },
+  "time": {
+    "created": "Oluşturulma",
+    "lastEdited": "Son düzenleme",
+    "seconds": "{{count}} saniye",
+    "minutes": "{{count}} dakika",
+    "hours": "{{count}} saat",
+    "days": "{{count}} gün",
+    "weeks": "{{count}} hafta",
+    "months": "{{count}} ay",
+    "years": "{{count}} yıl",
+    "ago": "önce",
+    "in": "sonra"
+  },
+  "account": {
+    "details": "Hesap ayrıntıları",
+    "yourPackage": "Paketiniz",
+    "accessUntil": "Erişim bitişi",
+    "yourSubscription": "Aboneliğiniz",
+    "nextPaymentDate": "Sonraki ödeme tarihi",
+    "accessPaidUntil": "Erişim şu tarihe kadar ödendi",
+    "username": "Kullanıcı adı",
+    "password": "Parola",
+    "deviceName": "Cihaz adı",
+    "accountState": "Hesap durumu",
+    "features": "Özellikler",
+    "deviceID": "Cihaz kimliği",
+    "loggedInSince": "Giriş tarihi",
+    "login": {
+      "title": "Safing Hesabı girişi",
+      "unlockFeatures": "Güçlü özelliklerin kilidini açın.",
+      "forcedLogout": "Hesap sunucusu tarafından oturumunuz kapatıldı.",
+      "checkAccount": "Lütfen hesabınızı denetleyin.",
+      "yourAccount": "hesabınız",
+      "signIn": "GİRİŞ YAP",
+      "signUpSubscribe": "Kaydolun ve abone olun"
+    }
+  },
+  "errors": {
+    "connectionFailed": "Bağlantı başarısız",
+    "loadingFailed": "Veriler yüklenemedi",
+    "saveFailed": "Kaydedilemedi",
+    "unknownError": "Bilinmeyen bir hata oluştu",
+    "networkError": "Ağ hatası",
+    "serverError": "Sunucu hatası",
+    "notFound": "Bulunamadı",
+    "unauthorized": "Yetkisiz",
+    "forbidden": "Yasak"
+  },
+  "service": {
+    "connecting": "Sistem hizmetine bağlanılıyor ...",
+    "notRunning": "Portmaster Sistem Hizmeti çalışmıyor:",
+    "startNow": "Şimdi başlat",
+    "notFound": "Portmaster Sistem Hizmeti bulunamadı.",
+    "reinstall": "Lütfen uygulamayı yeniden yükleyin.",
+    "getHelp": "Yardım al",
+    "unsupportedManager": "Sistem Hizmet Yöneticiniz desteklenmiyor. Lütfen Portmaster'ın çalıştığından emin olun.",
+    "unknownError": "Bilinmeyen hata:"
+  },
+  "intro": {
+    "step1": {
+      "title": "Portmaster Gizliliğinizi Korur",
+      "description": "Portmaster, güçlü varsayılanlarla gizliliğinizi artırır - yapılandırma gerekmez! Elbette her şeyi kendi ihtiyaçlarınıza göre özelleştirebilirsiniz.",
+      "quickSetup": "Hızlı kurulum"
+    },
+    "step2": {
+      "title": "İzleyiciler sistem genelinde engellenir",
+      "description": "Portmaster, tüm cihazınızda reklamları, izleyicileri ve kötü amaçlı yazılım ana bilgisayarlarını otomatik olarak engeller. Portmaster neyi engelleyeceğini, tarayıcılardaki reklam engelleyicilerin de kullandığı güvenilir etki alanı listeleri aracılığıyla bilir. Bunu her zaman ayarlarda özelleştirebilirsiniz."
+    },
+    "step3": {
+      "title": "Tüm bağlantılar için güvenli DNS",
+      "description": "Portmaster, meraklı gözlerden korumak için tüm DNS sorgularınızı otomatik olarak şifreler. Portmaster bir varsayılan sağlayıcı belirler, ancak genel ayarlarda her zaman özel bir DNS-over-TLS sağlayıcısına geçebilirsiniz."
+    },
+    "step4": {
+      "title": "Keşfettikçe daha fazlasını öğrenin",
+      "description": "Portmaster'ın sunacak çok daha fazlası var. Daha derine inmeye karar verdiğinizde, belirli bir özellik hakkında daha fazla bilgi edinmek için her zaman bir bilgi simgesine tıklayabilirsiniz. Bunları göz önünde bulundurun!",
+      "clickMe": "Bana tıkla!"
+    }
+  },
+  "dialogs": {
+    "mergeProfileDescription": "Lütfen birincil profili seçin. Seçili diğer tüm profiller, meta verileri, parmak izleri ve simgeleri yeni bir profile kopyalanarak birincil profile birleştirilir. Yalnızca birincil profilin ayarları korunur.",
+    "primaryProfile": "Birincil profil",
+    "newProfileName": "Yeni profilin adı",
+    "newProfileNamePlaceholder": "Yeni profil adı",
+    "merge": "Birleştir",
+    "editAppProfile": "Uygulama profilini düzenle",
+    "createNewAppProfile": "Yeni uygulama profili oluştur",
+    "general": "Genel",
+    "processMatching": "Süreç eşleştirme",
+    "configureBasicInfo": "Profil adı, açıklaması ve isteğe bağlı olarak profil simgesi gibi temel profil bilgilerini yapılandırın.",
+    "chooseIcon": "Simge seç",
+    "resetIcon": "Simgeyi sıfırla",
+    "iconRequirements": "Simge 10kB'den küçük olmalı ve boyutları 512x512 pikseli aşmamalıdır. Yalnızca JPG ve PNG dosyaları desteklenir.",
+    "fingerprintDescription": "Bu profil, aşağıdaki parmak izlerinden biriyle eşleşen süreçlere uygulanır:",
+    "noFingerprints": "Yapılandırılmış parmak izi yok. Başlamak için lütfen 'Yeni ekle' düğmesine basın.",
+    "addNew": "Yeni ekle",
+    "save": "Kaydet",
+    "cancel": "İptal",
+    "confirmDelete": "Bunu silmek istediğinizden emin misiniz?",
+    "import": "İçe aktar",
+    "export": "Dışa aktar",
+    "importSettings": "Ayarları içe aktar",
+    "exportSettings": "Ayarları dışa aktar",
+    "selectFile": "Dosya seç",
+    "downloadFile": "Dosyayı indir",
+    "closeUI": "Kullanıcı arayüzünü kapat",
+    "closeUIMessage": "Kullanıcı arayüzünü kapatmak Portmaster'ı kapatmaz. Portmaster'ı Ayarlardan veya sistem tepsisi bildiriminden kapatabilirsiniz.",
+    "neverShowAgain": "Bunu bir daha gösterme",
+    "closeUIButton": "Arayüzü kapat",
+    "progress": {
+      "status": "Durum",
+      "uploadingDebug": "Hata ayıklama verileri yükleniyor ...",
+      "creatingIssue": "GitHub sorunu oluşturuluyor ...",
+      "creatingTicket": "Özel destek bileti oluşturuluyor ...",
+      "ticketPrepared": "Bilet başarıyla hazırlandı",
+      "ticketCreated": "Bilet başarıyla oluşturuldu!",
+      "useButtonToOpen": "Önceden doldurulmuş GitHub sorun formunu açmak için aşağıdaki düğmeyi kullanın:",
+      "createIssue": "Sorun oluştur",
+      "issueCreatedSuccess": "GitHub'daki sorunu sizin için başarıyla oluşturduk.",
+      "useFollowingLink": "Güncellemeleri denetlemek için aşağıdaki bağlantıyı kullanın:",
+      "willContactYou": "En kısa sürede sizinle iletişime geçeceğiz.",
+      "failedToCreate": "Destek bileti oluşturulamadı",
+      "errorOccurred": "Destek biletiniz oluşturulurken bir hata oluştu:",
+      "openIssue": "Sorunu aç",
+      "copyUrl": "URL'yi kopyala"
+    },
+    "exportDialog": {
+      "settingsExport": "Ayarları dışa aktarma",
+      "profileExport": "Profil dışa aktarma",
+      "copyToClipboard": "Panoya kopyala",
+      "settingsExportHint": "Dışa aktarmak istediğiniz tüm ayarları seçin ve dışa aktarmayı oluşturmak için \"Kaydet\" düğmesine basın. Sistem varsayılanlarına sahip ayarların dışa aktarılamayacağını ve gizlendiğini unutmayın."
+    },
+    "importDialog": {
+      "importSettings": "Ayarları içe aktar",
+      "importProfile": "Profil içe aktar",
+      "pasteContent": "Lütfen \"Dışa aktarma içeriği\"ni yapıştırın veya sabit diskinizden birini seçmek için \"Dosya seç\" düğmesini kullanın.",
+      "configuration": "Yapılandırma",
+      "resetSettings": "İçe aktarmadan önce tüm ayarları varsayılana sıfırla",
+      "allowUnknown": "Bilinmeyen ayarlara izin ver",
+      "allowReplace": "Mevcut bir profilin değiştirilmesine izin ver",
+      "autoRestart": "Başarılı bir içe aktarmadan sonra Portmaster'ı otomatik olarak yeniden başlat",
+      "warningUnknown": "Bu dışa aktarma bilinmeyen ayarlar içeriyor. İçe aktarmak için \"Bilinmeyen ayarlara izin ver\" seçeneğini etkinleştirmelisiniz.",
+      "warningOverwriteSettings": "Bu dışa aktarma, tarafınızdan değiştirilen ayarların üzerine yazacak.",
+      "warningOverwriteProfile": "Bu dışa aktarma mevcut bir profilin üzerine yazacak.",
+      "deleteMergedProfiles": "Ve daha önce birleştirilmiş {{count}} profili siler",
+      "warningRestart": "Bu dışa aktarmanın etkili olması için Portmaster'ın yeniden başlatılması gerekecek.",
+      "chooseFile": "Dosya seç"
+    },
+    "processDetails": {
+      "title": "Süreç ayrıntıları",
+      "general": "Genel",
+      "name": "Ad",
+      "user": "Kullanıcı",
+      "processId": "Süreç kimliği",
+      "processGroupId": "Süreç grubu kimliği",
+      "parentProcessId": "Üst süreç kimliği",
+      "path": "Yol",
+      "createProfileForPath": "Bu yola sahip tüm süreçler için yeni bir profil oluştur",
+      "executableName": "Yürütülebilir dosya adı",
+      "commandLine": "Komut satırı",
+      "createProfileForCmdline": "Bu komut satırına sahip tüm süreçler için yeni bir profil oluştur",
+      "tags": "Etiketler",
+      "noTags": "Bu sürecin hiçbir etiketi yok.",
+      "environment": "Ortam",
+      "noEnvVars": "Bu sürecin hiçbir ortam değişkeni yok.",
+      "createProfileForEnv": "Bu ortam değişkenine sahip tüm süreçler için yeni bir profil oluştur"
+    },
+    "edit": {
+      "idPlaceholder": "Profil için benzersiz bir tanımlayıcı. Rastgele bir tane oluşturmak için boş bırakın.",
+      "name": "Ad",
+      "namePlaceholder": "Profil için bir ad",
+      "description": "Açıklama",
+      "descriptionPlaceholder": "Profil için isteğe bağlı açıklama",
+      "icon": "Simge",
+      "tag": "Etiket",
+      "commandLine": "Komut satırı",
+      "environment": "Ortam",
+      "path": "Yol",
+      "key": "Anahtar",
+      "equals": "Eşittir",
+      "prefix": "Önek",
+      "regex": "Regex",
+      "value": "Değer",
+      "copySettings": "Ayarları kopyala",
+      "selectProfileToCopy": "Ayarların kopyalanacağı profili seçin:",
+      "searchProfiles": "Profil ara",
+      "add": "Ekle",
+      "copySettingsInfo": "Ayarlar, belirtilen tüm profillerden sırayla kopyalanır ve daha üstteki profillerin ayarları önceliklidir. Mevcut ayarların üzerine yazılabilir."
+    }
+  },
+  "config": {
+    "core/apiKeys": {
+      "name": "API anahtarları",
+      "description": "Ayrıcalıklı erişim için API anahtarları tanımlayın"
+    },
+    "core/automaticIntelUpdates": {
+      "name": "Otomatik istihbarat güncellemeleri",
+      "description": "İstihbarat verilerini otomatik olarak indir"
+    },
+    "core/automaticUpdates": {
+      "name": "Otomatik yazılım güncellemeleri",
+      "description": "Yazılım güncellemelerini otomatik olarak indir"
+    },
+    "core/devMode": {
+      "name": "Geliştirme modu",
+      "description": "Hata ayıklama için güvenlik kısıtlamalarını kaldır"
+    },
+    "core/enableProcessDetection": {
+      "name": "Süreç algılama",
+      "description": "Ağ trafiğini süreçlere ilişkilendir"
+    },
+    "core/expertiseLevel": {
+      "name": "Arayüz modu",
+      "description": "Gösterilen ayar miktarı"
+    },
+    "core/listenAddress": {
+      "name": "API adresi",
+      "description": "Dahili API için IP ve bağlantı noktası"
+    },
+    "core/locale": {
+      "name": "Saat biçimi",
+      "description": "Saat ve tarih biçimi"
+    },
+    "core/log/level": {
+      "name": "Günlük düzeyi",
+      "description": "Günlük ayrıntı düzeyi"
+    },
+    "core/metrics/comment": {
+      "name": "Ölçüm yorumu",
+      "description": "Ölçüm yorumu etiketi"
+    },
+    "core/metrics/instance": {
+      "name": "Ölçüm örneği",
+      "description": "Prometheus örnek adı"
+    },
+    "core/metrics/push": {
+      "name": "Ölçümleri gönder",
+      "description": "Ölçüm gönderimi için URL"
+    },
+    "core/networkService": {
+      "name": "Ağ hizmeti",
+      "description": "Ağ hizmeti olarak kullan"
+    },
+    "core/releaseChannel": {
+      "name": "Sürüm kanalı",
+      "description": "Kararlılık için Stable, yeni özellikler için Beta"
+    },
+    "core/releaseLevel": {
+      "name": "Özellik kararlılığı",
+      "description": "Kararsız özelliklerle deneme yapın"
+    },
+    "core/useSystemNotifications": {
+      "name": "Bildirimler",
+      "description": "Masaüstü bildirimleri gönder"
+    },
+    "dns/dontResolveSpecialDomains": {
+      "name": "Özel üst düzey etki alanlarını engelle",
+      "description": ".onion, .i2p vb. engelle"
+    },
+    "dns/listenAddress": {
+      "name": "DNS sunucu adresi",
+      "description": "Dahili DNS için IP ve bağlantı noktası"
+    },
+    "dns/nameserverRetryRate": {
+      "name": "DNS sunucu yeniden denemesi",
+      "description": "Başarısız DNS için yeniden deneme aralığı"
+    },
+    "dns/nameservers": {
+      "name": "DNS sunucuları",
+      "description": "DNS çözümlemesi için sunucular"
+    },
+    "dns/noAssignedNameservers": {
+      "name": "Sistem DNS'ini yok say",
+      "description": "Sistem DNS sunucularını yok say"
+    },
+    "dns/noInsecureProtocols": {
+      "name": "Yalnızca güvenli DNS",
+      "description": "Düz DNS kullanma"
+    },
+    "dns/noMulticastDNS": {
+      "name": "Çoklu yayın DNS'ini yok say",
+      "description": "mDNS kullanma"
+    },
+    "dns/useStaleCache": {
+      "name": "DNS önbelleğini kullan",
+      "description": "Süresi dolmuş olsa bile önbelleği kullan"
+    },
+    "filter/askTimeout": {
+      "name": "Soru zaman aşımı",
+      "description": "Soru yanıtı için beklenecek süre"
+    },
+    "filter/askWithSystemNotifications": {
+      "name": "Masaüstü soruları",
+      "description": "Soruları masaüstüne gönder"
+    },
+    "filter/blockInbound": {
+      "name": "Gelenleri engelle",
+      "description": "Gelen bağlantıları engelle"
+    },
+    "filter/blockInternet": {
+      "name": "İnterneti engelle",
+      "description": "İnternet erişimini engelle"
+    },
+    "filter/blockLAN": {
+      "name": "LAN'ı engelle",
+      "description": "Yerel ağı engelle"
+    },
+    "filter/blockLocal": {
+      "name": "Yerel ana bilgisayarı engelle",
+      "description": "Dahili bağlantıları engelle"
+    },
+    "filter/blockP2P": {
+      "name": "P2P'yi engelle",
+      "description": "Doğrudan bağlantıları engelle"
+    },
+    "filter/customListFile": {
+      "name": "Özel filtre listesi",
+      "description": "Filtre dosyasının yolu"
+    },
+    "filter/defaultAction": {
+      "name": "Varsayılan eylem",
+      "description": "Hiçbir kural eşleşmediğinde yapılacak eylem"
+    },
+    "filter/disableAutoPermit": {
+      "name": "Otomatik izin vermeyi kapat",
+      "description": "Otomatik izin vermeyi devre dışı bırak"
+    },
+    "filter/dnsQueryInterception": {
+      "name": "Sorunsuz DNS",
+      "description": "DNS sorgularını yakala"
+    },
+    "filter/domainHeuristics": {
+      "name": "Etki alanı sezgileri",
+      "description": "Şüpheli etki alanlarını engelle"
+    },
+    "filter/enable": {
+      "name": "Gizlilik filtresi",
+      "description": "Gizlilik filtresini etkinleştir"
+    },
+    "filter/endpoints": {
+      "name": "Giden kurallar",
+      "description": "Giden bağlantılar için kurallar"
+    },
+    "filter/includeCNAMEs": {
+      "name": "Etki alanı takma adlarını engelle",
+      "description": "CNAME takma adlarını engelle"
+    },
+    "filter/includeSubdomains": {
+      "name": "Alt etki alanlarını engelle",
+      "description": "Listelerdeki alt etki alanlarını engelle"
+    },
+    "filter/lists": {
+      "name": "Filtre listeleri",
+      "description": "Filtre listelerini etkinleştir"
+    },
+    "filter/permanentVerdicts": {
+      "name": "Kalıcı kararlar",
+      "description": "Performansı iyileştir"
+    },
+    "filter/preventBypassing": {
+      "name": "DNS atlatmayı önle",
+      "description": "DNS atlatmayı engelle"
+    },
+    "filter/removeBlockedDNS": {
+      "name": "Engellenen IP'leri reddet",
+      "description": "Engellenen IP adreslerini reddet"
+    },
+    "filter/removeOutOfScopeDNS": {
+      "name": "Bölünmüş görünüm DNS",
+      "description": "Genel ve özel DNS'i ayır"
+    },
+    "filter/serviceEndpoints": {
+      "name": "Gelen kurallar",
+      "description": "Gelen bağlantılar için kurallar"
+    },
+    "history/enable": {
+      "name": "Ağ geçmişi",
+      "description": "Bağlantı geçmişini kaydet"
+    },
+    "history/keep": {
+      "name": "Geçmişi tut",
+      "description": "Geçmişin tutulacağı gün sayısı"
+    },
+    "spn/dnsExitPolicy": {
+      "name": "DNS çıkış kuralları",
+      "description": "DNS çıkış düğümleri için ülkeler"
+    },
+    "spn/enable": {
+      "name": "SPN modülü",
+      "description": "SPN modülünü etkinleştir"
+    },
+    "spn/exitHubPolicy": {
+      "name": "Çıkış kuralları",
+      "description": "Çıkış düğümleri için ülkeler"
+    },
+    "spn/homePolicy": {
+      "name": "Ev düğümü kuralları",
+      "description": "Ev düğümü için ülkeler"
+    },
+    "spn/routingAlgorithm": {
+      "name": "SPN algoritması",
+      "description": "Hız ile gizliliği dengele"
+    },
+    "spn/specialAccessCode": {
+      "name": "SPN erişim kodu",
+      "description": "Test erişimi için kod"
+    },
+    "spn/transitHubPolicy": {
+      "name": "Transit düğümler",
+      "description": "Transit düğümler için ülkeler"
+    },
+    "spn/trustNodes": {
+      "name": "Düğümlere güven",
+      "description": "Güvenilecek topluluk düğümleri"
+    },
+    "spn/usagePolicy": {
+      "name": "SPN kuralları",
+      "description": "SPN üzerinden yönlendirilecek siteler"
+    },
+    "spn/use": {
+      "name": "SPN kullan",
+      "description": "Trafiği SPN üzerinden koru"
+    },
+    "spn/useCommunityNodes": {
+      "name": "Topluluk düğümleri",
+      "description": "Safing dışı düğümleri kullan"
+    },
+    "splittun/enable": {
+      "name": "Bölünmüş tünel modülü",
+      "description": "Bölünmüş tünel modülünü başlat. Kapatılırsa bölünmüş tünel işlevi bu cihazda tamamen devre dışı kalır."
+    },
+    "splittun/use": {
+      "name": "Bölünmüş tüneli kullan",
+      "description": "Belirli trafiği varsayılan sistem yönlendirmesini atlayarak farklı bir ağ arabirimi üzerinden yönlendirin (belirli uygulamalar için VPN'lerden kaçınmak açısından kullanışlıdır).\n\nBunu etkinleştirdiğinizde ve Ağ arabirimi seçeneği boş olduğunda Portmaster trafiğinizi varsayılan fiziksel ağ arabirimi üzerinden yönlendirmeye çalışır.\n\nÖnemli: SPN, Bölünmüş tünelin önüne geçer. Bölünmüş tüneli SPN ile birlikte kullanmak için SPN'yi uygulama bazında yapılandırın veya Bölünmüş tünelin etkili olmasını sağlayacak istisnalar tanımlayın."
+    },
+    "splittun/networkInterface": {
+      "name": "Ağ arabirimi",
+      "description": "Bölünmüş tünel trafiğinin yönlendirileceği ağ arabirimini belirtin. Şunlarla tanımlayabilirsiniz:\n- Arabirim adı: \"Ethernet\", \"Wi-Fi\", \"wlan0\" vb.\n- Arabirim IP adresi: \"192.168.1.1\", \"10.0.0.1\" vb.\n- Arabirim MAC adresi: \"00:1A:2B:3C:4D:5E\", \"01:23:45:67:89:AB\" vb.\n\nPortmaster'ın fiziksel ağ arabirimini algılamasına ve sanal VPN arabirimlerini yok saymasına izin vermek için boş bırakın. Bu, VPN tünellerini atlamaya yardımcı olur. Daha iyi güvenilirlik için, boş değer beklendiği gibi çalışmazsa arabirimi el ile belirleyebilirsiniz.\n\nÖnemli: Ağ arabirimi algılanamazsa veya kullanılamaz hale gelirse bağlantı kesilir.\n\nÖnemli: SPN, Bölünmüş tünelin önüne geçer. Bölünmüş tüneli SPN ile birlikte kullanmak için SPN'yi uygulama bazında yapılandırın veya Bölünmüş tünelin etkili olmasını sağlayacak istisnalar tanımlayın."
+    },
+    "splittun/usagePolicy": {
+      "name": "Bölünmüş tünel kuralları",
+      "description": "Hangi bağlantıların Bölünmüş tünel üzerinden yönlendirileceğine ilişkin kuralları özelleştirin. Yalnızca \"Bölünmüş tüneli kullan\" etkinse geçerlidir.\n\nÖnemli: SPN, Bölünmüş tünelin önüne geçer. Bölünmüş tüneli SPN ile birlikte kullanmak için SPN'yi uygulama bazında yapılandırın veya Bölünmüş tünelin etkili olmasını sağlayacak istisnalar tanımlayın."
+    },
+    "spn/publicHub/name": {
+      "name": "Ad",
+      "description": "Hub'ın insan tarafından okunabilir adı."
+    },
+    "spn/publicHub/group": {
+      "name": "Grup",
+      "description": "Bu Hub'ın ait olduğu hub grubunun adı."
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "İletişim adresi",
+      "description": "Hub operatörüne ulaşılabilecek iletişim adresi."
+    },
+    "spn/publicHub/contactService": {
+      "name": "İletişim hizmeti",
+      "description": "İletişim adresinin karşılık geldiği hizmetin adı (e-posta değilse)."
+    },
+    "spn/publicHub/hosters": {
+      "name": "Barındırıcılar",
+      "description": "Bu Hub'ın barındırılmasında yer alan tüm tarafların ve kuruluşların listesi."
+    },
+    "spn/publicHub/datacenter": {
+      "name": "Veri merkezi",
+      "description": "Bu Hub'ın barındırıldığı veri merkezinin tanımlayıcısı."
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "Bu Hub'ın IPv4 adresi. Genel olarak erişilebilir olmalıdır."
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "Bu Hub'ın IPv6 adresi. Genel olarak erişilebilir olmalıdır."
+    },
+    "spn/publicHub/transports": {
+      "name": "Taşıma yöntemleri",
+      "description": "Bu Hub'ın desteklediği taşıma yöntemlerinin listesi."
+    },
+    "spn/publicHub/entry": {
+      "name": "Giriş",
+      "description": "Bir giriş politikası tanımlayın. Biçim, uç nokta listeleriyle aynıdır. Varsayılan izindir."
+    },
+    "spn/publicHub/exit": {
+      "name": "Çıkış",
+      "description": "Bir çıkış politikası tanımlayın. Biçim, uç nokta listeleriyle aynıdır. Varsayılan izindir."
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "Şifrelenmemiş bağlantılara izin ver",
+      "description": "Bu Hub'ın istemciler tarafından algılandığı şekilde şifrelenmemiş bağlantıları işlemek için kullanılabilir olduğunu duyurun."
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "Yalnızca duyurulan IP adreslerinden bağlan",
+      "description": "Yalnızca duyurulan IP adreslerinden bağlan (bu adreslere bağlan)."
+    },
+    "filter/excludePaths": {
+      "name": "Hariç tutulan klasörler",
+      "description": "Bu klasörlerden veya alt klasörlerinden başlatılan programlar gizlilik filtresini tamamen atlar: soru yok, engelleme yok ve DNS filtreleme yok."
+    },
+    "failedGenerateExport": "Dışa aktarma oluşturulamadı"
+  },
+  "folderExclusions": {
+    "title": "Bir klasör seçin",
+    "select": "Bu klasörü seç",
+    "up": "Yukarı",
+    "refresh": "Yenile",
+    "manualPath": "Veya yolu el ile girin",
+    "add": "Ekle",
+    "empty": "Alt klasör yok",
+    "loading": "Yükleniyor…",
+    "errorTitle": "Klasör açılamıyor",
+    "drives": "Sürücüler",
+    "browse": "Gözat…",
+    "rootHint": "Tüm sürücü hariç tutulamaz — içindeki bir klasörü açın.",
+    "truncated": "Yalnızca ilk 500 klasör gösteriliyor — başka bir klasörü açmak için tam yolu yazın."
+  },
+  "ui": {
+    "tipup": {
+      "tip": "İpucu",
+      "next": "İleri",
+      "readMore": "Daha fazla oku"
+    },
+    "pagination": {
+      "previous": "Önceki",
+      "next": "İleri"
+    },
+    "select": {
+      "selectedCount": "{{count}} seçildi",
+      "add": "Ekle"
+    }
+  },
+  "configValues": {
+    "allow": "İzin ver",
+    "block": "Engelle",
+    "prompt": "Sor",
+    "critical": "Kritik",
+    "error": "Hata",
+    "warning": "Uyarı",
+    "info": "Bilgi",
+    "debug": "Hata ayıklama",
+    "trace": "İzleme",
+    "simple_interface": "Basit arayüz",
+    "advanced_interface": "Gelişmiş arayüz",
+    "developer_interface": "Geliştirici arayüzü",
+    "stable": "Kararlı",
+    "beta": "Beta",
+    "experimental": "Deneysel",
+    "support": "Destek",
+    "staging": "Staging",
+    "24h_dd_mm_yyyy": "24s DD-MM-YYYY",
+    "12h_mm_dd_yyyy": "12s MM/DD/YYYY",
+    "plain_vpn_mode": "Düz VPN modu",
+    "speed_focused": "Hıza odaklı",
+    "balanced": "Dengeli",
+    "privacy_focused": "Gizliliğe odaklı"
+  },
+  "configUnits": {
+    "seconds": "saniye",
+    "days": "gün",
+    "minutes": "dakika",
+    "hours": "saat"
+  },
+  "connectionFields": {
+    "domain": "Etki alanı",
+    "profile": "Uygulama",
+    "path": "İkili dosya yolu",
+    "scope": "Kapsam",
+    "as_owner": "Sağlayıcı",
+    "country": "Ülke",
+    "direction": "Yön",
+    "started": "Başladı",
+    "ended": "Bitti",
+    "remote_ip": "Uzak IP",
+    "verdict": "Karar",
+    "encrypted": "Şifrelendi",
+    "internal": "Dahili",
+    "asn": "ASN",
+    "tunneled": "SPN etkin",
+    "active": "Aktif",
+    "allowed": "İzin verildi",
+    "from": "Kimden",
+    "to": "Kime",
+    "remote_port": "Bağlantı noktası",
+    "bytes_sent": "Gönderilen bayt",
+    "bytes_received": "Alınan bayt"
+  },
+  "features": {
+    "secure_dns": "Güvenli DNS",
+    "privacy_filter": "Gizlilik filtresi",
+    "network_history": "Ağ geçmişi",
+    "bandwidth_visibility": "Bant genişliği görünürlüğü",
+    "split_tunneling": "Bölünmüş tünelleme",
+    "safing_privacy_network": "Safing Gizlilik Ağı",
+    "packages": {
+      "free": "Free",
+      "plus": "Plus",
+      "pro": "Pro"
+    }
+  }
+}

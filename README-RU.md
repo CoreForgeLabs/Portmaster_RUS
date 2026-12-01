@@ -2,16 +2,42 @@
 
 Русский интерфейс [Portmaster](https://github.com/safing/portmaster) (приватный фаервол / privacy suite для Windows и Linux), собранный из официальных исходников. Это не отдельное приложение: репозиторий содержит форк апстрима с наложенной локализацией UI и ядра.
 
-Актуальное состояние: локализация перенесена на **upstream v2.2.9** (тег, коммит `ba00f816`). Исходный коммит локализации `5393d7e` был сделан на **v2.1.7** и перенесён на новую версию (см. [docs/UPDATE-2.2.9.md](docs/UPDATE-2.2.9.md)).
+Актуальное состояние: 22 языка в реестре (12 с готовыми словарями), многоязычный UI перенесён на **upstream v2.2.9** (тег, коммит `ba00f816`). Исходный коммит локализации `5393d7e` был сделан на **v2.1.7** и перенесён на новую версию (см. [docs/UPDATE-2.2.9.md](docs/UPDATE-2.2.9.md)).
 
 ## Что переведено
 
 | Слой | Файлы | Состояние |
 |---|---|---|
-| UI (Angular) | [assets/data/i18n/ru.json](assets/data/i18n/ru.json) | 872 ключа, 21 группа; все ключи английского словаря имеют русский перевод (0 пропусков) |
+| UI (Angular) | [assets/data/i18n/ru.json](assets/data/i18n/ru.json) | 1120 ключей, 27 групп; русский — 99%. Словари ещё 20 языков лежат рядом, см. [«Языки интерфейса»](#языки-интерфейса) |
 | Контекстные подсказки (help texts) | [desktop/angular/src/i18n/helptexts.ru.yaml](desktop/angular/src/i18n/helptexts.ru.yaml) | отдельный YAML, подключается импортом |
 | Имена/описания настроек ядра | [base/i18n/translations/ru.json](base/i18n/translations/ru.json) | 77 опций (в английском словаре 59 — остальные на английском и так) |
 | Настройки фильтра | [service/firewall/config.go](service/firewall/config.go) | русский текст жёстко вписан в код (см. «Ограничения») |
+
+## Языки интерфейса
+
+Интерфейс переключается между языками без пересборки и без правок кода: список языков — это сгенерированный реестр, а словари — обычные JSON в [assets/data/i18n/](assets/data/i18n/). Селектор языка — в шапке страницы настроек (и в навигации).
+
+| Код | Язык | Покрытие |
+|---|---|---|
+| `ru` | Русский | 99% |
+| `en` | English | 100% (эталон) |
+| `uk` | Українська | 99% |
+| `fr` | Français | 98% |
+| `es` | Español | 98% |
+| `pt-BR` | Português (Brasil) | 98% |
+| `tr` | Türkçe | 98% |
+| `pl` | Polski | 97% |
+| `it` | Italiano | 96% |
+| `de` | Deutsch | 95% |
+| `zh-CN` | 简体中文 | 54% (допереводится) |
+| `ja` | 日本語 | 6% (допереводится) |
+
+Ещё в реестре заведены `nl`, `sv`, `ro`, `cs`, `ko`, `id`, `vi`, `hi`, `ar`, `fa` — они появляются в селекторе по мере готовности словаря (`ar`/`fa` — письмо справа налево).
+
+* Выбор сохраняется в `localStorage['portmaster-language']`, иначе берётся язык браузера, иначе английский.
+* Строки переключаются мгновенно; даты/числа и хелптексты фиксируются при старте, поэтому селектор показывает кнопку перезагрузки (↻), если язык применён не полностью.
+* Добавить язык = добавить запись в [scripts/languages.mjs](scripts/languages.mjs) и словарь; реестр [assets/data/i18n/languages.json](assets/data/i18n/languages.json) и список в селекторе пересобираются автоматически.
+* Как всё устроено, как переводить и как проверять — [docs/I18N.md](docs/I18N.md).
 
 Перевод покрывает: дашборд, монитор соединений (список, строки, поиск, диалог деталей), настройки и профили, правила, DNS, SPN, уведомления и промпты, мастер первого запуска, диалоги, экран выхода, split tunnel.
 
@@ -34,10 +60,11 @@
 
 ### UI (Angular 16 + ngx-translate)
 
-* Словари: [assets/data/i18n/en.json](assets/data/i18n/en.json) и [assets/data/i18n/ru.json](assets/data/i18n/ru.json), вложенные ключи вида `common.save`, `monitor.splitTunnel`.
-* Загрузчик — `TranslateHttpLoader` в [app.module.ts](desktop/angular/src/app/app.module.ts), префикс `./assets/i18n/`, суффикс `.json`. В собранном UI это пути `assets/i18n/en.json` и `assets/i18n/ru.json` внутри `portmaster.zip`.
-* Выбор языка — [locale.service.ts](desktop/angular/src/app/services/locale.service.ts): сохраняет выбор в `localStorage` под ключом `portmaster-language`, иначе берёт язык браузера, иначе `en`; поддерживаются `en` и `ru`; выставляет `document.documentElement.lang`.
-* Переключатель — [language-selector.component.ts](desktop/angular/src/app/shared/language-selector/language-selector.component.ts) (`<app-language-selector>` в [navigation.html](desktop/angular/src/app/layout/navigation/navigation.html)).
+* Словари: [assets/data/i18n/](assets/data/i18n/) — по файлу на язык (`en.json` — эталон, 1120 ключей, 27 групп; вложенные ключи вида `common.save`, `monitor.splitTunnel`).
+* Загрузчик — `TranslateHttpLoader` в [app.module.ts](desktop/angular/src/app/app.module.ts), префикс `./assets/i18n/`, суффикс `.json`. В собранном UI это пути `assets/i18n/<код>.json` внутри `portmaster.zip` плюс `assets/i18n/languages.json` — реестр языков, который генерирует `scripts/gen-language-index.mjs` при сборке.
+* Выбор языка — [locale.service.ts](desktop/angular/src/app/services/locale.service.ts): читает реестр, сохраняет выбор в `localStorage` под ключом `portmaster-language`, иначе берёт язык браузера, иначе `en`; выставляет `document.documentElement.lang` и `dir` для языков справа налево.
+* Локали Angular (даты, числа) — [angular-locales.ts](desktop/angular/src/app/shared/i18n/angular-locales.ts): 23 статических импорта, выбор по коду языка.
+* Переключатель — [language-selector.component.ts](desktop/angular/src/app/shared/language-selector/language-selector.component.ts) (`<app-language-selector>` в шапке [settings.html](desktop/angular/src/app/pages/settings/settings.html) и в [navigation.html](desktop/angular/src/app/layout/navigation/navigation.html)).
 * Help texts — [localized-helptexts.service.ts](desktop/angular/src/app/services/localized-helptexts.service.ts): оба YAML импортируются в бандл, нужный выбирается по текущему языку.
 * Отдельное окно `/prompt` ([main.ts](desktop/angular/src/main.ts)) поднимает собственный bootstrap с `TranslateModule` и той же логикой выбора языка.
 * Шаблоны используют пайп: `{{ 'group.key' | translate }}`, для атрибутов — `[placeholder]="'group.key' | translate"`, `[label]`, `[sfng-tooltip]`.
@@ -53,14 +80,13 @@
 Кратко (подробности и типичные ошибки — [docs/BUILD.md](docs/BUILD.md)):
 
 ```powershell
-# из desktop/angular
-npm install
-npm run build-libs                       # @safing/ui и @safing/portmaster-api
-node node_modules/@angular/cli/bin/ng.js build --configuration production --base-href /ui/modules/portmaster/
-# упаковать содержимое dist в zip (zip-корень = содержимое dist), добавив assets/i18n/{en,ru}.json
+# одной командой из корня репозитория (библиотеки + ng build + zip + go build):
+powershell -ExecutionPolicy Bypass -File scripts\build-all.ps1
+# только UI, пропустив сборку библиотек и ядра:
+powershell -ExecutionPolicy Bypass -File scripts\build-all.ps1 -SkipLibs -SkipCore
 ```
 
-Результат — `portmaster.zip` (~1,96 МБ, 1164 записи: 1162 файла официальной сборки 2.2.9 + два словаря).
+Результат — `work\portmaster-ru-2.2.9.zip` (~1,37 МБ: 8 файлов сборки — `main`, `vendor`, `styles`, `scripts`, `polyfills`, `runtime`, `index`, `3rdpartylicenses` — плюс словари `assets/i18n/*.json` и реестр `languages.json`). Старые ленивые чанки в архив попадать не должны.
 
 Ядро:
 
@@ -101,7 +127,7 @@ go build ./cmds/portmaster-core        # из корня репозитория
    ```
 
 5. Запустить Portmaster и проверить язык (переключатель в навигации, выбор сохраняется в `localStorage`).
-6. Быстрая проверка без UI: `curl http://127.0.0.1:817/ui/modules/portmaster/assets/i18n/ru.json` — API слушает **HTTP** (не HTTPS) и должен вернуть JSON с 872 ключами.
+6. Быстрая проверка без UI: `curl http://127.0.0.1:817/ui/modules/portmaster/assets/i18n/ru.json` — API слушает **HTTP** (не HTTPS) и должен вернуть JSON с 1120 ключами; `.../assets/i18n/languages.json` — реестр языков (если вместо JSON пришёл `index.html`, значит zip собран с обратными слэшами).
 
 Откат: вернуть оба файла из бэкапа, снятого до замены (оригиналы всегда можно взять из установщика 2.2.9).
 
@@ -112,6 +138,8 @@ go build ./cmds/portmaster-core        # из корня репозитория
 * **Словарь ядра влияет только на `config/options`**: Angular-UI не обращается к этому эндпоинту, имена и описания настроек в UI приходят из БД (`config:<key>`), где они формируются из кода. Поэтому реально по-русски в UI видны настройки `filter/*` — там перевод вписан прямо в [service/firewall/config.go](service/firewall/config.go). Это архитектурное ограничение текущей реализации, а не забытый перевод.
 * Русский UI не заменяет официальные подписи: `portmaster.exe` и драйвер остаются подписанными Safing/Microsoft, а `portmaster.zip` и `portmaster-core.exe` приложение не проверяет по подписи.
 * Часть строк намеренно остаётся английской: технические значения (IP, PID, ASN, ms, Mbit/s), бренды (Portmaster, SPN, Tor), горячие клавиши, имена полей API.
+* Хелптексты (всплывающие подсказки) переведены только на русский; для остальных языков показываются английские.
+* Из-за 23 локалей Angular стартовый бандл вырос до ~4,9 МБ — сборка печатает предупреждение о бюджете (`maximumWarning: 4mb`), это не ошибка.
 
 ## Версии
 

@@ -1,0 +1,1434 @@
+{
+  "common": {
+    "save": "Зберегти",
+    "cancel": "Скасувати",
+    "close": "Закрити",
+    "delete": "Видалити",
+    "edit": "Редагувати",
+    "add": "Додати",
+    "remove": "Прибрати",
+    "confirm": "Підтвердити",
+    "yes": "Так",
+    "no": "Ні",
+    "ok": "OK",
+    "loading": "Завантаження...",
+    "search": "Пошук",
+    "filter": "Фільтр",
+    "clear": "Очистити",
+    "reset": "Скинути",
+    "apply": "Застосувати",
+    "back": "Назад",
+    "next": "Далі",
+    "previous": "Попередня",
+    "enabled": "Увімкнено",
+    "enable": "Увімкнути",
+    "disabled": "Вимкнено",
+    "active": "Активний",
+    "inactive": "Неактивний",
+    "all": "Усі",
+    "none": "Немає",
+    "other": "Інше",
+    "unknown": "Невідомо",
+    "never": "ніколи",
+    "now": "зараз",
+    "today": "сьогодні",
+    "yesterday": "вчора",
+    "error": "Помилка",
+    "warning": "Попередження",
+    "info": "Інфо",
+    "success": "Успіх",
+    "import": "Імпорт",
+    "customize": "Налаштувати",
+    "custom": "Власний",
+    "tip": "Порада",
+    "status": "Статус",
+    "apps": "Застосунки",
+    "copy": "Копіювати",
+    "title": "Заголовок",
+    "faq": "Часті питання",
+    "where": "де",
+    "by": "за",
+    "beta": "Beta",
+    "experimental": "Експериментальне",
+    "advanced": "Розширені",
+    "developer": "Розробник",
+    "home": "Головна",
+    "exit": "Вихід",
+    "noLocation": "Без розташування",
+    "community": "Спільнота",
+    "prompting": "Запити",
+    "destination": "Призначення",
+    "interferingSettings": "Ці увімкнені налаштування можуть заважати",
+    "groupBy": "Групувати за",
+    "sort": "Сортувати",
+    "automatic": "Автоматично",
+    "getPro": "Отримати Pro",
+    "yourDevice": "Ваш пристрій",
+    "asOrgNotInDB": "AS-організація відсутня в базі",
+    "logout": "Вийти",
+    "refresh": "Оновити",
+    "reload": "Перезавантажити",
+    "clearAll": "Очистити все",
+    "openAccountPage": "Відкрити сторінку акаунта",
+    "saved": "Збережено",
+    "restartRequired": "Потрібен перезапуск",
+    "reloadRequired": "Потрібне перезавантаження",
+    "invalidValue": "Неприпустиме значення",
+    "lastReload": "Останнє перезавантаження",
+    "showMore": "Показати більше ідентичностей",
+    "showLess": "Показати менше ідентичностей",
+    "more": "Більше",
+    "comingSoon": "незабаром",
+    "availableIn": "Доступно в",
+    "upgrade": "Оновити",
+    "in": "у",
+    "via": "через",
+    "expand": "Розгорнути",
+    "collapse": "Згорнути",
+    "seeNotifications": "Переглянути сповіщення",
+    "requiresSubscription": "Ця функція потребує підписки.",
+    "caution": "Обережно",
+    "copiedToClipboard": "Скопійовано до буфера обміну",
+    "copyFailed": "Не вдалося скопіювати до буфера обміну",
+    "urlCopiedToClipboard": "URL скопійовано до буфера обміну",
+    "maybeLater": "Можливо, пізніше",
+    "restartPortmaster": "Перезапустити Portmaster",
+    "reloadToApplyLanguage": "Перезавантажте інтерфейс, щоб застосувати мову до дат і довідкових текстів"
+  },
+  "search": {
+    "placeholder": "Пошук з’єднань, натисніть ENTER, щоб застосувати",
+    "fullTextSearch": "Повнотекстовий пошук",
+    "filterBy": "Фільтрувати за",
+    "searchFaqs": "Пошук у частих питаннях",
+    "summarizeReport": "Підсумуйте свій звіт",
+    "loadingSuggestions": "Завантаження підказок ...",
+    "noSuggestions": "Для вашого запиту немає підказок. Натисніть",
+    "toPerformFullTextSearch": "щоб виконати повнотекстовий пошук."
+  },
+  "nav": {
+    "dashboard": "Панель",
+    "networkActivity": "Мережева активність",
+    "appsAndProfiles": "Застосунки та профілі",
+    "spn": "Мережа приватності Safing",
+    "globalSettings": "Глобальні налаштування",
+    "getHelp": "Отримати допомогу",
+    "versionAndTools": "Версія та інструменти",
+    "version": "Версія",
+    "releaseChannel": "Канал випусків",
+    "shutdown": "Завершити роботу",
+    "restart": "Перезапустити",
+    "pause": "Пауза",
+    "resume": "Відновити",
+    "pauseSpn": "Призупинити SPN",
+    "pauseAll": "Призупинити весь захист",
+    "notifications": "Сповіщення",
+    "language": "Мова",
+    "checkUpdates": "Перевірити оновлення",
+    "viewChangelog": "Переглянути список змін",
+    "reloadUI": "Перезавантажити інтерфейс",
+    "showIntro": "Показати вітальний екран",
+    "reinitSPN": "Повторно ініціалізувати SPN",
+    "logoutCompletely": "Вийти повністю",
+    "resetBroadcast": "Скинути стан розсилки",
+    "clearDNS": "Очистити кеш DNS",
+    "openDataDir": "Відкрити каталог даних",
+    "copyDebugInfo": "Скопіювати дані діагностики",
+    "cleanupHistory": "Очистити історію мережі",
+    "pauseSpn5min": "Призупинити SPN на 5 хвилин",
+    "pauseSpn15min": "Призупинити SPN на 15 хвилин",
+    "pauseSpn1hour": "Призупинити SPN на 1 годину",
+    "pause5min": "Призупинити на 5 хвилин",
+    "pause15min": "Призупинити на 15 хвилин",
+    "pause1hour": "Призупинити на 1 годину",
+    "resumeNow": "Відновити зараз",
+    "pauseAndResume": "Пауза та відновлення",
+    "shutdownAndRestart": "Завершення роботи та перезапуск",
+    "tooltipCheckUpdates": "Запустити перевірку наявних оновлень Portmaster та оновлень розвідданих",
+    "tooltipViewChangelog": "Переглянути всі нотатки про випуски Portmaster на GitHub",
+    "tooltipReloadUI": "Перезавантажити інтерфейс Portmaster без перезапуску служби",
+    "tooltipShowIntro": "Повторно показати вітальні екрани",
+    "tooltipReinitSPN": "Зупинити SPN, очистити всі кеші та запустити його заново; акаунт і налаштування не змінюються",
+    "tooltipLogoutCompletely": "Вийти та видалити всі локальні дані акаунта SPN з цього пристрою",
+    "tooltipResetBroadcast": "Скинути позначки про закриття, щоб усі сповіщення з’явилися знову",
+    "tooltipClearDNS": "Очистити локальний кеш DNS-резолвера",
+    "tooltipCleanupHistory": "Застосувати налаштування збереження історії, щоб видалити застарілі записи з’єднань",
+    "tooltipOpenDataDir": "Відкрити теку, де Portmaster зберігає свої дані",
+    "tooltipCopyDebugInfo": "Скопіювати діагностичну інформацію до буфера обміну для підтримки",
+    "pausedBoth": "Portmaster і SPN призупинено",
+    "pausedPortmaster": "Portmaster призупинено",
+    "pausedSpn": "SPN призупинено",
+    "reloadingUi": "Перезавантаження інтерфейсу ...",
+    "failedReloadUi": "Не вдалося перезавантажити інтерфейс",
+    "spnReinitialized": "SPN повторно ініціалізовано",
+    "failedSpnReinit": "Не вдалося повторно ініціалізувати SPN",
+    "logout": "Вийти",
+    "loggedOutSpn": "Ви повністю вийшли з SPN.",
+    "dnsCacheCleared": "Кеш DNS очищено",
+    "failedDnsClear": "Не вдалося очистити кеш DNS.",
+    "historyCleaned": "Історію мережі очищено",
+    "failedHistoryCleanup": "Не вдалося очистити історію мережі.",
+    "downloadingUpdates": "Завантаження оновлень ...",
+    "failedCheckUpdates": "Не вдалося перевірити оновлення",
+    "restarting": "Перезапуск ...",
+    "failedRestart": "Не вдалося перезапустити",
+    "pausing": "Призупинення ...",
+    "failedPause": "Не вдалося призупинити",
+    "pausingSpn": "Призупинення SPN...",
+    "failedPauseSpn": "Не вдалося призупинити SPN",
+    "resuming": "Відновлення ...",
+    "resumingBoth": "Відновлення Portmaster і SPN ...",
+    "resumingPortmaster": "Відновлення Portmaster ...",
+    "resumingSpn": "Відновлення SPN ...",
+    "failedResume": "Не вдалося відновити",
+    "failedOpenDataDir": "Не вдалося відкрити каталог даних",
+    "notificationsCleared": "Стан сповіщень очищено",
+    "failedResetNotifications": "Не вдалося скинути стан сповіщень.",
+    "failedLoadingDebugData": "Не вдалося завантажити дані діагностики",
+    "connectingToPortmaster": "Підключення до Portmaster",
+    "shuttingDownPortmaster": "Завершення роботи Portmaster",
+    "restartingPortmaster": "Перезапуск Portmaster",
+    "shutdownWarning": "Завершення роботи Portmaster зупинить усі компоненти Portmaster і залишить систему незахищеною!",
+    "shutDownPortmaster": "Завершити роботу Portmaster",
+    "shuttingDown": "Завершення роботи ...",
+    "failedShutDown": "Не вдалося завершити роботу"
+  },
+  "dashboard": {
+    "title": "Панель",
+    "welcomeBack": "З поверненням",
+    "welcomeBackUser": "З поверненням, {{username}}!",
+    "currentPlan": "Ваш поточний тариф",
+    "portmasterFree": "Portmaster Free",
+    "endsIn": "і закінчується через",
+    "endsNever": "ніколи",
+    "autoRenewsIn": "і автоматично поновлюється через",
+    "accountDetails": "Деталі акаунта",
+    "loginSubscribe": "Вхід / Підписка",
+    "features": "Функції",
+    "recentActivity": "Остання активність",
+    "connectionsBlocked": "Заблоковані з’єднання",
+    "activeConnections": "Активні з’єднання",
+    "activeApps": "Активні застосунки",
+    "dataReceived": "Отримано даних",
+    "dataSent": "Надіслано даних",
+    "spnIdentities": "Ідентичності SPN",
+    "availableInPlus": "Доступно в Portmaster Plus",
+    "availableInPro": "Доступно в Portmaster Pro",
+    "activeBlockedConnections": "Активні/заблоковані з’єднання",
+    "connectionsTunneledSpn": "З’єднання через тунель SPN",
+    "recentConnectionsPerCountry": "Останні з’єднання за країнами",
+    "recentlyBlockedApps": "Нещодавно заблоковані застосунки",
+    "noBlockedApps": "За останні 10 хвилин жодного застосунку не заблоковано.",
+    "recentConnectionCountries": "Країни останніх з’єднань",
+    "recentTopConsumers": "Останні найактивніші споживачі",
+    "recentBandwidthUsage": "Останнє використання трафіку",
+    "news": "Новини",
+    "newsUnavailable": "Новини доступні, лише якщо увімкнено оновлення розвідданих",
+    "newsLoading": "Хвилинку, завантажуємо останні новини..."
+  },
+  "monitor": {
+    "title": "Мережевий монітор",
+    "networkActivity": "Мережева активність",
+    "connections": "з’єднання",
+    "historyAvailable": "Дані історії мережі доступні станом на",
+    "noHistoryData": "Дані історії мережі недоступні.",
+    "searchHint": "Використовуйте рядок пошуку та списки, щоб шукати й фільтрувати мережевий трафік за останні 10 хвилин. За бажанням шукайте в усій історії мережі, якщо її увімкнено.",
+    "blocked": "Заблоковано",
+    "allowed": "Дозволено",
+    "failed": "Невдало",
+    "tunneled": "Тунельовано",
+    "encrypted": "Зашифровано",
+    "internal": "Внутрішнє",
+    "details": "Деталі",
+    "process": "Процес",
+    "domain": "Домен",
+    "ip": "IP-адреса",
+    "port": "Порт",
+    "protocol": "Протокол",
+    "country": "Країна",
+    "started": "Розпочато",
+    "ended": "Завершено",
+    "duration": "Тривалість",
+    "bytesIn": "Отримано байтів",
+    "bytesOut": "Надіслано байтів",
+    "verdict": "Вердикт",
+    "reason": "Причина",
+    "profile": "Профіль",
+    "scope": "Обсяг",
+    "exitNode": "Вихідний вузол",
+    "entryNode": "Вхідний вузол",
+    "route": "Маршрут",
+    "dataUsage": "Використання даних",
+    "copyJSON": "Копіювати JSON",
+    "internetPeerToPeer": "Інтернет, однорангова мережа",
+    "internetMulticast": "Інтернет-мультикаст",
+    "deviceLocal": "Локальний для пристрою",
+    "lanPeerToPeer": "LAN, однорангова мережа",
+    "lanMulticast": "LAN-мультикаст",
+    "spnTunnel": "Тунель SPN",
+    "results": "Результати",
+    "ofTotalConnections": "із {{count}} з’єднань загалом",
+    "useAsFilter": "Використати як фільтр",
+    "copyQueryToClipboard": "Копіювати запит до буфера обміну",
+    "internalConnectionsDevMode": "Внутрішні з’єднання показуються лише в режимі розробника",
+    "app": "Застосунок",
+    "global": "Глобальне",
+    "proTipShiftClick": "Використовуйте <pre>Shift + клік</pre>, щоб додати атрибути з’єднання до поточного фільтра.",
+    "proTipShiftHighlight": "Утримуйте <pre>Shift</pre>, щоб підсвітити атрибути, доступні для фільтра.",
+    "proTipCtrlCopy": "Утримуйте <pre>CTRL</pre> і клацайте атрибути, щоб скопіювати їх до буфера обміну.",
+    "splitTunnel": "Розділений тунель",
+    "routedThroughInterface": "Це з’єднання маршрутизовано через інтерфейс",
+    "profileRevision": "Редакція профілю",
+    "connectionId": "ID з’єднання",
+    "internalConnection": "Внутрішнє з’єднання",
+    "localAddress": "Локальна адреса",
+    "direction": "Напрямок",
+    "spnProtected": "Захищено SPN",
+    "tlsVersion": "Версія TLS",
+    "tlsSni": "TLS SNI",
+    "tlsCertificate": "Сертифікат TLS",
+    "trustChain": "Ланцюжок довіри",
+    "query": "Запит",
+    "response": "Відповідь",
+    "servedFromCache": "З кешу",
+    "expires": "Спливає",
+    "remotePeer": "Віддалений вузол",
+    "asOrg": "AS-організація",
+    "binaryPath": "Шлях до бінарника",
+    "appliedSetting": "Застосоване налаштування",
+    "appSetting": "Налаштування застосунку",
+    "globalSetting": "Глобальне налаштування",
+    "fromAppSettings": "з налаштувань застосунку",
+    "fromGlobalSettings": "з глобальних налаштувань",
+    "notRoutedThroughSpn": "Це з’єднання не було маршрутизовано через Мережу приватності Safing.",
+    "tunnelInfoUnavailable": "З’єднання було маршрутизовано через Мережу приватності Safing, але інформація про тунель недоступна. Спробуйте перезавантажити з’єднання.",
+    "pathCosts": "Витрати шляху",
+    "routingAlgorithm": "Алгоритм маршрутизації",
+    "incoming": "Вхідні",
+    "outgoing": "Вихідні",
+    "dnsRequest": "DNS-запит",
+    "endedLower": "завершено",
+    "startedLower": "розпочато",
+    "startedAt": "Розпочато {{time}}",
+    "searchHistory": "Історія пошуку",
+    "loadingChart": "Завантаження графіка",
+    "inSeconds": "(за {{interval}} с)",
+    "allConnectionsRemoved": "Усі з’єднання завершилися понад 10 хвилин тому й були видалені.",
+    "loadingConnections": "Завантаження з’єднань ...",
+    "proTipPress": "Натисніть",
+    "proTipQuickSearch": "на будь-якій сторінці, щоб відкрити вікно швидкого пошуку.",
+    "proTipKeyboardNav": "Використовуйте стрілки клавіатури для навігації підказками пошуку. Натисніть",
+    "proTipEnterSearch": "щоб шукати за підказкою, або використайте",
+    "proTipShiftEnterAdd": "щоб додати її до тексту пошуку.",
+    "proTipInsideSearchUse": "У полі пошуку використовуйте",
+    "proTipForceLoad": "щоб примусово завантажити підказки.",
+    "internalError": "Внутрішня помилка",
+    "failedLoadChart": "Не вдалося завантажити графік: ",
+    "failedLoadBandwidthChart": "Не вдалося завантажити графік трафіку: ",
+    "copiedValues": "Успішно скопійовано {{value}} до буфера обміну",
+    "queryCopied": "Запит скопійовано до буфера обміну",
+    "queryCopiedHint": "Діліться своїм запитом!",
+    "invalidSearchQuery": "Недійсний пошуковий запит",
+    "columnNotAllowedGroupBy": "Стовпець {{column}} не можна використовувати для групування",
+    "columnNotAllowedOrderBy": "Стовпець {{column}} не можна використовувати для сортування",
+    "columnNotAllowedFilter": "Стовпець {{column}} не можна використовувати для фільтрування",
+    "notConditionsUnsupported": "Умови NOT поки не підтримуються",
+    "failedFetchCountryData": "Не вдалося отримати дані про країни"
+  },
+  "apps": {
+    "title": "Застосунки",
+    "overview": "Огляд",
+    "settings": "Налаштування",
+    "history": "Історія",
+    "active": "Активні",
+    "recentlyUsed": "Нещодавно використані",
+    "recentlyEdited": "Нещодавно змінені",
+    "other": "Інше",
+    "allApps": "Усі застосунки",
+    "noApps": "Застосунків не знайдено",
+    "noAppsMatch": "Жоден застосунок не відповідає вашому запиту.",
+    "blockConnections": "Блокувати з’єднання",
+    "useSPN": "Використовувати SPN",
+    "keepHistory": "Зберігати історію",
+    "viewActive": "Переглянути активні",
+    "viewAll": "Переглянути всі",
+    "quickSettings": "Швидкі налаштування",
+    "appSettings": "Налаштування застосунку",
+    "globalDefault": "Глобальне типове",
+    "appSpecific": "Специфічне для застосунку",
+    "createProfile": "Створити профіль",
+    "importProfile": "Імпортувати профіль",
+    "mergeOrDelete": "Об’єднати або видалити профілі",
+    "manage": "Керувати",
+    "mergeProfiles": "Об’єднати профілі",
+    "deleteProfiles": "Видалити профілі",
+    "selected": "вибрано",
+    "settingsEdited": "Налаштування змінено",
+    "connections": "З’єднання",
+    "dataUsage": "Використання даних",
+    "countries": "Країни",
+    "blocked": "Заблоковано",
+    "received": "Отримано",
+    "sent": "Надіслано",
+    "availableInPlus": "Доступно в Plus",
+    "more": "Більше",
+    "editAppProfile": "Редагувати профіль застосунку",
+    "exportAppProfile": "Експортувати профіль застосунку",
+    "deleteAppProfile": "Видалити профіль застосунку",
+    "searchSettings": "Пошук налаштувань",
+    "getHelp": "Отримати допомогу",
+    "sortBy": "Сортувати за",
+    "appSpecificSettings": "Налаштування застосунку",
+    "usingGlobalSettings": "повністю використовує глобальні налаштування.",
+    "startCreatingExceptions": "Почніть створювати для нього винятки.",
+    "editSettings": "Редагувати налаштування",
+    "details": "Деталі",
+    "name": "Назва",
+    "path": "Шлях",
+    "binary": "Бінарник",
+    "activeConnections": "Активні з’єднання",
+    "networkHistory": "Історія мережі",
+    "asOf": "Станом на",
+    "removeConnections": "Видалити всі",
+    "none": "Немає",
+    "networkHistoryTooltip": "Функція історії мережі доступна в Portmaster Plus",
+    "internal": "Внутрішнє",
+    "source": "Джерело",
+    "revision": "Редакція",
+    "layers": "Рівні",
+    "description": "Опис",
+    "fingerprints": "Відбитки",
+    "fingerprintsDescription": "Цей профіль буде застосовано до процесів, що відповідають одному з таких відбитків:",
+    "deleteProfile": "Видалити профіль",
+    "deleteProfileDescription": "Ви можете повністю видалити цей профіль, щоб позбутися всіх налаштувань. Профіль автоматично створиться знову з типовими налаштуваннями, щойно застосунок почне використовувати мережу.",
+    "debugging": "Налагодження",
+    "debuggingDescription": "Повідомляючи про проблеми з цим застосунком, обов’язково додайте таку діагностичну інформацію:",
+    "copyDebugInfo": "Копіювати діагностичну інформацію",
+    "insights": "Аналітика",
+    "delete": "Видалити",
+    "updated": "оновлено",
+    "getPlus": "Отримати Plus",
+    "enableSplitTunnelingToUse": "Увімкніть розділений тунель, щоб скористатися.",
+    "splittunInterfering": "Налаштування, які можуть заважати розділеному тунелю:",
+    "splittunSpnFullOverride": "SPN маршрутизує весь трафік, повністю обходячи розділений тунель",
+    "splittunSpnPartialOverride": "SPN маршрутизує з’єднання без винятків, частково обходячи розділений тунель",
+    "profileIdChanged": "ID профілю змінено",
+    "profileRekeyed": "Зміна відбитка призвела до повторного створення ключа профілю. Ви можете знайти застосунок у списку застосунків, щоб продовжити редагування.",
+    "historyRemoved": "Історію успішно видалено",
+    "failedRemoveHistory": "Не вдалося видалити історію",
+    "failedGetProfile": "Не вдалося отримати профіль",
+    "deletingProfile": "Видалення профілю {{name}}",
+    "deleteProfileWarning": "Ви справді хочете видалити цей профіль? Усі налаштування буде втрачено.",
+    "confirmDeleteProfile": "Ви хочете видалити цей профіль?",
+    "confirmProfileDeletion": "Підтвердьте видалення профілю",
+    "yesDelete": "Так, видалити",
+    "profileDeleted": "Профіль видалено",
+    "profileDeletedDesc": "Профіль {{name}} успішно видалено",
+    "deleteSelectedProfiles": {
+      "one": "Ви впевнені, що хочете видалити {{count}} вибраний профіль?",
+      "few": "Ви впевнені, що хочете видалити {{count}} вибрані профілі?",
+      "many": "Ви впевнені, що хочете видалити {{count}} вибраних профілів?",
+      "other": "Ви впевнені, що хочете видалити {{count}} вибраних профілів?"
+    },
+    "selectedProfilesDeleted": "Профілі видалено",
+    "selectedProfilesDeletedDesc": "Усі вибрані профілі видалено",
+    "failedDeleteProfiles": "Не вдалося видалити профілі",
+    "failedDeleteProfilesDesc": "Під час видалення деяких профілів сталася помилка: {{error}}",
+    "profilesMerged": "Профілі успішно об’єднано",
+    "profilesMergedDesc": "Усі вибрані профілі об’єднано",
+    "failedMergeProfiles": "Не вдалося об’єднати профілі",
+    "failedDeleteProfile": "Не вдалося видалити профіль",
+    "profileSaved": "Профіль успішно збережено",
+    "failedSaveProfile": "Не вдалося зберегти профіль",
+    "failedGetImage": "Не вдалося отримати зображення",
+    "failedChangeAppSettings": "Не вдалося змінити налаштування застосунку"
+  },
+  "settings": {
+    "title": "Глобальні налаштування",
+    "general": "Загальні",
+    "privacy": "Приватність",
+    "security": "Безпека",
+    "network": "Мережа",
+    "dns": "DNS",
+    "connections": "З’єднання",
+    "filter": "Фільтр",
+    "spn": "SPN",
+    "advanced": "Розширені",
+    "resetToDefault": "Скинути до типових",
+    "importSettings": "Імпортувати налаштування",
+    "exportSettings": "Експортувати налаштування",
+    "searchSettings": "Пошук налаштувань...",
+    "openSettings": "Відкрити налаштування",
+    "useGlobalSetting": "Використовувати глобальне налаштування",
+    "cancelExport": "Скасувати експорт",
+    "quickSettings": "Швидкі налаштування",
+    "globalSettings": "Глобальні налаштування",
+    "stackedOnGlobal": "Це налаштування накладається на таке",
+    "globalSetting": "глобальне налаштування",
+    "inheritedFromGlobal": "Успадковано з",
+    "appSpecificConfig": "Конфігурація для застосунку",
+    "interfaceSimple": "Простий інтерфейс",
+    "interfaceAdvanced": "Розширений інтерфейс",
+    "interfaceDeveloper": "Інтерфейс розробника",
+    "subsystem": {
+      "core": {
+        "name": "Ядро"
+      },
+      "dns": {
+        "name": "Захищений DNS"
+      },
+      "filter": {
+        "name": "Фільтр приватності"
+      },
+      "history": {
+        "name": "Історія мережі"
+      },
+      "spn": {
+        "name": "SPN"
+      },
+      "splittun": {
+        "name": "Розділений тунель"
+      }
+    },
+    "failedSaveSetting": "Не вдалося зберегти налаштування",
+    "confirmRestart": "Ви хочете перезапустити Portmaster зараз?",
+    "category": {
+      "general": "Загальні",
+      "advanced": "Розширені",
+      "development": "Розробка",
+      "user_interface": "Інтерфейс користувача",
+      "updates": "Оновлення",
+      "metrics": "Метрики",
+      "network_service": "Мережева служба",
+      "rules": "Правила",
+      "filter_lists": "Списки фільтрів",
+      "dns_filtering": "DNS-фільтрування",
+      "network_scope": "Обсяг мережі",
+      "connection_types": "Типи з’єднань",
+      "routing": "Маршрутизація",
+      "servers": "Сервери",
+      "resolving": "Розв’язання",
+      "privacy_filter": "Фільтр приватності",
+      "other": "інше"
+    }
+  },
+  "rules": {
+    "addRule": "Додати правило",
+    "removeRules": "Прибрати правила",
+    "noEntries": "Немає доступних записів",
+    "applied": "застосовано",
+    "fromGlobalSettings": "з глобальних налаштувань",
+    "fromAppSettings": "з налаштувань застосунку",
+    "selectedCount": "Вибрано правил: {{ count }}",
+    "deletion": "Видалення правила",
+    "confirmDeleteSelected": "Ви хочете видалити вибрані правила",
+    "updated": "Правила оновлено",
+    "ruleCreated": "Нове правило успішно створено.",
+    "ruleRemoved": "Відповідне правило успішно прибрано.",
+    "failedUpdate": "Не вдалося оновити правила"
+  },
+  "spn": {
+    "title": "Мережа приватності Safing",
+    "status": "Статус",
+    "connected": "Підключено",
+    "disconnected": "Відключено",
+    "connecting": "Підключення",
+    "disabled": "Вимкнено",
+    "enableToStart": "Увімкніть SPN, щоб почати користуватися.",
+    "exit": "Вихід SPN",
+    "increaseProtection": "Посилити захист приватності",
+    "youreProtected": "Ви захищені",
+    "connectingToSPN": "Підключення до SPN ...",
+    "map": "Карта",
+    "nodes": "Вузли",
+    "routes": "Маршрути",
+    "identities": "Ідентичності",
+    "home": "Домашній",
+    "exitNode": "Вихідний вузол",
+    "entryNode": "Вхідний вузол",
+    "transit": "Транзит",
+    "load": "Навантаження",
+    "latency": "Затримка",
+    "countries": "Країни",
+    "loadingData": "Завантаження даних, зачекайте ...",
+    "login": "Вхід",
+    "enableSPN": "Увімкнути SPN",
+    "pricing": "Тарифи",
+    "proTip": "Порада",
+    "statistics": "Статистика",
+    "totalNodes": "Усього вузлів",
+    "bySafing": "від Safing",
+    "byCommunity": "від спільноти",
+    "safingNodes": "Вузли Safing",
+    "communityNodes": "Вузли спільноти",
+    "usedAsTransit": "використовується як транзит",
+    "usedAsExit": "використовується як вихід",
+    "clickCountryForDetails": "Клацніть країну, щоб переглянути деталі",
+    "exitNodes": "Вихідні вузли",
+    "nodesInUse": "Вузли у використанні",
+    "appsExitingInCountry": "Такі застосунки мають з’єднання, маршрутизовані через SPN, і використовують вихідний вузол у {{countryName}} ({{countryCode}}):",
+    "connections": "з’єднання",
+    "name": "Назва",
+    "operator": "Оператор",
+    "usedAs": "Використовується як",
+    "capacity": "Пропускна здатність",
+    "homeNode": "Домашній вузол",
+    "transitNode": "Транзитний вузол",
+    "showDetails": "Показати деталі",
+    "showExitConnections": "Показати вихідні з’єднання",
+    "copyNodeID": "Копіювати ID вузла",
+    "runBy": "Керується",
+    "nodeRunBy": "Цей вузол SPN керується",
+    "verifiedOperator": "Перевірений оператор: {{owner}}",
+    "community": "Спільнота",
+    "nodeOffline": "Вузол офлайн",
+    "nodeHasIssues": "Вузол має проблеми",
+    "details": "Деталі",
+    "verifiedOwner": "Перевірений власник",
+    "firstSeen": "Уперше помічено",
+    "states": "Стани",
+    "sessionActive": "Сесія активна",
+    "hopDistance": "Відстань у стрибках",
+    "hops": "СТРИБКІВ",
+    "exitConnections": "Вихідні з’єднання",
+    "showExitInMonitor": "Показати вихідні з’єднання в моніторі.",
+    "route": "Маршрут",
+    "connectedNodes": "Підключені вузли",
+    "homeNodeHelp": "Цей вузол не знає призначень ваших з’єднань, але може знати, де ви",
+    "exitNodeHelp": "Цей вузол не знає, хто ви, але знає призначення з’єднань, для яких його використовують як вихідний",
+    "transitNodeHelp": "Цей вузол не знає ні хто ви, ні до чого ви підключаєтеся",
+    "failsafeBlocking": "Увімкнено блокування відмовостійкості",
+    "failedToConnect": "SPN не вдалося підключитися",
+    "homeEntryNode": "Домашній (вхідний) вузол SPN",
+    "connectedTo": "Підключено до",
+    "uplinkEncrypted": "Висхідний канал завжди зашифрований",
+    "builtWithTransport": "Побудовано з transport/decoy",
+    "tips": {
+      "ctrlClick": "Утримуйте <b><pre>CTRL</pre></b> і клацніть вузол на карті, щоб одразу відкрити діалог деталей вузла.",
+      "shiftClick": "Утримуйте <b><pre>SHIFT</pre></b>, щоб під час клацання значка вузла відкрити більше однієї накладки вузла.",
+      "moveOverlay": "Щоб накладки вузлів залишалися відкритими, переміщуйте їх за допомогою значка переміщення. Двічі клацніть, щоб повернути накладку на початкове місце на карті.",
+      "countryClick": "Клацніть країну, щоб отримати більше інформації про всі вузли в ній і список застосунків, які використовують вузли цієї країни як ідентичність."
+    },
+    "carousel": {
+      "multipleIdentities": "Кілька ідентичностей для кожного застосунку",
+      "multipleIdentitiesDesc": "Автоматично отримуйте безліч ідентичностей (IP-адрес). SPN обчислює окремий шлях для кожного з’єднання через мережу приватності. Поширюйте свої з’єднання по всьому світу без жодних зусиль.",
+      "accessRegional": "Простий доступ до регіонального контенту",
+      "accessRegionalDesc": "Сайт заблоковано чи обмежено у вашій країні? Оскільки SPN виводить це з’єднання поблизу сервера призначення, контент розблокується автоматично. SPN має найкраще покриття в Європі та Північній Америці.",
+      "adjustPrivacy": "Легко налаштуйте",
+      "yourPrivacy": "свою приватність",
+      "adjustPrivacyDesc": "SPN просто працює й бере всю складну роботу на себе. Але, звісно, ви можете легко налаштувати параметри під свої потреби: виключити окремі застосунки та домени з SPN. Або ніколи не виходити в певних країнах. І багато іншого...",
+      "builtFromScratch": "Створено з нуля для",
+      "builtFromScratchDesc": "SPN створено з нуля. Приватність вбудовано в саму його основу. Натхненний Tor, він має цибулинну маршрутизацію та сучасне шифрування. Повністю відкритий код, тож усі наші заяви можна перевірити.",
+      "byeByeVpns": "Прощавайте, VPN",
+      "byeByeVpnsDesc": "Технологію VPN створювали НЕ для приватності користувачів, а для безпеки компаній. Через це ви можете довіряти лише політиці VPN-провайдера - і багато з них були спіймані на зловживанні даними користувачів. Чесно кажучи, найкращий шлях уперед: просто припиніть платити за застарілу технологію.",
+      "mostVpns": "Більшість VPN",
+      "readComparisonBlog": "Читати блог про порівняння",
+      "multipleIdentitiesSimultaneous": "Кілька ідентичностей (одночасно)",
+      "individualAppsSettings": "Індивідуальні налаштування застосунків",
+      "easySetup": "Просте налаштування",
+      "browserOnly": "Лише браузер",
+      "availability": "Доступність",
+      "openSource": "Відкритий код",
+      "builtForPrivacy": "Створено для приватності"
+    },
+    "networkStatus": {
+      "title": "Статус мережі",
+      "loading": "Завантаження статусу мережі ...",
+      "openOnGithub": "Відкрити на GitHub",
+      "opened": "відкрито",
+      "closed": "закрито",
+      "by": "від"
+    },
+    "loggingIn": "Вхід у SPN",
+    "loggingOut": "Вихід із SPN"
+  },
+  "support": {
+    "title": "Підтримка",
+    "getHelp": "Отримати допомогу",
+    "reportBug": "Повідомити про помилку",
+    "documentation": "Документація",
+    "community": "Спільнота",
+    "email": "Підтримка електронною поштою",
+    "github": "Завдання на GitHub",
+    "discord": "Discord",
+    "includedDebugInfo": "Додана діагностична інформація",
+    "ticket": "Звернення до підтримки",
+    "submitTicket": "Надіслати звернення",
+    "debugInfo": "Діагностична інформація",
+    "systemInfo": "Інформація про систему",
+    "logs": "Журнали",
+    "copyToClipboard": "Копіювати до буфера обміну",
+    "downloadLogs": "Завантажити журнали",
+    "openOnGithub": "Відкрити на GitHub",
+    "createOnGithub": "Створити на GitHub",
+    "sendPrivateTicket": "Надіслати приватне звернення",
+    "relatedIssues": "Пов’язані завдання",
+    "publicIssuesRelated": "Публічні завдання, пов’язані з вашою темою:",
+    "noRelatedIssuesFound": "Пов’язаних завдань не знайдено.",
+    "opened": "відкрито",
+    "closed": "закрито",
+    "debugInfoDescription": "Наведена нижче діагностична інформація буде надіслана разом із вашим звітом. Будь ласка, перегляньте її та видаліть потенційно конфіденційні дані. Діагностична інформація, надіслана з вашими звітами, зберігатиметься на власному сервері pastebin компанії Safing і буде доступна за створеною URL-адресою. Дані автоматично знищуються через один місяць.",
+    "portmasterVersion": "Версія Portmaster",
+    "builtOn": "зібрано",
+    "page": {
+      "sections": {
+        "resources": "Ресурси",
+        "communities": "Спільноти та підтримка",
+        "makeReport": "Створити звіт"
+      },
+      "wiki": {
+        "title": "📘 Вікі та часті питання Portmaster",
+        "shortHelp": "Пошук у базі знань і частих питаннях Portmaster."
+      },
+      "handbook": {
+        "title": "🔖 Довідник із налаштувань",
+        "shortHelp": "Довідковий документ з усіх налаштувань Portmaster."
+      },
+      "blog": {
+        "title": "📑 Блог Safing",
+        "shortHelp": "Читайте наші публікації та анонси."
+      },
+      "discord": {
+        "title": "Приєднуйтеся до нас у Discord",
+        "shortHelp": "Отримайте допомогу від спільноти та нашого AI-бота в Discord."
+      },
+      "mastodon": {
+        "title": "Стежте за нами в Mastodon",
+        "shortHelp": "Отримуйте оновлення й жарти про приватність у Mastodon."
+      },
+      "twitter": {
+        "title": "Стежте за нами в Twitter",
+        "shortHelp": "Отримуйте оновлення й жарти про приватність у Twitter."
+      },
+      "email": {
+        "title": "Підтримка Safing електронною поштою",
+        "shortHelp": "Як передплатник, звертайтеся безпосередньо до команди Safing."
+      },
+      "reportBug": {
+        "title": "🐞 Повідомити про помилку",
+        "shortHelp": "Знайшли помилку? Розкажіть про знахідку й зробіть Portmaster кращим для всіх.",
+        "repoHelp": "Де сталася помилка?"
+      },
+      "feedback": {
+        "title": "💡 Запропонувати покращення",
+        "shortHelp": "Запропонуйте вдосконалення або нову функцію для Portmaster.",
+        "repoHelp": "Що б ви хотіли покращити?"
+      },
+      "compatibility": {
+        "title": "📝 Створити звіт про сумісність",
+        "shortHelp": "Повідомте про сумісність чи несумісність Portmaster з дистрибутивами Linux, VPN-клієнтами або іншим програмним забезпеченням."
+      }
+    },
+    "form": {
+      "reportBug": {
+        "whatHappened": {
+          "title": "Що сталося?",
+          "help": "Опишіть детально, що сталося"
+        },
+        "expected": {
+          "title": "Що ви очікували?",
+          "help": "Опишіть, що мало статися натомість"
+        },
+        "reproduce": {
+          "title": "Як ви це відтворили?",
+          "help": "Опишіть, як відтворити проблему"
+        },
+        "additionalInfo": {
+          "title": "Додаткова інформація",
+          "help": "Надайте додаткові деталі за потреби"
+        }
+      },
+      "feedback": {
+        "addOrChange": {
+          "title": "Що б ви хотіли додати або змінити?"
+        },
+        "whyNeeded": {
+          "title": "Чому це потрібно вам та іншим?"
+        }
+      },
+      "compatibility": {
+        "whatWorked": {
+          "title": "Що працювало?",
+          "help": "Опишіть, що працювало"
+        },
+        "whatDidntWork": {
+          "title": "Що не працювало?",
+          "help": "Опишіть детально, що не працювало"
+        },
+        "additionalInfo": {
+          "title": "Додаткова інформація",
+          "help": "Надайте додаткові деталі за потреби"
+        }
+      },
+      "debugDataFailed": "Не вдалося отримати діагностичні дані",
+      "copiedToClipboard": "Скопійовано до буфера обміну",
+      "copyFailed": "Не вдалося скопіювати до буфера обміну",
+      "dialog": {
+        "githubCaption": "Обережно",
+        "githubHeader": "Створити завдання на GitHub",
+        "githubMessage": "Ви можете легко створити завдання зі свого акаунта GitHub. Або створити завдання на GitHub приватно, але тоді ми не матимемо способу зв’язатися з вами для додаткової інформації.",
+        "githubWithoutAccount": "Створити без акаунта",
+        "githubUseAccount": "Використати мій акаунт",
+        "contactCaption": "Інфо",
+        "contactHeader": "Як нам підтримувати зв’язок?",
+        "contactMessage": "Введіть свою адресу електронної пошти, щоб ми могли листуватися, поки питання не буде вирішено.",
+        "contactEmailPlaceholder": "Електронна пошта (необов’язково)",
+        "contactCreate": "Створити звернення"
+      }
+    }
+  },
+  "notifications": {
+    "title": "Сповіщення",
+    "notification": "Сповіщення",
+    "broadcastNotification": "Широкомовне сповіщення",
+    "noNotifications": "Немає сповіщень",
+    "markAllRead": "Позначити все як прочитане",
+    "clearAll": "Очистити все",
+    "new": "Нове",
+    "read": "Прочитано",
+    "failedPerformAction": "Не вдалося виконати дію: {{error}}",
+    "cannotHandleActionType": "Неможливо обробити тип дії {{type}}"
+  },
+  "prompts": {
+    "title": "Запити на з’єднання",
+    "noPrompts": "Немає запитів",
+    "allow": "Дозволити",
+    "block": "Заблокувати",
+    "allowOnce": "Дозволити один раз",
+    "blockOnce": "Заблокувати один раз",
+    "allowAlways": "Завжди дозволяти",
+    "blockAlways": "Завжди блокувати",
+    "remember": "Запам’ятати цей вибір",
+    "perConnection": "Для кожного з’єднання",
+    "allowAll": "Дозволити все",
+    "blockAll": "Заблокувати все",
+    "defaultAction": "Типова дія",
+    "allowApp": "Дозволити застосунок",
+    "blockApp": "Заблокувати застосунок",
+    "changeDefault": "Змінити типову",
+    "more": "більше",
+    "showLess": "Показати менше",
+    "allowDomain": "Дозволити домен",
+    "allowIp": "Дозволити IP",
+    "blockDomain": "Заблокувати домен",
+    "blockIp": "Заблокувати IP",
+    "someAppsWantToConnect": "Деякі застосунки хочуть встановити з’єднання:"
+  },
+  "network": {
+    "rating": "Рейтинг мережі",
+    "trusted": "Довірена",
+    "untrusted": "Недовірена",
+    "danger": "Небезпека",
+    "home": "Домашня",
+    "public": "Публічна",
+    "unknown": "Невідома",
+    "notRoutedThroughSpn": "З’єднання від {{ app }} не було маршрутизовано через SPN."
+  },
+  "security": {
+    "status": "Стан безпеки",
+    "secure": "Безпечно",
+    "warning": "Попередження",
+    "critical": "Критично",
+    "protection": "Захист",
+    "enabled": "Увімкнено",
+    "disabled": "Вимкнено",
+    "paused": "Призупинено"
+  },
+  "time": {
+    "created": "Створено",
+    "lastEdited": "Остання зміна",
+    "seconds": "{{count}} секунд",
+    "minutes": "{{count}} хвилин",
+    "hours": "{{count}} годин",
+    "days": "{{count}} днів",
+    "weeks": "{{count}} тижнів",
+    "months": "{{count}} місяців",
+    "years": "{{count}} років",
+    "ago": "тому",
+    "in": "через"
+  },
+  "account": {
+    "details": "Деталі акаунта",
+    "yourPackage": "Ваш пакет",
+    "accessUntil": "Доступ до",
+    "yourSubscription": "Ваша підписка",
+    "nextPaymentDate": "Дата наступного платежу",
+    "accessPaidUntil": "Доступ оплачено до",
+    "username": "Ім’я користувача",
+    "password": "Пароль",
+    "deviceName": "Назва пристрою",
+    "accountState": "Стан акаунта",
+    "features": "Функції",
+    "deviceID": "ID пристрою",
+    "loggedInSince": "Вхід виконано з",
+    "login": {
+      "title": "Вхід до акаунта Safing",
+      "unlockFeatures": "Відкрийте потужні функції.",
+      "forcedLogout": "Сервер акаунта завершив ваш сеанс.",
+      "checkAccount": "Будь ласка, перевірте свій акаунт.",
+      "yourAccount": "свій акаунт",
+      "signIn": "УВІЙТИ",
+      "signUpSubscribe": "Зареєструватися та підписатися"
+    }
+  },
+  "errors": {
+    "connectionFailed": "Не вдалося підключитися",
+    "loadingFailed": "Не вдалося завантажити дані",
+    "saveFailed": "Не вдалося зберегти",
+    "unknownError": "Сталася невідома помилка",
+    "networkError": "Помилка мережі",
+    "serverError": "Помилка сервера",
+    "notFound": "Не знайдено",
+    "unauthorized": "Не авторизовано",
+    "forbidden": "Заборонено"
+  },
+  "service": {
+    "connecting": "Підключення до системної служби ...",
+    "notRunning": "Системна служба Portmaster не запущена:",
+    "startNow": "Запустити зараз",
+    "notFound": "Не вдалося знайти системну службу Portmaster.",
+    "reinstall": "Будь ласка, переінсталюйте застосунок.",
+    "getHelp": "Отримати допомогу",
+    "unsupportedManager": "Ваш менеджер системних служб не підтримується. Переконайтеся, що Portmaster запущено.",
+    "unknownError": "Невідома помилка:"
+  },
+  "intro": {
+    "step1": {
+      "title": "Portmaster захищає вашу приватність",
+      "description": "Portmaster посилює вашу приватність потужними типовими налаштуваннями - без конфігурації! Звісно, ви можете налаштувати все під свої потреби.",
+      "quickSetup": "Швидке налаштування"
+    },
+    "step2": {
+      "title": "Трекери блокуються по всій системі",
+      "description": "Portmaster автоматично блокує рекламу, трекери та хости зловмисного програмного забезпечення на всьому пристрої. Portmaster знає, що блокувати, завдяки перевіреним спискам доменів, які також використовують блокувальники реклами в браузерах тощо. Це завжди можна налаштувати в параметрах."
+    },
+    "step3": {
+      "title": "Захищений DNS для всіх з’єднань",
+      "description": "Portmaster автоматично шифрує всі ваші DNS-запити, щоб захистити їх від сторонніх очей. Portmaster встановлює типового провайдера, але ви завжди можете перейти на власного провайдера DNS-over-TLS у глобальних налаштуваннях."
+    },
+    "step4": {
+      "title": "Дізнавайтеся більше під час роботи",
+      "description": "Portmaster має набагато більше можливостей. Якщо вирішите заглибитися, завжди можете натиснути на значок інформації, щоб дізнатися більше про певну функцію. Звертайте на них увагу!",
+      "clickMe": "Натисніть мене!"
+    }
+  },
+  "dialogs": {
+    "mergeProfileDescription": "Виберіть основний профіль. Усі інші вибрані профілі буде об’єднано з основним шляхом копіювання метаданих, відбитків і значків у новий профіль. Збережуться лише налаштування основного профілю.",
+    "primaryProfile": "Основний профіль",
+    "newProfileName": "Назва нового профілю",
+    "newProfileNamePlaceholder": "Назва нового профілю",
+    "merge": "Об’єднати",
+    "editAppProfile": "Редагувати профіль застосунку",
+    "createNewAppProfile": "Створити новий профіль застосунку",
+    "general": "Загальні",
+    "processMatching": "Відповідність процесів",
+    "configureBasicInfo": "Налаштуйте основну інформацію профілю: назву, опис і за бажанням значок профілю.",
+    "chooseIcon": "Вибрати значок",
+    "resetIcon": "Скинути значок",
+    "iconRequirements": "Значок має бути меншим за 10 кБ, а його розміри не повинні перевищувати 512x512 пікселів. Підтримуються лише файли JPG і PNG.",
+    "fingerprintDescription": "Цей профіль буде застосовано до процесів, що відповідають одному з таких відбитків:",
+    "noFingerprints": "Відбитки не налаштовано. Натисніть «Додати новий», щоб почати.",
+    "addNew": "Додати новий",
+    "save": "Зберегти",
+    "cancel": "Скасувати",
+    "confirmDelete": "Ви впевнені, що хочете це видалити?",
+    "import": "Імпорт",
+    "export": "Експорт",
+    "importSettings": "Імпортувати налаштування",
+    "exportSettings": "Експортувати налаштування",
+    "selectFile": "Вибрати файл",
+    "downloadFile": "Завантажити файл",
+    "closeUI": "Закрити інтерфейс",
+    "closeUIMessage": "Закриття інтерфейсу не завершує роботу Portmaster. Завершити роботу Portmaster можна в налаштуваннях або в області сповіщень.",
+    "neverShowAgain": "Більше не показувати",
+    "closeUIButton": "Закрити інтерфейс",
+    "progress": {
+      "status": "Статус",
+      "uploadingDebug": "Вивантаження діагностичних даних ...",
+      "creatingIssue": "Створення завдання на GitHub ...",
+      "creatingTicket": "Створення приватного звернення до підтримки ...",
+      "ticketPrepared": "Звернення успішно підготовлено",
+      "ticketCreated": "Звернення успішно створено!",
+      "useButtonToOpen": "Скористайтеся кнопкою нижче, щоб відкрити попередньо заповнену форму завдання на GitHub:",
+      "createIssue": "Створити завдання",
+      "issueCreatedSuccess": "Ми успішно створили завдання на GitHub для вас.",
+      "useFollowingLink": "Скористайтеся посиланням нижче, щоб перевірити оновлення:",
+      "willContactYou": "Ми зв’яжемося з вами якнайшвидше.",
+      "failedToCreate": "Не вдалося створити звернення до підтримки",
+      "errorOccurred": "Під час створення звернення до підтримки сталася помилка:",
+      "openIssue": "Відкрити завдання",
+      "copyUrl": "Копіювати URL"
+    },
+    "exportDialog": {
+      "settingsExport": "Експорт налаштувань",
+      "profileExport": "Експорт профілю",
+      "copyToClipboard": "Копіювати до буфера обміну",
+      "settingsExportHint": "Виберіть усі налаштування, які хочете експортувати, і натисніть «Зберегти», щоб створити експорт. Зауважте, що налаштування із системними типовими значеннями не можна експортувати, тому їх приховано."
+    },
+    "importDialog": {
+      "importSettings": "Імпортувати налаштування",
+      "importProfile": "Імпортувати профіль",
+      "pasteContent": "Вставте «Вміст експорту» або скористайтеся «Вибрати файл», щоб вибрати його з диска.",
+      "configuration": "Конфігурація",
+      "resetSettings": "Скинути всі налаштування до типових перед імпортом",
+      "allowUnknown": "Дозволити невідомі налаштування",
+      "allowReplace": "Дозволити заміну наявного профілю",
+      "autoRestart": "Автоматично перезапускати Portmaster після успішного імпорту",
+      "warningUnknown": "Цей експорт містить невідомі налаштування. Щоб імпортувати його, увімкніть «Дозволити невідомі налаштування».",
+      "warningOverwriteSettings": "Цей експорт перезапише налаштування, які ви змінювали.",
+      "warningOverwriteProfile": "Цей експорт перезапише наявний профіль.",
+      "deleteMergedProfiles": "І видаляє {{count}} раніше об’єднаних профілів",
+      "warningRestart": "Для застосування цього експорту потрібен перезапуск Portmaster.",
+      "chooseFile": "Вибрати файл"
+    },
+    "processDetails": {
+      "title": "Деталі процесу",
+      "general": "Загальні",
+      "name": "Назва",
+      "user": "Користувач",
+      "processId": "ID процесу",
+      "processGroupId": "ID групи процесів",
+      "parentProcessId": "ID батьківського процесу",
+      "path": "Шлях",
+      "createProfileForPath": "Створити новий профіль для всіх процесів із цим шляхом",
+      "executableName": "Назва виконуваного файлу",
+      "commandLine": "Командний рядок",
+      "createProfileForCmdline": "Створити новий профіль для всіх процесів із цим командним рядком",
+      "tags": "Теги",
+      "noTags": "Цей процес не має тегів.",
+      "environment": "Середовище",
+      "noEnvVars": "Цей процес не має змінних середовища.",
+      "createProfileForEnv": "Створити новий профіль для всіх процесів із цією змінною середовища"
+    },
+    "edit": {
+      "idPlaceholder": "Унікальний ідентифікатор профілю. Залиште порожнім, щоб згенерувати випадковий.",
+      "name": "Назва",
+      "namePlaceholder": "Назва профілю",
+      "description": "Опис",
+      "descriptionPlaceholder": "Необов’язковий опис профілю",
+      "icon": "Значок",
+      "tag": "Тег",
+      "commandLine": "Командний рядок",
+      "environment": "Середовище",
+      "path": "Шлях",
+      "key": "Ключ",
+      "equals": "Дорівнює",
+      "prefix": "Префікс",
+      "regex": "Регулярний вираз",
+      "value": "Значення",
+      "copySettings": "Копіювати налаштування",
+      "selectProfileToCopy": "Виберіть профіль, з якого скопіювати налаштування:",
+      "searchProfiles": "Пошук профілів",
+      "add": "Додати",
+      "copySettingsInfo": "Налаштування буде скопійовано з усіх указаних профілів по порядку, причому налаштування з профілів вище мають пріоритет. Наявні налаштування можуть бути перезаписані."
+    }
+  },
+  "config": {
+    "core/apiKeys": {
+      "name": "API-ключі",
+      "description": "Визначте API-ключі для привілейованого доступу"
+    },
+    "core/automaticIntelUpdates": {
+      "name": "Автооновлення розвідданих",
+      "description": "Автоматично завантажувати дані розвідки"
+    },
+    "core/automaticUpdates": {
+      "name": "Автооновлення програми",
+      "description": "Автоматично завантажувати оновлення програми"
+    },
+    "core/devMode": {
+      "name": "Режим розробки",
+      "description": "Зняти обмеження безпеки для налагодження"
+    },
+    "core/enableProcessDetection": {
+      "name": "Виявлення процесів",
+      "description": "Прив’язувати мережевий трафік до процесів"
+    },
+    "core/expertiseLevel": {
+      "name": "Режим інтерфейсу",
+      "description": "Обсяг налаштувань, що показуються"
+    },
+    "core/listenAddress": {
+      "name": "Адреса API",
+      "description": "IP і порт для внутрішнього API"
+    },
+    "core/locale": {
+      "name": "Формат часу",
+      "description": "Формат часу та дати"
+    },
+    "core/log/level": {
+      "name": "Рівень журналу",
+      "description": "Рівень деталізації журналу"
+    },
+    "core/metrics/comment": {
+      "name": "Коментар метрик",
+      "description": "Мітка коментаря метрик"
+    },
+    "core/metrics/instance": {
+      "name": "Екземпляр метрик",
+      "description": "Назва екземпляра Prometheus"
+    },
+    "core/metrics/push": {
+      "name": "Вивантаження метрик",
+      "description": "URL для вивантаження метрик"
+    },
+    "core/networkService": {
+      "name": "Мережева служба",
+      "description": "Використовувати як мережеву службу"
+    },
+    "core/releaseChannel": {
+      "name": "Канал випусків",
+      "description": "Stable для стабільності, Beta для нових функцій"
+    },
+    "core/releaseLevel": {
+      "name": "Стабільність функцій",
+      "description": "Експериментуйте з нестабільними функціями"
+    },
+    "core/useSystemNotifications": {
+      "name": "Сповіщення",
+      "description": "Надсилати сповіщення на робочий стіл"
+    },
+    "dns/dontResolveSpecialDomains": {
+      "name": "Блокувати особливі TLD",
+      "description": "Блокувати .onion, .i2p тощо"
+    },
+    "dns/listenAddress": {
+      "name": "Адреса DNS-сервера",
+      "description": "IP і порт для внутрішнього DNS"
+    },
+    "dns/nameserverRetryRate": {
+      "name": "Повтор DNS-сервера",
+      "description": "Інтервал повтору для збоїв DNS"
+    },
+    "dns/nameservers": {
+      "name": "DNS-сервери",
+      "description": "Сервери для розв’язання DNS"
+    },
+    "dns/noAssignedNameservers": {
+      "name": "Ігнорувати системний DNS",
+      "description": "Ігнорувати системні DNS-сервери"
+    },
+    "dns/noInsecureProtocols": {
+      "name": "Лише захищений DNS",
+      "description": "Не використовувати звичайний DNS"
+    },
+    "dns/noMulticastDNS": {
+      "name": "Ігнорувати мультикаст DNS",
+      "description": "Не використовувати mDNS"
+    },
+    "dns/useStaleCache": {
+      "name": "Використовувати кеш DNS",
+      "description": "Використовувати кеш навіть після завершення терміну"
+    },
+    "filter/askTimeout": {
+      "name": "Час очікування запиту",
+      "description": "Час очікування відповіді на запит"
+    },
+    "filter/askWithSystemNotifications": {
+      "name": "Запити на робочому столі",
+      "description": "Надсилати запити на робочий стіл"
+    },
+    "filter/blockInbound": {
+      "name": "Блокувати вхідні",
+      "description": "Блокувати вхідні з’єднання"
+    },
+    "filter/blockInternet": {
+      "name": "Блокувати інтернет",
+      "description": "Блокувати доступ до інтернету"
+    },
+    "filter/blockLAN": {
+      "name": "Блокувати LAN",
+      "description": "Блокувати локальну мережу"
+    },
+    "filter/blockLocal": {
+      "name": "Блокувати localhost",
+      "description": "Блокувати внутрішні з’єднання"
+    },
+    "filter/blockP2P": {
+      "name": "Блокувати P2P",
+      "description": "Блокувати прямі з’єднання"
+    },
+    "filter/customListFile": {
+      "name": "Власний список фільтра",
+      "description": "Шлях до файлу фільтра"
+    },
+    "filter/defaultAction": {
+      "name": "Типова дія",
+      "description": "Дія, коли жодне правило не відповідає"
+    },
+    "filter/disableAutoPermit": {
+      "name": "Вимкнути автодозвіл",
+      "description": "Вимкнути автоматичний дозвіл"
+    },
+    "filter/dnsQueryInterception": {
+      "name": "Безшовний DNS",
+      "description": "Перехоплювати DNS-запити"
+    },
+    "filter/domainHeuristics": {
+      "name": "Евристика доменів",
+      "description": "Блокувати підозрілі домени"
+    },
+    "filter/enable": {
+      "name": "Фільтр приватності",
+      "description": "Увімкнути фільтр приватності"
+    },
+    "filter/endpoints": {
+      "name": "Правила вихідних",
+      "description": "Правила для вихідних з’єднань"
+    },
+    "filter/includeCNAMEs": {
+      "name": "Блокувати псевдоніми доменів",
+      "description": "Блокувати псевдоніми CNAME"
+    },
+    "filter/includeSubdomains": {
+      "name": "Блокувати піддомени",
+      "description": "Блокувати піддомени зі списків"
+    },
+    "filter/lists": {
+      "name": "Списки фільтрів",
+      "description": "Увімкнути списки фільтрів"
+    },
+    "filter/permanentVerdicts": {
+      "name": "Постійні вердикти",
+      "description": "Покращити продуктивність"
+    },
+    "filter/preventBypassing": {
+      "name": "Запобігати обходу DNS",
+      "description": "Запобігати обходу DNS"
+    },
+    "filter/removeBlockedDNS": {
+      "name": "Відхиляти заблоковані IP",
+      "description": "Відхиляти заблоковані IP-адреси"
+    },
+    "filter/removeOutOfScopeDNS": {
+      "name": "Розділений DNS",
+      "description": "Розділяти глобальний і приватний DNS"
+    },
+    "filter/serviceEndpoints": {
+      "name": "Правила вхідних",
+      "description": "Правила для вхідних з’єднань"
+    },
+    "history/enable": {
+      "name": "Історія мережі",
+      "description": "Зберігати історію з’єднань"
+    },
+    "history/keep": {
+      "name": "Зберігати історію",
+      "description": "Скільки днів зберігати історію"
+    },
+    "spn/dnsExitPolicy": {
+      "name": "Правила DNS-виходу",
+      "description": "Країни для вихідних вузлів DNS"
+    },
+    "spn/enable": {
+      "name": "Модуль SPN",
+      "description": "Увімкнути модуль SPN"
+    },
+    "spn/exitHubPolicy": {
+      "name": "Правила виходу",
+      "description": "Країни для вихідних вузлів"
+    },
+    "spn/homePolicy": {
+      "name": "Правила домашнього вузла",
+      "description": "Країни для домашнього вузла"
+    },
+    "spn/routingAlgorithm": {
+      "name": "Алгоритм SPN",
+      "description": "Збалансувати швидкість і приватність"
+    },
+    "spn/specialAccessCode": {
+      "name": "Код доступу SPN",
+      "description": "Код для тестового доступу"
+    },
+    "spn/transitHubPolicy": {
+      "name": "Транзитні вузли",
+      "description": "Країни для транзитних вузлів"
+    },
+    "spn/trustNodes": {
+      "name": "Довірені вузли",
+      "description": "Вузли спільноти, яким довіряти"
+    },
+    "spn/usagePolicy": {
+      "name": "Правила SPN",
+      "description": "Сайти, що маршрутизуються через SPN"
+    },
+    "spn/use": {
+      "name": "Використовувати SPN",
+      "description": "Захищати трафік через SPN"
+    },
+    "spn/useCommunityNodes": {
+      "name": "Вузли спільноти",
+      "description": "Використовувати вузли не від Safing"
+    },
+    "splittun/enable": {
+      "name": "Модуль розділеного тунелю",
+      "description": "Запустити модуль розділеного тунелю. Якщо його вимкнено, функція розділеного тунелю повністю вимкнена на цьому пристрої."
+    },
+    "splittun/use": {
+      "name": "Використовувати розділений тунель",
+      "description": "Маршрутизувати окремий трафік через інший мережевий інтерфейс, обходячи типову системну маршрутизацію (корисно, щоб уникнути VPN для певних застосунків).\n\nЯкщо увімкнути це, а параметр «Мережевий інтерфейс» порожній, Portmaster спробує маршрутизувати ваш трафік через типовий фізичний мережевий інтерфейс.\n\nВажливо: SPN має пріоритет над розділеним тунелем. Щоб використовувати розділений тунель із SPN, налаштуйте SPN для кожного застосунку окремо або визначте винятки, які дозволять розділеному тунелю працювати."
+    },
+    "splittun/networkInterface": {
+      "name": "Мережевий інтерфейс",
+      "description": "Укажіть мережевий інтерфейс, через який маршрутизувати трафік розділеного тунелю. Його можна визначити за:\n- Назвою інтерфейсу: \"Ethernet\", \"Wi-Fi\", \"wlan0\" тощо.\n- IP-адресою інтерфейсу: \"192.168.1.1\", \"10.0.0.1\" тощо.\n- MAC-адресою інтерфейсу: \"00:1A:2B:3C:4D:5E\", \"01:23:45:67:89:AB\" тощо.\n\nЗалиште порожнім, щоб Portmaster сам визначив фізичний мережевий інтерфейс і знехтував віртуальними VPN-інтерфейсами. Це допомагає обходити VPN-тунелі. Для кращої надійності можна вказати інтерфейс вручну, якщо порожнє значення не працює як очікується.\n\nВажливо: з’єднання буде розірвано, якщо мережевий інтерфейс не вдається визначити або він стане недоступним.\n\nВажливо: SPN має пріоритет над розділеним тунелем. Щоб використовувати розділений тунель із SPN, налаштуйте SPN для кожного застосунку окремо або визначте винятки, які дозволять розділеному тунелю працювати."
+    },
+    "splittun/usagePolicy": {
+      "name": "Правила розділеного тунелю",
+      "description": "Налаштуйте правила, які з’єднання слід чи не слід маршрутизувати через розділений тунель. Діє лише якщо ввімкнено «Використовувати розділений тунель».\n\nВажливо: SPN має пріоритет над розділеним тунелем. Щоб використовувати розділений тунель із SPN, налаштуйте SPN для кожного застосунку окремо або визначте винятки, які дозволять розділеному тунелю працювати."
+    },
+    "spn/publicHub/name": {
+      "name": "Назва",
+      "description": "Зрозуміла для людини назва хаба."
+    },
+    "spn/publicHub/group": {
+      "name": "Група",
+      "description": "Назва групи хабів, до якої належить цей хаб."
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "Контактна адреса",
+      "description": "Контактна адреса, за якою можна зв’язатися з оператором хаба."
+    },
+    "spn/publicHub/contactService": {
+      "name": "Контактна служба",
+      "description": "Назва служби, якій відповідає контактна адреса, якщо це не електронна пошта."
+    },
+    "spn/publicHub/hosters": {
+      "name": "Хостери",
+      "description": "Список усіх залучених суб’єктів та організацій, які беруть участь у розміщенні цього хаба."
+    },
+    "spn/publicHub/datacenter": {
+      "name": "Дата-центр",
+      "description": "Ідентифікатор дата-центру, у якому розміщено цей хаб."
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "IPv4-адреса цього хаба. Має бути глобально доступною."
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "IPv6-адреса цього хаба. Має бути глобально доступною."
+    },
+    "spn/publicHub/transports": {
+      "name": "Транспорти",
+      "description": "Список транспортів, які підтримує цей хаб."
+    },
+    "spn/publicHub/entry": {
+      "name": "Вхід",
+      "description": "Визначте вхідну політику. Формат такий самий, як у списків кінцевих точок. Типово — дозвіл."
+    },
+    "spn/publicHub/exit": {
+      "name": "Вихід",
+      "description": "Визначте вихідну політику. Формат такий самий, як у списків кінцевих точок. Типово — дозвіл."
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "Дозволити незашифровані з’єднання",
+      "description": "Заявляти, що цей хаб доступний для обробки незашифрованих з’єднань, як визначають клієнти."
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "Підключатися лише з оголошених IP",
+      "description": "Підключатися (прив’язуватися) лише з оголошених IP-адрес."
+    },
+    "filter/excludePaths": {
+      "name": "Виключені теки",
+      "description": "Програми, запущені з цих тек або їхніх підтек, повністю обходять фільтр приватності: без запитів, без блокувань і без DNS-фільтрування."
+    },
+    "failedGenerateExport": "Не вдалося створити експорт"
+  },
+  "folderExclusions": {
+    "title": "Вибір теки",
+    "select": "Вибрати цю теку",
+    "up": "Вгору",
+    "refresh": "Оновити",
+    "manualPath": "Або введіть шлях вручну",
+    "add": "Додати",
+    "empty": "Немає підтек",
+    "loading": "Завантаження…",
+    "errorTitle": "Не вдалося відкрити теку",
+    "drives": "Диски",
+    "browse": "Огляд…",
+    "rootHint": "Цілий диск не можна виключити — відкрийте теку всередині нього.",
+    "truncated": "Показано лише перші 500 тек — введіть повний шлях, щоб відкрити іншу."
+  },
+  "ui": {
+    "tipup": {
+      "tip": "Порада",
+      "next": "Далі",
+      "readMore": "Докладніше"
+    },
+    "pagination": {
+      "previous": "Попередня",
+      "next": "Далі"
+    },
+    "select": {
+      "selectedCount": "Вибрано: {{count}}",
+      "add": "Додати"
+    }
+  },
+  "configValues": {
+    "allow": "Дозволити",
+    "block": "Блокувати",
+    "prompt": "Запитувати",
+    "critical": "Критично",
+    "error": "Помилка",
+    "warning": "Попередження",
+    "info": "Інфо",
+    "debug": "Налагодження",
+    "trace": "Трасування",
+    "simple_interface": "Простий інтерфейс",
+    "advanced_interface": "Розширений інтерфейс",
+    "developer_interface": "Інтерфейс розробника",
+    "stable": "Стабільна",
+    "beta": "Beta",
+    "experimental": "Експериментальне",
+    "support": "Підтримка",
+    "staging": "Staging",
+    "24h_dd_mm_yyyy": "24 год DD-MM-YYYY",
+    "12h_mm_dd_yyyy": "12 год MM/DD/YYYY",
+    "plain_vpn_mode": "Режим простого VPN",
+    "speed_focused": "Орієнтований на швидкість",
+    "balanced": "Збалансований",
+    "privacy_focused": "Орієнтований на приватність"
+  },
+  "configUnits": {
+    "seconds": "секунд",
+    "days": "днів",
+    "minutes": "хвилин",
+    "hours": "годин"
+  },
+  "connectionFields": {
+    "domain": "Домен",
+    "profile": "Застосунок",
+    "path": "Шлях до бінарника",
+    "scope": "Обсяг",
+    "as_owner": "Провайдер",
+    "country": "Країна",
+    "direction": "Напрямок",
+    "started": "Розпочато",
+    "ended": "Завершено",
+    "remote_ip": "Віддалена IP",
+    "verdict": "Вердикт",
+    "encrypted": "Зашифровано",
+    "internal": "Внутрішнє",
+    "asn": "ASN",
+    "tunneled": "SPN активний",
+    "active": "Активне",
+    "allowed": "Дозволено",
+    "from": "Від",
+    "to": "До",
+    "remote_port": "Порт",
+    "bytes_sent": "Надіслано байтів",
+    "bytes_received": "Отримано байтів"
+  },
+  "features": {
+    "secure_dns": "Захищений DNS",
+    "privacy_filter": "Фільтр приватності",
+    "network_history": "Історія мережі",
+    "bandwidth_visibility": "Видимість трафіку",
+    "split_tunneling": "Розділений тунель",
+    "safing_privacy_network": "Мережа приватності Safing",
+    "packages": {
+      "free": "Free",
+      "plus": "Plus",
+      "pro": "Pro"
+    }
+  }
+}

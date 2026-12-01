@@ -44,6 +44,24 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+
+# --- git ---------------------------------------------------------------------
+# Путь к git определяем явно: в служебном контексте (Task Scheduler, сервисный
+# запуск) переменная PATHEXT может быть пуста, и тогда простое "git" не находится,
+# хотя git.exe на месте. Все вызовы ниже идут через $script:GitExe.
+$script:GitExe = ""
+$__git = Get-Command git -CommandType Application -ErrorAction SilentlyContinue
+if ($__git) { $script:GitExe = $__git.Source }
+if (-not $script:GitExe) {
+  $__cands = @(
+    (Join-Path $env:ProgramFiles "Git\cmd\git.exe"),
+    (Join-Path ${env:ProgramFiles(x86)} "Git\cmd\git.exe"),
+    (Join-Path $env:LOCALAPPDATA "Programs\Git\cmd\git.exe")
+  )
+  foreach ($__c in $__cands) { if ($__c -and (Test-Path $__c)) { $script:GitExe = $__c; break } }
+}
+if (-not $script:GitExe) { throw "не найден git.exe: установите Git for Windows" }
+
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 if (-not $env:USERPROFILE) { $env:USERPROFILE = "C:\Users\" + [Environment]::UserName }
@@ -89,7 +107,7 @@ $Repo = (Resolve-Path $Repo).Path
 if (-not $WorkRoot) { $WorkRoot = Join-Path (Split-Path $Repo -Parent) "work" }
 
 if (-not $Owner -or -not $RepoName) {
-  $remote = (& git -C $Repo remote get-url origin 2>$null)
+  $remote = (& $script:GitExe -C $Repo remote get-url origin 2>$null)
   if ($remote -match "github\.com[:/]([^/]+)/([^/\s]+?)(\.git)?$") {
     if (-not $Owner)    { $Owner = $Matches[1] }
     if (-not $RepoName) { $RepoName = $Matches[2] }
@@ -99,7 +117,7 @@ if (-not $Owner -or -not $RepoName) {
   Write-Log "не удалось определить owner/repo из git remote origin"
   exit 2
 }
-if (-not $Tag) { $Tag = (& git -C $Repo describe --tags --abbrev=0 2>$null) }
+if (-not $Tag) { $Tag = (& $script:GitExe -C $Repo describe --tags --abbrev=0 2>$null) }
 if (-not $Version) { $Version = ($Tag -replace "^v", "") }
 if (-not $UpstreamVersion) { $UpstreamVersion = (($Version -split "-r")[0]) }
 if (-not $UpstreamTag) { $UpstreamTag = "v" + $UpstreamVersion }
@@ -125,16 +143,38 @@ if (-not $resolved) {
   }
 }
 if (-not $resolved) {
-  # Последний источник — учётные данные git (Git Credential Manager). Тогда токен
-  # вообще не нужно хранить: он берётся из хранилища Windows в момент запуска.
-  try {
-    $in = "protocol=https" + [Environment]::NewLine + "host=github.com" + [Environment]::NewLine + [Environment]::NewLine
-    $fill = ($in | & git credential fill 2>$null)
-    foreach ($line in $fill) {
-      if ($line -match "^password=(.+)$") { $resolved = $Matches[1].Trim(); break }
+  # Последний источник — учётные данные git (Git Credential Manager): токен вообще
+  # не нужно хранить, он берётся из хранилища Windows в момент запуска.
+  # Запускаем git через Process, а не через конвейер PowerShell: конвейер в 5.1
+  # не всегда доносит stdin до нативной программы (проверено — возвращал пусто).
+  $gitExe = $script:GitExe
+  if (-not $gitExe) {
+    foreach ($cand in @("$env:ProgramFiles\Git\cmd\git.exe", "${env:ProgramFiles(x86)}\Git\cmd\git.exe", "$env:LOCALAPPDATA\Programs\Git\cmd\git.exe")) {
+      if (Test-Path $cand) { $gitExe = $cand; break }
     }
-    if ($resolved) { Write-Log "токен взят из git credential manager (в файле не хранится)" }
-  } catch { }
+  }
+  if ($gitExe) {
+    try {
+      $psi = New-Object System.Diagnostics.ProcessStartInfo
+      $psi.FileName = $gitExe
+      $psi.Arguments = "credential fill"
+      $psi.UseShellExecute = $false
+      $psi.RedirectStandardInput = $true
+      $psi.RedirectStandardOutput = $true
+      $psi.RedirectStandardError = $true
+      $psi.CreateNoWindow = $true
+      $proc = [System.Diagnostics.Process]::Start($psi)
+      $proc.StandardInput.Write("protocol=https" + [char]10 + "host=github.com" + [char]10 + [char]10)
+      $proc.StandardInput.Close()
+      $credOut = $proc.StandardOutput.ReadToEnd()
+      $proc.WaitForExit(30000) | Out-Null
+      foreach ($line in ($credOut -split "`n")) {
+        if ($line -match "^password=(.+)$") { $resolved = $Matches[1].Trim() }
+      }
+      if ($resolved) { Write-Log "токен взят из git credential manager (на диске не хранится)" }
+      else { Write-Log "git credential manager не отдал токен (нет сохранённых учётных данных GitHub?)" }
+    } catch { Write-Log ("git credential manager: " + $_.Exception.Message) }
+  }
 }
 if (-not $resolved) {
   Write-Log "НЕТ ТОКЕНА. Сохраните его: powershell -File publish-release.ps1 -StoreToken -TokenFile " + $TokenFile
@@ -180,7 +220,7 @@ if ($NotesFile -and (Test-Path $NotesFile)) {
   $body = Get-Content -LiteralPath $NotesFile -Raw -Encoding UTF8
 } else {
   $upCommit = ""
-  try { $upCommit = (& git -C $Repo rev-parse --short $UpstreamTag 2>$null) } catch { $upCommit = "" }
+  try { $upCommit = (& $script:GitExe -C $Repo rev-parse --short $UpstreamTag 2>$null) } catch { $upCommit = "" }
   $lines = @()
   $lines += "## Portmaster RUS " + $Version
   $lines += ""
@@ -230,7 +270,7 @@ $rel = $null
 if ($existing) {
   Write-Log ("релиз " + $Tag + " уже есть: " + $existing.html_url + " (обновляю описание)")
   $patch = @{ body = $body; name = "Portmaster RUS " + $Version } | ConvertTo-Json -Depth 4
-  $rel = Invoke-RestMethod -Uri ($apiBase + "/releases/" + $existing.id) -Headers $headers -Method Patch -Body $patch -ContentType "application/json; charset=utf-8" -TimeoutSec 40
+  $rel = Invoke-RestMethod -Uri ($apiBase + "/releases/" + $existing.id) -Headers $headers -Method Patch -Body ([Text.Encoding]::UTF8.GetBytes($patch)) -ContentType "application/json; charset=utf-8" -TimeoutSec 40
 } else {
   $payload = @{
     tag_name   = $Tag
@@ -239,7 +279,7 @@ if ($existing) {
     draft      = [bool]$Draft
     prerelease = [bool]$Prerelease
   } | ConvertTo-Json -Depth 4
-  $rel = Invoke-RestMethod -Uri ($apiBase + "/releases") -Headers $headers -Method Post -Body $payload -ContentType "application/json; charset=utf-8" -TimeoutSec 60
+  $rel = Invoke-RestMethod -Uri ($apiBase + "/releases") -Headers $headers -Method Post -Body ([Text.Encoding]::UTF8.GetBytes($payload)) -ContentType "application/json; charset=utf-8" -TimeoutSec 60
   Write-Log ("релиз создан: " + $rel.html_url)
 }
 
@@ -354,7 +394,7 @@ Write-Log ("манифест: " + $manifestPath)
 if ($Channel) {
   try {
     $branchName = "channel/" + $Channel
-    [void](& git -C $Repo rev-parse -q --verify ("refs/heads/" + $branchName) 2>$null)
+    [void](& $script:GitExe -C $Repo rev-parse -q --verify ("refs/heads/" + $branchName) 2>$null)
     Write-Log ("ветка канала " + $branchName + ": манифест складывается туда же (см. README, шаг про channel.json)")
   } catch { }
 }

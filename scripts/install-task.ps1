@@ -89,22 +89,42 @@ if ($WhatIf) {
   exit 0
 }
 
-if ($existing) {
-  Write-Step "задача уже есть, обновляю"
-  Set-ScheduledTask -TaskPath $TaskPath -TaskName $TaskName -Action $action -Trigger @($weekly, $logon) -Settings $settings -Principal $principal -Description $desc | Out-Null
-} else {
-  $t = New-ScheduledTask -Action $action -Trigger @($weekly, $logon) -Settings $settings -Principal $principal -Description $desc
-  Register-ScheduledTask -TaskPath $TaskPath -TaskName $TaskName -InputObject $t | Out-Null
-  Write-Step "задача создана"
+# Создание папки в корне Планировщика требует прав администратора, поэтому если
+# регистрация в \PortmasterRUS\ отклонена — пробуем корень \ (там задача обычного
+# пользователя создаётся без UAC). Итоговый путь печатаем.
+$candidates = @($TaskPath)
+if ($TaskPath -ne "\") { $candidates += "\" }
+$effectivePath = ""
+$lastErr = ""
+foreach ($path in $candidates) {
+  try {
+    $ex = Get-ScheduledTask -TaskPath $path -TaskName $TaskName -ErrorAction SilentlyContinue
+    if ($ex) {
+      Set-ScheduledTask -TaskPath $path -TaskName $TaskName -Action $action -Trigger @($weekly, $logon) -Settings $settings -Principal $principal -Description $desc | Out-Null
+      Write-Step ("задача уже была в " + $path + ", обновлена")
+    } else {
+      $t = New-ScheduledTask -Action $action -Trigger @($weekly, $logon) -Settings $settings -Principal $principal -Description $desc
+      Register-ScheduledTask -TaskPath $path -TaskName $TaskName -InputObject $t | Out-Null
+      Write-Step ("задача создана в " + $path)
+    }
+    $effectivePath = $path
+    break
+  } catch {
+    $lastErr = $_.Exception.Message
+    Write-Step ("не вышло в " + $path + ": " + $lastErr)
+  }
 }
+if (-not $effectivePath) { throw ("не удалось зарегистрировать задачу: " + $lastErr) }
 
-$info = Get-ScheduledTask -TaskPath $TaskPath -TaskName $TaskName
+$info = Get-ScheduledTask -TaskPath $effectivePath -TaskName $TaskName
 Write-Step ("состояние: " + $info.State)
-Write-Step ("проверить вручную: Get-ScheduledTaskInfo -TaskPath '" + $TaskPath + "' -TaskName '" + $TaskName + "'")
-Write-Step ("запустить сейчас: Start-ScheduledTask -TaskPath '" + $TaskPath + "' -TaskName '" + $TaskName + "'")
+Write-Step ("полный путь задачи: " + $effectivePath + $TaskName)
+Write-Step ("проверить вручную: Get-ScheduledTaskInfo -TaskPath '" + $effectivePath + "' -TaskName '" + $TaskName + "'")
+Write-Step ("запустить сейчас: Start-ScheduledTask -TaskPath '" + $effectivePath + "' -TaskName '" + $TaskName + "'")
+Write-Step ("удалить: powershell -File scripts\install-task.ps1 -TaskPath '" + $effectivePath + "' -Unregister")
 
 if ($RunNow) {
-  Start-ScheduledTask -TaskPath $TaskPath -TaskName $TaskName
+  Start-ScheduledTask -TaskPath $effectivePath -TaskName $TaskName
   Write-Step "задача запущена"
 }
 
