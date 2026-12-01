@@ -11,26 +11,57 @@
   обновлением.
 
 .PARAMETER ExpectVersion
-  Ожидаемая версия ядра, например 2.2.9-r9 (строка, которую печатает portmaster-core.exe version).
+  Ожидаемая версия ядра, например 2.2.9-r11 (строка, которую печатает portmaster-core.exe version).
 
 .PARAMETER Manifest
   Манифест релиза (manifest-2.2.9.json). Если задан — SHA-256 файлов сверяются с ним.
 
 .EXAMPLE
-  powershell -NoProfile -ExecutionPolicy Bypass -File scripts\verify-install.ps1 -ExpectVersion 2.2.9-r9
+  powershell -NoProfile -ExecutionPolicy Bypass -File scripts\verify-install.ps1 -ExpectVersion 2.2.9-r11
 
 .NOTES
   Коды выхода: 0 - всё сходится, 2 - не поднялся API, 3 - найдены расхождения.
 #>
 param(
-  [string]$ExpectVersion = '2.2.9-r9',
+  [string]$ExpectVersion = '2.2.9-r11',
   [string]$Manifest     = '',
   [string]$Target       = '',
   [string]$BaseUrl      = 'http://127.0.0.1:817'
 )
 
+# --- окружение ---------------------------------------------------------------
+# В служебном контексте (Планировщик, пустое окружение) PATHEXT может быть пуст
+# или содержать только .CPL — тогда PowerShell не запускает .exe («Невозможно
+# выполнить программу»), а без system32 в PATH внешние программы не находятся.
+# Чиним оба до первого вызова внешних программ.
+$__reqExts = @('.COM', '.EXE', '.BAT', '.CMD')
+$__exts = @()
+if ($env:PATHEXT) { $__exts = @($env:PATHEXT -split ';' | Where-Object { $_ }) }
+foreach ($__e in $__reqExts) { if ($__exts -notcontains $__e) { $__exts += $__e } }
+if (($__exts -join ';') -ne $env:PATHEXT) { $env:PATHEXT = ($__exts -join ';') }
+if (-not $env:SystemRoot)   { $env:SystemRoot = 'C:\Windows' }
+if (-not $env:SystemDrive)  { $env:SystemDrive = 'C:' }
+if (-not $env:ProgramFiles) { $env:ProgramFiles = Join-Path $env:SystemDrive 'Program Files' }
+if (-not $env:ProgramData)  { $env:ProgramData = Join-Path $env:SystemDrive 'ProgramData' }
+if (-not $env:USERPROFILE)  { $env:USERPROFILE = Join-Path $env:SystemDrive ('Users\' + [Environment]::UserName) }
+if (-not $env:HOME)         { $env:HOME = $env:USERPROFILE }
+if (-not $env:LOCALAPPDATA) { $env:LOCALAPPDATA = Join-Path $env:USERPROFILE 'AppData\Local' }
+if (-not $env:TEMP)         { $env:TEMP = Join-Path $env:LOCALAPPDATA 'Temp' }
+$__sysPath = Join-Path $env:SystemRoot 'system32'
+if (-not $env:PATH) { $env:PATH = $__sysPath + ';' + $env:SystemRoot }
+elseif ($env:PATH -notlike ('*' + $__sysPath + '*')) { $env:PATH = $__sysPath + ';' + $env:PATH }
+
+
 try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch { }
 $ErrorActionPreference = 'Continue'
+
+# Из Планировщика и из служебного контекста окружение приходит почти пустым:
+# без ProgramFiles/ProgramData Join-Path падает на $null, поэтому недостающее
+# восстанавливаем до первого обращения к $env:.
+if (-not $env:SystemRoot)   { $env:SystemRoot = 'C:\Windows' }
+if (-not $env:SystemDrive)  { $env:SystemDrive = 'C:' }
+if (-not $env:ProgramFiles) { $env:ProgramFiles = Join-Path $env:SystemDrive 'Program Files' }
+if (-not $env:ProgramData)  { $env:ProgramData = Join-Path $env:SystemDrive 'ProgramData' }
 $problems = New-Object System.Collections.ArrayList
 $warnings = New-Object System.Collections.ArrayList
 $checks = 0

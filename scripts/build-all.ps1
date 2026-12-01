@@ -30,7 +30,7 @@ if (-not $env:GOPATH) { $env:GOPATH = Join-Path $env:USERPROFILE "go" }
 if (-not $env:GOMODCACHE) { $env:GOMODCACHE = Join-Path $env:GOPATH "pkg\mod" }
 if (-not $env:GOCACHE) { $env:GOCACHE = Join-Path $env:LOCALAPPDATA "go-build" }
 # Без PATHEXT cmd.exe/npm не находят .cmd-обёртки (cross-env, ng) — при пустом окружении задаём явно.
-if (-not $env:PATHEXT) { $env:PATHEXT = ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC" }
+if (-not $env:PATHEXT -or $env:PATHEXT -notmatch '(?i)(^|;)\.EXE(;|$)') { $env:PATHEXT = ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC" }
 if (-not $env:ComSpec) { $env:ComSpec = "C:\Windows\System32\cmd.exe" }
 if (-not $env:TEMP) { $env:TEMP = Join-Path $env:LOCALAPPDATA "Temp" }
 if (-not $env:PATH) { $env:PATH = "C:\Windows\system32;C:\Windows" }

@@ -54,6 +54,27 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+# --- окружение ---------------------------------------------------------------
+# Из Планировщика и из служебного контекста скрипт приходит с почти пустым
+# окружением: нет ProgramFiles, LOCALAPPDATA, TEMP, HOME, иногда даже PATH и
+# PATHEXT. Join-Path на $null падает, поэтому недостающее восстанавливаем из
+# известных путей до любых обращений к $env:.
+# SystemDrive нужен раньше остальных: Program Files и ProgramData лежат в его корне.
+if (-not $env:SystemRoot)          { $env:SystemRoot = 'C:\Windows' }
+if (-not $env:SystemDrive)         { $env:SystemDrive = ((Get-Location).Path.Substring(0,2)) }
+if (-not $env:SystemDrive -or $env:SystemDrive -notmatch '^[A-Za-z]:$') { $env:SystemDrive = 'C:' }
+if (-not $env:ProgramFiles)        { $env:ProgramFiles = Join-Path $env:SystemDrive 'Program Files' }
+if (-not ${env:ProgramFiles(x86)}) { ${env:ProgramFiles(x86)} = Join-Path $env:SystemDrive 'Program Files (x86)' }
+if (-not $env:ProgramData)         { $env:ProgramData = Join-Path $env:SystemDrive 'ProgramData' }
+if (-not $env:USERPROFILE)         { $env:USERPROFILE = Join-Path $env:SystemDrive ('Users\' + [Environment]::UserName) }
+if (-not $env:HOME)                { $env:HOME = $env:USERPROFILE }
+if (-not $env:LOCALAPPDATA)        { $env:LOCALAPPDATA = Join-Path $env:USERPROFILE 'AppData\Local' }
+if (-not $env:APPDATA)             { $env:APPDATA = Join-Path $env:USERPROFILE 'AppData\Roaming' }
+if (-not $env:TEMP)                { $env:TEMP = Join-Path $env:LOCALAPPDATA 'Temp' }
+if (-not $env:TMP)                 { $env:TMP = $env:TEMP }
+if (-not $env:PATHEXT -or $env:PATHEXT -notmatch '(?i)(^|;)\.EXE(;|$)') { $env:PATHEXT = '.COM;.EXE;.BAT;.CMD' }
+if (-not $env:PATH)                { $env:PATH = (Join-Path $env:SystemRoot 'system32') + ';' + $env:SystemRoot }
+
 # --- git ---------------------------------------------------------------------
 # Путь к git определяем явно: в служебном контексте (Task Scheduler, сервисный
 # запуск) переменная PATHEXT может быть пуста, и тогда простое "git" не находится,
@@ -77,12 +98,7 @@ if (-not $script:GitExe -or -not (Test-Path -LiteralPath $script:GitExe)) { thro
 
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-if (-not $env:USERPROFILE) { $env:USERPROFILE = "C:\Users\" + [Environment]::UserName }
-if (-not $env:HOME)        { $env:HOME = $env:USERPROFILE }
-if (-not $env:LOCALAPPDATA){ $env:LOCALAPPDATA = Join-Path $env:USERPROFILE "AppData\Local" }
-if (-not $env:TEMP)        { $env:TEMP = Join-Path $env:LOCALAPPDATA "Temp" }
-if (-not $env:SystemRoot)  { $env:SystemRoot = "C:\Windows" }
-if (-not $env:PATH)        { $env:PATH = (Join-Path $env:SystemRoot "system32") + ";" + $env:SystemRoot }
+# (нормализация окружения — в начале файла)
 
 function Write-Log([string]$Message) {
   $line = "[" + (Get-Date -Format "yyyy-MM-dd HH:mm:ss") + "] " + $Message
@@ -215,10 +231,15 @@ foreach ($f in (Get-ChildItem -LiteralPath $ArtifactsDir -File | Sort-Object Nam
   $platform = "any"
   $installPath = ""
   $unpack = ""
-  if ($f.Extension -eq ".zip") { $platform = "windows_amd64"; $installPath = "portmaster.zip"; $unpack = "zip" }
-  elseif ($f.Extension -eq ".exe") { $platform = "windows_amd64"; $installPath = "portmaster-core.exe" }
+  # Имя ассета в релизе — каноническое, а не имя файла из сборки (portmaster-ru-2.2.9.zip).
+  # Так канал обновлений, установщик и verify-release.mjs видят одни и те же имена
+  # (portmaster.zip, portmaster-core.exe) в каждом релизе, как в r1..r10.
+  $assetName = $f.Name
+  if ($f.Extension -eq ".zip") { $platform = "windows_amd64"; $installPath = "portmaster.zip"; $unpack = "zip"; $assetName = "portmaster.zip" }
+  elseif ($f.Extension -eq ".exe") { $platform = "windows_amd64"; $installPath = "portmaster-core.exe"; $assetName = "portmaster-core.exe" }
   $assets += [pscustomobject]@{
-    Name        = $f.Name
+    Name        = $assetName
+    SourceName  = $f.Name
     Path        = $f.FullName
     Size        = $f.Length
     Sha256      = $sha
@@ -226,7 +247,8 @@ foreach ($f in (Get-ChildItem -LiteralPath $ArtifactsDir -File | Sort-Object Nam
     InstallPath = $installPath
     Unpack      = $unpack
   }
-  Write-Log ("  " + $f.Name + " " + $f.Length + " б sha256=" + $sha)
+  if ($assetName -ne $f.Name) { Write-Log ("  " + $f.Name + " -> " + $assetName + " " + $f.Length + " б sha256=" + $sha) }
+  else { Write-Log ("  " + $f.Name + " " + $f.Length + " б sha256=" + $sha) }
 }
 if ($assets.Count -eq 0) { Write-Log ("в " + $ArtifactsDir + " нет артефактов"); exit 2 }
 
@@ -479,6 +501,25 @@ if ($Channel) {
 # API не ругался - это ещё не значит, что релиз целый. Проверяем результат по факту:
 # скачиваем манифест из релиза, сверяем тег/ревизию/размеры и SHA-256 с дайджестами,
 # которые посчитал GitHub, и, пока артефакты лежат на диске, - с локальными файлами.
+# Проверка по факту сверяет локальные файлы с ассетами по ИМЕНАМ ассетов
+# (portmaster.zip, portmaster-core.exe), а в каталоге сборки лежат файлы с
+# версией в имени (portmaster-ru-2.2.9.zip). Собираем временный вид с
+# каноническими именами (жёсткие ссылки, а если нельзя — копии) и проверяем его.
+$publishViewDir = Join-Path ([System.IO.Path]::GetTempPath()) ("pmrus-verify-" + [guid]::NewGuid().ToString("N"))
+$null = New-Item -ItemType Directory -Force -Path $publishViewDir
+foreach ($a in $assets) {
+  $dst = Join-Path $publishViewDir $a.Name
+  try {
+    if ($a.SourceName -and $a.SourceName -ne $a.Name) {
+      $null = New-Item -ItemType HardLink -Path $dst -Target $a.Path -ErrorAction Stop
+    } else {
+      $null = New-Item -ItemType HardLink -Path $dst -Target $a.Path -ErrorAction Stop
+    }
+  } catch {
+    Copy-Item -LiteralPath $a.Path -Destination $dst -Force
+  }
+}
+
 if (-not $SkipVerify) {
   $nodeExe = ""
   # Get-Command может вернуть массив (как и с git выше) - берём ровно первый путь.
@@ -509,13 +550,14 @@ if (-not $SkipVerify) {
       # error: публикатор завершался кодом 1, обрывая лог на этой строке, вместо кода 15
       # с текстом причины. На время вызова stderr не должен валить скрипт.
       $ErrorActionPreference = "Continue"
-      $verifyOut = & $nodeExe $verifyScript --tag $Tag --dir $ArtifactsDir --commitish $Commitish 2>&1
+      $verifyOut = & $nodeExe $verifyScript --tag $Tag --dir $publishViewDir --commitish $Commitish 2>&1
       $verifyCode = $LASTEXITCODE
     } finally {
       $ErrorActionPreference = $__prevErrPref
       [Console]::OutputEncoding = $__prevOutEnc
       if ($null -ne $__prevToken) { $env:GITHUB_TOKEN = $__prevToken } else { Remove-Item Env:\GITHUB_TOKEN -ErrorAction SilentlyContinue }
     }
+    if ($publishViewDir -and (Test-Path -LiteralPath $publishViewDir)) { Remove-Item -LiteralPath $publishViewDir -Recurse -Force -ErrorAction SilentlyContinue }
     foreach ($__line in @($verifyOut)) { Write-Log ("  " + [string]$__line) }
     if ($verifyCode -ne 0) {
       Write-Log ("ОШИБКА: релиз " + $Tag + " опубликован, но проверка не прошла (код " + $verifyCode + "). Смотри FAIL выше.")

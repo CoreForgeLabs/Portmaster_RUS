@@ -13,6 +13,29 @@ param(
   [string]$Dist = "",
   [string]$Out = ""
 )
+
+# --- окружение ---------------------------------------------------------------
+# В служебном контексте (Планировщик, пустое окружение) PATHEXT может быть пуст
+# или содержать только .CPL — тогда PowerShell не запускает .exe («Невозможно
+# выполнить программу»), а без system32 в PATH внешние программы не находятся.
+# Чиним оба до первого вызова внешних программ.
+$__reqExts = @('.COM', '.EXE', '.BAT', '.CMD')
+$__exts = @()
+if ($env:PATHEXT) { $__exts = @($env:PATHEXT -split ';' | Where-Object { $_ }) }
+foreach ($__e in $__reqExts) { if ($__exts -notcontains $__e) { $__exts += $__e } }
+if (($__exts -join ';') -ne $env:PATHEXT) { $env:PATHEXT = ($__exts -join ';') }
+if (-not $env:SystemRoot)   { $env:SystemRoot = 'C:\Windows' }
+if (-not $env:SystemDrive)  { $env:SystemDrive = 'C:' }
+if (-not $env:ProgramFiles) { $env:ProgramFiles = Join-Path $env:SystemDrive 'Program Files' }
+if (-not $env:ProgramData)  { $env:ProgramData = Join-Path $env:SystemDrive 'ProgramData' }
+if (-not $env:USERPROFILE)  { $env:USERPROFILE = Join-Path $env:SystemDrive ('Users\' + [Environment]::UserName) }
+if (-not $env:HOME)         { $env:HOME = $env:USERPROFILE }
+if (-not $env:LOCALAPPDATA) { $env:LOCALAPPDATA = Join-Path $env:USERPROFILE 'AppData\Local' }
+if (-not $env:TEMP)         { $env:TEMP = Join-Path $env:LOCALAPPDATA 'Temp' }
+$__sysPath = Join-Path $env:SystemRoot 'system32'
+if (-not $env:PATH) { $env:PATH = $__sysPath + ';' + $env:SystemRoot }
+elseif ($env:PATH -notlike ('*' + $__sysPath + '*')) { $env:PATH = $__sysPath + ';' + $env:PATH }
+
 $ErrorActionPreference = "Stop"
 $repo = Split-Path $PSScriptRoot -Parent
 $work = Join-Path (Split-Path $repo -Parent) "work"
