@@ -1,0 +1,1434 @@
+{
+  "common": {
+    "save": "Spara",
+    "cancel": "Avbryt",
+    "close": "Stäng",
+    "delete": "Ta bort",
+    "edit": "Redigera",
+    "add": "Lägg till",
+    "remove": "Ta bort",
+    "confirm": "Bekräfta",
+    "yes": "Ja",
+    "no": "Nej",
+    "ok": "OK",
+    "loading": "Läser in...",
+    "search": "Sök",
+    "filter": "Filter",
+    "clear": "Rensa",
+    "reset": "Återställ",
+    "apply": "Använd",
+    "back": "Tillbaka",
+    "next": "Nästa",
+    "previous": "Föregående",
+    "enabled": "Aktiverad",
+    "enable": "Aktivera",
+    "disabled": "Inaktiverad",
+    "active": "Aktiv",
+    "inactive": "Inaktiv",
+    "all": "Alla",
+    "none": "Ingen",
+    "other": "Övrigt",
+    "unknown": "Okänd",
+    "never": "aldrig",
+    "now": "nu",
+    "today": "idag",
+    "yesterday": "igår",
+    "error": "Fel",
+    "warning": "Varning",
+    "info": "Info",
+    "success": "Klart",
+    "import": "Importera",
+    "customize": "Anpassa",
+    "custom": "Anpassad",
+    "tip": "Tips",
+    "status": "Status",
+    "apps": "Appar",
+    "copy": "Kopiera",
+    "title": "Titel",
+    "faq": "Vanliga frågor",
+    "where": "där",
+    "by": "av",
+    "beta": "Beta",
+    "experimental": "Experimentell",
+    "advanced": "Avancerat",
+    "developer": "Utvecklare",
+    "home": "Start",
+    "exit": "Avsluta",
+    "noLocation": "Ingen plats",
+    "community": "Community",
+    "prompting": "Fråga vid behov",
+    "destination": "Destination",
+    "interferingSettings": "Följande aktiverade inställningar kan störa",
+    "groupBy": "Gruppera efter",
+    "sort": "Sortera",
+    "automatic": "Automatisk",
+    "getPro": "Skaffa Pro",
+    "yourDevice": "Din enhet",
+    "asOrgNotInDB": "AS-organisation saknas i databasen",
+    "logout": "Logga ut",
+    "refresh": "Uppdatera",
+    "reload": "Ladda om",
+    "clearAll": "Rensa allt",
+    "openAccountPage": "Öppna kontosidan",
+    "saved": "Sparat",
+    "restartRequired": "Omstart krävs",
+    "reloadRequired": "Omladdning krävs",
+    "invalidValue": "Ogiltigt värde",
+    "lastReload": "Senaste omladdning",
+    "showMore": "Visa fler identiteter",
+    "showLess": "Visa färre identiteter",
+    "more": "Mer",
+    "comingSoon": "kommer snart",
+    "availableIn": "Tillgänglig i",
+    "upgrade": "Uppgradera",
+    "in": "i",
+    "via": "via",
+    "expand": "Expandera",
+    "collapse": "Fäll ihop",
+    "seeNotifications": "Visa aviseringar",
+    "requiresSubscription": "Den här funktionen kräver en prenumeration.",
+    "caution": "Observera",
+    "copiedToClipboard": "Kopierat till urklipp",
+    "copyFailed": "Kunde inte kopiera till urklipp",
+    "urlCopiedToClipboard": "URL kopierad till urklipp",
+    "maybeLater": "Kanske senare",
+    "restartPortmaster": "Starta om Portmaster",
+    "reloadToApplyLanguage": "Ladda om gränssnittet för att språket ska gälla för datum och hjälptexter"
+  },
+  "search": {
+    "placeholder": "Sök efter anslutningar, tryck ENTER för att använda",
+    "fullTextSearch": "Fritextsökning",
+    "filterBy": "Filtrera efter",
+    "searchFaqs": "Sök i vanliga frågor",
+    "summarizeReport": "Sammanfatta din rapport",
+    "loadingSuggestions": "Läser in förslag ...",
+    "noSuggestions": "Det finns inga förslag för din fråga. Tryck",
+    "toPerformFullTextSearch": "för att göra en fritextsökning."
+  },
+  "nav": {
+    "dashboard": "Översikt",
+    "networkActivity": "Nätverksaktivitet",
+    "appsAndProfiles": "Appar och profiler",
+    "spn": "Safing Privacy Network",
+    "globalSettings": "Globala inställningar",
+    "getHelp": "Få hjälp",
+    "versionAndTools": "Version och verktyg",
+    "version": "Version",
+    "releaseChannel": "Utgivningskanal",
+    "shutdown": "Stäng av",
+    "restart": "Starta om",
+    "pause": "Pausa",
+    "resume": "Återuppta",
+    "pauseSpn": "Pausa SPN",
+    "pauseAll": "Pausa allt skydd",
+    "notifications": "Aviseringar",
+    "language": "Språk",
+    "checkUpdates": "Sök efter uppdateringar",
+    "viewChangelog": "Visa ändringslogg",
+    "reloadUI": "Ladda om gränssnittet",
+    "showIntro": "Visa introscärmen",
+    "reinitSPN": "Återinitiera SPN",
+    "logoutCompletely": "Logga ut helt",
+    "resetBroadcast": "Återställ visningsstatus",
+    "clearDNS": "Rensa DNS-cache",
+    "openDataDir": "Öppna datakatalogen",
+    "copyDebugInfo": "Kopiera felsökningsinfo",
+    "cleanupHistory": "Rensa nätverkshistorik",
+    "pauseSpn5min": "Pausa SPN i 5 minuter",
+    "pauseSpn15min": "Pausa SPN i 15 minuter",
+    "pauseSpn1hour": "Pausa SPN i 1 timme",
+    "pause5min": "Pausa i 5 minuter",
+    "pause15min": "Pausa i 15 minuter",
+    "pause1hour": "Pausa i 1 timme",
+    "resumeNow": "Återuppta nu",
+    "pauseAndResume": "Pausa och återuppta",
+    "shutdownAndRestart": "Stäng av och starta om",
+    "tooltipCheckUpdates": "Utlöser en kontroll av tillgängliga Portmaster- och intelligensuppdateringar",
+    "tooltipViewChangelog": "Bläddra bland alla versionsanteckningar för Portmaster på GitHub",
+    "tooltipReloadUI": "Laddar om Portmaster-gränssnittet utan att tjänsten startas om",
+    "tooltipShowIntro": "Spela upp välkomstskärmarna igen",
+    "tooltipReinitSPN": "Stoppar SPN, rensar alla cachar och startar det igen; konto och inställningar påverkas inte",
+    "tooltipLogoutCompletely": "Loggar ut och rensar all lokal SPN-kontodata från den här enheten",
+    "tooltipResetBroadcast": "Rensar den avvisade statusen så att alla aviseringar visas igen",
+    "tooltipClearDNS": "Tömmer den lokala DNS-resolvercachen",
+    "tooltipCleanupHistory": "Tillämpar inställningarna för historiklagring för att ta bort gamla anslutningsposter",
+    "tooltipOpenDataDir": "Öppnar mappen där Portmaster lagrar sina data",
+    "tooltipCopyDebugInfo": "Kopierar diagnostikinformation till urklipp för support",
+    "pausedBoth": "Portmaster och SPN är pausade",
+    "pausedPortmaster": "Portmaster är pausad",
+    "pausedSpn": "SPN är pausat",
+    "reloadingUi": "Laddar om gränssnittet ...",
+    "failedReloadUi": "Kunde inte ladda om gränssnittet",
+    "spnReinitialized": "SPN återinitierat",
+    "failedSpnReinit": "Kunde inte återinitiera SPN",
+    "logout": "Logga ut",
+    "loggedOutSpn": "Du har loggats ut helt från SPN.",
+    "dnsCacheCleared": "DNS-cachen har rensats",
+    "failedDnsClear": "Kunde inte rensa DNS-cachen.",
+    "historyCleaned": "Nätverkshistoriken har rensats",
+    "failedHistoryCleanup": "Kunde inte rensa nätverkshistoriken.",
+    "downloadingUpdates": "Hämtar uppdateringar ...",
+    "failedCheckUpdates": "Kunde inte söka efter uppdateringar",
+    "restarting": "Startar om ...",
+    "failedRestart": "Kunde inte starta om",
+    "pausing": "Pausar ...",
+    "failedPause": "Kunde inte pausa",
+    "pausingSpn": "Pausar SPN...",
+    "failedPauseSpn": "Kunde inte pausa SPN",
+    "resuming": "Återupptar ...",
+    "resumingBoth": "Återupptar Portmaster och SPN ...",
+    "resumingPortmaster": "Återupptar Portmaster ...",
+    "resumingSpn": "Återupptar SPN ...",
+    "failedResume": "Kunde inte återuppta",
+    "failedOpenDataDir": "Kunde inte öppna datakatalogen",
+    "notificationsCleared": "Aviseringsstatus har återställts",
+    "failedResetNotifications": "Kunde inte återställa aviseringsstatus.",
+    "failedLoadingDebugData": "Kunde inte läsa in felsökningsdata",
+    "connectingToPortmaster": "Ansluter till Portmaster",
+    "shuttingDownPortmaster": "Stänger av Portmaster",
+    "restartingPortmaster": "Startar om Portmaster",
+    "shutdownWarning": "Om du stänger av Portmaster stoppas alla Portmaster-komponenter och systemet lämnas oskyddat!",
+    "shutDownPortmaster": "Stäng av Portmaster",
+    "shuttingDown": "Stänger av ...",
+    "failedShutDown": "Kunde inte stänga av"
+  },
+  "dashboard": {
+    "title": "Översikt",
+    "welcomeBack": "Välkommen tillbaka",
+    "welcomeBackUser": "Välkommen tillbaka, {{username}}!",
+    "currentPlan": "Din nuvarande plan är",
+    "portmasterFree": "Portmaster Free",
+    "endsIn": "och löper ut om",
+    "endsNever": "aldrig",
+    "autoRenewsIn": "och förnyas automatiskt om",
+    "accountDetails": "Kontouppgifter",
+    "loginSubscribe": "Logga in / Prenumerera",
+    "features": "Funktioner",
+    "recentActivity": "Senaste aktivitet",
+    "connectionsBlocked": "Blockerade anslutningar",
+    "activeConnections": "Aktiva anslutningar",
+    "activeApps": "Aktiva appar",
+    "dataReceived": "Mottagen data",
+    "dataSent": "Skickad data",
+    "spnIdentities": "SPN-identiteter",
+    "availableInPlus": "Tillgänglig i Portmaster Plus",
+    "availableInPro": "Tillgänglig i Portmaster Pro",
+    "activeBlockedConnections": "Aktiva/blockerade anslutningar",
+    "connectionsTunneledSpn": "Anslutningar tunnlade via SPN",
+    "recentConnectionsPerCountry": "Senaste anslutningar per land",
+    "recentlyBlockedApps": "Nyligen blockerade program",
+    "noBlockedApps": "Inga program har blockerats de senaste 10 minuterna.",
+    "recentConnectionCountries": "Senaste anslutningsländer",
+    "recentTopConsumers": "Senaste största förbrukare",
+    "recentBandwidthUsage": "Senaste bandbreddsanvändning",
+    "news": "Nyheter",
+    "newsUnavailable": "Nyheter är endast tillgängliga om uppdateringar av intelligensdata är aktiverade",
+    "newsLoading": "Ett ögonblick, vi hämtar de senaste nyheterna..."
+  },
+  "monitor": {
+    "title": "Nätverksmonitor",
+    "networkActivity": "Nätverksaktivitet",
+    "connections": "anslutningar",
+    "historyAvailable": "Nätverkshistorik tillgänglig från och med",
+    "noHistoryData": "Ingen nätverkshistorik tillgänglig.",
+    "searchHint": "Använd sökfältet och rullgardinsmenyerna för att söka och filtrera de senaste 10 minuternas nätverkstrafik. Du kan även söka i hela nätverkshistoriken om det är aktiverat.",
+    "blocked": "Blockerad",
+    "allowed": "Tillåten",
+    "failed": "Misslyckad",
+    "tunneled": "Tunnlad",
+    "encrypted": "Krypterad",
+    "internal": "Intern",
+    "details": "Detaljer",
+    "process": "Process",
+    "domain": "Domän",
+    "ip": "IP-adress",
+    "port": "Port",
+    "protocol": "Protokoll",
+    "country": "Land",
+    "started": "Startad",
+    "ended": "Avslutad",
+    "duration": "Varaktighet",
+    "bytesIn": "Inkommande byte",
+    "bytesOut": "Utgående byte",
+    "verdict": "Bedömning",
+    "reason": "Orsak",
+    "profile": "Profil",
+    "scope": "Omfattning",
+    "exitNode": "Utgångsnod",
+    "entryNode": "Ingångsnod",
+    "route": "Rutt",
+    "dataUsage": "Dataanvändning",
+    "copyJSON": "Kopiera JSON",
+    "internetPeerToPeer": "Internet peer-to-peer",
+    "internetMulticast": "Multicast på internet",
+    "deviceLocal": "Enhetslokal",
+    "lanPeerToPeer": "Peer-to-peer i LAN",
+    "lanMulticast": "Multicast i LAN",
+    "spnTunnel": "SPN-tunnel",
+    "results": "Resultat",
+    "ofTotalConnections": "av {{count}} anslutningar totalt",
+    "useAsFilter": "Använd som filter",
+    "copyQueryToClipboard": "Kopiera frågan till urklipp",
+    "internalConnectionsDevMode": "Interna anslutningar visas endast i utvecklarläge",
+    "app": "App",
+    "global": "Global",
+    "proTipShiftClick": "Använd <pre>Skift + klick</pre> för att lägga till anslutningsegenskaper i det aktuella filtret.",
+    "proTipShiftHighlight": "Håll <pre>Skift</pre> intryckt för att markera egenskaper som kan användas i filtret.",
+    "proTipCtrlCopy": "Håll <pre>CTRL</pre> intryckt och klicka på egenskaper för att kopiera dem till urklipp.",
+    "splitTunnel": "Split Tunnel",
+    "routedThroughInterface": "Den här anslutningen dirigeras via gränssnittet",
+    "profileRevision": "Profilrevision",
+    "connectionId": "Anslutnings-ID",
+    "internalConnection": "Intern anslutning",
+    "localAddress": "Lokal adress",
+    "direction": "Riktning",
+    "spnProtected": "SPN-skyddad",
+    "tlsVersion": "TLS-version",
+    "tlsSni": "TLS SNI",
+    "tlsCertificate": "TLS-certifikat",
+    "trustChain": "Förtroendekedja",
+    "query": "Förfrågan",
+    "response": "Svar",
+    "servedFromCache": "Hämtad från cache",
+    "expires": "Upphör",
+    "remotePeer": "Fjärrpeer",
+    "asOrg": "AS-org",
+    "binaryPath": "Sökväg till binärfil",
+    "appliedSetting": "Tillämpad inställning",
+    "appSetting": "Appinställning",
+    "globalSetting": "Global inställning",
+    "fromAppSettings": "från appinställningar",
+    "fromGlobalSettings": "från globala inställningar",
+    "notRoutedThroughSpn": "Den här anslutningen har inte dirigerats via Safing Privacy Network.",
+    "tunnelInfoUnavailable": "Anslutningen dirigerades via Safing Privacy Network, men tunnelinformationen är inte tillgänglig. Prova att ladda om anslutningarna.",
+    "pathCosts": "Sökvägskostnader",
+    "routingAlgorithm": "Routningsalgoritm",
+    "incoming": "Inkommande",
+    "outgoing": "Utgående",
+    "dnsRequest": "DNS-förfrågan",
+    "endedLower": "avslutades",
+    "startedLower": "startades",
+    "startedAt": "Startade {{time}}",
+    "searchHistory": "Sökhistorik",
+    "loadingChart": "Läser in diagram",
+    "inSeconds": "(om {{interval}} sek)",
+    "allConnectionsRemoved": "Alla anslutningar avslutades för mer än 10 minuter sedan och har tagits bort.",
+    "loadingConnections": "Läser in anslutningar ...",
+    "proTipPress": "Tryck",
+    "proTipQuickSearch": "på valfri sida för att öppna snabbsökningsfältet.",
+    "proTipKeyboardNav": "Använd piltangenterna för att navigera bland sökförslagen. Tryck",
+    "proTipEnterSearch": "för att söka på förslaget eller använd",
+    "proTipShiftEnterAdd": "för att lägga till det i söktexten.",
+    "proTipInsideSearchUse": "Använd i sökfältet",
+    "proTipForceLoad": "för att tvinga fram förslag.",
+    "internalError": "Internt fel",
+    "failedLoadChart": "Kunde inte läsa in diagrammet: ",
+    "failedLoadBandwidthChart": "Kunde inte läsa in bandbreddsdiagrammet: ",
+    "copiedValues": "{{value}} har kopierats till urklipp",
+    "queryCopied": "Frågan har kopierats till urklipp",
+    "queryCopiedHint": "Dela gärna din fråga!",
+    "invalidSearchQuery": "Ogiltig sökfråga",
+    "columnNotAllowedGroupBy": "Kolumnen {{column}} är inte tillåten för gruppering",
+    "columnNotAllowedOrderBy": "Kolumnen {{column}} är inte tillåten för sortering",
+    "columnNotAllowedFilter": "Kolumnen {{column}} är inte tillåten för filtrering",
+    "notConditionsUnsupported": "NOT-villkor stöds ännu inte",
+    "failedFetchCountryData": "Kunde inte hämta landsdata"
+  },
+  "apps": {
+    "title": "Program",
+    "overview": "Översikt",
+    "settings": "Inställningar",
+    "history": "Historik",
+    "active": "Aktiva",
+    "recentlyUsed": "Nyligen använda",
+    "recentlyEdited": "Nyligen redigerade",
+    "other": "Övrigt",
+    "allApps": "Alla program",
+    "noApps": "Inga program hittades",
+    "noAppsMatch": "Inga program matchar din sökterm.",
+    "blockConnections": "Blockera anslutningar",
+    "useSPN": "Använd SPN",
+    "keepHistory": "Spara historik",
+    "viewActive": "Visa aktiva",
+    "viewAll": "Visa alla",
+    "quickSettings": "Snabbinställningar",
+    "appSettings": "Appinställningar",
+    "globalDefault": "Global standard",
+    "appSpecific": "Appspecifik",
+    "createProfile": "Skapa profil",
+    "importProfile": "Importera profil",
+    "mergeOrDelete": "Slå ihop eller ta bort profiler",
+    "manage": "Hantera",
+    "mergeProfiles": "Slå ihop profiler",
+    "deleteProfiles": "Ta bort profiler",
+    "selected": "valda",
+    "settingsEdited": "Inställningar ändrade",
+    "connections": "Anslutningar",
+    "dataUsage": "Dataanvändning",
+    "countries": "Länder",
+    "blocked": "Blockerade",
+    "received": "Mottaget",
+    "sent": "Skickat",
+    "availableInPlus": "Tillgänglig i Plus",
+    "more": "Mer",
+    "editAppProfile": "Redigera appprofil",
+    "exportAppProfile": "Exportera appprofil",
+    "deleteAppProfile": "Ta bort appprofil",
+    "searchSettings": "Sök inställningar",
+    "getHelp": "Få hjälp",
+    "sortBy": "Sortera efter",
+    "appSpecificSettings": "Appspecifika inställningar",
+    "usingGlobalSettings": "använder helt de globala inställningarna.",
+    "startCreatingExceptions": "Börja skapa undantag för den nu.",
+    "editSettings": "Redigera inställningar",
+    "details": "Detaljer",
+    "name": "Namn",
+    "path": "Sökväg",
+    "binary": "Binärfil",
+    "activeConnections": "Aktiva anslutningar",
+    "networkHistory": "Nätverkshistorik",
+    "asOf": "Från och med",
+    "removeConnections": "Ta bort alla",
+    "none": "Ingen",
+    "networkHistoryTooltip": "Funktionen Nätverkshistorik är tillgänglig i Portmaster Plus",
+    "internal": "Intern",
+    "source": "Källa",
+    "revision": "Revision",
+    "layers": "Lager",
+    "description": "Beskrivning",
+    "fingerprints": "Fingeravtryck",
+    "fingerprintsDescription": "Den här profilen tillämpas på processer som matchar ett av följande fingeravtryck:",
+    "deleteProfile": "Ta bort profil",
+    "deleteProfileDescription": "Du kan ta bort profilen helt för att bli av med alla inställningar. Profilen återskapas automatiskt med standardinställningar så snart programmet börjar använda nätverket.",
+    "debugging": "Felsökning",
+    "debuggingDescription": "När du rapporterar problem med den här appen ska du inkludera följande felsökningsinformation:",
+    "copyDebugInfo": "Kopiera felsökningsinformation",
+    "insights": "Insikter",
+    "delete": "Ta bort",
+    "updated": "uppdaterad",
+    "getPlus": "Skaffa Plus",
+    "enableSplitTunnelingToUse": "Aktivera Split Tunneling för att använda.",
+    "splittunInterfering": "Inställningar som kan störa Split Tunnel:",
+    "splittunSpnFullOverride": "SPN dirigerar all trafik och förbigår Split Tunnel helt",
+    "splittunSpnPartialOverride": "SPN dirigerar anslutningar som inte är undantagna och förbigår Split Tunnel delvis",
+    "profileIdChanged": "Profil-ID ändrat",
+    "profileRekeyed": "Ändringen av fingeravtryck gjorde att profilen fick en ny nyckel. Du hittar appen i applistan för att fortsätta redigera.",
+    "historyRemoved": "Historiken har tagits bort",
+    "failedRemoveHistory": "Kunde inte ta bort historiken",
+    "failedGetProfile": "Kunde inte hämta profilen",
+    "deletingProfile": "Tar bort profilen {{name}}",
+    "deleteProfileWarning": "Vill du verkligen ta bort den här profilen? Alla inställningar går förlorade.",
+    "confirmDeleteProfile": "Vill du ta bort den här profilen?",
+    "confirmProfileDeletion": "Bekräfta borttagning av profil",
+    "yesDelete": "Ja, ta bort",
+    "profileDeleted": "Profilen har tagits bort",
+    "profileDeletedDesc": "Profilen {{name}} har tagits bort",
+    "deleteSelectedProfiles": {
+      "one": "Är du säker på att du vill ta bort {{count}} vald profil?",
+      "few": "Är du säker på att du vill ta bort {{count}} valda profiler?",
+      "many": "Är du säker på att du vill ta bort {{count}} valda profiler?",
+      "other": "Är du säker på att du vill ta bort {{count}} valda profiler?"
+    },
+    "selectedProfilesDeleted": "Profiler borttagna",
+    "selectedProfilesDeletedDesc": "Alla valda profiler har tagits bort",
+    "failedDeleteProfiles": "Kunde inte ta bort profilerna",
+    "failedDeleteProfilesDesc": "Ett fel uppstod när några profiler skulle tas bort: {{error}}",
+    "profilesMerged": "Profilerna har slagits ihop",
+    "profilesMergedDesc": "Alla valda profiler har slagits ihop",
+    "failedMergeProfiles": "Kunde inte slå ihop profilerna",
+    "failedDeleteProfile": "Kunde inte ta bort profilen",
+    "profileSaved": "Profilen har sparats",
+    "failedSaveProfile": "Kunde inte spara profilen",
+    "failedGetImage": "Kunde inte hämta bilden",
+    "failedChangeAppSettings": "Kunde inte ändra appinställningarna"
+  },
+  "settings": {
+    "title": "Globala inställningar",
+    "general": "Allmänt",
+    "privacy": "Integritet",
+    "security": "Säkerhet",
+    "network": "Nätverk",
+    "dns": "DNS",
+    "connections": "Anslutningar",
+    "filter": "Filter",
+    "spn": "SPN",
+    "advanced": "Avancerat",
+    "resetToDefault": "Återställ till standard",
+    "importSettings": "Importera inställningar",
+    "exportSettings": "Exportera inställningar",
+    "searchSettings": "Sök inställningar...",
+    "openSettings": "Öppna inställningar",
+    "useGlobalSetting": "Använd global inställning",
+    "cancelExport": "Avbryt export",
+    "quickSettings": "Snabbinställningar",
+    "globalSettings": "Globala inställningar",
+    "stackedOnGlobal": "Den här inställningen bygger på följande",
+    "globalSetting": "global inställning",
+    "inheritedFromGlobal": "Ärvd från",
+    "appSpecificConfig": "Appspecifik konfiguration",
+    "interfaceSimple": "Enkelt gränssnitt",
+    "interfaceAdvanced": "Avancerat gränssnitt",
+    "interfaceDeveloper": "Utvecklargränssnitt",
+    "subsystem": {
+      "core": {
+        "name": "Kärna"
+      },
+      "dns": {
+        "name": "Säker DNS"
+      },
+      "filter": {
+        "name": "Integritetsfilter"
+      },
+      "history": {
+        "name": "Nätverkshistorik"
+      },
+      "spn": {
+        "name": "SPN"
+      },
+      "splittun": {
+        "name": "Split Tunnel"
+      }
+    },
+    "failedSaveSetting": "Kunde inte spara inställningen",
+    "confirmRestart": "Vill du starta om Portmaster nu?",
+    "category": {
+      "general": "Allmänt",
+      "advanced": "Avancerat",
+      "development": "Utveckling",
+      "user_interface": "Användargränssnitt",
+      "updates": "Uppdateringar",
+      "metrics": "Mätvärden",
+      "network_service": "Nätverkstjänst",
+      "rules": "Regler",
+      "filter_lists": "Filterlistor",
+      "dns_filtering": "DNS-filtrering",
+      "network_scope": "Nätverksomfattning",
+      "connection_types": "Anslutningstyper",
+      "routing": "Routning",
+      "servers": "Servrar",
+      "resolving": "Uppslagning",
+      "privacy_filter": "Integritetsfilter",
+      "other": "annat"
+    }
+  },
+  "rules": {
+    "addRule": "Lägg till regel",
+    "removeRules": "Ta bort regler",
+    "noEntries": "Inga poster tillgängliga",
+    "applied": "tillämpad",
+    "fromGlobalSettings": "från globala inställningar",
+    "fromAppSettings": "från appinställningar",
+    "selectedCount": "{{ count }} regler valda",
+    "deletion": "Borttagning av regel",
+    "confirmDeleteSelected": "Vill du ta bort de valda reglerna",
+    "updated": "Reglerna uppdaterade",
+    "ruleCreated": "En ny regel skapades.",
+    "ruleRemoved": "Matchande regel togs bort.",
+    "failedUpdate": "Kunde inte uppdatera reglerna"
+  },
+  "spn": {
+    "title": "Safing Privacy Network",
+    "status": "Status",
+    "connected": "Ansluten",
+    "disconnected": "Frånkopplad",
+    "connecting": "Ansluter",
+    "disabled": "Inaktiverad",
+    "enableToStart": "Aktivera SPN för att börja använda.",
+    "exit": "SPN-utgång",
+    "increaseProtection": "Öka integritetsskyddet",
+    "youreProtected": "Du är skyddad",
+    "connectingToSPN": "Ansluter till SPN ...",
+    "map": "Karta",
+    "nodes": "Noder",
+    "routes": "Rutter",
+    "identities": "Identiteter",
+    "home": "Hem",
+    "exitNode": "Utgångsnod",
+    "entryNode": "Ingångsnod",
+    "transit": "Transit",
+    "load": "Belastning",
+    "latency": "Latens",
+    "countries": "Länder",
+    "loadingData": "Läser in data, vänta ...",
+    "login": "Logga in",
+    "enableSPN": "Aktivera SPN",
+    "pricing": "Priser",
+    "proTip": "Proffstips",
+    "statistics": "Statistik",
+    "totalNodes": "Totalt antal noder",
+    "bySafing": "av Safing",
+    "byCommunity": "av community",
+    "safingNodes": "Safing-noder",
+    "communityNodes": "Community-noder",
+    "usedAsTransit": "används som transit",
+    "usedAsExit": "används som utgång",
+    "clickCountryForDetails": "Klicka på ett land för detaljer",
+    "exitNodes": "Utgångsnoder",
+    "nodesInUse": "Noder i bruk",
+    "appsExitingInCountry": "Följande appar har anslutningar som dirigeras via SPN och använder en utgångsnod i {{countryName}} ({{countryCode}}):",
+    "connections": "anslutningar",
+    "name": "Namn",
+    "operator": "Operatör",
+    "usedAs": "Används som",
+    "capacity": "Kapacitet",
+    "homeNode": "Hemmanod",
+    "transitNode": "Transitnod",
+    "showDetails": "Visa detaljer",
+    "showExitConnections": "Visa utgångsanslutningar",
+    "copyNodeID": "Kopiera nod-ID",
+    "runBy": "Drivs av",
+    "nodeRunBy": "Den här SPN-noden drivs av",
+    "verifiedOperator": "Verifierad operatör: {{owner}}",
+    "community": "Community",
+    "nodeOffline": "Noden är offline",
+    "nodeHasIssues": "Noden har problem",
+    "details": "Detaljer",
+    "verifiedOwner": "Verifierad ägare",
+    "firstSeen": "Först sedd",
+    "states": "Tillstånd",
+    "sessionActive": "Session aktiv",
+    "hopDistance": "Hoppavstånd",
+    "hops": "HOPP",
+    "exitConnections": "Utgångsanslutningar",
+    "showExitInMonitor": "Visa utgångsanslutningar i monitorn.",
+    "route": "Rutt",
+    "connectedNodes": "Anslutna noder",
+    "homeNodeHelp": "Den här noden känner inte till målen för dina anslutningar men kan veta var du befinner dig",
+    "exitNodeHelp": "Den här noden vet inte vem du är men känner till målet för de anslutningar där den används som utgångsnod",
+    "transitNodeHelp": "Den här noden vet inte vem du är eller vart du ansluter",
+    "failsafeBlocking": "Felsäker blockering aktiverad",
+    "failedToConnect": "SPN kunde inte ansluta",
+    "homeEntryNode": "SPN hemnod (ingång)",
+    "connectedTo": "Ansluten till",
+    "uplinkEncrypted": "Upplänken är alltid krypterad",
+    "builtWithTransport": "Byggd med transport/decoy",
+    "tips": {
+      "ctrlClick": "Håll ned <b><pre>CTRL</pre></b> och klicka på en nod på kartan för att direkt öppna nodens detaljfönster.",
+      "shiftClick": "Håll ned <b><pre>SHIFT</pre></b> för att öppna flera nodöverlägg när du klickar på nodikonen.",
+      "moveOverlay": "Flytta nodöverläggen med flyttikonen för att hålla dem öppna. Dubbelklicka för att återställa överläggets position på kartan.",
+      "countryClick": "Klicka på ett land för att få mer information om alla noder i landet och en lista över appar som använder noder i landet som identitet."
+    },
+    "carousel": {
+      "multipleIdentities": "Flera identiteter för varje app",
+      "multipleIdentitiesDesc": "Få automatiskt en mängd identiteter (IP-adresser). SPN beräknar en individuell väg för varje anslutning genom integritetsnätverket. Sprid dina anslutningar över hela världen utan någon ansträngning.",
+      "accessRegional": "Enkel åtkomst till regionalt innehåll",
+      "accessRegionalDesc": "Är en webbplats blockerad eller begränsad i ditt land? Eftersom SPN låter anslutningen gå ut nära målservern låses innehållet automatiskt upp. SPN har bäst täckning i Europa och Nordamerika.",
+      "adjustPrivacy": "Anpassa enkelt",
+      "yourPrivacy": "din integritet",
+      "adjustPrivacyDesc": "SPN sköter jobbet och gör det tunga arbetet åt dig. Men självklart kan du enkelt konfigurera inställningarna så att de passar dina behov: undanta vissa appar och domäner från SPN. Eller aldrig gå ut i specifika länder. Och mycket mer...",
+      "builtFromScratch": "Byggd från grunden, för",
+      "builtFromScratchDesc": "SPN är byggt från grunden. Integritet är inbyggd. Inspirerat av Tor har det onion-routing och modern kryptering. Helt öppen källkod så att alla våra påståenden kan verifieras.",
+      "byeByeVpns": "Hej då, VPN",
+      "byeByeVpnsDesc": "VPN-teknik byggdes INTE för användarnas integritet, utan för företagens säkerhet. Därför kan du bara lita på en VPN-leverantörs policy – och många har ertappats med att missbruka användardata. Ärligt talat, det bästa steget framåt: sluta betala för föråldrad teknik.",
+      "mostVpns": "De flesta VPN",
+      "readComparisonBlog": "Läs jämförelsebloggen",
+      "multipleIdentitiesSimultaneous": "Flera identiteter (samtidigt)",
+      "individualAppsSettings": "Individuella appinställningar",
+      "easySetup": "Enkel installation",
+      "browserOnly": "Endast webbläsare",
+      "availability": "Tillgänglighet",
+      "openSource": "Öppen källkod",
+      "builtForPrivacy": "Byggd för integritet"
+    },
+    "networkStatus": {
+      "title": "Nätverksstatus",
+      "loading": "Läser in nätverksstatus ...",
+      "openOnGithub": "Öppna på Github",
+      "opened": "öppnad",
+      "closed": "stängd",
+      "by": "av"
+    },
+    "loggingIn": "SPN-inloggning",
+    "loggingOut": "SPN-utloggning"
+  },
+  "support": {
+    "title": "Support",
+    "getHelp": "Få hjälp",
+    "reportBug": "Rapportera en bugg",
+    "documentation": "Dokumentation",
+    "community": "Community",
+    "email": "E-postsupport",
+    "github": "GitHub-ärenden",
+    "discord": "Discord",
+    "includedDebugInfo": "Bifogad felsökningsinformation",
+    "ticket": "Supportärende",
+    "submitTicket": "Skicka ärende",
+    "debugInfo": "Felsökningsinformation",
+    "systemInfo": "Systeminformation",
+    "logs": "Loggar",
+    "copyToClipboard": "Kopiera till urklipp",
+    "downloadLogs": "Ladda ner loggar",
+    "openOnGithub": "Öppna på GitHub",
+    "createOnGithub": "Skapa på GitHub",
+    "sendPrivateTicket": "Skicka privat ärende",
+    "relatedIssues": "Relaterade ärenden",
+    "publicIssuesRelated": "Publika ärenden som liknar din titel:",
+    "noRelatedIssuesFound": "Inga relaterade ärenden hittades.",
+    "opened": "öppnat",
+    "closed": "stängt",
+    "debugInfoDescription": "Följande felsökningsinformation skickas tillsammans med din rapport. Granska den och ta bort eventuell känslig information. Felsökningsinformationen som skickas med dina rapporter sparas på Safings egen pastebin-server och kan visas via den skapade URL:en. Uppgifterna förstörs automatiskt efter en månad.",
+    "portmasterVersion": "Portmaster-version",
+    "builtOn": "byggd på",
+    "page": {
+      "sections": {
+        "resources": "Resurser",
+        "communities": "Community och support",
+        "makeReport": "Skapa en rapport"
+      },
+      "wiki": {
+        "title": "📘 Portmaster Wiki och FAQ",
+        "shortHelp": "Sök i Portmasters kunskapsbas och vanliga frågor."
+      },
+      "handbook": {
+        "title": "🔖 Inställningshandbok",
+        "shortHelp": "Ett referensdokument för alla Portmaster-inställningar."
+      },
+      "blog": {
+        "title": "📑 Safing-bloggen",
+        "shortHelp": "Läs våra blogginlägg och meddelanden."
+      },
+      "discord": {
+        "title": "Gå med oss på Discord",
+        "shortHelp": "Få hjälp av communityt och vår AI-bot på Discord."
+      },
+      "mastodon": {
+        "title": "Följ oss på Mastodon",
+        "shortHelp": "Få uppdateringar och integritetsskämt på Mastodon."
+      },
+      "twitter": {
+        "title": "Följ oss på Twitter",
+        "shortHelp": "Få uppdateringar och integritetsskämt på Twitter."
+      },
+      "email": {
+        "title": "Safing-support via e-post",
+        "shortHelp": "Som prenumerant kan du kontakta Safing-teamet direkt."
+      },
+      "reportBug": {
+        "title": "🐞 Rapportera en bugg",
+        "shortHelp": "Hittat en bugg? Rapportera ditt fynd och gör Portmaster bättre för alla.",
+        "repoHelp": "Var inträffade buggen?"
+      },
+      "feedback": {
+        "title": "💡 Föreslå en förbättring",
+        "shortHelp": "Föreslå en förbättring eller en ny funktion för Portmaster.",
+        "repoHelp": "Vad skulle du vilja förbättra?"
+      },
+      "compatibility": {
+        "title": "📝 Skapa en kompatibilitetsrapport",
+        "shortHelp": "Rapportera Portmasters kompatibilitet (eller inkompatibilitet) med Linux-distributioner, VPN-klienter eller annan programvara."
+      }
+    },
+    "form": {
+      "reportBug": {
+        "whatHappened": {
+          "title": "Vad hände?",
+          "help": "Beskriv i detalj vad som hände"
+        },
+        "expected": {
+          "title": "Vad förväntade du dig skulle hända?",
+          "help": "Beskriv vad du förväntade dig i stället"
+        },
+        "reproduce": {
+          "title": "Hur återskapade du det?",
+          "help": "Beskriv hur problemet kan återskapas"
+        },
+        "additionalInfo": {
+          "title": "Ytterligare information",
+          "help": "Ange extra detaljer vid behov"
+        }
+      },
+      "feedback": {
+        "addOrChange": {
+          "title": "Vad vill du lägga till eller ändra?"
+        },
+        "whyNeeded": {
+          "title": "Varför behöver du och andra detta?"
+        }
+      },
+      "compatibility": {
+        "whatWorked": {
+          "title": "Vad fungerade?",
+          "help": "Beskriv vad som fungerade"
+        },
+        "whatDidntWork": {
+          "title": "Vad fungerade inte?",
+          "help": "Beskriv i detalj vad som inte fungerade"
+        },
+        "additionalInfo": {
+          "title": "Ytterligare information",
+          "help": "Ange extra detaljer vid behov"
+        }
+      },
+      "debugDataFailed": "Kunde inte hämta felsökningsdata",
+      "copiedToClipboard": "Kopierat till urklipp",
+      "copyFailed": "Kunde inte kopiera till urklipp",
+      "dialog": {
+        "githubCaption": "Observera",
+        "githubHeader": "Skapa ärende på GitHub",
+        "githubMessage": "Du kan enkelt skapa ärendet med ditt eget GitHub-konto. Eller skapa GitHub-ärendet privat, men då har vi ingen möjlighet att kommunicera med dig för ytterligare information.",
+        "githubWithoutAccount": "Skapa utan konto",
+        "githubUseAccount": "Använd mitt konto",
+        "contactCaption": "Info",
+        "contactHeader": "Hur ska vi hålla kontakten?",
+        "contactMessage": "Ange din e-postadress så att vi kan skriva fram och tillbaka tills ärendet är avslutat.",
+        "contactEmailPlaceholder": "E-post (valfritt)",
+        "contactCreate": "Skapa ärende"
+      }
+    }
+  },
+  "notifications": {
+    "title": "Aviseringar",
+    "notification": "Avisering",
+    "broadcastNotification": "Utskickad avisering",
+    "noNotifications": "Inga aviseringar",
+    "markAllRead": "Markera alla som lästa",
+    "clearAll": "Rensa alla",
+    "new": "Ny",
+    "read": "Läst",
+    "failedPerformAction": "Kunde inte utföra åtgärden: {{error}}",
+    "cannotHandleActionType": "Kan inte hantera åtgärdstypen {{type}}"
+  },
+  "prompts": {
+    "title": "Frågor vid anslutning",
+    "noPrompts": "Inga frågor",
+    "allow": "Tillåt",
+    "block": "Blockera",
+    "allowOnce": "Tillåt en gång",
+    "blockOnce": "Blockera en gång",
+    "allowAlways": "Tillåt alltid",
+    "blockAlways": "Blockera alltid",
+    "remember": "Kom ihåg valet",
+    "perConnection": "Per anslutning",
+    "allowAll": "Tillåt alla",
+    "blockAll": "Blockera alla",
+    "defaultAction": "Standardåtgärd",
+    "allowApp": "Tillåt app",
+    "blockApp": "Blockera app",
+    "changeDefault": "Ändra standard",
+    "more": "mer",
+    "showLess": "Visa mindre",
+    "allowDomain": "Tillåt domän",
+    "allowIp": "Tillåt IP",
+    "blockDomain": "Blockera domän",
+    "blockIp": "Blockera IP",
+    "someAppsWantToConnect": "Vissa program vill upprätta anslutningar:"
+  },
+  "network": {
+    "rating": "Nätverksklassificering",
+    "trusted": "Betrodd",
+    "untrusted": "Ej betrodd",
+    "danger": "Fara",
+    "home": "Hem",
+    "public": "Offentlig",
+    "unknown": "Okänd",
+    "notRoutedThroughSpn": "Anslutningar från {{ app }} har inte dirigerats via SPN."
+  },
+  "security": {
+    "status": "Säkerhetsstatus",
+    "secure": "Säker",
+    "warning": "Varning",
+    "critical": "Kritisk",
+    "protection": "Skydd",
+    "enabled": "Aktiverad",
+    "disabled": "Inaktiverad",
+    "paused": "Pausad"
+  },
+  "time": {
+    "created": "Skapad",
+    "lastEdited": "Senast redigerad",
+    "seconds": "{{count}} sekunder",
+    "minutes": "{{count}} minuter",
+    "hours": "{{count}} timmar",
+    "days": "{{count}} dagar",
+    "weeks": "{{count}} veckor",
+    "months": "{{count}} månader",
+    "years": "{{count}} år",
+    "ago": "sedan",
+    "in": "om"
+  },
+  "account": {
+    "details": "Kontouppgifter",
+    "yourPackage": "Ditt paket",
+    "accessUntil": "Åtkomst till",
+    "yourSubscription": "Din prenumeration",
+    "nextPaymentDate": "Nästa betalningsdatum",
+    "accessPaidUntil": "Åtkomst betald till",
+    "username": "Användarnamn",
+    "password": "Lösenord",
+    "deviceName": "Enhetsnamn",
+    "accountState": "Kontostatus",
+    "features": "Funktioner",
+    "deviceID": "Enhets-ID",
+    "loggedInSince": "Inloggad sedan",
+    "login": {
+      "title": "Inloggning på Safing-konto",
+      "unlockFeatures": "Lås upp kraftfulla funktioner.",
+      "forcedLogout": "Du har loggats ut av kontoservern.",
+      "checkAccount": "Kontrollera ditt konto.",
+      "yourAccount": "ditt konto",
+      "signIn": "LOGGA IN",
+      "signUpSubscribe": "Registrera dig och prenumerera"
+    }
+  },
+  "errors": {
+    "connectionFailed": "Anslutningen misslyckades",
+    "loadingFailed": "Kunde inte läsa in data",
+    "saveFailed": "Kunde inte spara",
+    "unknownError": "Ett okänt fel inträffade",
+    "networkError": "Nätverksfel",
+    "serverError": "Serverfel",
+    "notFound": "Hittades inte",
+    "unauthorized": "Obehörig",
+    "forbidden": "Förbjuden"
+  },
+  "service": {
+    "connecting": "Ansluter till systemtjänsten ...",
+    "notRunning": "Portmasters systemtjänst körs inte:",
+    "startNow": "Starta nu",
+    "notFound": "Portmasters systemtjänst hittades inte.",
+    "reinstall": "Installera om programmet.",
+    "getHelp": "Få hjälp",
+    "unsupportedManager": "Din systemtjänsthanterare stöds inte. Kontrollera att Portmaster körs.",
+    "unknownError": "Okänt fel:"
+  },
+  "intro": {
+    "step1": {
+      "title": "Portmaster skyddar din integritet",
+      "description": "Portmaster förbättrar din integritet med kraftfulla standardinställningar – ingen konfiguration behövs! Självklart kan du anpassa allt efter dina behov.",
+      "quickSetup": "Snabbinstallation"
+    },
+    "step2": {
+      "title": "Trackers blockeras i hela systemet",
+      "description": "Portmaster blockerar automatiskt annonser, trackers och skadliga värdar på hela enheten. Portmaster vet vad som ska blockeras via betrodda domänlistor, som även används av annonsblockerare i webbläsare m.m. Du kan alltid anpassa detta i inställningarna."
+    },
+    "step3": {
+      "title": "Säker DNS för alla anslutningar",
+      "description": "Portmaster krypterar automatiskt alla dina DNS-förfrågningar för att skydda dem från nyfikna ögon. Portmaster anger en standardleverantör, men du kan alltid byta till en egen DNS-over-TLS-leverantör i de globala inställningarna."
+    },
+    "step4": {
+      "title": "Lär dig mer när du utforskar",
+      "description": "Portmaster har mycket mer att erbjuda. När du vill gräva djupare kan du alltid klicka på en informationsikon för att lära dig mer om en funktion. Håll utkik efter dem!",
+      "clickMe": "Klicka på mig!"
+    }
+  },
+  "dialogs": {
+    "mergeProfileDescription": "Välj den primära profilen. Alla andra valda profiler slås ihop med den primära profilen genom att metadata, fingeravtryck och ikoner kopieras till en ny profil. Endast inställningarna från den primära profilen behålls.",
+    "primaryProfile": "Primär profil",
+    "newProfileName": "Namn på den nya profilen",
+    "newProfileNamePlaceholder": "Nytt profilnamn",
+    "merge": "Slå ihop",
+    "editAppProfile": "Redigera appprofil",
+    "createNewAppProfile": "Skapa ny appprofil",
+    "general": "Allmänt",
+    "processMatching": "Processmatchning",
+    "configureBasicInfo": "Ange grundläggande profilinformation som profilnamn, beskrivning och eventuell profilikon.",
+    "chooseIcon": "Välj ikon",
+    "resetIcon": "Återställ ikon",
+    "iconRequirements": "Ikonen måste vara mindre än 10 kB och får inte vara större än 512x512 px. Endast JPG- och PNG-filer stöds.",
+    "fingerprintDescription": "Den här profilen tillämpas på processer som matchar ett av följande fingeravtryck:",
+    "noFingerprints": "Inga fingeravtryck konfigurerade. Tryck på \"Lägg till ny\" för att börja.",
+    "addNew": "Lägg till ny",
+    "save": "Spara",
+    "cancel": "Avbryt",
+    "confirmDelete": "Är du säker på att du vill ta bort detta?",
+    "import": "Importera",
+    "export": "Exportera",
+    "importSettings": "Importera inställningar",
+    "exportSettings": "Exportera inställningar",
+    "selectFile": "Välj fil",
+    "downloadFile": "Ladda ner fil",
+    "closeUI": "Stäng användargränssnittet",
+    "closeUIMessage": "Om du stänger användargränssnittet stängs inte Portmaster av. Du kan stänga av Portmaster i inställningarna eller via ikonen i systemfältet.",
+    "neverShowAgain": "Visa inte igen",
+    "closeUIButton": "Stäng gränssnittet",
+    "progress": {
+      "status": "Status",
+      "uploadingDebug": "Laddar upp felsökningsdata ...",
+      "creatingIssue": "Skapar GitHub-ärende ...",
+      "creatingTicket": "Skapar privat supportärende ...",
+      "ticketPrepared": "Ärendet har förberetts",
+      "ticketCreated": "Ärendet har skapats!",
+      "useButtonToOpen": "Använd följande knapp för att öppna det förifyllda GitHub-formuläret:",
+      "createIssue": "Skapa ärende",
+      "issueCreatedSuccess": "Vi har skapat ärendet åt dig på GitHub.",
+      "useFollowingLink": "Använd följande länk för att se uppdateringar:",
+      "willContactYou": "Vi kontaktar dig så snart som möjligt.",
+      "failedToCreate": "Kunde inte skapa supportärendet",
+      "errorOccurred": "Ett fel uppstod när supportärendet skapades:",
+      "openIssue": "Öppna ärende",
+      "copyUrl": "Kopiera URL"
+    },
+    "exportDialog": {
+      "settingsExport": "Export av inställningar",
+      "profileExport": "Export av profil",
+      "copyToClipboard": "Kopiera till urklipp",
+      "settingsExportHint": "Välj alla inställningar du vill exportera och tryck på \"Spara\" för att skapa exporten. Inställningar med systemstandard kan inte exporteras och visas därför inte."
+    },
+    "importDialog": {
+      "importSettings": "Importera inställningar",
+      "importProfile": "Importera profil",
+      "pasteContent": "Klistra in \"exportinnehållet\" eller använd \"Välj fil\" för att välja en fil från hårddisken.",
+      "configuration": "Konfiguration",
+      "resetSettings": "Återställ alla inställningar till standard före import",
+      "allowUnknown": "Tillåt okända inställningar",
+      "allowReplace": "Tillåt att en befintlig profil ersätts",
+      "autoRestart": "Starta om Portmaster automatiskt efter lyckad import",
+      "warningUnknown": "Exporten innehåller okända inställningar. För att importera den måste du aktivera \"Tillåt okända inställningar\".",
+      "warningOverwriteSettings": "Den här exporten skriver över inställningar som du har ändrat.",
+      "warningOverwriteProfile": "Den här exporten skriver över en befintlig profil.",
+      "deleteMergedProfiles": "Och tar bort {{count}} tidigare sammanslagna profil(er)",
+      "warningRestart": "Den här exporten kräver att Portmaster startas om för att träda i kraft.",
+      "chooseFile": "Välj fil"
+    },
+    "processDetails": {
+      "title": "Processdetaljer",
+      "general": "Allmänt",
+      "name": "Namn",
+      "user": "Användare",
+      "processId": "Process-ID",
+      "processGroupId": "Processgrupp-ID",
+      "parentProcessId": "Förälderprocess-ID",
+      "path": "Sökväg",
+      "createProfileForPath": "Skapa en ny profil för alla processer med den här sökvägen",
+      "executableName": "Körbar fil",
+      "commandLine": "Kommandorad",
+      "createProfileForCmdline": "Skapa en ny profil för alla processer med den här kommandoraden",
+      "tags": "Taggar",
+      "noTags": "Den här processen har inga taggar.",
+      "environment": "Miljö",
+      "noEnvVars": "Den här processen har inga miljövariabler.",
+      "createProfileForEnv": "Skapa en ny profil för alla processer med den här miljövariabeln"
+    },
+    "edit": {
+      "idPlaceholder": "En unik identifierare för profilen. Lämna tomt för att generera ett slumpmässigt ID.",
+      "name": "Namn",
+      "namePlaceholder": "Ett namn för profilen",
+      "description": "Beskrivning",
+      "descriptionPlaceholder": "En valfri beskrivning av profilen",
+      "icon": "Ikon",
+      "tag": "Tagg",
+      "commandLine": "Kommandorad",
+      "environment": "Miljö",
+      "path": "Sökväg",
+      "key": "Nyckel",
+      "equals": "Lika med",
+      "prefix": "Prefix",
+      "regex": "Regex",
+      "value": "Värde",
+      "copySettings": "Kopiera inställningar",
+      "selectProfileToCopy": "Välj en profil att kopiera inställningar från:",
+      "searchProfiles": "Sök profiler",
+      "add": "Lägg till",
+      "copySettingsInfo": "Inställningar kopieras från alla angivna profiler i ordning, där inställningar från profiler högre upp har prioritet. Befintliga inställningar kan skrivas över."
+    }
+  },
+  "config": {
+    "core/apiKeys": {
+      "name": "API-nycklar",
+      "description": "Definiera API-nycklar för privilegierad åtkomst"
+    },
+    "core/automaticIntelUpdates": {
+      "name": "Automatiska intelligensuppdateringar",
+      "description": "Hämta intelligensdata automatiskt"
+    },
+    "core/automaticUpdates": {
+      "name": "Automatiska programuppdateringar",
+      "description": "Hämta programuppdateringar automatiskt"
+    },
+    "core/devMode": {
+      "name": "Utvecklarläge",
+      "description": "Häv säkerhetsbegränsningar för felsökning"
+    },
+    "core/enableProcessDetection": {
+      "name": "Processidentifiering",
+      "description": "Koppla nätverkstrafik till processer"
+    },
+    "core/expertiseLevel": {
+      "name": "Gränssnittsläge",
+      "description": "Antal inställningar som visas"
+    },
+    "core/listenAddress": {
+      "name": "API-adress",
+      "description": "IP och port för internt API"
+    },
+    "core/locale": {
+      "name": "Tidsformat",
+      "description": "Format för tid och datum"
+    },
+    "core/log/level": {
+      "name": "Loggnivå",
+      "description": "Detaljnivå för loggning"
+    },
+    "core/metrics/comment": {
+      "name": "Mätvärdeskommentar",
+      "description": "Etikett för mätvärdeskommentar"
+    },
+    "core/metrics/instance": {
+      "name": "Mätvärdesinstans",
+      "description": "Prometheus-instansnamn"
+    },
+    "core/metrics/push": {
+      "name": "Pusha mätvärden",
+      "description": "URL för push av mätvärden"
+    },
+    "core/networkService": {
+      "name": "Nätverkstjänst",
+      "description": "Använd som nätverkstjänst"
+    },
+    "core/releaseChannel": {
+      "name": "Utgivningskanal",
+      "description": "Stable för stabilitet, Beta för nya funktioner"
+    },
+    "core/releaseLevel": {
+      "name": "Funktionsstabilitet",
+      "description": "Experimentera med instabila funktioner"
+    },
+    "core/useSystemNotifications": {
+      "name": "Aviseringar",
+      "description": "Skicka skrivbordsaviseringar"
+    },
+    "dns/dontResolveSpecialDomains": {
+      "name": "Blockera särskilda toppdomäner",
+      "description": "Blockera .onion, .i2p m.m."
+    },
+    "dns/listenAddress": {
+      "name": "DNS-serveradress",
+      "description": "IP och port för intern DNS"
+    },
+    "dns/nameserverRetryRate": {
+      "name": "Återförsök för DNS-server",
+      "description": "Intervall för återförsök vid DNS-fel"
+    },
+    "dns/nameservers": {
+      "name": "DNS-servrar",
+      "description": "Servrar för DNS-uppslagning"
+    },
+    "dns/noAssignedNameservers": {
+      "name": "Ignorera systemets DNS",
+      "description": "Ignorera systemets DNS-servrar"
+    },
+    "dns/noInsecureProtocols": {
+      "name": "Endast säker DNS",
+      "description": "Använd inte okrypterad DNS"
+    },
+    "dns/noMulticastDNS": {
+      "name": "Ignorera multicast-DNS",
+      "description": "Använd inte mDNS"
+    },
+    "dns/useStaleCache": {
+      "name": "Använd DNS-cache",
+      "description": "Använd cachen även om den har gått ut"
+    },
+    "filter/askTimeout": {
+      "name": "Frågetimeout",
+      "description": "Tid att vänta på svar på frågan"
+    },
+    "filter/askWithSystemNotifications": {
+      "name": "Skrivbordsfrågor",
+      "description": "Skicka frågor till skrivbordet"
+    },
+    "filter/blockInbound": {
+      "name": "Blockera inkommande",
+      "description": "Blockera inkommande anslutningar"
+    },
+    "filter/blockInternet": {
+      "name": "Blockera internet",
+      "description": "Blockera internetåtkomst"
+    },
+    "filter/blockLAN": {
+      "name": "Blockera LAN",
+      "description": "Blockera lokalt nätverk"
+    },
+    "filter/blockLocal": {
+      "name": "Blockera localhost",
+      "description": "Blockera interna anslutningar"
+    },
+    "filter/blockP2P": {
+      "name": "Blockera P2P",
+      "description": "Blockera direkta anslutningar"
+    },
+    "filter/customListFile": {
+      "name": "Egen filterlista",
+      "description": "Sökväg till filterfil"
+    },
+    "filter/defaultAction": {
+      "name": "Standardåtgärd",
+      "description": "Åtgärd när ingen regel matchar"
+    },
+    "filter/disableAutoPermit": {
+      "name": "Inaktivera automatiskt tillstånd",
+      "description": "Inaktivera automatiskt tillåtande"
+    },
+    "filter/dnsQueryInterception": {
+      "name": "Sömlös DNS",
+      "description": "Fånga upp DNS-förfrågningar"
+    },
+    "filter/domainHeuristics": {
+      "name": "Domänheuristik",
+      "description": "Blockera misstänkta domäner"
+    },
+    "filter/enable": {
+      "name": "Integritetsfilter",
+      "description": "Aktivera integritetsfiltret"
+    },
+    "filter/endpoints": {
+      "name": "Utgående regler",
+      "description": "Regler för utgående anslutningar"
+    },
+    "filter/includeCNAMEs": {
+      "name": "Blockera domänalias",
+      "description": "Blockera CNAME-alias"
+    },
+    "filter/includeSubdomains": {
+      "name": "Blockera underdomäner",
+      "description": "Blockera underdomäner från listor"
+    },
+    "filter/lists": {
+      "name": "Filterlistor",
+      "description": "Aktivera filterlistor"
+    },
+    "filter/permanentVerdicts": {
+      "name": "Permanenta bedömningar",
+      "description": "Förbättra prestandan"
+    },
+    "filter/preventBypassing": {
+      "name": "Förhindra DNS-kringgång",
+      "description": "Förhindra att DNS kringgås"
+    },
+    "filter/removeBlockedDNS": {
+      "name": "Avvisa blockerade IP",
+      "description": "Avvisa blockerade IP-adresser"
+    },
+    "filter/removeOutOfScopeDNS": {
+      "name": "Delad DNS-vy",
+      "description": "Dela upp global och privat DNS"
+    },
+    "filter/serviceEndpoints": {
+      "name": "Inkommande regler",
+      "description": "Regler för inkommande anslutningar"
+    },
+    "history/enable": {
+      "name": "Nätverkshistorik",
+      "description": "Spara anslutningshistorik"
+    },
+    "history/keep": {
+      "name": "Spara historik",
+      "description": "Antal dagar som historiken sparas"
+    },
+    "spn/dnsExitPolicy": {
+      "name": "DNS-utgångsregler",
+      "description": "Länder för DNS-utgångsnoder"
+    },
+    "spn/enable": {
+      "name": "SPN-modul",
+      "description": "Aktivera SPN-modulen"
+    },
+    "spn/exitHubPolicy": {
+      "name": "Utgångsregler",
+      "description": "Länder för utgångsnoder"
+    },
+    "spn/homePolicy": {
+      "name": "Regler för hemnod",
+      "description": "Länder för hemnod"
+    },
+    "spn/routingAlgorithm": {
+      "name": "SPN-algoritm",
+      "description": "Balansera hastighet och integritet"
+    },
+    "spn/specialAccessCode": {
+      "name": "SPN-åtkomstkod",
+      "description": "Kod för teståtkomst"
+    },
+    "spn/transitHubPolicy": {
+      "name": "Transitnoder",
+      "description": "Länder för transitnoder"
+    },
+    "spn/trustNodes": {
+      "name": "Betrodda noder",
+      "description": "Community-noder att lita på"
+    },
+    "spn/usagePolicy": {
+      "name": "SPN-regler",
+      "description": "Webbplatser som ska dirigeras via SPN"
+    },
+    "spn/use": {
+      "name": "Använd SPN",
+      "description": "Skydda trafik via SPN"
+    },
+    "spn/useCommunityNodes": {
+      "name": "Community-noder",
+      "description": "Använd noder utanför Safing"
+    },
+    "splittun/enable": {
+      "name": "Split Tunnel-modul",
+      "description": "Starta modulen Split Tunnel. Om den stängs av inaktiveras Split Tunnel-funktionen helt på den här enheten."
+    },
+    "splittun/use": {
+      "name": "Använd Split Tunnel",
+      "description": "Dirigera specifik trafik via ett annat nätverksgränssnitt och förbigå systemets standardroutning (användbart för att undvika VPN för vissa appar).\n\nNär du aktiverar detta och alternativet Nätverksgränssnitt är tomt försöker Portmaster dirigera din trafik via det fysiska standardgränssnittet.\n\nViktigt: SPN har prioritet över Split Tunnel. För att använda Split Tunnel med SPN konfigurerar du SPN per app eller definierar undantag som gör att Split Tunnel kan fungera."
+    },
+    "splittun/networkInterface": {
+      "name": "Nätverksgränssnitt",
+      "description": "Ange det nätverksgränssnitt som Split Tunnel-trafiken ska dirigeras via. Du kan ange det med:\n- Gränssnittsnamn: \"Ethernet\", \"Wi-Fi\", \"wlan0\" m.m.\n- Gränssnittets IP-adress: \"192.168.1.1\", \"10.0.0.1\" m.m.\n- Gränssnittets MAC-adress: \"00:1A:2B:3C:4D:5E\", \"01:23:45:67:89:AB\" m.m.\n\nLämna tomt för att låta Portmaster hitta det fysiska nätverksgränssnittet och ignorera virtuella VPN-gränssnitt. Detta hjälper till att kringgå VPN-tunnlar. För bättre tillförlitlighet kan du ange gränssnittet manuellt om ett tomt värde inte fungerar som förväntat.\n\nViktigt: Anslutningen bryts om nätverksgränssnittet inte kan hittas eller blir otillgängligt.\n\nViktigt: SPN har prioritet över Split Tunnel. För att använda Split Tunnel med SPN konfigurerar du SPN per app eller definierar undantag som gör att Split Tunnel kan fungera."
+    },
+    "splittun/usagePolicy": {
+      "name": "Split Tunnel-regler",
+      "description": "Anpassa regler för vilka anslutningar som ska eller inte ska dirigeras via Split Tunnel. Endast aktivt om \"Använd Split Tunnel\" är aktiverat.\n\nViktigt: SPN har prioritet över Split Tunnel. För att använda Split Tunnel med SPN konfigurerar du SPN per app eller definierar undantag som gör att Split Tunnel kan fungera."
+    },
+    "spn/publicHub/name": {
+      "name": "Namn",
+      "description": "Läsbart namn på hubben."
+    },
+    "spn/publicHub/group": {
+      "name": "Grupp",
+      "description": "Namn på den hubgrupp som hubben tillhör."
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "Kontaktadress",
+      "description": "Kontaktadress där hubbens operatör kan nås."
+    },
+    "spn/publicHub/contactService": {
+      "name": "Kontakttjänst",
+      "description": "Namn på den tjänst som kontaktadressen avser, om den inte är e-post."
+    },
+    "spn/publicHub/hosters": {
+      "name": "Värdleverantörer",
+      "description": "Lista över alla inblandade enheter och organisationer som deltar i driften av denna hubb."
+    },
+    "spn/publicHub/datacenter": {
+      "name": "Serverhall",
+      "description": "Identifierare för den serverhall där denna hubb driftas."
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "IPv4-adress till den här hubben. Måste vara globalt nåbar."
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "IPv6-adress till den här hubben. Måste vara globalt nåbar."
+    },
+    "spn/publicHub/transports": {
+      "name": "Transporter",
+      "description": "Lista över de transporter hubben stöder."
+    },
+    "spn/publicHub/entry": {
+      "name": "Ingång",
+      "description": "Definiera en ingångspolicy. Formatet är detsamma som för endpointslistorna. Standard är permit."
+    },
+    "spn/publicHub/exit": {
+      "name": "Utgång",
+      "description": "Definiera en utgångspolicy. Formatet är detsamma som för endpointslistorna. Standard är permit."
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "Tillåt okrypterade anslutningar",
+      "description": "Annonsera att den här hubben kan hantera okrypterade anslutningar, enligt vad klienterna upptäcker."
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "Anslut endast från annonserade IP",
+      "description": "Anslut endast från (bind till) de annonserade IP-adresserna."
+    },
+    "filter/excludePaths": {
+      "name": "Undantagna mappar",
+      "description": "Program som startas från dessa mappar eller deras undermappar förbigår integritetsfiltret helt: inga frågor, inga blockeringar och ingen DNS-filtrering."
+    },
+    "failedGenerateExport": "Kunde inte skapa exporten"
+  },
+  "folderExclusions": {
+    "title": "Välj en mapp",
+    "select": "Välj den här mappen",
+    "up": "Upp",
+    "refresh": "Uppdatera",
+    "manualPath": "Eller ange sökvägen manuellt",
+    "add": "Lägg till",
+    "empty": "Inga undermappar",
+    "loading": "Läser in…",
+    "errorTitle": "Kan inte öppna mappen",
+    "drives": "Enheter",
+    "browse": "Bläddra…",
+    "rootHint": "En hel enhet kan inte undantas – öppna en mapp i den.",
+    "truncated": "Endast de första 500 mapparna visas – skriv hela sökvägen för att öppna en annan."
+  },
+  "ui": {
+    "tipup": {
+      "tip": "Tips",
+      "next": "Nästa",
+      "readMore": "Läs mer"
+    },
+    "pagination": {
+      "previous": "Föregående",
+      "next": "Nästa"
+    },
+    "select": {
+      "selectedCount": "{{count}} valda",
+      "add": "Lägg till"
+    }
+  },
+  "configValues": {
+    "allow": "Tillåt",
+    "block": "Blockera",
+    "prompt": "Fråga",
+    "critical": "Kritisk",
+    "error": "Fel",
+    "warning": "Varning",
+    "info": "Info",
+    "debug": "Debug",
+    "trace": "Trace",
+    "simple_interface": "Enkelt gränssnitt",
+    "advanced_interface": "Avancerat gränssnitt",
+    "developer_interface": "Utvecklargränssnitt",
+    "stable": "Stabil",
+    "beta": "Beta",
+    "experimental": "Experimentell",
+    "support": "Support",
+    "staging": "Staging",
+    "24h_dd_mm_yyyy": "24h DD-MM-ÅÅÅÅ",
+    "12h_mm_dd_yyyy": "12h MM/DD/ÅÅÅÅ",
+    "plain_vpn_mode": "Plain VPN-läge",
+    "speed_focused": "Hastighetsfokuserad",
+    "balanced": "Balanserad",
+    "privacy_focused": "Integritetsfokuserad"
+  },
+  "configUnits": {
+    "seconds": "sekunder",
+    "days": "dagar",
+    "minutes": "minuter",
+    "hours": "timmar"
+  },
+  "connectionFields": {
+    "domain": "Domän",
+    "profile": "App",
+    "path": "Sökväg till binärfil",
+    "scope": "Omfattning",
+    "as_owner": "Leverantör",
+    "country": "Land",
+    "direction": "Riktning",
+    "started": "Startad",
+    "ended": "Avslutad",
+    "remote_ip": "Fjärr-IP",
+    "verdict": "Bedömning",
+    "encrypted": "Krypterad",
+    "internal": "Intern",
+    "asn": "ASN",
+    "tunneled": "SPN aktiv",
+    "active": "Aktiv",
+    "allowed": "Tillåten",
+    "from": "Från",
+    "to": "Till",
+    "remote_port": "Port",
+    "bytes_sent": "Skickade byte",
+    "bytes_received": "Mottagna byte"
+  },
+  "features": {
+    "secure_dns": "Säker DNS",
+    "privacy_filter": "Integritetsfilter",
+    "network_history": "Nätverkshistorik",
+    "bandwidth_visibility": "Bandbreddsöversikt",
+    "split_tunneling": "Split Tunneling",
+    "safing_privacy_network": "Safing Privacy Network",
+    "packages": {
+      "free": "Free",
+      "plus": "Plus",
+      "pro": "Pro"
+    }
+  }
+}
