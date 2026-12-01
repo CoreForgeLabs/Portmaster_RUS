@@ -1,0 +1,1434 @@
+{
+  "common": {
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "close": "Đóng",
+    "delete": "Xóa",
+    "edit": "Sửa",
+    "add": "Thêm",
+    "remove": "Gỡ bỏ",
+    "confirm": "Xác nhận",
+    "yes": "Có",
+    "no": "Không",
+    "ok": "OK",
+    "loading": "Đang tải...",
+    "search": "Tìm kiếm",
+    "filter": "Lọc",
+    "clear": "Xóa hết",
+    "reset": "Đặt lại",
+    "apply": "Áp dụng",
+    "back": "Quay lại",
+    "next": "Tiếp theo",
+    "previous": "Trước đó",
+    "enabled": "Đã bật",
+    "enable": "Bật",
+    "disabled": "Đã tắt",
+    "active": "Hoạt động",
+    "inactive": "Không hoạt động",
+    "all": "Tất cả",
+    "none": "Không có",
+    "other": "Khác",
+    "unknown": "Không rõ",
+    "never": "không bao giờ",
+    "now": "bây giờ",
+    "today": "hôm nay",
+    "yesterday": "hôm qua",
+    "error": "Lỗi",
+    "warning": "Cảnh báo",
+    "info": "Thông tin",
+    "success": "Thành công",
+    "import": "Nhập",
+    "customize": "Tùy chỉnh",
+    "custom": "Tùy biến",
+    "tip": "Mẹo",
+    "status": "Trạng thái",
+    "apps": "Ứng dụng",
+    "copy": "Sao chép",
+    "title": "Tiêu đề",
+    "faq": "Câu hỏi thường gặp",
+    "where": "ở",
+    "by": "bởi",
+    "beta": "Beta",
+    "experimental": "Thử nghiệm",
+    "advanced": "Nâng cao",
+    "developer": "Nhà phát triển",
+    "home": "Trang chủ",
+    "exit": "Thoát",
+    "noLocation": "Không có vị trí",
+    "community": "Cộng đồng",
+    "prompting": "Đang hỏi",
+    "destination": "Đích",
+    "interferingSettings": "Các cài đặt đang bật sau đây có thể gây ảnh hưởng",
+    "groupBy": "Nhóm theo",
+    "sort": "Sắp xếp",
+    "automatic": "Tự động",
+    "getPro": "Mua Pro",
+    "yourDevice": "Thiết bị của bạn",
+    "asOrgNotInDB": "Tổ chức AS không có trong DB",
+    "logout": "Đăng xuất",
+    "refresh": "Làm mới",
+    "reload": "Tải lại",
+    "clearAll": "Xóa tất cả",
+    "openAccountPage": "Mở trang tài khoản",
+    "saved": "Đã lưu",
+    "restartRequired": "Cần khởi động lại",
+    "reloadRequired": "Cần tải lại",
+    "invalidValue": "Giá trị không hợp lệ",
+    "lastReload": "Lần tải lại cuối",
+    "showMore": "Hiện thêm danh tính",
+    "showLess": "Ẩn bớt danh tính",
+    "more": "Thêm",
+    "comingSoon": "sắp ra mắt",
+    "availableIn": "Có trong",
+    "upgrade": "Nâng cấp",
+    "in": "trong",
+    "via": "qua",
+    "expand": "Mở rộng",
+    "collapse": "Thu gọn",
+    "seeNotifications": "Xem thông báo",
+    "requiresSubscription": "Tính năng này yêu cầu đăng ký.",
+    "caution": "Thận trọng",
+    "copiedToClipboard": "Đã sao chép vào clipboard",
+    "copyFailed": "Sao chép vào clipboard thất bại",
+    "urlCopiedToClipboard": "Đã sao chép URL vào clipboard",
+    "maybeLater": "Để sau",
+    "restartPortmaster": "Khởi động lại Portmaster",
+    "reloadToApplyLanguage": "Tải lại giao diện để áp dụng ngôn ngữ cho ngày tháng và văn bản trợ giúp"
+  },
+  "search": {
+    "placeholder": "Tìm kết nối, nhấn ENTER để áp dụng",
+    "fullTextSearch": "Tìm kiếm toàn văn",
+    "filterBy": "Lọc theo",
+    "searchFaqs": "Tìm trong câu hỏi thường gặp",
+    "summarizeReport": "Tóm tắt báo cáo của bạn",
+    "loadingSuggestions": "Đang tải gợi ý ...",
+    "noSuggestions": "Không có gợi ý cho truy vấn của bạn. Nhấn",
+    "toPerformFullTextSearch": "để thực hiện tìm kiếm toàn văn."
+  },
+  "nav": {
+    "dashboard": "Bảng điều khiển",
+    "networkActivity": "Hoạt động mạng",
+    "appsAndProfiles": "Ứng dụng và hồ sơ",
+    "spn": "Safing Privacy Network",
+    "globalSettings": "Cài đặt chung",
+    "getHelp": "Nhận trợ giúp",
+    "versionAndTools": "Phiên bản và công cụ",
+    "version": "Phiên bản",
+    "releaseChannel": "Kênh phát hành",
+    "shutdown": "Tắt",
+    "restart": "Khởi động lại",
+    "pause": "Tạm dừng",
+    "resume": "Tiếp tục",
+    "pauseSpn": "Tạm dừng SPN",
+    "pauseAll": "Tạm dừng toàn bộ bảo vệ",
+    "notifications": "Thông báo",
+    "language": "Ngôn ngữ",
+    "checkUpdates": "Kiểm tra cập nhật",
+    "viewChangelog": "Xem nhật ký thay đổi",
+    "reloadUI": "Tải lại giao diện",
+    "showIntro": "Hiện màn hình giới thiệu",
+    "reinitSPN": "Khởi tạo lại SPN",
+    "logoutCompletely": "Đăng xuất hoàn toàn",
+    "resetBroadcast": "Đặt lại trạng thái thông báo",
+    "clearDNS": "Xóa bộ nhớ đệm DNS",
+    "openDataDir": "Mở thư mục dữ liệu",
+    "copyDebugInfo": "Sao chép thông tin gỡ lỗi",
+    "cleanupHistory": "Dọn dẹp lịch sử mạng",
+    "pauseSpn5min": "Tạm dừng SPN trong 5 phút",
+    "pauseSpn15min": "Tạm dừng SPN trong 15 phút",
+    "pauseSpn1hour": "Tạm dừng SPN trong 1 giờ",
+    "pause5min": "Tạm dừng trong 5 phút",
+    "pause15min": "Tạm dừng trong 15 phút",
+    "pause1hour": "Tạm dừng trong 1 giờ",
+    "resumeNow": "Tiếp tục ngay",
+    "pauseAndResume": "Tạm dừng và tiếp tục",
+    "shutdownAndRestart": "Tắt và khởi động lại",
+    "tooltipCheckUpdates": "Kích hoạt kiểm tra cập nhật Portmaster và dữ liệu intelligence",
+    "tooltipViewChangelog": "Xem tất cả ghi chú phát hành Portmaster trên GitHub",
+    "tooltipReloadUI": "Tải lại giao diện Portmaster mà không khởi động lại dịch vụ",
+    "tooltipShowIntro": "Phát lại các màn hình giới thiệu",
+    "tooltipReinitSPN": "Dừng SPN, xóa mọi bộ nhớ đệm rồi khởi động lại; tài khoản và cài đặt không thay đổi",
+    "tooltipLogoutCompletely": "Đăng xuất và xóa toàn bộ dữ liệu tài khoản SPN cục bộ khỏi thiết bị này",
+    "tooltipResetBroadcast": "Xóa trạng thái đã bỏ qua để mọi thông báo hiện lại",
+    "tooltipClearDNS": "Xóa bộ nhớ đệm của trình phân giải DNS cục bộ",
+    "tooltipCleanupHistory": "Áp dụng cài đặt lưu trữ lịch sử để xóa các bản ghi kết nối cũ",
+    "tooltipOpenDataDir": "Mở thư mục nơi Portmaster lưu dữ liệu",
+    "tooltipCopyDebugInfo": "Sao chép thông tin chẩn đoán vào clipboard để gửi cho bộ phận hỗ trợ",
+    "pausedBoth": "Portmaster và SPN đang tạm dừng",
+    "pausedPortmaster": "Portmaster đang tạm dừng",
+    "pausedSpn": "SPN đang tạm dừng",
+    "reloadingUi": "Đang tải lại giao diện ...",
+    "failedReloadUi": "Tải lại giao diện thất bại",
+    "spnReinitialized": "Đã khởi tạo lại SPN",
+    "failedSpnReinit": "Khởi tạo lại SPN thất bại",
+    "logout": "Đăng xuất",
+    "loggedOutSpn": "Bạn đã đăng xuất hoàn toàn khỏi SPN.",
+    "dnsCacheCleared": "Đã xóa bộ nhớ đệm DNS",
+    "failedDnsClear": "Xóa bộ nhớ đệm DNS thất bại.",
+    "historyCleaned": "Đã dọn dẹp lịch sử mạng",
+    "failedHistoryCleanup": "Dọn dẹp lịch sử mạng thất bại.",
+    "downloadingUpdates": "Đang tải cập nhật ...",
+    "failedCheckUpdates": "Kiểm tra cập nhật thất bại",
+    "restarting": "Đang khởi động lại ...",
+    "failedRestart": "Khởi động lại thất bại",
+    "pausing": "Đang tạm dừng ...",
+    "failedPause": "Tạm dừng thất bại",
+    "pausingSpn": "Đang tạm dừng SPN...",
+    "failedPauseSpn": "Tạm dừng SPN thất bại",
+    "resuming": "Đang tiếp tục ...",
+    "resumingBoth": "Đang tiếp tục Portmaster và SPN ...",
+    "resumingPortmaster": "Đang tiếp tục Portmaster ...",
+    "resumingSpn": "Đang tiếp tục SPN ...",
+    "failedResume": "Tiếp tục thất bại",
+    "failedOpenDataDir": "Mở thư mục dữ liệu thất bại",
+    "notificationsCleared": "Đã đặt lại trạng thái thông báo",
+    "failedResetNotifications": "Đặt lại trạng thái thông báo thất bại.",
+    "failedLoadingDebugData": "Tải dữ liệu gỡ lỗi thất bại",
+    "connectingToPortmaster": "Đang kết nối tới Portmaster",
+    "shuttingDownPortmaster": "Đang tắt Portmaster",
+    "restartingPortmaster": "Đang khởi động lại Portmaster",
+    "shutdownWarning": "Tắt Portmaster sẽ dừng toàn bộ thành phần của Portmaster và khiến hệ thống của bạn không còn được bảo vệ!",
+    "shutDownPortmaster": "Tắt Portmaster",
+    "shuttingDown": "Đang tắt ...",
+    "failedShutDown": "Tắt thất bại"
+  },
+  "dashboard": {
+    "title": "Bảng điều khiển",
+    "welcomeBack": "Chào mừng trở lại",
+    "welcomeBackUser": "Chào mừng trở lại, {{username}}!",
+    "currentPlan": "Gói hiện tại của bạn là",
+    "portmasterFree": "Portmaster Free",
+    "endsIn": "và kết thúc sau",
+    "endsNever": "không bao giờ",
+    "autoRenewsIn": "và tự động gia hạn sau",
+    "accountDetails": "Chi tiết tài khoản",
+    "loginSubscribe": "Đăng nhập / Đăng ký",
+    "features": "Tính năng",
+    "recentActivity": "Hoạt động gần đây",
+    "connectionsBlocked": "Kết nối bị chặn",
+    "activeConnections": "Kết nối đang hoạt động",
+    "activeApps": "Ứng dụng đang hoạt động",
+    "dataReceived": "Dữ liệu nhận",
+    "dataSent": "Dữ liệu gửi",
+    "spnIdentities": "Danh tính SPN",
+    "availableInPlus": "Có trong Portmaster Plus",
+    "availableInPro": "Có trong Portmaster Pro",
+    "activeBlockedConnections": "Kết nối đang hoạt động/bị chặn",
+    "connectionsTunneledSpn": "Kết nối được tạo đường hầm qua SPN",
+    "recentConnectionsPerCountry": "Kết nối gần đây theo quốc gia",
+    "recentlyBlockedApps": "Ứng dụng bị chặn gần đây",
+    "noBlockedApps": "Không có ứng dụng nào bị chặn trong 10 phút qua.",
+    "recentConnectionCountries": "Quốc gia kết nối gần đây",
+    "recentTopConsumers": "Ứng dụng dùng nhiều nhất gần đây",
+    "recentBandwidthUsage": "Băng thông sử dụng gần đây",
+    "news": "Tin tức",
+    "newsUnavailable": "Tin tức chỉ khả dụng khi bật cập nhật dữ liệu intelligence",
+    "newsLoading": "Chờ một chút, đang tải tin mới nhất..."
+  },
+  "monitor": {
+    "title": "Giám sát mạng",
+    "networkActivity": "Hoạt động mạng",
+    "connections": "kết nối",
+    "historyAvailable": "Dữ liệu lịch sử mạng có từ",
+    "noHistoryData": "Không có dữ liệu lịch sử mạng.",
+    "searchHint": "Dùng thanh tìm kiếm và menu thả xuống để tìm và lọc 10 phút lưu lượng mạng gần nhất. Bạn cũng có thể tìm trong toàn bộ lịch sử mạng nếu đã bật.",
+    "blocked": "Bị chặn",
+    "allowed": "Được phép",
+    "failed": "Thất bại",
+    "tunneled": "Qua đường hầm",
+    "encrypted": "Đã mã hóa",
+    "internal": "Nội bộ",
+    "details": "Chi tiết",
+    "process": "Tiến trình",
+    "domain": "Tên miền",
+    "ip": "Địa chỉ IP",
+    "port": "Cổng",
+    "protocol": "Giao thức",
+    "country": "Quốc gia",
+    "started": "Bắt đầu",
+    "ended": "Kết thúc",
+    "duration": "Thời lượng",
+    "bytesIn": "Byte vào",
+    "bytesOut": "Byte ra",
+    "verdict": "Phán quyết",
+    "reason": "Lý do",
+    "profile": "Hồ sơ",
+    "scope": "Phạm vi",
+    "exitNode": "Nút ra",
+    "entryNode": "Nút vào",
+    "route": "Tuyến",
+    "dataUsage": "Lưu lượng dữ liệu",
+    "copyJSON": "Sao chép JSON",
+    "internetPeerToPeer": "Internet ngang hàng",
+    "internetMulticast": "Internet đa điểm",
+    "deviceLocal": "Cục bộ thiết bị",
+    "lanPeerToPeer": "LAN ngang hàng",
+    "lanMulticast": "LAN đa điểm",
+    "spnTunnel": "Đường hầm SPN",
+    "results": "Kết quả",
+    "ofTotalConnections": "trong tổng số {{count}} kết nối",
+    "useAsFilter": "Dùng làm bộ lọc",
+    "copyQueryToClipboard": "Sao chép truy vấn vào clipboard",
+    "internalConnectionsDevMode": "Kết nối nội bộ chỉ hiển thị trong Chế độ nhà phát triển",
+    "app": "Ứng dụng",
+    "global": "Toàn cục",
+    "proTipShiftClick": "Dùng <pre>Shift + Click</pre> để thêm thuộc tính kết nối vào bộ lọc hiện tại.",
+    "proTipShiftHighlight": "Giữ <pre>Shift</pre> để làm nổi bật các thuộc tính có thể dùng trong bộ lọc.",
+    "proTipCtrlCopy": "Giữ <pre>CTRL</pre> và nhấp vào thuộc tính để sao chép vào clipboard.",
+    "splitTunnel": "Split Tunnel",
+    "routedThroughInterface": "Kết nối này được định tuyến qua giao diện",
+    "profileRevision": "Bản sửa đổi hồ sơ",
+    "connectionId": "ID kết nối",
+    "internalConnection": "Kết nối nội bộ",
+    "localAddress": "Địa chỉ cục bộ",
+    "direction": "Hướng",
+    "spnProtected": "Được SPN bảo vệ",
+    "tlsVersion": "Phiên bản TLS",
+    "tlsSni": "TLS SNI",
+    "tlsCertificate": "Chứng chỉ TLS",
+    "trustChain": "Chuỗi tin cậy",
+    "query": "Truy vấn",
+    "response": "Phản hồi",
+    "servedFromCache": "Lấy từ bộ nhớ đệm",
+    "expires": "Hết hạn",
+    "remotePeer": "Máy ngang hàng từ xa",
+    "asOrg": "Tổ chức AS",
+    "binaryPath": "Đường dẫn tệp nhị phân",
+    "appliedSetting": "Cài đặt đã áp dụng",
+    "appSetting": "Cài đặt ứng dụng",
+    "globalSetting": "Cài đặt chung",
+    "fromAppSettings": "từ Cài đặt ứng dụng",
+    "fromGlobalSettings": "từ Cài đặt chung",
+    "notRoutedThroughSpn": "Kết nối này không được định tuyến qua Safing Privacy Network.",
+    "tunnelInfoUnavailable": "Kết nối được định tuyến qua Safing Privacy Network, nhưng thông tin đường hầm không có sẵn. Hãy thử tải lại danh sách kết nối.",
+    "pathCosts": "Chi phí tuyến",
+    "routingAlgorithm": "Thuật toán định tuyến",
+    "incoming": "Đến",
+    "outgoing": "Đi",
+    "dnsRequest": "Yêu cầu DNS",
+    "endedLower": "đã kết thúc",
+    "startedLower": "đã bắt đầu",
+    "startedAt": "Bắt đầu lúc {{time}}",
+    "searchHistory": "Lịch sử tìm kiếm",
+    "loadingChart": "Đang tải biểu đồ",
+    "inSeconds": "(trong {{interval}} giây)",
+    "allConnectionsRemoved": "Mọi kết nối đã kết thúc hơn 10 phút trước và đã bị xóa.",
+    "loadingConnections": "Đang tải kết nối ...",
+    "proTipPress": "Nhấn",
+    "proTipQuickSearch": "trên bất kỳ trang nào để mở ô tìm kiếm nhanh.",
+    "proTipKeyboardNav": "Dùng phím mũi tên để di chuyển qua các gợi ý tìm kiếm. Nhấn",
+    "proTipEnterSearch": "để tìm gợi ý hoặc dùng",
+    "proTipShiftEnterAdd": "để thêm vào nội dung tìm kiếm.",
+    "proTipInsideSearchUse": "Trong ô tìm kiếm, dùng",
+    "proTipForceLoad": "để buộc tải gợi ý.",
+    "internalError": "Lỗi nội bộ",
+    "failedLoadChart": "Tải biểu đồ thất bại: ",
+    "failedLoadBandwidthChart": "Tải biểu đồ băng thông thất bại: ",
+    "copiedValues": "Đã sao chép {{value}} vào clipboard",
+    "queryCopied": "Đã sao chép truy vấn vào clipboard",
+    "queryCopiedHint": "Hãy chia sẻ truy vấn của bạn!",
+    "invalidSearchQuery": "Truy vấn tìm kiếm không hợp lệ",
+    "columnNotAllowedGroupBy": "Cột {{column}} không được phép dùng cho groupby",
+    "columnNotAllowedOrderBy": "Cột {{column}} không được phép dùng cho orderby",
+    "columnNotAllowedFilter": "Cột {{column}} không được phép dùng để lọc",
+    "notConditionsUnsupported": "Điều kiện NOT chưa được hỗ trợ",
+    "failedFetchCountryData": "Không lấy được dữ liệu quốc gia"
+  },
+  "apps": {
+    "title": "Ứng dụng",
+    "overview": "Tổng quan",
+    "settings": "Cài đặt",
+    "history": "Lịch sử",
+    "active": "Đang hoạt động",
+    "recentlyUsed": "Dùng gần đây",
+    "recentlyEdited": "Sửa gần đây",
+    "other": "Khác",
+    "allApps": "Tất cả ứng dụng",
+    "noApps": "Không tìm thấy ứng dụng nào",
+    "noAppsMatch": "Không có ứng dụng nào khớp với từ khóa tìm kiếm.",
+    "blockConnections": "Chặn kết nối",
+    "useSPN": "Dùng SPN",
+    "keepHistory": "Giữ lịch sử",
+    "viewActive": "Xem đang hoạt động",
+    "viewAll": "Xem tất cả",
+    "quickSettings": "Cài đặt nhanh",
+    "appSettings": "Cài đặt ứng dụng",
+    "globalDefault": "Mặc định chung",
+    "appSpecific": "Riêng ứng dụng",
+    "createProfile": "Tạo hồ sơ",
+    "importProfile": "Nhập hồ sơ",
+    "mergeOrDelete": "Gộp hoặc xóa hồ sơ",
+    "manage": "Quản lý",
+    "mergeProfiles": "Gộp hồ sơ",
+    "deleteProfiles": "Xóa hồ sơ",
+    "selected": "đã chọn",
+    "settingsEdited": "Cài đặt đã sửa",
+    "connections": "Kết nối",
+    "dataUsage": "Lưu lượng dữ liệu",
+    "countries": "Quốc gia",
+    "blocked": "Bị chặn",
+    "received": "Nhận",
+    "sent": "Gửi",
+    "availableInPlus": "Có trong Plus",
+    "more": "Thêm",
+    "editAppProfile": "Sửa hồ sơ ứng dụng",
+    "exportAppProfile": "Xuất hồ sơ ứng dụng",
+    "deleteAppProfile": "Xóa hồ sơ ứng dụng",
+    "searchSettings": "Tìm trong cài đặt",
+    "getHelp": "Nhận trợ giúp",
+    "sortBy": "Sắp xếp theo",
+    "appSpecificSettings": "Cài đặt riêng cho ứng dụng",
+    "usingGlobalSettings": "đang dùng hoàn toàn cài đặt chung.",
+    "startCreatingExceptions": "Hãy bắt đầu tạo ngoại lệ cho ứng dụng này.",
+    "editSettings": "Sửa cài đặt",
+    "details": "Chi tiết",
+    "name": "Tên",
+    "path": "Đường dẫn",
+    "binary": "Tệp nhị phân",
+    "activeConnections": "Kết nối đang hoạt động",
+    "networkHistory": "Lịch sử mạng",
+    "asOf": "Tính đến",
+    "removeConnections": "Xóa tất cả",
+    "none": "Không có",
+    "networkHistoryTooltip": "Tính năng Lịch sử mạng có trong Portmaster Plus",
+    "internal": "Nội bộ",
+    "source": "Nguồn",
+    "revision": "Bản sửa đổi",
+    "layers": "Lớp",
+    "description": "Mô tả",
+    "fingerprints": "Dấu vân tay",
+    "fingerprintsDescription": "Hồ sơ này sẽ được áp dụng cho các tiến trình khớp với một trong các dấu vân tay sau:",
+    "deleteProfile": "Xóa hồ sơ",
+    "deleteProfileDescription": "Bạn có thể xóa hoàn toàn hồ sơ này để loại bỏ mọi cài đặt. Hồ sơ sẽ tự động được tạo lại với cài đặt mặc định ngay khi ứng dụng bắt đầu dùng mạng.",
+    "debugging": "Gỡ lỗi",
+    "debuggingDescription": "Khi báo cáo sự cố với ứng dụng này, hãy đảm bảo kèm theo thông tin gỡ lỗi sau:",
+    "copyDebugInfo": "Sao chép thông tin gỡ lỗi",
+    "insights": "Thông tin chi tiết",
+    "delete": "Xóa",
+    "updated": "đã cập nhật",
+    "getPlus": "Mua Plus",
+    "enableSplitTunnelingToUse": "Bật Split Tunneling để sử dụng.",
+    "splittunInterfering": "Các cài đặt có thể ảnh hưởng tới Split Tunnel:",
+    "splittunSpnFullOverride": "SPN đang định tuyến toàn bộ lưu lượng, bỏ qua hoàn toàn Split Tunnel",
+    "splittunSpnPartialOverride": "SPN đang định tuyến các kết nối không bị loại trừ, bỏ qua một phần Split Tunnel",
+    "profileIdChanged": "ID hồ sơ đã thay đổi",
+    "profileRekeyed": "Thay đổi dấu vân tay khiến hồ sơ được tạo khóa mới. Bạn có thể tìm ứng dụng trong danh sách ứng dụng để tiếp tục chỉnh sửa.",
+    "historyRemoved": "Đã xóa lịch sử thành công",
+    "failedRemoveHistory": "Xóa lịch sử thất bại",
+    "failedGetProfile": "Không lấy được hồ sơ",
+    "deletingProfile": "Đang xóa hồ sơ {{name}}",
+    "deleteProfileWarning": "Bạn có thực sự muốn xóa hồ sơ này? Mọi cài đặt sẽ bị mất.",
+    "confirmDeleteProfile": "Bạn có muốn xóa hồ sơ này?",
+    "confirmProfileDeletion": "Xác nhận xóa hồ sơ",
+    "yesDelete": "Có, xóa đi",
+    "profileDeleted": "Đã xóa hồ sơ",
+    "profileDeletedDesc": "Đã xóa thành công hồ sơ {{name}}",
+    "deleteSelectedProfiles": {
+      "one": "Bạn có chắc muốn xóa {{count}} hồ sơ đã chọn?",
+      "few": "Bạn có chắc muốn xóa {{count}} hồ sơ đã chọn?",
+      "many": "Bạn có chắc muốn xóa {{count}} hồ sơ đã chọn?",
+      "other": "Bạn có chắc muốn xóa {{count}} hồ sơ đã chọn?"
+    },
+    "selectedProfilesDeleted": "Đã xóa các hồ sơ",
+    "selectedProfilesDeletedDesc": "Tất cả hồ sơ đã chọn đã bị xóa",
+    "failedDeleteProfiles": "Xóa hồ sơ thất bại",
+    "failedDeleteProfilesDesc": "Đã xảy ra lỗi khi xóa một số hồ sơ: {{error}}",
+    "profilesMerged": "Đã gộp hồ sơ thành công",
+    "profilesMergedDesc": "Tất cả hồ sơ đã chọn đã được gộp",
+    "failedMergeProfiles": "Gộp hồ sơ thất bại",
+    "failedDeleteProfile": "Xóa hồ sơ thất bại",
+    "profileSaved": "Đã lưu hồ sơ thành công",
+    "failedSaveProfile": "Lưu hồ sơ thất bại",
+    "failedGetImage": "Không lấy được hình ảnh",
+    "failedChangeAppSettings": "Không thay đổi được cài đặt ứng dụng"
+  },
+  "settings": {
+    "title": "Cài đặt chung",
+    "general": "Chung",
+    "privacy": "Quyền riêng tư",
+    "security": "Bảo mật",
+    "network": "Mạng",
+    "dns": "DNS",
+    "connections": "Kết nối",
+    "filter": "Bộ lọc",
+    "spn": "SPN",
+    "advanced": "Nâng cao",
+    "resetToDefault": "Đặt lại mặc định",
+    "importSettings": "Nhập cài đặt",
+    "exportSettings": "Xuất cài đặt",
+    "searchSettings": "Tìm trong cài đặt...",
+    "openSettings": "Mở cài đặt",
+    "useGlobalSetting": "Dùng cài đặt chung",
+    "cancelExport": "Hủy xuất",
+    "quickSettings": "Cài đặt nhanh",
+    "globalSettings": "Cài đặt chung",
+    "stackedOnGlobal": "Cài đặt này được chồng lên các mục sau",
+    "globalSetting": "cài đặt chung",
+    "inheritedFromGlobal": "Kế thừa từ",
+    "appSpecificConfig": "Cấu hình riêng cho ứng dụng",
+    "interfaceSimple": "Giao diện đơn giản",
+    "interfaceAdvanced": "Giao diện nâng cao",
+    "interfaceDeveloper": "Giao diện nhà phát triển",
+    "subsystem": {
+      "core": {
+        "name": "Lõi"
+      },
+      "dns": {
+        "name": "DNS bảo mật"
+      },
+      "filter": {
+        "name": "Bộ lọc quyền riêng tư"
+      },
+      "history": {
+        "name": "Lịch sử mạng"
+      },
+      "spn": {
+        "name": "SPN"
+      },
+      "splittun": {
+        "name": "Split Tunnel"
+      }
+    },
+    "failedSaveSetting": "Lưu cài đặt thất bại",
+    "confirmRestart": "Bạn có muốn khởi động lại Portmaster ngay bây giờ?",
+    "category": {
+      "general": "Chung",
+      "advanced": "Nâng cao",
+      "development": "Phát triển",
+      "user_interface": "Giao diện người dùng",
+      "updates": "Cập nhật",
+      "metrics": "Số liệu",
+      "network_service": "Dịch vụ mạng",
+      "rules": "Quy tắc",
+      "filter_lists": "Danh sách lọc",
+      "dns_filtering": "Lọc DNS",
+      "network_scope": "Phạm vi mạng",
+      "connection_types": "Loại kết nối",
+      "routing": "Định tuyến",
+      "servers": "Máy chủ",
+      "resolving": "Phân giải",
+      "privacy_filter": "Bộ lọc quyền riêng tư",
+      "other": "khác"
+    }
+  },
+  "rules": {
+    "addRule": "Thêm quy tắc",
+    "removeRules": "Xóa quy tắc",
+    "noEntries": "Không có mục nào",
+    "applied": "đã áp dụng",
+    "fromGlobalSettings": "từ Cài đặt chung",
+    "fromAppSettings": "từ Cài đặt ứng dụng",
+    "selectedCount": "Đã chọn {{ count }} quy tắc",
+    "deletion": "Xóa quy tắc",
+    "confirmDeleteSelected": "Bạn có muốn xóa các quy tắc đã chọn",
+    "updated": "Đã cập nhật quy tắc",
+    "ruleCreated": "Đã tạo quy tắc mới thành công.",
+    "ruleRemoved": "Đã xóa quy tắc khớp thành công.",
+    "failedUpdate": "Cập nhật quy tắc thất bại"
+  },
+  "spn": {
+    "title": "Safing Privacy Network",
+    "status": "Trạng thái",
+    "connected": "Đã kết nối",
+    "disconnected": "Đã ngắt kết nối",
+    "connecting": "Đang kết nối",
+    "disabled": "Đã tắt",
+    "enableToStart": "Bật SPN để bắt đầu sử dụng.",
+    "exit": "Nút ra SPN",
+    "increaseProtection": "Tăng cường bảo vệ quyền riêng tư",
+    "youreProtected": "Bạn đang được bảo vệ",
+    "connectingToSPN": "Đang kết nối tới SPN ...",
+    "map": "Bản đồ",
+    "nodes": "Nút mạng",
+    "routes": "Tuyến",
+    "identities": "Danh tính",
+    "home": "Nhà",
+    "exitNode": "Nút ra",
+    "entryNode": "Nút vào",
+    "transit": "Trung chuyển",
+    "load": "Tải",
+    "latency": "Độ trễ",
+    "countries": "Quốc gia",
+    "loadingData": "Đang tải dữ liệu, vui lòng chờ ...",
+    "login": "Đăng nhập",
+    "enableSPN": "Bật SPN",
+    "pricing": "Bảng giá",
+    "proTip": "Mẹo hay",
+    "statistics": "Thống kê",
+    "totalNodes": "Tổng số nút",
+    "bySafing": "bởi Safing",
+    "byCommunity": "bởi Cộng đồng",
+    "safingNodes": "Nút Safing",
+    "communityNodes": "Nút cộng đồng",
+    "usedAsTransit": "dùng làm trung chuyển",
+    "usedAsExit": "dùng làm nút ra",
+    "clickCountryForDetails": "Nhấp quốc gia để xem chi tiết",
+    "exitNodes": "Nút ra",
+    "nodesInUse": "Nút đang dùng",
+    "appsExitingInCountry": "Các ứng dụng sau có kết nối được định tuyến qua SPN và dùng nút ra tại {{countryName}} ({{countryCode}}):",
+    "connections": "kết nối",
+    "name": "Tên",
+    "operator": "Nhà vận hành",
+    "usedAs": "Dùng làm",
+    "capacity": "Dung lượng",
+    "homeNode": "Nút nhà",
+    "transitNode": "Nút trung chuyển",
+    "showDetails": "Hiện chi tiết",
+    "showExitConnections": "Hiện kết nối ra",
+    "copyNodeID": "Sao chép ID nút",
+    "runBy": "Vận hành bởi",
+    "nodeRunBy": "Nút SPN này được vận hành bởi",
+    "verifiedOperator": "Nhà vận hành đã xác minh: {{owner}}",
+    "community": "Cộng đồng",
+    "nodeOffline": "Nút đang ngoại tuyến",
+    "nodeHasIssues": "Nút có sự cố",
+    "details": "Chi tiết",
+    "verifiedOwner": "Chủ sở hữu đã xác minh",
+    "firstSeen": "Lần đầu thấy",
+    "states": "Trạng thái",
+    "sessionActive": "Phiên đang hoạt động",
+    "hopDistance": "Khoảng cách hop",
+    "hops": "HOPS",
+    "exitConnections": "Kết nối ra",
+    "showExitInMonitor": "Hiện kết nối ra trong giám sát.",
+    "route": "Tuyến",
+    "connectedNodes": "Nút đã kết nối",
+    "homeNodeHelp": "Nút này không biết đích đến của các kết nối của bạn nhưng có thể biết bạn đang ở đâu",
+    "exitNodeHelp": "Nút này không biết bạn là ai nhưng biết đích của những kết nối mà nó được dùng làm nút ra",
+    "transitNodeHelp": "Nút này không biết bạn là ai và bạn đang kết nối tới đâu",
+    "failsafeBlocking": "Đã bật chặn dự phòng",
+    "failedToConnect": "SPN kết nối thất bại",
+    "homeEntryNode": "Nút nhà (vào) của SPN",
+    "connectedTo": "Đã kết nối tới",
+    "uplinkEncrypted": "Đường lên luôn được mã hóa",
+    "builtWithTransport": "Xây dựng với transport/decoy",
+    "tips": {
+      "ctrlClick": "Giữ phím <b><pre>CTRL</pre></b> và nhấp vào một nút trên bản đồ để mở ngay hộp thoại chi tiết nút.",
+      "shiftClick": "Giữ phím <b><pre>SHIFT</pre></b> để mở nhiều lớp phủ nút khi nhấp vào biểu tượng nút.",
+      "moveOverlay": "Để giữ các lớp phủ nút mở, hãy di chuyển chúng bằng biểu tượng di chuyển. Nhấp đúp để đưa lớp phủ về vị trí ban đầu trên bản đồ.",
+      "countryClick": "Nhấp vào một quốc gia để xem thêm thông tin về tất cả các nút tại quốc gia đó và danh sách ứng dụng dùng nút tại quốc gia đó làm danh tính."
+    },
+    "carousel": {
+      "multipleIdentities": "Nhận nhiều danh tính cho mỗi ứng dụng",
+      "multipleIdentitiesDesc": "Tự động nhận vô số danh tính (địa chỉ IP). SPN tính toán một tuyến riêng cho mỗi kết nối qua mạng riêng tư. Trải các kết nối của bạn khắp toàn cầu mà không cần bất kỳ nỗ lực nào.",
+      "accessRegional": "Truy cập nội dung khu vực một cách đơn giản",
+      "accessRegionalDesc": "Một trang web bị chặn hoặc hạn chế tại quốc gia của bạn? Vì SPN làm kết nối đó đi ra gần máy chủ đích, nội dung sẽ tự động được mở khóa. SPN có độ phủ tốt nhất ở châu Âu và Bắc Mỹ.",
+      "adjustPrivacy": "Dễ dàng điều chỉnh",
+      "yourPrivacy": "quyền riêng tư của bạn",
+      "adjustPrivacyDesc": "SPN hoạt động ngay và làm phần việc nặng cho bạn. Nhưng tất nhiên bạn có thể dễ dàng cấu hình để phù hợp với nhu cầu: Loại trừ một số ứng dụng và tên miền khỏi SPN. Hoặc không bao giờ đi ra tại một số quốc gia. Và nhiều hơn nữa...",
+      "builtFromScratch": "Xây dựng từ đầu, cho",
+      "builtFromScratchDesc": "SPN được xây dựng từ con số không. Quyền riêng tư được tích hợp sẵn. Lấy cảm hứng từ Tor, nó có định tuyến hành và mã hóa hiện đại. Hoàn toàn mã nguồn mở nên mọi tuyên bố của chúng tôi đều có thể kiểm chứng.",
+      "byeByeVpns": "Tạm biệt VPN",
+      "byeByeVpnsDesc": "Công nghệ VPN KHÔNG được xây dựng cho quyền riêng tư của người dùng mà cho bảo mật doanh nghiệp. Vì vậy, bạn chỉ có thể tin vào chính sách của nhà cung cấp VPN - và nhiều nhà cung cấp đã bị phát hiện lạm dụng dữ liệu người dùng. Thành thật mà nói, cách tốt nhất: đừng trả tiền cho công nghệ lỗi thời nữa.",
+      "mostVpns": "Hầu hết VPN",
+      "readComparisonBlog": "Đọc bài so sánh",
+      "multipleIdentitiesSimultaneous": "Nhiều danh tính (đồng thời)",
+      "individualAppsSettings": "Cài đặt riêng cho từng ứng dụng",
+      "easySetup": "Thiết lập dễ dàng",
+      "browserOnly": "Chỉ trình duyệt",
+      "availability": "Tính khả dụng",
+      "openSource": "Mã nguồn mở",
+      "builtForPrivacy": "Xây dựng cho quyền riêng tư"
+    },
+    "networkStatus": {
+      "title": "Trạng thái mạng",
+      "loading": "Đang tải trạng thái mạng ...",
+      "openOnGithub": "Mở trên Github",
+      "opened": "đã mở",
+      "closed": "đã đóng",
+      "by": "bởi"
+    },
+    "loggingIn": "Đăng nhập SPN",
+    "loggingOut": "Đăng xuất SPN"
+  },
+  "support": {
+    "title": "Hỗ trợ",
+    "getHelp": "Nhận trợ giúp",
+    "reportBug": "Báo cáo lỗi",
+    "documentation": "Tài liệu",
+    "community": "Cộng đồng",
+    "email": "Hỗ trợ qua email",
+    "github": "Vấn đề trên GitHub",
+    "discord": "Discord",
+    "includedDebugInfo": "Thông tin gỡ lỗi kèm theo",
+    "ticket": "Phiếu hỗ trợ",
+    "submitTicket": "Gửi phiếu",
+    "debugInfo": "Thông tin gỡ lỗi",
+    "systemInfo": "Thông tin hệ thống",
+    "logs": "Nhật ký",
+    "copyToClipboard": "Sao chép vào clipboard",
+    "downloadLogs": "Tải nhật ký",
+    "openOnGithub": "Mở trên GitHub",
+    "createOnGithub": "Tạo trên GitHub",
+    "sendPrivateTicket": "Gửi phiếu riêng tư",
+    "relatedIssues": "Vấn đề liên quan",
+    "publicIssuesRelated": "Các vấn đề công khai liên quan đến tiêu đề của bạn:",
+    "noRelatedIssuesFound": "Không tìm thấy vấn đề liên quan nào.",
+    "opened": "đã mở",
+    "closed": "đã đóng",
+    "debugInfoDescription": "Thông tin gỡ lỗi sau sẽ được gửi kèm báo cáo của bạn. Vui lòng kiểm tra và xóa thông tin có thể nhạy cảm. Thông tin gỡ lỗi gửi kèm báo cáo sẽ được lưu trên máy chủ pastebin tự vận hành của Safing và có thể xem qua url được tạo. Dữ liệu tự động bị xóa sau một tháng.",
+    "portmasterVersion": "Phiên bản Portmaster",
+    "builtOn": "xây dựng ngày",
+    "page": {
+      "sections": {
+        "resources": "Tài nguyên",
+        "communities": "Cộng đồng & Hỗ trợ",
+        "makeReport": "Tạo báo cáo"
+      },
+      "wiki": {
+        "title": "📘 Wiki & Câu hỏi thường gặp Portmaster",
+        "shortHelp": "Tìm trong cơ sở kiến thức và FAQ của Portmaster."
+      },
+      "handbook": {
+        "title": "🔖 Sổ tay cài đặt",
+        "shortHelp": "Tài liệu tham khảo về tất cả cài đặt của Portmaster."
+      },
+      "blog": {
+        "title": "📑 Blog Safing",
+        "shortHelp": "Đọc các bài viết và thông báo của chúng tôi."
+      },
+      "discord": {
+        "title": "Tham gia với chúng tôi trên Discord",
+        "shortHelp": "Nhận trợ giúp từ cộng đồng và bot AI của chúng tôi trên Discord."
+      },
+      "mastodon": {
+        "title": "Theo dõi chúng tôi trên Mastodon",
+        "shortHelp": "Nhận cập nhật và những câu đùa về quyền riêng tư trên Mastodon."
+      },
+      "twitter": {
+        "title": "Theo dõi chúng tôi trên Twitter",
+        "shortHelp": "Nhận cập nhật và những câu đùa về quyền riêng tư trên Twitter."
+      },
+      "email": {
+        "title": "Hỗ trợ Safing qua email",
+        "shortHelp": "Nếu là người đăng ký, hãy liên hệ trực tiếp với đội ngũ Safing."
+      },
+      "reportBug": {
+        "title": "🐞 Báo cáo lỗi",
+        "shortHelp": "Tìm thấy lỗi? Hãy báo cáo phát hiện của bạn để Portmaster tốt hơn cho mọi người.",
+        "repoHelp": "Lỗi xảy ra ở đâu?"
+      },
+      "feedback": {
+        "title": "💡 Đề xuất cải tiến",
+        "shortHelp": "Đề xuất cải tiến hoặc tính năng mới cho Portmaster.",
+        "repoHelp": "Bạn muốn cải tiến điều gì?"
+      },
+      "compatibility": {
+        "title": "📝 Tạo báo cáo tương thích",
+        "shortHelp": "Báo cáo mức tương thích của Portmaster với các bản phân phối Linux, ứng dụng VPN hoặc phần mềm thông thường."
+      }
+    },
+    "form": {
+      "reportBug": {
+        "whatHappened": {
+          "title": "Chuyện gì đã xảy ra?",
+          "help": "Mô tả chi tiết chuyện gì đã xảy ra"
+        },
+        "expected": {
+          "title": "Bạn mong đợi điều gì?",
+          "help": "Mô tả điều bạn mong đợi thay vào đó"
+        },
+        "reproduce": {
+          "title": "Bạn tái hiện nó thế nào?",
+          "help": "Mô tả cách tái hiện sự cố"
+        },
+        "additionalInfo": {
+          "title": "Thông tin bổ sung",
+          "help": "Cung cấp thêm chi tiết nếu cần"
+        }
+      },
+      "feedback": {
+        "addOrChange": {
+          "title": "Bạn muốn thêm hoặc thay đổi điều gì?"
+        },
+        "whyNeeded": {
+          "title": "Vì sao bạn và người khác cần điều này?"
+        }
+      },
+      "compatibility": {
+        "whatWorked": {
+          "title": "Điều gì đã hoạt động?",
+          "help": "Mô tả điều đã hoạt động"
+        },
+        "whatDidntWork": {
+          "title": "Điều gì không hoạt động?",
+          "help": "Mô tả chi tiết điều không hoạt động"
+        },
+        "additionalInfo": {
+          "title": "Thông tin bổ sung",
+          "help": "Cung cấp thêm chi tiết nếu cần"
+        }
+      },
+      "debugDataFailed": "Không lấy được dữ liệu gỡ lỗi",
+      "copiedToClipboard": "Đã sao chép vào clipboard",
+      "copyFailed": "Sao chép vào clipboard thất bại",
+      "dialog": {
+        "githubCaption": "Thận trọng",
+        "githubHeader": "Tạo vấn đề trên GitHub",
+        "githubMessage": "Bạn có thể dễ dàng tạo vấn đề bằng tài khoản GitHub của mình. Hoặc tạo vấn đề GitHub riêng tư, nhưng khi đó chúng tôi sẽ không có cách nào liên lạc với bạn để biết thêm thông tin.",
+        "githubWithoutAccount": "Tạo không cần tài khoản",
+        "githubUseAccount": "Dùng tài khoản của tôi",
+        "contactCaption": "Thông tin",
+        "contactHeader": "Chúng ta nên liên lạc thế nào?",
+        "contactMessage": "Vui lòng nhập địa chỉ email để chúng tôi có thể trao đổi cho đến khi giải quyết xong vấn đề.",
+        "contactEmailPlaceholder": "Email (không bắt buộc)",
+        "contactCreate": "Tạo phiếu"
+      }
+    }
+  },
+  "notifications": {
+    "title": "Thông báo",
+    "notification": "Thông báo",
+    "broadcastNotification": "Thông báo phát sóng",
+    "noNotifications": "Không có thông báo",
+    "markAllRead": "Đánh dấu tất cả đã đọc",
+    "clearAll": "Xóa tất cả",
+    "new": "Mới",
+    "read": "Đã đọc",
+    "failedPerformAction": "Thực hiện hành động thất bại: {{error}}",
+    "cannotHandleActionType": "Không xử lý được loại hành động {{type}}"
+  },
+  "prompts": {
+    "title": "Lời nhắc kết nối",
+    "noPrompts": "Không có lời nhắc",
+    "allow": "Cho phép",
+    "block": "Chặn",
+    "allowOnce": "Cho phép một lần",
+    "blockOnce": "Chặn một lần",
+    "allowAlways": "Luôn cho phép",
+    "blockAlways": "Luôn chặn",
+    "remember": "Ghi nhớ lựa chọn này",
+    "perConnection": "Theo từng kết nối",
+    "allowAll": "Cho phép tất cả",
+    "blockAll": "Chặn tất cả",
+    "defaultAction": "Hành động mặc định",
+    "allowApp": "Cho phép ứng dụng",
+    "blockApp": "Chặn ứng dụng",
+    "changeDefault": "Đổi mặc định",
+    "more": "thêm",
+    "showLess": "Thu gọn",
+    "allowDomain": "Cho phép tên miền",
+    "allowIp": "Cho phép IP",
+    "blockDomain": "Chặn tên miền",
+    "blockIp": "Chặn IP",
+    "someAppsWantToConnect": "Một số ứng dụng muốn thiết lập kết nối:"
+  },
+  "network": {
+    "rating": "Đánh giá mạng",
+    "trusted": "Tin cậy",
+    "untrusted": "Không tin cậy",
+    "danger": "Nguy hiểm",
+    "home": "Nhà riêng",
+    "public": "Công khai",
+    "unknown": "Không rõ",
+    "notRoutedThroughSpn": "Kết nối từ {{ app }} không được định tuyến qua SPN."
+  },
+  "security": {
+    "status": "Trạng thái bảo mật",
+    "secure": "An toàn",
+    "warning": "Cảnh báo",
+    "critical": "Nghiêm trọng",
+    "protection": "Bảo vệ",
+    "enabled": "Đã bật",
+    "disabled": "Đã tắt",
+    "paused": "Đã tạm dừng"
+  },
+  "time": {
+    "created": "Đã tạo",
+    "lastEdited": "Sửa lần cuối",
+    "seconds": "{{count}} giây",
+    "minutes": "{{count}} phút",
+    "hours": "{{count}} giờ",
+    "days": "{{count}} ngày",
+    "weeks": "{{count}} tuần",
+    "months": "{{count}} tháng",
+    "years": "{{count}} năm",
+    "ago": "trước",
+    "in": "trong"
+  },
+  "account": {
+    "details": "Chi tiết tài khoản",
+    "yourPackage": "Gói của bạn",
+    "accessUntil": "Truy cập đến",
+    "yourSubscription": "Đăng ký của bạn",
+    "nextPaymentDate": "Ngày thanh toán tiếp theo",
+    "accessPaidUntil": "Đã thanh toán đến",
+    "username": "Tên người dùng",
+    "password": "Mật khẩu",
+    "deviceName": "Tên thiết bị",
+    "accountState": "Trạng thái tài khoản",
+    "features": "Tính năng",
+    "deviceID": "ID thiết bị",
+    "loggedInSince": "Đăng nhập từ",
+    "login": {
+      "title": "Đăng nhập tài khoản Safing",
+      "unlockFeatures": "Mở khóa các tính năng mạnh mẽ.",
+      "forcedLogout": "Bạn đã bị máy chủ tài khoản đăng xuất.",
+      "checkAccount": "Vui lòng kiểm tra tài khoản của bạn.",
+      "yourAccount": "tài khoản của bạn",
+      "signIn": "ĐĂNG NHẬP",
+      "signUpSubscribe": "Đăng ký và theo dõi gói"
+    }
+  },
+  "errors": {
+    "connectionFailed": "Kết nối thất bại",
+    "loadingFailed": "Tải dữ liệu thất bại",
+    "saveFailed": "Lưu thất bại",
+    "unknownError": "Đã xảy ra lỗi không xác định",
+    "networkError": "Lỗi mạng",
+    "serverError": "Lỗi máy chủ",
+    "notFound": "Không tìm thấy",
+    "unauthorized": "Không được phép",
+    "forbidden": "Bị cấm truy cập"
+  },
+  "service": {
+    "connecting": "Đang kết nối tới dịch vụ hệ thống ...",
+    "notRunning": "Dịch vụ hệ thống Portmaster không chạy:",
+    "startNow": "Khởi động ngay",
+    "notFound": "Không tìm thấy dịch vụ hệ thống Portmaster.",
+    "reinstall": "Vui lòng cài đặt lại ứng dụng.",
+    "getHelp": "Nhận trợ giúp",
+    "unsupportedManager": "Trình quản lý dịch vụ hệ thống của bạn không được hỗ trợ. Hãy đảm bảo Portmaster đang chạy.",
+    "unknownError": "Lỗi không xác định:"
+  },
+  "intro": {
+    "step1": {
+      "title": "Portmaster bảo vệ quyền riêng tư của bạn",
+      "description": "Portmaster tăng cường quyền riêng tư với các mặc định mạnh mẽ - không cần cấu hình! Tất nhiên bạn có thể tùy chỉnh mọi thứ theo nhu cầu của mình.",
+      "quickSetup": "Thiết lập nhanh"
+    },
+    "step2": {
+      "title": "Trình theo dõi bị chặn trên toàn hệ thống",
+      "description": "Portmaster tự động chặn quảng cáo, trình theo dõi và máy chủ mã độc trên toàn bộ thiết bị của bạn. Portmaster biết cần chặn gì nhờ các danh sách tên miền đáng tin cậy, cũng được trình chặn quảng cáo trong trình duyệt sử dụng, v.v. Bạn luôn có thể tùy chỉnh trong cài đặt."
+    },
+    "step3": {
+      "title": "DNS bảo mật cho mọi kết nối",
+      "description": "Portmaster tự động mã hóa mọi truy vấn DNS của bạn để bảo vệ chúng khỏi những ánh mắt tò mò. Portmaster đặt một nhà cung cấp mặc định, nhưng bạn luôn có thể chuyển sang nhà cung cấp DNS-over-TLS riêng trong cài đặt chung."
+    },
+    "step4": {
+      "title": "Tìm hiểu thêm khi khám phá",
+      "description": "Portmaster còn rất nhiều điều để cung cấp. Khi muốn tìm hiểu sâu hơn, bạn luôn có thể nhấp vào biểu tượng thông tin để biết thêm về một tính năng. Hãy để ý đến chúng!",
+      "clickMe": "Nhấp vào tôi!"
+    }
+  },
+  "dialogs": {
+    "mergeProfileDescription": "Vui lòng chọn hồ sơ chính. Tất cả hồ sơ khác đã chọn sẽ được gộp vào hồ sơ chính bằng cách sao chép siêu dữ liệu, dấu vân tay và biểu tượng vào một hồ sơ mới. Chỉ cài đặt của hồ sơ chính được giữ lại.",
+    "primaryProfile": "Hồ sơ chính",
+    "newProfileName": "Tên cho hồ sơ mới",
+    "newProfileNamePlaceholder": "Tên hồ sơ mới",
+    "merge": "Gộp",
+    "editAppProfile": "Sửa hồ sơ ứng dụng",
+    "createNewAppProfile": "Tạo hồ sơ ứng dụng mới",
+    "general": "Chung",
+    "processMatching": "Khớp tiến trình",
+    "configureBasicInfo": "Cấu hình thông tin hồ sơ cơ bản như tên, mô tả và biểu tượng tùy chọn.",
+    "chooseIcon": "Chọn biểu tượng",
+    "resetIcon": "Đặt lại biểu tượng",
+    "iconRequirements": "Biểu tượng phải nhỏ hơn 10kB và kích thước không vượt quá 512x512 px. Chỉ hỗ trợ tệp JPG và PNG.",
+    "fingerprintDescription": "Hồ sơ này sẽ được áp dụng cho các tiến trình khớp với một trong các dấu vân tay sau:",
+    "noFingerprints": "Chưa cấu hình dấu vân tay. Hãy nhấn 'Thêm mới' để bắt đầu.",
+    "addNew": "Thêm mới",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "confirmDelete": "Bạn có chắc muốn xóa mục này?",
+    "import": "Nhập",
+    "export": "Xuất",
+    "importSettings": "Nhập cài đặt",
+    "exportSettings": "Xuất cài đặt",
+    "selectFile": "Chọn tệp",
+    "downloadFile": "Tải tệp",
+    "closeUI": "Đóng giao diện người dùng",
+    "closeUIMessage": "Đóng giao diện người dùng không tắt Portmaster. Bạn có thể tắt Portmaster trong Cài đặt hoặc trong biểu tượng khay hệ thống.",
+    "neverShowAgain": "Không hiện lại",
+    "closeUIButton": "Đóng giao diện",
+    "progress": {
+      "status": "Trạng thái",
+      "uploadingDebug": "Đang tải lên dữ liệu gỡ lỗi ...",
+      "creatingIssue": "Đang tạo vấn đề trên GitHub ...",
+      "creatingTicket": "Đang tạo phiếu hỗ trợ riêng tư ...",
+      "ticketPrepared": "Đã chuẩn bị phiếu thành công",
+      "ticketCreated": "Đã tạo phiếu thành công!",
+      "useButtonToOpen": "Dùng nút sau để mở biểu mẫu vấn đề GitHub đã điền sẵn:",
+      "createIssue": "Tạo vấn đề",
+      "issueCreatedSuccess": "Chúng tôi đã tạo vấn đề trên GitHub cho bạn thành công.",
+      "useFollowingLink": "Dùng liên kết sau để kiểm tra cập nhật:",
+      "willContactYou": "Chúng tôi sẽ liên hệ với bạn sớm nhất có thể.",
+      "failedToCreate": "Tạo phiếu hỗ trợ thất bại",
+      "errorOccurred": "Đã xảy ra lỗi khi tạo phiếu hỗ trợ của bạn:",
+      "openIssue": "Mở vấn đề",
+      "copyUrl": "Sao chép URL"
+    },
+    "exportDialog": {
+      "settingsExport": "Xuất cài đặt",
+      "profileExport": "Xuất hồ sơ",
+      "copyToClipboard": "Sao chép vào clipboard",
+      "settingsExportHint": "Vui lòng chọn tất cả cài đặt bạn muốn xuất rồi nhấn \"Lưu\" để tạo bản xuất. Lưu ý rằng các cài đặt dùng giá trị mặc định của hệ thống không thể xuất và sẽ bị ẩn."
+    },
+    "importDialog": {
+      "importSettings": "Nhập cài đặt",
+      "importProfile": "Nhập hồ sơ",
+      "pasteContent": "Vui lòng dán \"Nội dung xuất\" hoặc dùng \"Chọn tệp\" để chọn tệp từ ổ cứng.",
+      "configuration": "Cấu hình",
+      "resetSettings": "Đặt lại tất cả cài đặt về mặc định trước khi nhập",
+      "allowUnknown": "Cho phép cài đặt không rõ",
+      "allowReplace": "Cho phép thay thế hồ sơ hiện có",
+      "autoRestart": "Tự động khởi động lại Portmaster sau khi nhập thành công",
+      "warningUnknown": "Bản xuất này chứa cài đặt không rõ. Để nhập, bạn phải bật \"Cho phép cài đặt không rõ\".",
+      "warningOverwriteSettings": "Bản xuất này sẽ ghi đè các cài đặt bạn đã thay đổi.",
+      "warningOverwriteProfile": "Bản xuất này sẽ ghi đè một hồ sơ hiện có.",
+      "deleteMergedProfiles": "Và xóa {{count}} hồ sơ đã gộp trước đó",
+      "warningRestart": "Bản xuất này sẽ cần khởi động lại Portmaster để có hiệu lực.",
+      "chooseFile": "Chọn tệp"
+    },
+    "processDetails": {
+      "title": "Chi tiết tiến trình",
+      "general": "Chung",
+      "name": "Tên",
+      "user": "Người dùng",
+      "processId": "ID tiến trình",
+      "processGroupId": "ID nhóm tiến trình",
+      "parentProcessId": "ID tiến trình cha",
+      "path": "Đường dẫn",
+      "createProfileForPath": "Tạo hồ sơ mới cho mọi tiến trình có đường dẫn này",
+      "executableName": "Tên tệp thực thi",
+      "commandLine": "Dòng lệnh",
+      "createProfileForCmdline": "Tạo hồ sơ mới cho mọi tiến trình có dòng lệnh này",
+      "tags": "Nhãn",
+      "noTags": "Tiến trình này không có nhãn nào.",
+      "environment": "Môi trường",
+      "noEnvVars": "Tiến trình này không có biến môi trường nào.",
+      "createProfileForEnv": "Tạo hồ sơ mới cho mọi tiến trình có biến môi trường này"
+    },
+    "edit": {
+      "idPlaceholder": "Mã định danh duy nhất cho hồ sơ. Để trống để tạo ngẫu nhiên.",
+      "name": "Tên",
+      "namePlaceholder": "Tên cho hồ sơ",
+      "description": "Mô tả",
+      "descriptionPlaceholder": "Mô tả tùy chọn của hồ sơ",
+      "icon": "Biểu tượng",
+      "tag": "Nhãn",
+      "commandLine": "Dòng lệnh",
+      "environment": "Môi trường",
+      "path": "Đường dẫn",
+      "key": "Khóa",
+      "equals": "Bằng",
+      "prefix": "Tiền tố",
+      "regex": "Regex",
+      "value": "Giá trị",
+      "copySettings": "Sao chép cài đặt",
+      "selectProfileToCopy": "Chọn hồ sơ để sao chép cài đặt từ:",
+      "searchProfiles": "Tìm hồ sơ",
+      "add": "Thêm",
+      "copySettingsInfo": "Cài đặt sẽ được sao chép từ tất cả hồ sơ đã chỉ định theo thứ tự, với cài đặt từ hồ sơ đứng trước được ưu tiên. Cài đặt hiện có có thể bị ghi đè."
+    }
+  },
+  "config": {
+    "core/apiKeys": {
+      "name": "Khóa API",
+      "description": "Khai báo khóa API để truy cập đặc quyền"
+    },
+    "core/automaticIntelUpdates": {
+      "name": "Tự cập nhật dữ liệu tình báo",
+      "description": "Tự động tải dữ liệu tình báo"
+    },
+    "core/automaticUpdates": {
+      "name": "Tự cập nhật phần mềm",
+      "description": "Tự động tải bản cập nhật phần mềm"
+    },
+    "core/devMode": {
+      "name": "Chế độ phát triển",
+      "description": "Gỡ bỏ các hạn chế bảo mật để gỡ lỗi"
+    },
+    "core/enableProcessDetection": {
+      "name": "Phát hiện tiến trình",
+      "description": "Gán lưu lượng mạng cho từng tiến trình"
+    },
+    "core/expertiseLevel": {
+      "name": "Chế độ giao diện",
+      "description": "Số lượng cài đặt được hiển thị"
+    },
+    "core/listenAddress": {
+      "name": "Địa chỉ API",
+      "description": "IP và cổng của API nội bộ"
+    },
+    "core/locale": {
+      "name": "Định dạng thời gian",
+      "description": "Định dạng giờ và ngày"
+    },
+    "core/log/level": {
+      "name": "Mức ghi nhật ký",
+      "description": "Mức độ chi tiết của nhật ký"
+    },
+    "core/metrics/comment": {
+      "name": "Ghi chú chỉ số",
+      "description": "Nhãn ghi chú cho chỉ số"
+    },
+    "core/metrics/instance": {
+      "name": "Phiên chỉ số",
+      "description": "Tên phiên Prometheus"
+    },
+    "core/metrics/push": {
+      "name": "Gửi chỉ số",
+      "description": "URL để gửi chỉ số"
+    },
+    "core/networkService": {
+      "name": "Dịch vụ mạng",
+      "description": "Chạy như một dịch vụ mạng"
+    },
+    "core/releaseChannel": {
+      "name": "Kênh phát hành",
+      "description": "Stable để ổn định, Beta để có tính năng mới"
+    },
+    "core/releaseLevel": {
+      "name": "Độ ổn định tính năng",
+      "description": "Dùng thử các tính năng chưa ổn định"
+    },
+    "core/useSystemNotifications": {
+      "name": "Thông báo",
+      "description": "Gửi thông báo trên màn hình"
+    },
+    "dns/dontResolveSpecialDomains": {
+      "name": "Chặn TLD đặc biệt",
+      "description": "Chặn .onion, .i2p, v.v."
+    },
+    "dns/listenAddress": {
+      "name": "Địa chỉ máy chủ DNS",
+      "description": "IP và cổng của DNS nội bộ"
+    },
+    "dns/nameserverRetryRate": {
+      "name": "Thử lại máy chủ DNS",
+      "description": "Khoảng thời gian thử lại khi DNS gặp lỗi"
+    },
+    "dns/nameservers": {
+      "name": "Máy chủ DNS",
+      "description": "Các máy chủ dùng để phân giải DNS"
+    },
+    "dns/noAssignedNameservers": {
+      "name": "Bỏ qua DNS hệ thống",
+      "description": "Bỏ qua các máy chủ DNS của hệ thống"
+    },
+    "dns/noInsecureProtocols": {
+      "name": "Chỉ dùng DNS bảo mật",
+      "description": "Không dùng DNS thường (không mã hóa)"
+    },
+    "dns/noMulticastDNS": {
+      "name": "Bỏ qua DNS multicast",
+      "description": "Không dùng mDNS"
+    },
+    "dns/useStaleCache": {
+      "name": "Dùng bộ nhớ đệm DNS",
+      "description": "Dùng bộ nhớ đệm cả khi đã hết hạn"
+    },
+    "filter/askTimeout": {
+      "name": "Thời hạn lời nhắc",
+      "description": "Thời gian chờ trả lời lời nhắc"
+    },
+    "filter/askWithSystemNotifications": {
+      "name": "Lời nhắc trên màn hình",
+      "description": "Gửi lời nhắc ra màn hình"
+    },
+    "filter/blockInbound": {
+      "name": "Chặn kết nối đến",
+      "description": "Chặn các kết nối đi vào"
+    },
+    "filter/blockInternet": {
+      "name": "Chặn Internet",
+      "description": "Chặn truy cập Internet"
+    },
+    "filter/blockLAN": {
+      "name": "Chặn mạng LAN",
+      "description": "Chặn mạng cục bộ"
+    },
+    "filter/blockLocal": {
+      "name": "Chặn localhost",
+      "description": "Chặn các kết nối nội bộ"
+    },
+    "filter/blockP2P": {
+      "name": "Chặn P2P",
+      "description": "Chặn các kết nối trực tiếp"
+    },
+    "filter/customListFile": {
+      "name": "Danh sách lọc tùy chỉnh",
+      "description": "Đường dẫn tới tệp bộ lọc"
+    },
+    "filter/defaultAction": {
+      "name": "Hành động mặc định",
+      "description": "Hành động khi không có quy tắc nào khớp"
+    },
+    "filter/disableAutoPermit": {
+      "name": "Tắt tự động cho phép",
+      "description": "Tắt việc tự động cho phép"
+    },
+    "filter/dnsQueryInterception": {
+      "name": "DNS liền mạch",
+      "description": "Chặn bắt các truy vấn DNS"
+    },
+    "filter/domainHeuristics": {
+      "name": "Suy luận tên miền",
+      "description": "Chặn các tên miền đáng ngờ"
+    },
+    "filter/enable": {
+      "name": "Bộ lọc quyền riêng tư",
+      "description": "Bật bộ lọc quyền riêng tư"
+    },
+    "filter/endpoints": {
+      "name": "Quy tắc kết nối ra",
+      "description": "Quy tắc cho các kết nối đi ra"
+    },
+    "filter/includeCNAMEs": {
+      "name": "Chặn bí danh tên miền",
+      "description": "Chặn các bí danh CNAME"
+    },
+    "filter/includeSubdomains": {
+      "name": "Chặn tên miền con",
+      "description": "Chặn cả tên miền con từ danh sách"
+    },
+    "filter/lists": {
+      "name": "Danh sách bộ lọc",
+      "description": "Bật các danh sách bộ lọc"
+    },
+    "filter/permanentVerdicts": {
+      "name": "Phán quyết thường trực",
+      "description": "Cải thiện hiệu năng"
+    },
+    "filter/preventBypassing": {
+      "name": "Ngăn vòng tránh DNS",
+      "description": "Ngăn chặn việc vòng tránh DNS"
+    },
+    "filter/removeBlockedDNS": {
+      "name": "Loại bỏ IP bị chặn",
+      "description": "Loại bỏ các địa chỉ IP bị chặn"
+    },
+    "filter/removeOutOfScopeDNS": {
+      "name": "DNS chia tách",
+      "description": "Tách DNS toàn cầu và DNS riêng tư"
+    },
+    "filter/serviceEndpoints": {
+      "name": "Quy tắc kết nối đến",
+      "description": "Quy tắc cho các kết nối đi vào"
+    },
+    "history/enable": {
+      "name": "Lịch sử mạng",
+      "description": "Lưu lịch sử kết nối"
+    },
+    "history/keep": {
+      "name": "Thời gian lưu lịch sử",
+      "description": "Số ngày lưu lịch sử kết nối"
+    },
+    "spn/dnsExitPolicy": {
+      "name": "Quy tắc nút ra DNS",
+      "description": "Quốc gia cho các nút ra DNS"
+    },
+    "spn/enable": {
+      "name": "Mô-đun SPN",
+      "description": "Bật mô-đun SPN"
+    },
+    "spn/exitHubPolicy": {
+      "name": "Quy tắc nút ra",
+      "description": "Quốc gia cho các nút ra"
+    },
+    "spn/homePolicy": {
+      "name": "Quy tắc nút nhà",
+      "description": "Quốc gia cho nút nhà"
+    },
+    "spn/routingAlgorithm": {
+      "name": "Thuật toán SPN",
+      "description": "Cân bằng tốc độ và quyền riêng tư"
+    },
+    "spn/specialAccessCode": {
+      "name": "Mã truy cập SPN",
+      "description": "Mã dùng để truy cập thử nghiệm"
+    },
+    "spn/transitHubPolicy": {
+      "name": "Nút trung chuyển",
+      "description": "Quốc gia cho các nút trung chuyển"
+    },
+    "spn/trustNodes": {
+      "name": "Nút tin cậy",
+      "description": "Các nút cộng đồng được tin cậy"
+    },
+    "spn/usagePolicy": {
+      "name": "Quy tắc SPN",
+      "description": "Các trang web định tuyến qua SPN"
+    },
+    "spn/use": {
+      "name": "Dùng SPN",
+      "description": "Bảo vệ lưu lượng qua SPN"
+    },
+    "spn/useCommunityNodes": {
+      "name": "Nút cộng đồng",
+      "description": "Dùng các nút không thuộc Safing"
+    },
+    "splittun/enable": {
+      "name": "Mô-đun Split Tunnel",
+      "description": "Khởi động mô-đun Split Tunnel. Nếu tắt, tính năng Split Tunnel sẽ bị vô hiệu hóa hoàn toàn trên thiết bị này."
+    },
+    "splittun/use": {
+      "name": "Dùng Split Tunnel",
+      "description": "Định tuyến lưu lượng cụ thể qua một giao diện mạng khác, bỏ qua định tuyến mặc định của hệ thống (hữu ích để tránh VPN cho một số ứng dụng).\n\nKhi bạn bật tùy chọn này và để trống mục Giao diện mạng, Portmaster sẽ cố định tuyến lưu lượng của bạn qua giao diện mạng vật lý mặc định.\n\nQuan trọng: SPN được ưu tiên hơn Split Tunnel. Để dùng Split Tunnel cùng SPN, hãy cấu hình SPN theo từng ứng dụng hoặc định nghĩa các ngoại lệ để Split Tunnel có hiệu lực."
+    },
+    "splittun/networkInterface": {
+      "name": "Giao diện mạng",
+      "description": "Chỉ định giao diện mạng để định tuyến lưu lượng Split Tunnel. Bạn có thể khai báo bằng:\n- Tên giao diện: \"Ethernet\", \"Wi-Fi\", \"wlan0\", v.v.\n- Địa chỉ IP của giao diện: \"192.168.1.1\", \"10.0.0.1\", v.v.\n- Địa chỉ MAC của giao diện: \"00:1A:2B:3C:4D:5E\", \"01:23:45:67:89:AB\", v.v.\n\nĐể trống để Portmaster tự phát hiện giao diện mạng vật lý và bỏ qua các giao diện VPN ảo. Điều này giúp vòng tránh các đường hầm VPN. Để đáng tin cậy hơn, bạn có thể chỉ định giao diện thủ công nếu giá trị để trống không hoạt động như mong đợi.\n\nQuan trọng: Kết nối sẽ bị ngắt nếu không phát hiện được giao diện mạng hoặc giao diện đó không còn khả dụng.\n\nQuan trọng: SPN được ưu tiên hơn Split Tunnel. Để dùng Split Tunnel cùng SPN, hãy cấu hình SPN theo từng ứng dụng hoặc định nghĩa các ngoại lệ để Split Tunnel có hiệu lực."
+    },
+    "splittun/usagePolicy": {
+      "name": "Quy tắc Split Tunnel",
+      "description": "Tùy chỉnh quy tắc cho biết kết nối nào nên hoặc không nên được định tuyến qua Split Tunnel. Chỉ hoạt động khi bật \"Dùng Split Tunnel\".\n\nQuan trọng: SPN được ưu tiên hơn Split Tunnel. Để dùng Split Tunnel cùng SPN, hãy cấu hình SPN theo từng ứng dụng hoặc định nghĩa các ngoại lệ để Split Tunnel có hiệu lực."
+    },
+    "spn/publicHub/name": {
+      "name": "Tên",
+      "description": "Tên dễ đọc của nút."
+    },
+    "spn/publicHub/group": {
+      "name": "Nhóm",
+      "description": "Tên nhóm nút mà nút này thuộc về."
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "Địa chỉ liên hệ",
+      "description": "Địa chỉ có thể liên hệ với nhà vận hành nút."
+    },
+    "spn/publicHub/contactService": {
+      "name": "Dịch vụ liên hệ",
+      "description": "Tên dịch vụ tương ứng với địa chỉ liên hệ, nếu không phải email."
+    },
+    "spn/publicHub/hosters": {
+      "name": "Đơn vị lưu trữ",
+      "description": "Danh sách tất cả các tổ chức, đơn vị tham gia lưu trữ nút này."
+    },
+    "spn/publicHub/datacenter": {
+      "name": "Trung tâm dữ liệu",
+      "description": "Mã định danh trung tâm dữ liệu nơi nút này được đặt."
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "Địa chỉ IPv4 của nút này. Phải truy cập được từ mọi nơi trên toàn cầu."
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "Địa chỉ IPv6 của nút này. Phải truy cập được từ mọi nơi trên toàn cầu."
+    },
+    "spn/publicHub/transports": {
+      "name": "Giao thức truyền tải",
+      "description": "Danh sách các giao thức truyền tải mà nút này hỗ trợ."
+    },
+    "spn/publicHub/entry": {
+      "name": "Đầu vào",
+      "description": "Định nghĩa chính sách đầu vào. Định dạng giống như với danh sách điểm cuối. Mặc định là cho phép."
+    },
+    "spn/publicHub/exit": {
+      "name": "Đầu ra",
+      "description": "Định nghĩa chính sách đầu ra. Định dạng giống như với danh sách điểm cuối. Mặc định là cho phép."
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "Cho phép kết nối không mã hóa",
+      "description": "Công bố rằng nút này có thể xử lý các kết nối không mã hóa, theo như máy khách phát hiện."
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "Chỉ kết nối từ IP đã công bố",
+      "description": "Chỉ kết nối từ (gắn với) các địa chỉ IP đã công bố."
+    },
+    "filter/excludePaths": {
+      "name": "Thư mục loại trừ",
+      "description": "Các chương trình chạy từ những thư mục này hoặc thư mục con của chúng sẽ bỏ qua hoàn toàn bộ lọc quyền riêng tư: không lời nhắc, không chặn và không lọc DNS."
+    },
+    "failedGenerateExport": "Không tạo được bản xuất"
+  },
+  "folderExclusions": {
+    "title": "Chọn một thư mục",
+    "select": "Chọn thư mục này",
+    "up": "Lên",
+    "refresh": "Làm mới",
+    "manualPath": "Hoặc nhập đường dẫn thủ công",
+    "add": "Thêm",
+    "empty": "Không có thư mục con",
+    "loading": "Đang tải…",
+    "errorTitle": "Không thể mở thư mục",
+    "drives": "Ổ đĩa",
+    "browse": "Duyệt…",
+    "rootHint": "Không thể loại trừ toàn bộ ổ đĩa — hãy mở một thư mục bên trong.",
+    "truncated": "Chỉ hiển thị 500 thư mục đầu tiên — hãy nhập đường dẫn đầy đủ để mở thư mục khác."
+  },
+  "ui": {
+    "tipup": {
+      "tip": "Mẹo",
+      "next": "Tiếp",
+      "readMore": "Đọc thêm"
+    },
+    "pagination": {
+      "previous": "Trước",
+      "next": "Tiếp"
+    },
+    "select": {
+      "selectedCount": "Đã chọn {{count}}",
+      "add": "Thêm"
+    }
+  },
+  "configValues": {
+    "allow": "Cho phép",
+    "block": "Chặn",
+    "prompt": "Hỏi",
+    "critical": "Nghiêm trọng",
+    "error": "Lỗi",
+    "warning": "Cảnh báo",
+    "info": "Thông tin",
+    "debug": "Gỡ lỗi",
+    "trace": "Truy vết",
+    "simple_interface": "Giao diện đơn giản",
+    "advanced_interface": "Giao diện nâng cao",
+    "developer_interface": "Giao diện nhà phát triển",
+    "stable": "Ổn định",
+    "beta": "Bản Beta",
+    "experimental": "Thử nghiệm",
+    "support": "Hỗ trợ",
+    "staging": "Kênh Staging",
+    "24h_dd_mm_yyyy": "24 giờ, DD-MM-YYYY",
+    "12h_mm_dd_yyyy": "12 giờ, MM/DD/YYYY",
+    "plain_vpn_mode": "Chế độ VPN thuần",
+    "speed_focused": "Ưu tiên tốc độ",
+    "balanced": "Cân bằng",
+    "privacy_focused": "Ưu tiên quyền riêng tư"
+  },
+  "configUnits": {
+    "seconds": "giây",
+    "days": "ngày",
+    "minutes": "phút",
+    "hours": "giờ"
+  },
+  "connectionFields": {
+    "domain": "Tên miền",
+    "profile": "Ứng dụng",
+    "path": "Đường dẫn tệp chạy",
+    "scope": "Phạm vi",
+    "as_owner": "Nhà cung cấp",
+    "country": "Quốc gia",
+    "direction": "Hướng",
+    "started": "Bắt đầu",
+    "ended": "Kết thúc",
+    "remote_ip": "IP từ xa",
+    "verdict": "Phán quyết",
+    "encrypted": "Đã mã hóa",
+    "internal": "Nội bộ",
+    "asn": "ASN",
+    "tunneled": "SPN đang hoạt động",
+    "active": "Đang hoạt động",
+    "allowed": "Được phép",
+    "from": "Từ",
+    "to": "Đến",
+    "remote_port": "Cổng",
+    "bytes_sent": "Byte đã gửi",
+    "bytes_received": "Byte đã nhận"
+  },
+  "features": {
+    "secure_dns": "DNS bảo mật",
+    "privacy_filter": "Bộ lọc quyền riêng tư",
+    "network_history": "Lịch sử mạng",
+    "bandwidth_visibility": "Hiển thị băng thông",
+    "split_tunneling": "Split Tunneling",
+    "safing_privacy_network": "Safing Privacy Network",
+    "packages": {
+      "free": "Free",
+      "plus": "Plus",
+      "pro": "Pro"
+    }
+  }
+}
