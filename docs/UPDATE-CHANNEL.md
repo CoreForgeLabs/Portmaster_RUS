@@ -232,6 +232,31 @@ Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:817/api/v1/updates/communi
 Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:817/api/v1/updates/community/install' -Headers @{ Authorization = "Bearer $key" } -ContentType 'application/json' -Body '{"confirm":true}'
 ```
 
+## 7.2. Авторизация эндпоинтов канала
+
+`GET /api/v1/updates/community`, `POST .../check` и `POST .../install` зарегистрированы
+с правами `PermitUser`, как и остальные «пользовательские» эндпоинты ядра: их вызывает
+приложение, которое авторизуется в API само. Анонимный запрос (`curl`, скрипт проверки)
+получает **403 Forbidden**, пока не включён `core/devMode`.
+
+Это ожидаемое поведение, а не поломка сборки: `scripts/verify-install.ps1` при 403
+печатает предупреждение и пропускает проверку канала, а не считает её расхождением.
+Для ручной проверки из консоли включите режим разработчика (`core/devMode` — в приложении:
+Настройки → ядро → «Режим разработчика»; либо `"devMode": true` в
+`C:\ProgramData\Portmaster\config.json` и перезапуск службы `PortmasterCore`), сделайте
+запрос и выключите обратно:
+
+```powershell
+curl.exe -s http://127.0.0.1:817/api/v1/updates/community
+curl.exe -s "http://127.0.0.1:817/api/v1/fs/dirs?path="
+```
+
+Список опций (`/api/v1/config/options`) и словари читаются анонимно всегда — на них это
+ограничение не распространяется.
+
+В интерфейсе Portmaster этого не нужно: окно приложения авторизовано, поэтому диалог
+обновлений и выбор папок работают на выключенном devMode.
+
 ## 8. Риски
 
 1. **Подписи нет.** Официальный индекс подписан ed25519, наш манифест — нет. Цепочка доверия:
