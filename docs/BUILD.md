@@ -140,6 +140,84 @@ node scripts\merge-i18n-frags.mjs ..\work
 node scripts\verify-i18n.mjs      # проверка симметрии en/ru, плейсхолдеров и неиспользуемых ключей
 ```
 
+## Проверки перед публикацией
+
+Ниже — минимум, который прогоняется перед каждым релизом. Все команды выполняются из корня
+репозитория; если `node`/`go` не в PATH — вызывайте по абсолютным путям.
+
+### Словари
+
+```powershell
+node scripts\verify-i18n.mjs --strict   # человекочитаемый отчёт; exit 1 при реальных проблемах
+node scripts\verify-i18n-gate.mjs --repo .   # гейт для автоматики; exit 0/1/2
+```
+
+Ожидаемо (снимок на 01.12.2026): **22 языка, по 1166 ключей**, у всех совпадает набор ключей,
+0 пустых значений, 0 расхождений плейсхолдеров, `проблем нет`, гейт печатает
+`en=1166 ru=1166 identical=14/40` и код 0. Значения, совпавшие с английскими, — это бренды и
+термины (DNS, SPN, Portmaster, Free/Plus/Pro, GitHub Issues, IPv4/IPv6, названия каналов), они
+так и должны совпадать; порог `identical=40` для русского учитывает ровно такие строки.
+
+### Тесты ядра
+
+```powershell
+go test ./base/api/ ./base/i18n/ ./base/config/ ./service/core/ ./service/updates/community/
+go vet  ./base/i18n/ ./service/core/ ./service/updates/community/
+```
+
+Проверено 01.12.2026: все пять пакетов `ok`, `go vet` без замечаний. Пакет
+`service/updates/community` содержит тесты самого канала: разбор версий и манифеста, белый
+список целей установки, лимиты загрузки и таймауты, поведение при недоступном сервере,
+отсутствие системных вызовов.
+
+**Известное падение:** `go test ./service/updates/` (штатный апдейтер апстрима, не наш) на
+Windows валит `TestPerformUpdate` и `TestPerformUpdateRepairsCorruptedResourcesAtSameVersion` с
+`Access is denied` при попытке перенести файл в purge-каталог (блокировка файла в Windows).
+Это не регрессия форка: в чистом чекауте тега `v2.2.9` те же два теста падают так же.
+Проверить можно в любой копии апстрима:
+
+```powershell
+cd ..\upstream-v2.2.9
+go test ./service/updates/ -run TestPerformUpdate -count=1
+```
+
+### Сборка UI
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-all.ps1 -SkipLibs -SkipCore
+```
+
+Ожидаемо: `exit=0`, в логе только предсуществующие предупреждения (бюджет бандла 4.91 МБ при
+лимите 4 МБ, CommonJS-зависимости `js-yaml-loader` и `data-urls`). Артефакт —
+`..\work\portmaster-ru-<версия>.zip`, записей 31, путей с обратными слэшами 0.
+
+### Релиз
+
+```powershell
+# 1. дайджесты ассетов на GitHub должны совпасть с локальными SHA-256
+curl -s https://api.github.com/repos/CoreForgeLabs/Portmaster_RUS/releases/latest
+
+# 2. живое ядро должно увидеть новый тег
+curl -s -X POST http://127.0.0.1:817/api/v1/updates/community/check
+curl -s http://127.0.0.1:817/api/v1/updates/community
+```
+
+Ожидаемо: `/releases/latest` отдаёт новый тег, `digest` каждого ассета равен локальному SHA-256,
+все `browser_download_url` отвечают 200; `check` возвращает
+`newer community release available: <версия> (installed: <версия>)`, а `GET` — `isNewer: true`.
+
+### Планировщик
+
+```powershell
+schtasks /Query /TN "\PortmasterRUS\SyncUpstream" /V /FO LIST
+schtasks /Query /TN "\PortmasterRUS\PortmasterCoreWatchdog" /V /FO LIST
+Get-Service PortmasterCore, PortmasterKext
+```
+
+Ожидаемо: у обеих задач `LastTaskResult = 0`, `Ready`; сторож запускается каждую минуту от
+SYSTEM с `Highest`; служба и драйвер `Running`. Журнал синхронизации —
+`..\work\logs\sync-<дата>.log`, журнал сторожа — `C:\ProgramData\Portmaster\watchdog.log`.
+
 ## Типичные ошибки
 
 | Симптом | Причина | Решение |

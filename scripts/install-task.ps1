@@ -21,6 +21,13 @@
 
   Идемпотентность обеспечивает сам sync-upstream.ps1: если для последнего тега
   апстрима сборка уже есть, он выходит с кодом 2, ничего не делая.
+
+  СТОРОЖ СЛУЖБЫ (по умолчанию регистрируется вместе с синхронизацией):
+    \PortmasterRUS\PortmasterCoreWatchdog - раз в минуту от SYSTEM с Highest правами
+    запускает scripts\core-watchdog.ps1: если служба PortmasterCore не Running, поднимает её,
+    иначе выходит по 0. Задача от SYSTEM, поэтому её регистрация требует прав администратора:
+    без них скрипт не падает, а честно пишет, что сторож не зарегистрирован (синхронизация
+    при этом регистрируется как обычно). Пропустить сторожа: -SkipWatchdog.
 #>
 param(
   [string]$TaskName    = "SyncUpstream",
@@ -31,6 +38,9 @@ param(
   [ValidateSet("Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday")]
   [string]$Day         = "Sunday",
   [int]$LogonDelayMinutes = 10,
+  [string]$WatchdogTaskName = "PortmasterCoreWatchdog",
+  [string]$WatchdogScriptPath = "",
+  [switch]$SkipWatchdog,
   [switch]$Unregister,
   [switch]$RunNow,
   [switch]$WhatIf
@@ -52,11 +62,22 @@ if (-not $WhatIf -and -not $Unregister -and -not (Test-Path $ScriptPath)) {
 $full = ""
 if (Test-Path $ScriptPath) { $full = (Resolve-Path $ScriptPath).Path }
 
+if (-not $WatchdogScriptPath) {
+  $candidate = Join-Path $PSScriptRoot "core-watchdog.ps1"
+  if (Test-Path $candidate) { $WatchdogScriptPath = $candidate }
+  else { $WatchdogScriptPath = Join-Path $Repo "scripts\core-watchdog.ps1" }
+}
+$watchdogFull = ""
+if (Test-Path $WatchdogScriptPath) { $watchdogFull = (Resolve-Path $WatchdogScriptPath).Path }
+
 $existing = Get-ScheduledTask -TaskPath $TaskPath -TaskName $TaskName -ErrorAction SilentlyContinue
+$existingWatchdog = Get-ScheduledTask -TaskPath $TaskPath -TaskName $WatchdogTaskName -ErrorAction SilentlyContinue
 
 if ($Unregister) {
-  if ($existing) { Unregister-ScheduledTask -TaskPath $TaskPath -TaskName $TaskName -Confirm:$false; Write-Step "задача удалена" }
-  else { Write-Step "задачи нет, удалять нечего" }
+  if ($existing) { Unregister-ScheduledTask -TaskPath $TaskPath -TaskName $TaskName -Confirm:$false; Write-Step "задача синхронизации удалена" }
+  else { Write-Step "задачи синхронизации нет, удалять нечего" }
+  if ($existingWatchdog) { Unregister-ScheduledTask -TaskPath $TaskPath -TaskName $WatchdogTaskName -Confirm:$false; Write-Step "сторож службы удалён" }
+  else { Write-Step "сторожа службы нет, удалять нечего" }
   exit 0
 }
 
@@ -95,6 +116,13 @@ if ($WhatIf) {
   Write-Step ("  триггеры:  " + $Day + " " + $Time + "; при входе в систему + " + $LogonDelayMinutes + " мин")
   Write-Step "  настройки: StartWhenAvailable=true, IgnoreNew, лимит 2 ч, повтор 1 раз через 15 мин"
   Write-Step ("  существует сейчас: " + [bool]$existing)
+  if (-not $SkipWatchdog) {
+    Write-Step "  сторож службы (нужны права администратора):"
+    Write-Step ("    имя:       " + $TaskPath + $WatchdogTaskName)
+    Write-Step ("    действие:  " + $ps51 + " -File " + $watchdogFull)
+    Write-Step "    триггер:   каждую минуту, SYSTEM, Highest"
+    Write-Step ("    существует сейчас: " + [bool]$existingWatchdog)
+  }
   exit 0
 }
 
@@ -125,8 +153,41 @@ foreach ($path in $candidates) {
 }
 if (-not $effectivePath) { throw ("не удалось зарегистрировать задачу: " + $lastErr) }
 
+# --------------------------------------------------------------- сторож службы ---
+# Задача от SYSTEM, поэтому регистрация требует прав администратора. Отказ здесь не
+# должен ронять установку синхронизации: сообщаем и идём дальше.
+$watchdogRegistered = $false
+if ($SkipWatchdog) {
+  Write-Step "сторож службы пропущен (-SkipWatchdog)"
+} elseif (-not $watchdogFull) {
+  Write-Step ("нет скрипта сторожа: " + $WatchdogScriptPath + " - сторож пропущен")
+} else {
+  try {
+    $wdAction = New-ScheduledTaskAction -Execute $ps51 -Argument ('-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $watchdogFull + '"')
+    $wdTrigger = New-ScheduledTaskTrigger -Once -At ((Get-Date).AddMinutes(1)) -RepetitionInterval (New-TimeSpan -Minutes 1) -RepetitionDuration (New-TimeSpan -Days 3650)
+    $wdSettings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 5) -RestartCount 1 -RestartInterval (New-TimeSpan -Minutes 1)
+    $wdSettings.DisallowStartIfOnBatteries = $false
+    $wdSettings.StopIfGoingOnBatteries = $false
+    $wdPrincipal = New-ScheduledTaskPrincipal -UserId "SYSTEM" -LogonType ServiceAccount -RunLevel Highest
+    $wdDesc = "Поднимает службу PortmasterCore, если она не Running: без ядра драйвер блокирует весь трафик. Раз в минуту, от SYSTEM."
+    $wdExisting = Get-ScheduledTask -TaskPath "\PortmasterRUS\" -TaskName $WatchdogTaskName -ErrorAction SilentlyContinue
+    if ($wdExisting) {
+      Set-ScheduledTask -TaskPath "\PortmasterRUS\" -TaskName $WatchdogTaskName -Action $wdAction -Trigger $wdTrigger -Settings $wdSettings -Principal $wdPrincipal | Out-Null
+      Write-Step ("сторож службы обновлён: \PortmasterRUS\" + $WatchdogTaskName)
+    } else {
+      $wdTask = New-ScheduledTask -Action $wdAction -Trigger $wdTrigger -Settings $wdSettings -Principal $wdPrincipal
+      Register-ScheduledTask -TaskPath "\PortmasterRUS\" -TaskName $WatchdogTaskName -InputObject $wdTask -Description $wdDesc -ErrorAction Stop | Out-Null
+      Write-Step ("сторож службы создан: \PortmasterRUS\" + $WatchdogTaskName)
+    }
+    $watchdogRegistered = $true
+  } catch {
+    Write-Step ("сторож службы НЕ зарегистрирован (нужен запуск от администратора): " + $_.Exception.Message)
+  }
+}
+
 $info = Get-ScheduledTask -TaskPath $effectivePath -TaskName $TaskName
 Write-Step ("состояние: " + $info.State)
+Write-Step ("сторож службы: " + $(if ($watchdogRegistered) { "зарегистрирован" } else { "НЕ зарегистрирован" }))
 Write-Step ("полный путь задачи: " + $effectivePath + $TaskName)
 Write-Step ("проверить вручную: Get-ScheduledTaskInfo -TaskPath '" + $effectivePath + "' -TaskName '" + $TaskName + "'")
 Write-Step ("запустить сейчас: Start-ScheduledTask -TaskPath '" + $effectivePath + "' -TaskName '" + $TaskName + "'")
