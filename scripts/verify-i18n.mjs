@@ -211,11 +211,57 @@ for (const lang of coreTrLangs) {
     coreTrSummary.push({ code: lang, error: err.message });
   }
 }
+// сверка подписей настроек: ядро (base/i18n/translations) против словарей UI (config.<key>).
+// UI не запрашивает config/options?lang=, он берёт подписи из @ngx-translate, поэтому один и
+// тот же текст живёт в двух местах. Пропавшая подпись в словаре UI означает английский текст
+// в интерфейсе на выбранном языке, поэтому это проблема, а не предупреждение.
+const CONFIG_LABELS_IGNORE = new Set(['template/language']);
+const normalizeLabel = (s) => String(s || '').trim().toLowerCase();
+const coreCfgByLang = {};
+for (const lang of coreTrLangs) {
+  try {
+    coreCfgByLang[lang] = (JSON.parse(fs.readFileSync(path.join(coreTrDir, lang + '.json'), 'utf8').replace(/^\uFEFF/, '')).config) || {};
+  } catch (err) { coreCfgByLang[lang] = {}; }
+}
+const labelSummary = [];
+const channelLabelSummary = [];
+const labelProblems = [];
+for (const lang of coreTrLangs) {
+  const uiFile = path.join(repo, 'assets', 'data', 'i18n', lang + '.json');
+  if (!fs.existsSync(uiFile)) { labelProblems.push(lang + ': нет словаря UI assets/data/i18n/' + lang + '.json'); continue; }
+  let uiCfg = {};
+  try { uiCfg = (JSON.parse(fs.readFileSync(uiFile, 'utf8')).config) || {}; } catch (err) { labelProblems.push(lang + ': словарь UI не разбирается (' + err.message + ')'); continue; }
+  const coreKeys = Object.keys(coreCfgByLang[lang] || {}).filter(k => !CONFIG_LABELS_IGNORE.has(k));
+  const missing = coreKeys.filter(k => !uiCfg[k] || typeof uiCfg[k] !== 'object');
+  const empty = coreKeys.filter(k => uiCfg[k] && typeof uiCfg[k] === 'object' && (!String(uiCfg[k].name || '').trim() || !String(uiCfg[k].description || '').trim()));
+  const identical = coreKeys.filter(k => uiCfg[k] && normalizeLabel(uiCfg[k].name) === normalizeLabel((coreCfgByLang[lang] || {})[k].name)).length;
+  if (missing.length) labelProblems.push(lang + ': в словаре UI нет подписи ' + missing.length + ' настроек (' + missing.slice(0, 3).join(', ') + ')');
+  if (empty.length) labelProblems.push(lang + ': в словаре UI пустые name/description у ' + empty.length + ' настроек (' + empty.slice(0, 3).join(', ') + ')');
+  // переключатель канала обновлений (наша доработка): подписи значений обязаны быть во всех языках,
+  // иначе в списке выбора настроек видны английские community/official/off.
+  const channel = uiCfg['core/updateChannel'];
+  if (channel && typeof channel === 'object') {
+    const wanted = ['community', 'official', 'off'];
+    const values = (channel.values && typeof channel.values === 'object') ? channel.values : {};
+    const lacking = wanted.filter(v => !String(values[v] || '').trim());
+    if (lacking.length) labelProblems.push(lang + ': у переключателя канала нет подписи значений ' + lacking.join(', '));
+    channelLabelSummary.push({ code: lang, values: Object.keys(values).length, lacking: lacking.length });
+  } else {
+    labelProblems.push(lang + ': в словаре UI нет настройки core/updateChannel (переключатель канала)');
+  }
+  labelSummary.push({ code: lang, checked: coreKeys.length, missing: missing.length, empty: empty.length, identicalShare: coreKeys.length ? Math.round((identical / coreKeys.length) * 100) : 0 });
+}
+
 report.coreTranslations = {
   languages: coreTrLangs,
   keyCount: Object.keys(coreEnNames).length,
   summary: coreTrSummary,
   withoutTranslation: registryCodes.filter(c => !coreTrLangs.includes(c)),
+  labels: {
+    channelValues: channelLabelSummary,
+    ignoredKeys: [...CONFIG_LABELS_IGNORE],
+    summary: labelSummary,
+  },
 };
 
 report.deadKeyCount = deadKeys.length;
@@ -229,6 +275,8 @@ for (const lang of report.languages) {
   if (lang.placeholderMismatchCount) problems.push(lang.code + ': разъехались плейсхолдеры ' + lang.placeholderMismatchCount);
   if (minCoverage !== null && lang.coverage < minCoverage) problems.push(lang.code + ': покрытие ' + lang.coverage + '% < ' + minCoverage + '%');
 }
+for (const note of labelProblems) problems.push(note);
+
 report.problems = problems;
 report.strict = strict;
 
@@ -265,6 +313,14 @@ if (jsonOnly) {
     if (poorCore.length) console.log('  неполные переводы ядра: ' + poorCore.map(s => s.code + (s.missing ? ' (нет ' + s.missing + ')' : ' (пустые)')).join(', '));
     const latin = core.summary.filter(s => !s.error).sort((a, b) => b.identicalShare - a.identicalShare)[0];
     if (latin) console.log('  больше всего английских имён в ядре: ' + latin.code + ' ' + latin.identicalShare + '%');
+    const labels = core.labels.summary || [];
+    const badLabels = labels.filter(s => s.missing || s.empty);
+    if (labels.length) console.log('    подписи в словарях UI: ' + (labels.length - badLabels.length) + ' из ' + labels.length + ' языков без пропусков' + (badLabels.length ? ', ПРОБЛЕМЫ: ' + badLabels.map(s => s.code).join(', ') : ''));
+    const cv = core.labels.channelValues || [];
+    const badCv = cv.filter(s => s.lacking);
+    if (cv.length) console.log('    переключатель канала: подписи значений есть в ' + (cv.length - badCv.length) + ' из ' + cv.length + ' языков' + (badCv.length ? ', ПРОБЛЕМЫ: ' + badCv.map(s => s.code).join(', ') : ''));
+    const sameLabels = labels.filter(s => s.identicalShare >= 50);
+    if (sameLabels.length) console.log('    половина и больше имён совпадает с ядром: ' + sameLabels.map(s => s.code + ' ' + s.identicalShare + '%').join(', '));
   }
   if (problems.length) console.log('\nпроблемы:\n  ' + problems.join('\n  '));
   else console.log('\nпроблем нет');

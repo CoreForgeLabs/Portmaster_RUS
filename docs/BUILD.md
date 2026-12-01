@@ -184,6 +184,15 @@ node scripts\verify-core-i18n.mjs           # настройки ядра: кл�
 термины (DNS, SPN, Portmaster, Free/Plus/Pro, GitHub Issues, IPv4/IPv6, названия каналов), они
 так и должны совпадать; порог `identical=40` для русского учитывает ровно такие строки.
 
+`--strict` дополнительно сверяет два источника подписей настроек: файлы ядра
+`base/i18n/translations/<код>.json` и словари UI (`config.<key>.name/description` в
+`assets/data/i18n/<код>.json`). Проверяется, что у каждого из 79 ключей ядра (кроме служебного
+`template/language`) есть непустая подпись в словаре UI каждого языка, и что у переключателя
+канала обновлений (`core/updateChannel`) во всех языках есть подписи значений
+`community`/`official`/`off` — иначе в списке выбора видны английские коды. Снимок:
+`подписи в словарях UI: 22 из 22 языков без пропусков`, `переключатель канала: подписи значений
+есть в 22 из 22 языков`.
+
 ### Тесты ядра
 
 ```powershell
@@ -197,6 +206,25 @@ go vet  ./base/i18n/ ./service/core/ ./service/updates/community/
 отсутствие системных вызовов.
 
 **Известное падение:** `go test ./service/updates/` (штатный апдейтер апстрима, не наш) на
+
+### Живой тест канала обновлений (нужна сеть)
+
+Обычные тесты канала работают с поддельными HTTP-ответами. Отдельно есть живой тест, который
+идёт настоящим кодом ядра в GitHub и проверяет опубликованный релиз; без переменной окружения
+он пропускается, поэтому `go test ./...` в сеть не ходит.
+
+```powershell
+$env:PORTMASTER_RU_LIVE=1
+go test -tags live -run TestLiveCommunityChannel -v ./service/updates/community/
+Remove-Item Env:PORTMASTER_RU_LIVE
+```
+
+Проверено 01.12.2026: `PASS` за ~0.8 с — канал видит тег `v2.2.9-r7` (ассетов 5), релиз
+считается новее `2.2.9`, `manifest.json` скачивается без BOM и разбирается, `RusManifest.Tag`
+совпадает с тегом, канал в манифесте `stable-ru`, база апстрима `2.2.9`, план установки — ровно
+два файла (`portmaster.zip`, `portmaster-core.exe`) с суммами и размерами из релиза, повторная
+проверка проходит по кэшу ETag. Это доказательство того, что ядро увидит релиз **до** установки
+на рабочую машину.
 Windows валит `TestPerformUpdate` и `TestPerformUpdateRepairsCorruptedResourcesAtSameVersion` с
 `Access is denied` при попытке перенести файл в purge-каталог (блокировка файла в Windows).
 Это не регрессия форка: в чистом чекауте тега `v2.2.9` те же два теста падают так же.
@@ -237,6 +265,21 @@ curl -s -X POST http://127.0.0.1:817/api/v1/updates/community/check
 curl -s http://127.0.0.1:817/api/v1/updates/community
 ```
 
+Для публикации нужен GitHub-токен. Порядок поиска: `-Token`, `PORTMASTER_RU_GH_TOKEN`,
+`GITHUB_TOKEN`, DPAPI-файл `..\work\state\gh-token.dpapi`, git credential manager,
+`gh auth token`. Для запуска без человека (планировщик, служба) достаточно одного из
+постоянных источников, поэтому PATH и профиль пользователя не важны. Положить токен в
+DPAPI-файл (шифруется под текущего пользователя, на другой машине бесполезен):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\publish-release.ps1 -StoreToken `
+  -TokenFile ..\work\state\gh-token.dpapi
+```
+
+Проверить, что публикатор найдёт токен в «пустом» окружении (без `gh` в PATH и без переменных):
+`... publish-release.ps1 -Tag v2.2.9-r7 -Version 2.2.9 -Revision 7 -ArtifactsDir ..\work\build\r7-final -WhatIf`
+— должен закончиться кодом 0 и строкой `WHATIF: релиз не создаётся`.
+
 Что проверяет `verify-release.mjs`: тег и отсутствие `draft`; наличие всех обязательных
 ассетов (`portmaster.zip`, `portmaster-core.exe`, `manifest-<версия>.json`, `manifest.json`),
 их состояние и размер; что манифест скачивается, разбирается и приходит без метки BOM (с BOM его
@@ -260,6 +303,10 @@ Get-Service PortmasterCore, PortmasterKext
 ```
 
 Ожидаемо: у обеих задач `LastTaskResult = 0`, `Ready`; сторож запускается каждую минуту от
+У `\PortmasterRUS\SyncUpstream` два триггера: еженедельный (`-Weekly`, по умолчанию воскресенье
+10:00) и вход в систему — второй нужен, чтобы пропущенный запуск не ждал неделю; идемпотентность
+обеспечивает сам `sync-upstream.ps1` (если для последнего тега апстрима уже есть сборка, он выходит
+с кодом 2, и планировщик считает это успехом).
 SYSTEM с `Highest`; служба и драйвер `Running`. Журнал синхронизации —
 `..\work\logs\sync-<дата>.log`, журнал сторожа — `C:\ProgramData\Portmaster\watchdog.log`.
 
