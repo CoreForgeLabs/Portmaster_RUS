@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T00:01:33.102Z",
+  "generatedAt": "2026-12-01T00:15:44.961Z",
   "default": "en",
   "languages": [
     {
@@ -17,32 +17,81 @@
       "coverage": 99
     },
     {
+      "code": "uk",
+      "nativeName": "Українська",
+      "englishName": "Ukrainian",
+      "dir": "ltr",
+      "coverage": 99
+    },
+    {
       "code": "de",
       "nativeName": "Deutsch",
       "englishName": "German",
       "dir": "ltr",
-      "coverage": 58
+      "coverage": 95
     },
     {
       "code": "fr",
       "nativeName": "Français",
       "englishName": "French",
       "dir": "ltr",
-      "coverage": 95
+      "coverage": 98
     },
     {
       "code": "es",
       "nativeName": "Español",
       "englishName": "Spanish",
       "dir": "ltr",
-      "coverage": 97
+      "coverage": 98
     },
     {
       "code": "pt-BR",
       "nativeName": "Português (Brasil)",
       "englishName": "Portuguese (Brazil)",
       "dir": "ltr",
-      "coverage": 69
+      "coverage": 98
+    },
+    {
+      "code": "it",
+      "nativeName": "Italiano",
+      "englishName": "Italian",
+      "dir": "ltr",
+      "coverage": 96
+    },
+    {
+      "code": "pl",
+      "nativeName": "Polski",
+      "englishName": "Polish",
+      "dir": "ltr",
+      "coverage": 97
+    },
+    {
+      "code": "nl",
+      "nativeName": "Nederlands",
+      "englishName": "Dutch",
+      "dir": "ltr",
+      "coverage": 95
+    },
+    {
+      "code": "sv",
+      "nativeName": "Svenska",
+      "englishName": "Swedish",
+      "dir": "ltr",
+      "coverage": 96
+    },
+    {
+      "code": "ro",
+      "nativeName": "Română",
+      "englishName": "Romanian",
+      "dir": "ltr",
+      "coverage": 97
+    },
+    {
+      "code": "tr",
+      "nativeName": "Türkçe",
+      "englishName": "Turkish",
+      "dir": "ltr",
+      "coverage": 98
     },
     {
       "code": "zh-CN",

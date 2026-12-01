@@ -1,0 +1,1434 @@
+{
+  "common": {
+    "save": "Salvează",
+    "cancel": "Anulează",
+    "close": "Închide",
+    "delete": "Șterge",
+    "edit": "Editează",
+    "add": "Adaugă",
+    "remove": "Elimină",
+    "confirm": "Confirmă",
+    "yes": "Da",
+    "no": "Nu",
+    "ok": "OK",
+    "loading": "Se încarcă...",
+    "search": "Caută",
+    "filter": "Filtrează",
+    "clear": "Golește",
+    "reset": "Resetează",
+    "apply": "Aplică",
+    "back": "Înapoi",
+    "next": "Următorul",
+    "previous": "Anteriorul",
+    "enabled": "Activat",
+    "enable": "Activează",
+    "disabled": "Dezactivat",
+    "active": "Activ",
+    "inactive": "Inactiv",
+    "all": "Toate",
+    "none": "Niciunul",
+    "other": "Altul",
+    "unknown": "Necunoscut",
+    "never": "niciodată",
+    "now": "acum",
+    "today": "astăzi",
+    "yesterday": "ieri",
+    "error": "Eroare",
+    "warning": "Avertisment",
+    "info": "Informații",
+    "success": "Succes",
+    "import": "Importă",
+    "customize": "Personalizează",
+    "custom": "Personalizat",
+    "tip": "Sfat",
+    "status": "Stare",
+    "apps": "Aplicații",
+    "copy": "Copiază",
+    "title": "Titlu",
+    "faq": "Întrebări frecvente",
+    "where": "unde",
+    "by": "de",
+    "beta": "Beta",
+    "experimental": "Experimental",
+    "advanced": "Avansat",
+    "developer": "Dezvoltator",
+    "home": "Acasă",
+    "exit": "Ieșire",
+    "noLocation": "Fără locație",
+    "community": "Comunitate",
+    "prompting": "Se întreabă",
+    "destination": "Destinație",
+    "interferingSettings": "Următoarele setări activate pot interfera",
+    "groupBy": "Grupează după",
+    "sort": "Sortează",
+    "automatic": "Automat",
+    "getPro": "Obține Pro",
+    "yourDevice": "Dispozitivul tău",
+    "asOrgNotInDB": "Organizația AS nu este în baza de date",
+    "logout": "Deconectare",
+    "refresh": "Reîmprospătează",
+    "reload": "Reîncarcă",
+    "clearAll": "Golește tot",
+    "openAccountPage": "Deschide pagina contului",
+    "saved": "Salvat",
+    "restartRequired": "Este necesară repornirea",
+    "reloadRequired": "Este necesară reîncărcarea",
+    "invalidValue": "Valoare nevalidă",
+    "lastReload": "Ultima reîncărcare",
+    "showMore": "Arată mai multe identități",
+    "showLess": "Arată mai puține identități",
+    "more": "Mai mult",
+    "comingSoon": "în curând",
+    "availableIn": "Disponibil în",
+    "upgrade": "Actualizează",
+    "in": "în",
+    "via": "prin",
+    "expand": "Extinde",
+    "collapse": "Restrânge",
+    "seeNotifications": "Vezi notificările",
+    "requiresSubscription": "Această funcție necesită un abonament.",
+    "caution": "Atenție",
+    "copiedToClipboard": "Copiat în clipboard",
+    "copyFailed": "Copierea în clipboard a eșuat",
+    "urlCopiedToClipboard": "URL copiat în clipboard",
+    "maybeLater": "Poate mai târziu",
+    "restartPortmaster": "Repornește Portmaster",
+    "reloadToApplyLanguage": "Reîncarcă interfața pentru a aplica limba la date și textele de ajutor"
+  },
+  "search": {
+    "placeholder": "Caută conexiuni, apasă ENTER pentru a aplica",
+    "fullTextSearch": "Căutare full-text",
+    "filterBy": "Filtrează după",
+    "searchFaqs": "Caută în întrebările frecvente",
+    "summarizeReport": "Rezumă raportul tău",
+    "loadingSuggestions": "Se încarcă sugestiile ...",
+    "noSuggestions": "Nu există sugestii pentru interogarea ta. Apasă",
+    "toPerformFullTextSearch": "pentru a efectua o căutare full-text."
+  },
+  "nav": {
+    "dashboard": "Panou de control",
+    "networkActivity": "Activitate de rețea",
+    "appsAndProfiles": "Aplicații și profiluri",
+    "spn": "Safing Privacy Network",
+    "globalSettings": "Setări globale",
+    "getHelp": "Obține ajutor",
+    "versionAndTools": "Versiune și instrumente",
+    "version": "Versiune",
+    "releaseChannel": "Canal de lansare",
+    "shutdown": "Oprește",
+    "restart": "Repornește",
+    "pause": "Pauză",
+    "resume": "Reia",
+    "pauseSpn": "Pune pe pauză SPN",
+    "pauseAll": "Pune toată protecția pe pauză",
+    "notifications": "Notificări",
+    "language": "Limbă",
+    "checkUpdates": "Verifică actualizările",
+    "viewChangelog": "Vezi jurnalul modificărilor",
+    "reloadUI": "Reîncarcă interfața",
+    "showIntro": "Afișează ecranul introductiv",
+    "reinitSPN": "Reinițializează SPN",
+    "logoutCompletely": "Deconectează-te complet",
+    "resetBroadcast": "Resetează starea difuzării",
+    "clearDNS": "Golește cache-ul DNS",
+    "openDataDir": "Deschide directorul de date",
+    "copyDebugInfo": "Copiază informațiile de depanare",
+    "cleanupHistory": "Curăță istoricul rețelei",
+    "pauseSpn5min": "Pune SPN pe pauză 5 minute",
+    "pauseSpn15min": "Pune SPN pe pauză 15 minute",
+    "pauseSpn1hour": "Pune SPN pe pauză 1 oră",
+    "pause5min": "Pauză 5 minute",
+    "pause15min": "Pauză 15 minute",
+    "pause1hour": "Pauză 1 oră",
+    "resumeNow": "Reia acum",
+    "pauseAndResume": "Pauză și reluare",
+    "shutdownAndRestart": "Oprire și repornire",
+    "tooltipCheckUpdates": "Declanșează o verificare a actualizărilor disponibile pentru Portmaster și intelligence",
+    "tooltipViewChangelog": "Răsfoiește toate notele de lansare Portmaster pe GitHub",
+    "tooltipReloadUI": "Reîncarcă interfața Portmaster fără a reporni serviciul",
+    "tooltipShowIntro": "Reia ecranele de bun venit",
+    "tooltipReinitSPN": "Oprește SPN, golește toate cache-urile și îl repornește; contul și setările rămân neschimbate",
+    "tooltipLogoutCompletely": "Deconectează-te și elimină toate datele locale ale contului SPN de pe acest dispozitiv",
+    "tooltipResetBroadcast": "Golește starea de ignorare, astfel încât toate notificările să apară din nou",
+    "tooltipClearDNS": "Golește cache-ul resolverului DNS local",
+    "tooltipCleanupHistory": "Aplică setările de păstrare a istoricului pentru a elimina înregistrările de conexiune vechi",
+    "tooltipOpenDataDir": "Deschide folderul în care Portmaster își stochează datele",
+    "tooltipCopyDebugInfo": "Copiază informațiile de diagnostic în clipboard pentru asistență",
+    "pausedBoth": "Portmaster și SPN sunt pe pauză",
+    "pausedPortmaster": "Portmaster este pe pauză",
+    "pausedSpn": "SPN este pe pauză",
+    "reloadingUi": "Se reîncarcă interfața ...",
+    "failedReloadUi": "Reîncărcarea interfeței a eșuat",
+    "spnReinitialized": "SPN a fost reinițializat",
+    "failedSpnReinit": "Reinițializarea SPN a eșuat",
+    "logout": "Deconectare",
+    "loggedOutSpn": "Ai fost deconectat complet de la SPN.",
+    "dnsCacheCleared": "Cache DNS golit",
+    "failedDnsClear": "Golirea cache-ului DNS a eșuat.",
+    "historyCleaned": "Istoricul rețelei a fost curățat",
+    "failedHistoryCleanup": "Curățarea istoricului rețelei a eșuat.",
+    "downloadingUpdates": "Se descarcă actualizările ...",
+    "failedCheckUpdates": "Verificarea actualizărilor a eșuat",
+    "restarting": "Se repornește ...",
+    "failedRestart": "Repornirea a eșuat",
+    "pausing": "Se pune pe pauză ...",
+    "failedPause": "Punerea pe pauză a eșuat",
+    "pausingSpn": "Se pune SPN pe pauză...",
+    "failedPauseSpn": "Punerea SPN pe pauză a eșuat",
+    "resuming": "Se reia ...",
+    "resumingBoth": "Se reiau Portmaster și SPN ...",
+    "resumingPortmaster": "Se reia Portmaster ...",
+    "resumingSpn": "Se reia SPN ...",
+    "failedResume": "Reluarea a eșuat",
+    "failedOpenDataDir": "Deschiderea directorului de date a eșuat",
+    "notificationsCleared": "Starea notificărilor a fost resetată",
+    "failedResetNotifications": "Resetarea stării notificărilor a eșuat.",
+    "failedLoadingDebugData": "Încărcarea datelor de depanare a eșuat",
+    "connectingToPortmaster": "Se conectează la Portmaster",
+    "shuttingDownPortmaster": "Se oprește Portmaster",
+    "restartingPortmaster": "Se repornește Portmaster",
+    "shutdownWarning": "Oprirea Portmaster va opri toate componentele Portmaster și va lăsa sistemul neprotejat!",
+    "shutDownPortmaster": "Oprește Portmaster",
+    "shuttingDown": "Se oprește ...",
+    "failedShutDown": "Oprirea a eșuat"
+  },
+  "dashboard": {
+    "title": "Panou de control",
+    "welcomeBack": "Bine ai revenit",
+    "welcomeBackUser": "Bine ai revenit, {{username}}!",
+    "currentPlan": "Planul tău actual este",
+    "portmasterFree": "Portmaster Free",
+    "endsIn": "și se termină în",
+    "endsNever": "niciodată",
+    "autoRenewsIn": "și se reînnoiește automat în",
+    "accountDetails": "Detaliile contului",
+    "loginSubscribe": "Conectare / Abonare",
+    "features": "Funcții",
+    "recentActivity": "Activitate recentă",
+    "connectionsBlocked": "Conexiuni blocate",
+    "activeConnections": "Conexiuni active",
+    "activeApps": "Aplicații active",
+    "dataReceived": "Date primite",
+    "dataSent": "Date trimise",
+    "spnIdentities": "Identități SPN",
+    "availableInPlus": "Disponibil în Portmaster Plus",
+    "availableInPro": "Disponibil în Portmaster Pro",
+    "activeBlockedConnections": "Conexiuni active/blocate",
+    "connectionsTunneledSpn": "Conexiuni tunelate prin SPN",
+    "recentConnectionsPerCountry": "Conexiuni recente pe țară",
+    "recentlyBlockedApps": "Aplicații blocate recent",
+    "noBlockedApps": "Nicio aplicație nu a fost blocată în ultimele 10 minute.",
+    "recentConnectionCountries": "Țări ale conexiunilor recente",
+    "recentTopConsumers": "Top consumatori recenți",
+    "recentBandwidthUsage": "Utilizarea recentă a benzii de internet",
+    "news": "Noutăți",
+    "newsUnavailable": "Noutățile sunt disponibile doar dacă actualizările de date intel sunt activate",
+    "newsLoading": "O clipă, încărcăm cele mai recente noutăți..."
+  },
+  "monitor": {
+    "title": "Monitor de rețea",
+    "networkActivity": "Activitate de rețea",
+    "connections": "conexiuni",
+    "historyAvailable": "Datele istoricului rețelei sunt disponibile din",
+    "noHistoryData": "Nu există date de istoric al rețelei disponibile.",
+    "searchHint": "Folosește bara de căutare și listele derulante pentru a căuta și filtra ultimele 10 minute de trafic de rețea. Opțional, caută în tot istoricul rețelei, dacă este activat.",
+    "blocked": "Blocate",
+    "allowed": "Permise",
+    "failed": "Eșuate",
+    "tunneled": "Tunelate",
+    "encrypted": "Criptate",
+    "internal": "Interne",
+    "details": "Detalii",
+    "process": "Proces",
+    "domain": "Domeniu",
+    "ip": "Adresă IP",
+    "port": "Port",
+    "protocol": "Protocol",
+    "country": "Țară",
+    "started": "Începută",
+    "ended": "Încheiată",
+    "duration": "Durată",
+    "bytesIn": "Octeți primiți",
+    "bytesOut": "Octeți trimiși",
+    "verdict": "Verdict",
+    "reason": "Motiv",
+    "profile": "Profil",
+    "scope": "Sferă",
+    "exitNode": "Nod de ieșire",
+    "entryNode": "Nod de intrare",
+    "route": "Rută",
+    "dataUsage": "Utilizarea datelor",
+    "copyJSON": "Copiază JSON",
+    "internetPeerToPeer": "Peer-to-peer prin internet",
+    "internetMulticast": "Multicast prin internet",
+    "deviceLocal": "Local pe dispozitiv",
+    "lanPeerToPeer": "Peer-to-peer în LAN",
+    "lanMulticast": "Multicast în LAN",
+    "spnTunnel": "Tunel SPN",
+    "results": "Rezultate",
+    "ofTotalConnections": "din {{count}} conexiuni totale",
+    "useAsFilter": "Folosește ca filtru",
+    "copyQueryToClipboard": "Copiază interogarea în clipboard",
+    "internalConnectionsDevMode": "Conexiunile interne sunt afișate doar în modul Dezvoltator",
+    "app": "Aplicație",
+    "global": "Global",
+    "proTipShiftClick": "Folosește <pre>Shift + Click</pre> pentru a adăuga atributele conexiunii la filtrul curent.",
+    "proTipShiftHighlight": "Ține apăsat <pre>Shift</pre> pentru a evidenția atributele care pot fi folosite în filtru.",
+    "proTipCtrlCopy": "Ține apăsat <pre>CTRL</pre> și fă clic pe atribute pentru a le copia în clipboard.",
+    "splitTunnel": "Tunel separat",
+    "routedThroughInterface": "Această conexiune este rutată prin interfața",
+    "profileRevision": "Revizia profilului",
+    "connectionId": "ID conexiune",
+    "internalConnection": "Conexiune internă",
+    "localAddress": "Adresă locală",
+    "direction": "Direcție",
+    "spnProtected": "Protejat de SPN",
+    "tlsVersion": "Versiune TLS",
+    "tlsSni": "TLS SNI",
+    "tlsCertificate": "Certificat TLS",
+    "trustChain": "Lanț de încredere",
+    "query": "Interogare",
+    "response": "Răspuns",
+    "servedFromCache": "Servit din cache",
+    "expires": "Expiră",
+    "remotePeer": "Peer la distanță",
+    "asOrg": "Organizație AS",
+    "binaryPath": "Cale binar",
+    "appliedSetting": "Setare aplicată",
+    "appSetting": "Setare aplicație",
+    "globalSetting": "Setare globală",
+    "fromAppSettings": "din setările aplicației",
+    "fromGlobalSettings": "din setările globale",
+    "notRoutedThroughSpn": "Această conexiune nu a fost rutată prin Safing Privacy Network.",
+    "tunnelInfoUnavailable": "Conexiunea a fost rutată prin Safing Privacy Network, dar informațiile despre tunel nu sunt disponibile. Încearcă să reîncarci conexiunile.",
+    "pathCosts": "Costuri de cale",
+    "routingAlgorithm": "Algoritm de rutare",
+    "incoming": "Intrare",
+    "outgoing": "Ieșire",
+    "dnsRequest": "Cerere DNS",
+    "endedLower": "încheiată",
+    "startedLower": "începută",
+    "startedAt": "Începută {{time}}",
+    "searchHistory": "Istoric căutări",
+    "loadingChart": "Se încarcă graficul",
+    "inSeconds": "(în {{interval}} sec)",
+    "allConnectionsRemoved": "Toate conexiunile s-au încheiat cu peste 10 minute în urmă și au fost eliminate.",
+    "loadingConnections": "Se încarcă conexiunile ...",
+    "proTipPress": "Apasă",
+    "proTipQuickSearch": "pe orice pagină pentru a deschide caseta de căutare rapidă.",
+    "proTipKeyboardNav": "Folosește tastele săgeți pentru a naviga prin sugestiile de căutare. Apasă",
+    "proTipEnterSearch": "pentru a căuta sugestia sau folosește",
+    "proTipShiftEnterAdd": "pentru a o adăuga la textul căutării.",
+    "proTipInsideSearchUse": "În caseta de căutare, folosește",
+    "proTipForceLoad": "pentru a forța încărcarea sugestiilor.",
+    "internalError": "Eroare internă",
+    "failedLoadChart": "Încărcarea graficului a eșuat: ",
+    "failedLoadBandwidthChart": "Încărcarea graficului de bandă a eșuat: ",
+    "copiedValues": "{{value}} a fost copiat cu succes în clipboard",
+    "queryCopied": "Interogare copiată în clipboard",
+    "queryCopiedHint": "Dă-i drumul și împărtășește interogarea!",
+    "invalidSearchQuery": "Interogare de căutare nevalidă",
+    "columnNotAllowedGroupBy": "Coloana {{column}} nu este permisă pentru grupare",
+    "columnNotAllowedOrderBy": "Coloana {{column}} nu este permisă pentru sortare",
+    "columnNotAllowedFilter": "Coloana {{column}} nu este permisă pentru filtrare",
+    "notConditionsUnsupported": "Condițiile NOT nu sunt încă acceptate",
+    "failedFetchCountryData": "Preluarea datelor despre țară a eșuat"
+  },
+  "apps": {
+    "title": "Aplicații",
+    "overview": "Prezentare generală",
+    "settings": "Setări",
+    "history": "Istoric",
+    "active": "Activ",
+    "recentlyUsed": "Utilizate recent",
+    "recentlyEdited": "Editate recent",
+    "other": "Altele",
+    "allApps": "Toate aplicațiile",
+    "noApps": "Nu au fost găsite aplicații",
+    "noAppsMatch": "Nicio aplicație nu corespunde termenului căutat.",
+    "blockConnections": "Blochează conexiunile",
+    "useSPN": "Folosește SPN",
+    "keepHistory": "Păstrează istoricul",
+    "viewActive": "Vezi active",
+    "viewAll": "Vezi toate",
+    "quickSettings": "Setări rapide",
+    "appSettings": "Setările aplicației",
+    "globalDefault": "Valoare globală implicită",
+    "appSpecific": "Specific aplicației",
+    "createProfile": "Creează profil",
+    "importProfile": "Importă profil",
+    "mergeOrDelete": "Îmbină sau șterge profiluri",
+    "manage": "Gestionează",
+    "mergeProfiles": "Îmbină profilurile",
+    "deleteProfiles": "Șterge profilurile",
+    "selected": "selectate",
+    "settingsEdited": "Setări modificate",
+    "connections": "Conexiuni",
+    "dataUsage": "Utilizarea datelor",
+    "countries": "Țări",
+    "blocked": "Blocate",
+    "received": "Primite",
+    "sent": "Trimise",
+    "availableInPlus": "Disponibil în Plus",
+    "more": "Mai mult",
+    "editAppProfile": "Editează profilul aplicației",
+    "exportAppProfile": "Exportă profilul aplicației",
+    "deleteAppProfile": "Șterge profilul aplicației",
+    "searchSettings": "Caută în setări",
+    "getHelp": "Obține ajutor",
+    "sortBy": "Sortează după",
+    "appSpecificSettings": "Setări specifice aplicației",
+    "usingGlobalSettings": "folosește complet setările globale.",
+    "startCreatingExceptions": "Începe să creezi excepții pentru ea acum.",
+    "editSettings": "Editează setările",
+    "details": "Detalii",
+    "name": "Nume",
+    "path": "Cale",
+    "binary": "Binar",
+    "activeConnections": "Conexiuni active",
+    "networkHistory": "Istoricul rețelei",
+    "asOf": "Din",
+    "removeConnections": "Elimină toate",
+    "none": "Niciunul",
+    "networkHistoryTooltip": "Funcția Istoricul rețelei este disponibilă în Portmaster Plus",
+    "internal": "Interne",
+    "source": "Sursă",
+    "revision": "Revizie",
+    "layers": "Straturi",
+    "description": "Descriere",
+    "fingerprints": "Amprente",
+    "fingerprintsDescription": "Acest profil va fi aplicat proceselor care corespund uneia dintre următoarele amprente:",
+    "deleteProfile": "Șterge profilul",
+    "deleteProfileDescription": "Poți șterge complet acest profil pentru a scăpa de orice setare. Profilul va fi recreat automat cu setările implicite imediat ce aplicația începe să folosească rețeaua.",
+    "debugging": "Depanare",
+    "debuggingDescription": "Când raportezi probleme cu această aplicație, asigură-te că incluzi următoarele informații de depanare:",
+    "copyDebugInfo": "Copiază informațiile de depanare",
+    "insights": "Analize",
+    "delete": "Șterge",
+    "updated": "actualizat",
+    "getPlus": "Obține Plus",
+    "enableSplitTunnelingToUse": "Activează tunelul separat pentru a-l putea folosi.",
+    "splittunInterfering": "Setări care pot interfera cu tunelul separat:",
+    "splittunSpnFullOverride": "SPN rutează tot traficul, ocolind complet tunelul separat",
+    "splittunSpnPartialOverride": "SPN rutează conexiunile neexcluse, ocolind parțial tunelul separat",
+    "profileIdChanged": "ID-ul profilului s-a schimbat",
+    "profileRekeyed": "Modificarea amprentei a dus la reatribuirea cheii profilului. Poți găsi aplicația în lista de aplicații pentru a continua editarea.",
+    "historyRemoved": "Istoricul a fost eliminat cu succes",
+    "failedRemoveHistory": "Eliminarea istoricului a eșuat",
+    "failedGetProfile": "Preluarea profilului a eșuat",
+    "deletingProfile": "Se șterge profilul {{name}}",
+    "deleteProfileWarning": "Sigur vrei să ștergi acest profil? Toate setările vor fi pierdute.",
+    "confirmDeleteProfile": "Vrei să ștergi acest profil?",
+    "confirmProfileDeletion": "Confirmă ștergerea profilului",
+    "yesDelete": "Da, șterge-l",
+    "profileDeleted": "Profil șters",
+    "profileDeletedDesc": "Profilul {{name}} a fost șters cu succes",
+    "deleteSelectedProfiles": {
+      "one": "Sigur vrei să ștergi {{count}} profil selectat?",
+      "few": "Sigur vrei să ștergi {{count}} profiluri selectate?",
+      "many": "Sigur vrei să ștergi {{count}} profiluri selectate?",
+      "other": "Sigur vrei să ștergi {{count}} profiluri selectate?"
+    },
+    "selectedProfilesDeleted": "Profiluri șterse",
+    "selectedProfilesDeletedDesc": "Toate profilurile selectate au fost șterse",
+    "failedDeleteProfiles": "Ștergerea profilurilor a eșuat",
+    "failedDeleteProfilesDesc": "A apărut o eroare la ștergerea unor profiluri: {{error}}",
+    "profilesMerged": "Profilurile au fost îmbinate cu succes",
+    "profilesMergedDesc": "Toate profilurile selectate au fost îmbinate",
+    "failedMergeProfiles": "Îmbinarea profilurilor a eșuat",
+    "failedDeleteProfile": "Ștergerea profilului a eșuat",
+    "profileSaved": "Profilul a fost salvat cu succes",
+    "failedSaveProfile": "Salvarea profilului a eșuat",
+    "failedGetImage": "Preluarea imaginii a eșuat",
+    "failedChangeAppSettings": "Modificarea setărilor aplicației a eșuat"
+  },
+  "settings": {
+    "title": "Setări globale",
+    "general": "General",
+    "privacy": "Confidențialitate",
+    "security": "Securitate",
+    "network": "Rețea",
+    "dns": "DNS",
+    "connections": "Conexiuni",
+    "filter": "Filtru",
+    "spn": "SPN",
+    "advanced": "Avansat",
+    "resetToDefault": "Resetează la valorile implicite",
+    "importSettings": "Importă setările",
+    "exportSettings": "Exportă setările",
+    "searchSettings": "Caută în setări...",
+    "openSettings": "Deschide setările",
+    "useGlobalSetting": "Folosește setarea globală",
+    "cancelExport": "Anulează exportul",
+    "quickSettings": "Setări rapide",
+    "globalSettings": "Setări globale",
+    "stackedOnGlobal": "Această setare se adaugă peste următoarea",
+    "globalSetting": "setare globală",
+    "inheritedFromGlobal": "Moștenit din",
+    "appSpecificConfig": "Configurare specifică aplicației",
+    "interfaceSimple": "Interfață simplă",
+    "interfaceAdvanced": "Interfață avansată",
+    "interfaceDeveloper": "Interfață pentru dezvoltatori",
+    "subsystem": {
+      "core": {
+        "name": "Nucleu"
+      },
+      "dns": {
+        "name": "DNS securizat"
+      },
+      "filter": {
+        "name": "Filtru de confidențialitate"
+      },
+      "history": {
+        "name": "Istoricul rețelei"
+      },
+      "spn": {
+        "name": "SPN"
+      },
+      "splittun": {
+        "name": "Tunel separat"
+      }
+    },
+    "failedSaveSetting": "Salvarea setării a eșuat",
+    "confirmRestart": "Vrei să repornești Portmaster acum?",
+    "category": {
+      "general": "General",
+      "advanced": "Avansat",
+      "development": "Dezvoltare",
+      "user_interface": "Interfața utilizator",
+      "updates": "Actualizări",
+      "metrics": "Metrice",
+      "network_service": "Serviciu de rețea",
+      "rules": "Reguli",
+      "filter_lists": "Liste de filtre",
+      "dns_filtering": "Filtrare DNS",
+      "network_scope": "Sfera rețelei",
+      "connection_types": "Tipuri de conexiuni",
+      "routing": "Rutare",
+      "servers": "Servere",
+      "resolving": "Rezolvare",
+      "privacy_filter": "Filtru de confidențialitate",
+      "other": "altele"
+    }
+  },
+  "rules": {
+    "addRule": "Adaugă regulă",
+    "removeRules": "Elimină regulile",
+    "noEntries": "Nu există intrări disponibile",
+    "applied": "aplicată",
+    "fromGlobalSettings": "din setările globale",
+    "fromAppSettings": "din setările aplicației",
+    "selectedCount": "{{ count }} regulă/reguli selectate",
+    "deletion": "Ștergerea regulii",
+    "confirmDeleteSelected": "Vrei să ștergi regulile selectate",
+    "updated": "Reguli actualizate",
+    "ruleCreated": "O regulă nouă a fost creată cu succes.",
+    "ruleRemoved": "Regula corespunzătoare a fost eliminată cu succes.",
+    "failedUpdate": "Actualizarea regulilor a eșuat"
+  },
+  "spn": {
+    "title": "Safing Privacy Network",
+    "status": "Stare",
+    "connected": "Conectat",
+    "disconnected": "Deconectat",
+    "connecting": "Se conectează",
+    "disabled": "Dezactivat",
+    "enableToStart": "Activează SPN pentru a începe utilizarea.",
+    "exit": "Ieșire SPN",
+    "increaseProtection": "Crește protecția confidențialității",
+    "youreProtected": "Ești protejat",
+    "connectingToSPN": "Se conectează la SPN ...",
+    "map": "Hartă",
+    "nodes": "Noduri",
+    "routes": "Rute",
+    "identities": "Identități",
+    "home": "Acasă",
+    "exitNode": "Nod de ieșire",
+    "entryNode": "Nod de intrare",
+    "transit": "Tranzit",
+    "load": "Încărcare",
+    "latency": "Latență",
+    "countries": "Țări",
+    "loadingData": "Se încarcă datele, te rugăm să aștepți ...",
+    "login": "Conectare",
+    "enableSPN": "Activează SPN",
+    "pricing": "Prețuri",
+    "proTip": "Sfat Pro",
+    "statistics": "Statistici",
+    "totalNodes": "Total noduri",
+    "bySafing": "de Safing",
+    "byCommunity": "de comunitate",
+    "safingNodes": "Noduri Safing",
+    "communityNodes": "Noduri comunitare",
+    "usedAsTransit": "folosit ca tranzit",
+    "usedAsExit": "folosit ca ieșire",
+    "clickCountryForDetails": "Fă clic pe țară pentru detalii",
+    "exitNodes": "Noduri de ieșire",
+    "nodesInUse": "Noduri în uz",
+    "appsExitingInCountry": "Următoarele aplicații au conexiuni rutate prin SPN și folosesc un nod de ieșire în {{countryName}} ({{countryCode}}):",
+    "connections": "conexiuni",
+    "name": "Nume",
+    "operator": "Operator",
+    "usedAs": "Folosit ca",
+    "capacity": "Capacitate",
+    "homeNode": "Nod de origine",
+    "transitNode": "Nod de tranzit",
+    "showDetails": "Arată detaliile",
+    "showExitConnections": "Arată conexiunile de ieșire",
+    "copyNodeID": "Copiază ID-ul nodului",
+    "runBy": "Operat de",
+    "nodeRunBy": "Acest nod SPN este operat de",
+    "verifiedOperator": "Operator verificat: {{owner}}",
+    "community": "Comunitate",
+    "nodeOffline": "Nodul este offline",
+    "nodeHasIssues": "Nodul are probleme",
+    "details": "Detalii",
+    "verifiedOwner": "Proprietar verificat",
+    "firstSeen": "Văzut prima dată",
+    "states": "Stări",
+    "sessionActive": "Sesiune activă",
+    "hopDistance": "Distanța în salturi",
+    "hops": "SALTURI",
+    "exitConnections": "Conexiuni de ieșire",
+    "showExitInMonitor": "Arată conexiunile de ieșire în monitor.",
+    "route": "Rută",
+    "connectedNodes": "Noduri conectate",
+    "homeNodeHelp": "Acest nod nu cunoaște destinațiile conexiunilor tale, dar poate ști unde te afli",
+    "exitNodeHelp": "Acest nod nu știe cine ești, dar cunoaște destinația conexiunilor pentru care este folosit ca nod de ieșire",
+    "transitNodeHelp": "Acest nod nu știe cine ești și nici unde te conectezi",
+    "failsafeBlocking": "Blocare de siguranță activată",
+    "failedToConnect": "SPN nu s-a putut conecta",
+    "homeEntryNode": "Nod SPN de origine (intrare)",
+    "connectedTo": "Conectat la",
+    "uplinkEncrypted": "Legătura uplink este întotdeauna criptată",
+    "builtWithTransport": "Construit cu transport/momeală",
+    "tips": {
+      "ctrlClick": "Ține apăsată tasta <b><pre>CTRL</pre></b> și fă clic pe un nod de pe hartă pentru a deschide imediat dialogul cu detaliile nodului.",
+      "shiftClick": "Ține apăsată tasta <b><pre>SHIFT</pre></b> pentru a deschide mai multe suprapuneri de noduri când faci clic pe pictograma nodului.",
+      "moveOverlay": "Pentru a menține suprapunerile nodurilor deschise, mută-le folosind pictograma de mutare. Fă dublu clic pentru a readuce suprapunerea la poziția de pe hartă.",
+      "countryClick": "Fă clic pe o țară pentru mai multe informații despre toate nodurile din acea țară și o listă de aplicații care folosesc noduri din țară ca identitate."
+    },
+    "carousel": {
+      "multipleIdentities": "Obține mai multe identități pentru fiecare aplicație",
+      "multipleIdentitiesDesc": "Obține automat o cantitate vastă de identități (adrese IP). SPN calculează o cale individuală pentru fiecare conexiune prin rețeaua de confidențialitate. Distribuie-ți conexiunile în întreaga lume, fără niciun efort.",
+      "accessRegional": "Accesează simplu conținut regional",
+      "accessRegionalDesc": "Un site este blocat sau restricționat în țara ta? Deoarece SPN face ca acea conexiune să iasă aproape de serverul de destinație, va debloca automat conținutul. SPN are cea mai bună acoperire în Europa și America de Nord.",
+      "adjustPrivacy": "Ajustează ușor",
+      "yourPrivacy": "confidențialitatea ta",
+      "adjustPrivacyDesc": "SPN pur și simplu funcționează și face munca grea pentru tine. Dar, desigur, poți configura cu ușurință setările, astfel încât să se potrivească nevoilor tale: exclude anumite aplicații și domenii de la SPN. Sau nu ieși niciodată în anumite țări. Și multe altele...",
+      "builtFromScratch": "Construit de la zero, pentru",
+      "builtFromScratchDesc": "SPN este construit de la zero. Confidențialitatea este integrată în el. Inspirat de Tor, vine cu rutare onion și criptare de ultimă generație. Complet open source, astfel încât toate afirmațiile noastre pot fi validate.",
+      "byeByeVpns": "La revedere, VPN-uri",
+      "byeByeVpnsDesc": "Tehnologia VPN NU a fost construită pentru confidențialitatea utilizatorilor, ci pentru securitatea companiilor. Din acest motiv, poți avea încredere doar în politica unui furnizor VPN - și mulți au fost prinși abuzând de datele utilizatorilor. Sincer, cel mai bun pas înainte: pur și simplu nu mai plăti pentru tehnologie depășită.",
+      "mostVpns": "Majoritatea VPN-urilor",
+      "readComparisonBlog": "Citește blogul cu comparația",
+      "multipleIdentitiesSimultaneous": "Identități multiple (simultane)",
+      "individualAppsSettings": "Setări individuale pentru aplicații",
+      "easySetup": "Configurare ușoară",
+      "browserOnly": "Doar în browser",
+      "availability": "Disponibilitate",
+      "openSource": "Open Source",
+      "builtForPrivacy": "Construit pentru confidențialitate"
+    },
+    "networkStatus": {
+      "title": "Starea rețelei",
+      "loading": "Se încarcă starea rețelei ...",
+      "openOnGithub": "Deschide pe Github",
+      "opened": "deschis",
+      "closed": "închis",
+      "by": "de"
+    },
+    "loggingIn": "Conectare SPN",
+    "loggingOut": "Deconectare SPN"
+  },
+  "support": {
+    "title": "Asistență",
+    "getHelp": "Obține ajutor",
+    "reportBug": "Raportează o eroare",
+    "documentation": "Documentație",
+    "community": "Comunitate",
+    "email": "Asistență prin e-mail",
+    "github": "Probleme GitHub",
+    "discord": "Discord",
+    "includedDebugInfo": "Informații de depanare incluse",
+    "ticket": "Ticket de asistență",
+    "submitTicket": "Trimite ticketul",
+    "debugInfo": "Informații de depanare",
+    "systemInfo": "Informații despre sistem",
+    "logs": "Jurnale",
+    "copyToClipboard": "Copiază în clipboard",
+    "downloadLogs": "Descarcă jurnalele",
+    "openOnGithub": "Deschide pe GitHub",
+    "createOnGithub": "Creează pe GitHub",
+    "sendPrivateTicket": "Trimite ticket privat",
+    "relatedIssues": "Probleme conexe",
+    "publicIssuesRelated": "Probleme publice legate de titlul tău:",
+    "noRelatedIssuesFound": "Nu au fost găsite probleme conexe.",
+    "opened": "deschis",
+    "closed": "închis",
+    "debugInfoDescription": "Următoarele informații de depanare vor fi trimise împreună cu raportul tău. Verifică-le și elimină informațiile potențial sensibile. Informațiile de depanare trimise cu rapoartele tale vor fi salvate pe serverul pastebin auto-găzduit al Safing și pot fi vizualizate prin URL-ul creat. Datele sunt distruse automat după o lună.",
+    "portmasterVersion": "Versiunea Portmaster",
+    "builtOn": "construit pe",
+    "page": {
+      "sections": {
+        "resources": "Resurse",
+        "communities": "Comunități și asistență",
+        "makeReport": "Fă un raport"
+      },
+      "wiki": {
+        "title": "📘 Wiki și FAQ Portmaster",
+        "shortHelp": "Caută în baza de cunoștințe și în întrebările frecvente Portmaster."
+      },
+      "handbook": {
+        "title": "🔖 Manual de setări",
+        "shortHelp": "Un document de referință cu toate setările Portmaster."
+      },
+      "blog": {
+        "title": "📑 Blogul Safing",
+        "shortHelp": "Citește postările și anunțurile de pe blogul nostru."
+      },
+      "discord": {
+        "title": "Alătură-te nouă pe Discord",
+        "shortHelp": "Obține ajutor de la comunitate și de la botul nostru AI pe Discord."
+      },
+      "mastodon": {
+        "title": "Urmărește-ne pe Mastodon",
+        "shortHelp": "Primește actualizări și glume despre confidențialitate pe Mastodon."
+      },
+      "twitter": {
+        "title": "Urmărește-ne pe Twitter",
+        "shortHelp": "Primește actualizări și glume despre confidențialitate pe Twitter."
+      },
+      "email": {
+        "title": "Asistență Safing prin e-mail",
+        "shortHelp": "Ca abonat, contactează direct echipa Safing."
+      },
+      "reportBug": {
+        "title": "🐞 Raportează o eroare",
+        "shortHelp": "Ai găsit o eroare? Raportează descoperirea și fă Portmaster mai bun pentru toți.",
+        "repoHelp": "Unde a apărut eroarea?"
+      },
+      "feedback": {
+        "title": "💡 Sugerează o îmbunătățire",
+        "shortHelp": "Sugerează o îmbunătățire sau o funcție nouă pentru Portmaster.",
+        "repoHelp": "Ce ai dori să îmbunătățești?"
+      },
+      "compatibility": {
+        "title": "📝 Fă un raport de compatibilitate",
+        "shortHelp": "Raportează compatibilitatea sau incompatibilitatea Portmaster cu distribuții Linux, clienți VPN sau software general."
+      }
+    },
+    "form": {
+      "reportBug": {
+        "whatHappened": {
+          "title": "Ce s-a întâmplat?",
+          "help": "Descrie în detaliu ce s-a întâmplat"
+        },
+        "expected": {
+          "title": "Ce te așteptai să se întâmple?",
+          "help": "Descrie ce te așteptai să se întâmple în schimb"
+        },
+        "reproduce": {
+          "title": "Cum ai reprodus problema?",
+          "help": "Descrie cum se poate reproduce problema"
+        },
+        "additionalInfo": {
+          "title": "Informații suplimentare",
+          "help": "Oferă detalii suplimentare dacă este nevoie"
+        }
+      },
+      "feedback": {
+        "addOrChange": {
+          "title": "Ce ai dori să adaugi sau să schimbi?"
+        },
+        "whyNeeded": {
+          "title": "De ce ai nevoie tu și ceilalți de asta?"
+        }
+      },
+      "compatibility": {
+        "whatWorked": {
+          "title": "Ce a funcționat?",
+          "help": "Descrie ce a funcționat"
+        },
+        "whatDidntWork": {
+          "title": "Ce nu a funcționat?",
+          "help": "Descrie în detaliu ce nu a funcționat"
+        },
+        "additionalInfo": {
+          "title": "Informații suplimentare",
+          "help": "Oferă detalii suplimentare dacă este nevoie"
+        }
+      },
+      "debugDataFailed": "Preluarea datelor de depanare a eșuat",
+      "copiedToClipboard": "Copiat în clipboard",
+      "copyFailed": "Copierea în clipboard a eșuat",
+      "dialog": {
+        "githubCaption": "Atenție",
+        "githubHeader": "Creează o problemă pe GitHub",
+        "githubMessage": "Poți crea cu ușurință problema cu propriul cont GitHub. Sau creează problema GitHub în mod privat, dar atunci nu vom avea cum să comunicăm cu tine pentru informații suplimentare.",
+        "githubWithoutAccount": "Creează fără cont",
+        "githubUseAccount": "Folosește contul meu",
+        "contactCaption": "Informații",
+        "contactHeader": "Cum ar trebui să ținem legătura?",
+        "contactMessage": "Te rugăm să introduci adresa de e-mail pentru a putea comunica până la închiderea problemei.",
+        "contactEmailPlaceholder": "E-mail opțional",
+        "contactCreate": "Creează ticket"
+      }
+    }
+  },
+  "notifications": {
+    "title": "Notificări",
+    "notification": "Notificare",
+    "broadcastNotification": "Notificare difuzată",
+    "noNotifications": "Nu există notificări",
+    "markAllRead": "Marchează tot ca citit",
+    "clearAll": "Golește tot",
+    "new": "Nou",
+    "read": "Citit",
+    "failedPerformAction": "Acțiunea a eșuat: {{error}}",
+    "cannotHandleActionType": "Tipul de acțiune {{type}} nu poate fi gestionat"
+  },
+  "prompts": {
+    "title": "Solicitări de conexiune",
+    "noPrompts": "Fără solicitări",
+    "allow": "Permite",
+    "block": "Blochează",
+    "allowOnce": "Permite o dată",
+    "blockOnce": "Blochează o dată",
+    "allowAlways": "Permite întotdeauna",
+    "blockAlways": "Blochează întotdeauna",
+    "remember": "Reține această alegere",
+    "perConnection": "Pe conexiune",
+    "allowAll": "Permite tot",
+    "blockAll": "Blochează tot",
+    "defaultAction": "Acțiune implicită",
+    "allowApp": "Permite aplicația",
+    "blockApp": "Blochează aplicația",
+    "changeDefault": "Schimbă implicitul",
+    "more": "mai mult",
+    "showLess": "Arată mai puțin",
+    "allowDomain": "Permite domeniul",
+    "allowIp": "Permite IP",
+    "blockDomain": "Blochează domeniul",
+    "blockIp": "Blochează IP",
+    "someAppsWantToConnect": "Unele aplicații vor să stabilească conexiuni:"
+  },
+  "network": {
+    "rating": "Evaluarea rețelei",
+    "trusted": "De încredere",
+    "untrusted": "Fără încredere",
+    "danger": "Pericol",
+    "home": "Acasă",
+    "public": "Publică",
+    "unknown": "Necunoscută",
+    "notRoutedThroughSpn": "Conexiunile de la {{ app }} nu au fost rutate prin SPN."
+  },
+  "security": {
+    "status": "Starea securității",
+    "secure": "Securizat",
+    "warning": "Avertisment",
+    "critical": "Critic",
+    "protection": "Protecție",
+    "enabled": "Activat",
+    "disabled": "Dezactivat",
+    "paused": "Pe pauză"
+  },
+  "time": {
+    "created": "Creat",
+    "lastEdited": "Ultima modificare",
+    "seconds": "{{count}} secunde",
+    "minutes": "{{count}} minute",
+    "hours": "{{count}} ore",
+    "days": "{{count}} zile",
+    "weeks": "{{count}} săptămâni",
+    "months": "{{count}} luni",
+    "years": "{{count}} ani",
+    "ago": "în urmă",
+    "in": "în"
+  },
+  "account": {
+    "details": "Detaliile contului",
+    "yourPackage": "Pachetul tău",
+    "accessUntil": "Acces până la",
+    "yourSubscription": "Abonamentul tău",
+    "nextPaymentDate": "Data următoarei plăți",
+    "accessPaidUntil": "Acces plătit până la",
+    "username": "Nume de utilizator",
+    "password": "Parolă",
+    "deviceName": "Numele dispozitivului",
+    "accountState": "Starea contului",
+    "features": "Funcții",
+    "deviceID": "ID dispozitiv",
+    "loggedInSince": "Conectat din",
+    "login": {
+      "title": "Conectare la contul Safing",
+      "unlockFeatures": "Deblochează funcții puternice.",
+      "forcedLogout": "Ai fost deconectat de serverul de conturi.",
+      "checkAccount": "Verifică-ți contul.",
+      "yourAccount": "contul tău",
+      "signIn": "CONECTEAZĂ-TE",
+      "signUpSubscribe": "Înregistrează-te și abonează-te"
+    }
+  },
+  "errors": {
+    "connectionFailed": "Conexiunea a eșuat",
+    "loadingFailed": "Încărcarea datelor a eșuat",
+    "saveFailed": "Salvarea a eșuat",
+    "unknownError": "A apărut o eroare necunoscută",
+    "networkError": "Eroare de rețea",
+    "serverError": "Eroare de server",
+    "notFound": "Negăsit",
+    "unauthorized": "Neautorizat",
+    "forbidden": "Interzis"
+  },
+  "service": {
+    "connecting": "Se conectează la serviciul de sistem ...",
+    "notRunning": "Serviciul de sistem Portmaster nu rulează:",
+    "startNow": "Pornește acum",
+    "notFound": "Serviciul de sistem Portmaster nu a fost găsit.",
+    "reinstall": "Te rugăm să reinstalezi aplicația.",
+    "getHelp": "Obține ajutor",
+    "unsupportedManager": "Managerul serviciului de sistem nu este acceptat. Asigură-te că Portmaster rulează.",
+    "unknownError": "Eroare necunoscută:"
+  },
+  "intro": {
+    "step1": {
+      "title": "Portmaster îți protejează confidențialitatea",
+      "description": "Portmaster îți sporește confidențialitatea cu valori implicite puternice - fără nicio configurare! Desigur, poți personaliza totul după nevoile tale.",
+      "quickSetup": "Configurare rapidă"
+    },
+    "step2": {
+      "title": "Trackerele sunt blocate la nivel de sistem",
+      "description": "Portmaster blochează automat reclame, trackere și gazde malware pe tot dispozitivul tău. Portmaster știe ce să blocheze prin liste de domenii de încredere, folosite și de blocantele de reclame din browsere etc. Poți personaliza oricând acest lucru în setări."
+    },
+    "step3": {
+      "title": "DNS securizat pentru toate conexiunile",
+      "description": "Portmaster criptează automat toate interogările DNS pentru a le proteja de ochi indiscreți. Portmaster setează un furnizor implicit, dar poți trece oricând la un furnizor personalizat DNS-over-TLS în setările globale."
+    },
+    "step4": {
+      "title": "Învață mai multe pe măsură ce explorezi",
+      "description": "Portmaster are mult mai multe de oferit. Când decizi să aprofundezi, poți face oricând clic pe o pictogramă de informații pentru a afla mai multe despre o anumită funcție. Fii atent la ele!",
+      "clickMe": "Fă clic aici!"
+    }
+  },
+  "dialogs": {
+    "mergeProfileDescription": "Te rugăm să selectezi profilul principal. Toate celelalte profiluri selectate vor fi îmbinate în profilul principal prin copierea metadatelor, amprentelor și pictogramelor într-un profil nou. Vor fi păstrate doar setările profilului principal.",
+    "primaryProfile": "Profil principal",
+    "newProfileName": "Nume pentru noul profil",
+    "newProfileNamePlaceholder": "Nume profil nou",
+    "merge": "Îmbină",
+    "editAppProfile": "Editează profilul aplicației",
+    "createNewAppProfile": "Creează un profil de aplicație nou",
+    "general": "General",
+    "processMatching": "Potrivirea proceselor",
+    "configureBasicInfo": "Configurează informațiile de bază ale profilului, cum ar fi numele, descrierea și, opțional, pictograma profilului.",
+    "chooseIcon": "Alege pictograma",
+    "resetIcon": "Resetează pictograma",
+    "iconRequirements": "Pictograma trebuie să fie mai mică de 10kB, iar dimensiunile ei nu trebuie să depășească 512x512 px. Sunt acceptate doar fișiere JPG și PNG.",
+    "fingerprintDescription": "Acest profil va fi aplicat proceselor care corespund uneia dintre următoarele amprente:",
+    "noFingerprints": "Nu există amprente configurate. Apasă „Adaugă nou” pentru a începe.",
+    "addNew": "Adaugă nou",
+    "save": "Salvează",
+    "cancel": "Anulează",
+    "confirmDelete": "Sigur vrei să ștergi asta?",
+    "import": "Importă",
+    "export": "Exportă",
+    "importSettings": "Importă setările",
+    "exportSettings": "Exportă setările",
+    "selectFile": "Selectează fișierul",
+    "downloadFile": "Descarcă fișierul",
+    "closeUI": "Închide interfața utilizator",
+    "closeUIMessage": "Închiderea interfeței utilizator nu oprește Portmaster. Poți opri Portmaster din Setări sau din notificatorul din tray.",
+    "neverShowAgain": "Nu mai afișa niciodată",
+    "closeUIButton": "Închide interfața",
+    "progress": {
+      "status": "Stare",
+      "uploadingDebug": "Se încarcă datele de depanare ...",
+      "creatingIssue": "Se creează problema GitHub ...",
+      "creatingTicket": "Se creează ticketul privat de asistență ...",
+      "ticketPrepared": "Ticket pregătit cu succes",
+      "ticketCreated": "Ticket creat cu succes!",
+      "useButtonToOpen": "Folosește butonul următor pentru a deschide formularul GitHub precompletat:",
+      "createIssue": "Creează problema",
+      "issueCreatedSuccess": "Am creat cu succes problema pe GitHub pentru tine.",
+      "useFollowingLink": "Folosește linkul următor pentru a verifica actualizările:",
+      "willContactYou": "Te vom contacta cât mai curând posibil.",
+      "failedToCreate": "Crearea ticketului de asistență a eșuat",
+      "errorOccurred": "A apărut o eroare la crearea ticketului tău de asistență:",
+      "openIssue": "Deschide problema",
+      "copyUrl": "Copiază URL-ul"
+    },
+    "exportDialog": {
+      "settingsExport": "Exportul setărilor",
+      "profileExport": "Exportul profilului",
+      "copyToClipboard": "Copiază în clipboard",
+      "settingsExportHint": "Selectează toate setările pe care vrei să le exporți și apasă „Salvează” pentru a genera exportul. Reține că setările cu valori implicite de sistem nu pot fi exportate și sunt ascunse."
+    },
+    "importDialog": {
+      "importSettings": "Importă setările",
+      "importProfile": "Importă profil",
+      "pasteContent": "Te rugăm să lipești „Conținutul exportului” sau folosește „Alege fișierul” pentru a selecta unul de pe discul tău.",
+      "configuration": "Configurare",
+      "resetSettings": "Resetează toate setările la valorile implicite înainte de import",
+      "allowUnknown": "Permite setări necunoscute",
+      "allowReplace": "Permite înlocuirea unui profil existent",
+      "autoRestart": "Repornește automat Portmaster după un import reușit",
+      "warningUnknown": "Acest export conține setări necunoscute. Pentru a-l importa, trebuie să activezi „Permite setări necunoscute”.",
+      "warningOverwriteSettings": "Acest export va suprascrie setările pe care le-ai modificat.",
+      "warningOverwriteProfile": "Acest export va suprascrie un profil existent.",
+      "deleteMergedProfiles": "Și șterge {{count}} profil(uri) îmbinat(e) anterior",
+      "warningRestart": "Acest export va necesita o repornire a Portmaster pentru a intra în vigoare.",
+      "chooseFile": "Alege fișierul"
+    },
+    "processDetails": {
+      "title": "Detaliile procesului",
+      "general": "General",
+      "name": "Nume",
+      "user": "Utilizator",
+      "processId": "ID proces",
+      "processGroupId": "ID grup de procese",
+      "parentProcessId": "ID proces părinte",
+      "path": "Cale",
+      "createProfileForPath": "Creează un profil nou pentru toate procesele cu această cale",
+      "executableName": "Nume executabil",
+      "commandLine": "Linie de comandă",
+      "createProfileForCmdline": "Creează un profil nou pentru toate procesele cu această linie de comandă",
+      "tags": "Etichete",
+      "noTags": "Acest proces nu are etichete.",
+      "environment": "Mediu",
+      "noEnvVars": "Acest proces nu are variabile de mediu.",
+      "createProfileForEnv": "Creează un profil nou pentru toate procesele cu această variabilă de mediu"
+    },
+    "edit": {
+      "idPlaceholder": "Un identificator unic pentru profil. Lasă gol pentru a genera unul aleatoriu.",
+      "name": "Nume",
+      "namePlaceholder": "Un nume pentru profil",
+      "description": "Descriere",
+      "descriptionPlaceholder": "O descriere opțională a profilului",
+      "icon": "Pictogramă",
+      "tag": "Etichetă",
+      "commandLine": "Linie de comandă",
+      "environment": "Mediu",
+      "path": "Cale",
+      "key": "Cheie",
+      "equals": "Egal cu",
+      "prefix": "Prefix",
+      "regex": "Regex",
+      "value": "Valoare",
+      "copySettings": "Copiază setările",
+      "selectProfileToCopy": "Selectează un profil din care să copiezi setările:",
+      "searchProfiles": "Caută profiluri",
+      "add": "Adaugă",
+      "copySettingsInfo": "Setările vor fi copiate din toate profilurile specificate, în ordine, setările din profilurile superioare având prioritate. Setările existente pot fi suprascrise."
+    }
+  },
+  "config": {
+    "core/apiKeys": {
+      "name": "Chei API",
+      "description": "Definește cheile API pentru acces privilegiat"
+    },
+    "core/automaticIntelUpdates": {
+      "name": "Actualizări intel automate",
+      "description": "Descarcă automat datele de intelligence"
+    },
+    "core/automaticUpdates": {
+      "name": "Actualizări software automate",
+      "description": "Descarcă automat actualizările de software"
+    },
+    "core/devMode": {
+      "name": "Mod dezvoltare",
+      "description": "Elimină restricțiile de securitate pentru depanare"
+    },
+    "core/enableProcessDetection": {
+      "name": "Detectarea proceselor",
+      "description": "Atribuie traficul de rețea proceselor"
+    },
+    "core/expertiseLevel": {
+      "name": "Mod interfață",
+      "description": "Cantitatea de setări afișată"
+    },
+    "core/listenAddress": {
+      "name": "Adresă API",
+      "description": "IP și port pentru API-ul intern"
+    },
+    "core/locale": {
+      "name": "Format de timp",
+      "description": "Formatul orei și al datei"
+    },
+    "core/log/level": {
+      "name": "Nivel de jurnalizare",
+      "description": "Nivelul de detaliu al jurnalizării"
+    },
+    "core/metrics/comment": {
+      "name": "Comentariu metrice",
+      "description": "Etichetă de comentariu pentru metrice"
+    },
+    "core/metrics/instance": {
+      "name": "Instanță metrice",
+      "description": "Numele instanței Prometheus"
+    },
+    "core/metrics/push": {
+      "name": "Trimite metrice",
+      "description": "URL pentru trimiterea metricelor"
+    },
+    "core/networkService": {
+      "name": "Serviciu de rețea",
+      "description": "Folosește ca serviciu de rețea"
+    },
+    "core/releaseChannel": {
+      "name": "Canal de lansare",
+      "description": "Stable pentru stabilitate, Beta pentru funcții noi"
+    },
+    "core/releaseLevel": {
+      "name": "Stabilitatea funcțiilor",
+      "description": "Experimentează cu funcții instabile"
+    },
+    "core/useSystemNotifications": {
+      "name": "Notificări",
+      "description": "Trimite notificări pe desktop"
+    },
+    "dns/dontResolveSpecialDomains": {
+      "name": "Blochează TLD-uri speciale",
+      "description": "Blochează .onion, .i2p etc."
+    },
+    "dns/listenAddress": {
+      "name": "Adresa serverului DNS",
+      "description": "IP și port pentru DNS-ul intern"
+    },
+    "dns/nameserverRetryRate": {
+      "name": "Reîncercare server DNS",
+      "description": "Interval de reîncercare pentru DNS-ul care eșuează"
+    },
+    "dns/nameservers": {
+      "name": "Servere DNS",
+      "description": "Servere pentru rezolvarea DNS"
+    },
+    "dns/noAssignedNameservers": {
+      "name": "Ignoră DNS-ul de sistem",
+      "description": "Ignoră serverele DNS ale sistemului"
+    },
+    "dns/noInsecureProtocols": {
+      "name": "Doar DNS securizat",
+      "description": "Nu folosi DNS simplu"
+    },
+    "dns/noMulticastDNS": {
+      "name": "Ignoră DNS multicast",
+      "description": "Nu folosi mDNS"
+    },
+    "dns/useStaleCache": {
+      "name": "Folosește cache-ul DNS",
+      "description": "Folosește cache-ul chiar dacă a expirat"
+    },
+    "filter/askTimeout": {
+      "name": "Timp de așteptare solicitare",
+      "description": "Timpul de așteptare pentru răspunsul la solicitare"
+    },
+    "filter/askWithSystemNotifications": {
+      "name": "Solicitări pe desktop",
+      "description": "Trimite solicitările pe desktop"
+    },
+    "filter/blockInbound": {
+      "name": "Blochează intrarea",
+      "description": "Blochează conexiunile de intrare"
+    },
+    "filter/blockInternet": {
+      "name": "Blochează internetul",
+      "description": "Blochează accesul la internet"
+    },
+    "filter/blockLAN": {
+      "name": "Blochează LAN",
+      "description": "Blochează rețeaua locală"
+    },
+    "filter/blockLocal": {
+      "name": "Blochează localhost",
+      "description": "Blochează conexiunile interne"
+    },
+    "filter/blockP2P": {
+      "name": "Blochează P2P",
+      "description": "Blochează conexiunile directe"
+    },
+    "filter/customListFile": {
+      "name": "Listă de filtre personalizată",
+      "description": "Cale către fișierul de filtrare"
+    },
+    "filter/defaultAction": {
+      "name": "Acțiune implicită",
+      "description": "Acțiunea când nicio regulă nu se potrivește"
+    },
+    "filter/disableAutoPermit": {
+      "name": "Dezactivează permiterea automată",
+      "description": "Dezactivează permiterea automată"
+    },
+    "filter/dnsQueryInterception": {
+      "name": "DNS transparent",
+      "description": "Interceptează interogările DNS"
+    },
+    "filter/domainHeuristics": {
+      "name": "Euristici de domenii",
+      "description": "Blochează domeniile suspecte"
+    },
+    "filter/enable": {
+      "name": "Filtru de confidențialitate",
+      "description": "Activează filtrul de confidențialitate"
+    },
+    "filter/endpoints": {
+      "name": "Reguli de ieșire",
+      "description": "Reguli pentru conexiunile de ieșire"
+    },
+    "filter/includeCNAMEs": {
+      "name": "Blochează aliasurile de domenii",
+      "description": "Blochează aliasurile CNAME"
+    },
+    "filter/includeSubdomains": {
+      "name": "Blochează subdomeniile",
+      "description": "Blochează subdomeniile din liste"
+    },
+    "filter/lists": {
+      "name": "Liste de filtre",
+      "description": "Activează listele de filtre"
+    },
+    "filter/permanentVerdicts": {
+      "name": "Verdicte permanente",
+      "description": "Îmbunătățește performanța"
+    },
+    "filter/preventBypassing": {
+      "name": "Împiedică ocolirea DNS",
+      "description": "Împiedică ocolirea DNS"
+    },
+    "filter/removeBlockedDNS": {
+      "name": "Respinge IP-urile blocate",
+      "description": "Respinge adresele IP blocate"
+    },
+    "filter/removeOutOfScopeDNS": {
+      "name": "DNS cu vedere separată",
+      "description": "Separă DNS-ul global de cel privat"
+    },
+    "filter/serviceEndpoints": {
+      "name": "Reguli de intrare",
+      "description": "Reguli pentru conexiunile de intrare"
+    },
+    "history/enable": {
+      "name": "Istoricul rețelei",
+      "description": "Salvează istoricul conexiunilor"
+    },
+    "history/keep": {
+      "name": "Păstrează istoricul",
+      "description": "Zile de păstrare a istoricului"
+    },
+    "spn/dnsExitPolicy": {
+      "name": "Reguli de ieșire DNS",
+      "description": "Țări pentru nodurile de ieșire DNS"
+    },
+    "spn/enable": {
+      "name": "Modul SPN",
+      "description": "Activează modulul SPN"
+    },
+    "spn/exitHubPolicy": {
+      "name": "Reguli de ieșire",
+      "description": "Țări pentru nodurile de ieșire"
+    },
+    "spn/homePolicy": {
+      "name": "Reguli nod de origine",
+      "description": "Țări pentru nodul de origine"
+    },
+    "spn/routingAlgorithm": {
+      "name": "Algoritm SPN",
+      "description": "Echilibrează viteza și confidențialitatea"
+    },
+    "spn/specialAccessCode": {
+      "name": "Cod de acces SPN",
+      "description": "Cod pentru acces de test"
+    },
+    "spn/transitHubPolicy": {
+      "name": "Noduri de tranzit",
+      "description": "Țări pentru nodurile de tranzit"
+    },
+    "spn/trustNodes": {
+      "name": "Noduri de încredere",
+      "description": "Noduri comunitare în care să ai încredere"
+    },
+    "spn/usagePolicy": {
+      "name": "Reguli SPN",
+      "description": "Site-uri de rutat prin SPN"
+    },
+    "spn/use": {
+      "name": "Folosește SPN",
+      "description": "Protejează traficul prin SPN"
+    },
+    "spn/useCommunityNodes": {
+      "name": "Noduri comunitare",
+      "description": "Folosește noduri non-Safing"
+    },
+    "splittun/enable": {
+      "name": "Modulul de tunel separat",
+      "description": "Pornește modulul de tunel separat. Dacă este dezactivat, funcționalitatea de tunel separat este complet dezactivată pe acest dispozitiv."
+    },
+    "splittun/use": {
+      "name": "Folosește tunelul separat",
+      "description": "Rutează trafic specific printr-o altă interfață de rețea, ocolind rutarea implicită a sistemului (util pentru a evita VPN-urile pentru anumite aplicații).\n\nCând activezi această opțiune, iar opțiunea Interfață de rețea este goală, Portmaster va încerca să ruteze traficul prin interfața de rețea fizică implicită.\n\nImportant: SPN are prioritate față de tunelul separat. Pentru a folosi tunelul separat cu SPN, configurează SPN pentru fiecare aplicație în parte sau definește excepții care permit tunelului separat să intre în funcțiune."
+    },
+    "splittun/networkInterface": {
+      "name": "Interfață de rețea",
+      "description": "Specifică interfața de rețea prin care se rutează traficul tunelului separat. O poți defini prin:\n- Numele interfeței: \"Ethernet\", \"Wi-Fi\", \"wlan0\" etc.\n- Adresa IP a interfeței: \"192.168.1.1\", \"10.0.0.1\" etc.\n- Adresa MAC a interfeței: \"00:1A:2B:3C:4D:5E\", \"01:23:45:67:89:AB\" etc.\n\nLasă gol pentru a permite Portmaster să detecteze interfața de rețea fizică și să ignore interfețele VPN virtuale. Acest lucru ajută la ocolirea tunelurilor VPN. Pentru o fiabilitate mai bună, poți specifica interfața manual dacă valoarea goală nu funcționează conform așteptărilor.\n\nImportant: Conexiunea va fi întreruptă dacă interfața de rețea nu poate fi detectată sau devine indisponibilă.\n\nImportant: SPN are prioritate față de tunelul separat. Pentru a folosi tunelul separat cu SPN, configurează SPN pentru fiecare aplicație în parte sau definește excepții care permit tunelului separat să intre în funcțiune."
+    },
+    "splittun/usagePolicy": {
+      "name": "Reguli de tunel separat",
+      "description": "Personalizează regulile privind conexiunile care ar trebui sau nu să fie rutate prin tunelul separat. Activ doar dacă \"Folosește tunelul separat\" este activat.\n\nImportant: SPN are prioritate față de tunelul separat. Pentru a folosi tunelul separat cu SPN, configurează SPN pentru fiecare aplicație în parte sau definește excepții care permit tunelului separat să intre în funcțiune."
+    },
+    "spn/publicHub/name": {
+      "name": "Nume",
+      "description": "Numele Hub-ului într-un format ușor de citit."
+    },
+    "spn/publicHub/group": {
+      "name": "Grup",
+      "description": "Numele grupului de hub-uri din care face parte acest Hub."
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "Adresă de contact",
+      "description": "Adresa de contact la care poate fi găsit operatorul Hub-ului."
+    },
+    "spn/publicHub/contactService": {
+      "name": "Serviciu de contact",
+      "description": "Numele serviciului căruia îi corespunde adresa de contact, dacă nu este e-mail."
+    },
+    "spn/publicHub/hosters": {
+      "name": "Gazde de găzduire",
+      "description": "Lista tuturor entităților și organizațiilor implicate în găzduirea acestui Hub."
+    },
+    "spn/publicHub/datacenter": {
+      "name": "Centru de date",
+      "description": "Identificatorul centrului de date în care este găzduit acest Hub."
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "Adresa IPv4 a acestui Hub. Trebuie să fie accesibilă global."
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "Adresa IPv6 a acestui Hub. Trebuie să fie accesibilă global."
+    },
+    "spn/publicHub/transports": {
+      "name": "Transporturi",
+      "description": "Lista transporturilor acceptate de acest Hub."
+    },
+    "spn/publicHub/entry": {
+      "name": "Intrare",
+      "description": "Definește o politică de intrare. Formatul este același ca pentru listele de endpoint-uri. Valoarea implicită este permit."
+    },
+    "spn/publicHub/exit": {
+      "name": "Ieșire",
+      "description": "Definește o politică de ieșire. Formatul este același ca pentru listele de endpoint-uri. Valoarea implicită este permit."
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "Permite conexiuni necriptate",
+      "description": "Anunță că acest Hub este disponibil pentru gestionarea conexiunilor necriptate, așa cum sunt detectate de clienți."
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "Conectează-te doar de la IP-urile anunțate",
+      "description": "Conectează-te (leagă) doar de la adresele IP anunțate."
+    },
+    "filter/excludePaths": {
+      "name": "Foldere excluse",
+      "description": "Programele pornite din aceste foldere sau din subfolderele lor ocolesc complet filtrul de confidențialitate: fără solicitări, fără blocări și fără filtrare DNS."
+    },
+    "failedGenerateExport": "Generarea exportului a eșuat"
+  },
+  "folderExclusions": {
+    "title": "Alege un folder",
+    "select": "Selectează acest folder",
+    "up": "Sus",
+    "refresh": "Reîmprospătează",
+    "manualPath": "Sau introdu calea manual",
+    "add": "Adaugă",
+    "empty": "Niciun subfolder",
+    "loading": "Se încarcă…",
+    "errorTitle": "Folderul nu poate fi deschis",
+    "drives": "Unități",
+    "browse": "Răsfoiește…",
+    "rootHint": "O unitate întreagă nu poate fi exclusă — deschide un folder din interiorul ei.",
+    "truncated": "Sunt afișate doar primele 500 de foldere — tastează calea completă pentru a deschide altul."
+  },
+  "ui": {
+    "tipup": {
+      "tip": "Sfat",
+      "next": "Următorul",
+      "readMore": "Citește mai mult"
+    },
+    "pagination": {
+      "previous": "Anteriorul",
+      "next": "Următorul"
+    },
+    "select": {
+      "selectedCount": "{{count}} selectate",
+      "add": "Adaugă"
+    }
+  },
+  "configValues": {
+    "allow": "Permite",
+    "block": "Blochează",
+    "prompt": "Întreabă",
+    "critical": "Critic",
+    "error": "Eroare",
+    "warning": "Avertisment",
+    "info": "Informații",
+    "debug": "Depanare",
+    "trace": "Trasare",
+    "simple_interface": "Interfață simplă",
+    "advanced_interface": "Interfață avansată",
+    "developer_interface": "Interfață pentru dezvoltatori",
+    "stable": "Stabil",
+    "beta": "Beta",
+    "experimental": "Experimental",
+    "support": "Suport",
+    "staging": "Staging",
+    "24h_dd_mm_yyyy": "24h ZZ-LL-AAAA",
+    "12h_mm_dd_yyyy": "12h LL/ZZ/AAAA",
+    "plain_vpn_mode": "Mod VPN simplu",
+    "speed_focused": "Orientat spre viteză",
+    "balanced": "Echilibrat",
+    "privacy_focused": "Orientat spre confidențialitate"
+  },
+  "configUnits": {
+    "seconds": "secunde",
+    "days": "zile",
+    "minutes": "minute",
+    "hours": "ore"
+  },
+  "connectionFields": {
+    "domain": "Domeniu",
+    "profile": "Aplicație",
+    "path": "Cale binar",
+    "scope": "Sferă",
+    "as_owner": "Furnizor",
+    "country": "Țară",
+    "direction": "Direcție",
+    "started": "Începută",
+    "ended": "Încheiată",
+    "remote_ip": "IP la distanță",
+    "verdict": "Verdict",
+    "encrypted": "Criptată",
+    "internal": "Internă",
+    "asn": "ASN",
+    "tunneled": "SPN activ",
+    "active": "Activă",
+    "allowed": "Permisă",
+    "from": "De la",
+    "to": "Până la",
+    "remote_port": "Port",
+    "bytes_sent": "Octeți trimiși",
+    "bytes_received": "Octeți primiți"
+  },
+  "features": {
+    "secure_dns": "DNS securizat",
+    "privacy_filter": "Filtru de confidențialitate",
+    "network_history": "Istoricul rețelei",
+    "bandwidth_visibility": "Vizibilitatea benzii de internet",
+    "split_tunneling": "Tunel separat",
+    "safing_privacy_network": "Safing Privacy Network",
+    "packages": {
+      "free": "Free",
+      "plus": "Plus",
+      "pro": "Pro"
+    }
+  }
+}
