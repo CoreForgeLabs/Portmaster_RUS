@@ -3,9 +3,9 @@
  * verify-release.mjs — проверка уже опубликованного релиза по факту, а не по логу публикатора.
  *
  * Запуск:
- *   node scripts/verify-release.mjs --tag v2.2.9-r2
- *   node scripts/verify-release.mjs --tag v2.2.9-r2 --dir ../work/build/v2.2.9-r2
- *   node scripts/verify-release.mjs --tag v2.2.9-r2 --json
+ *   node scripts/verify-release.mjs --tag v2.2.9-r3
+ *   node scripts/verify-release.mjs --tag v2.2.9-r3 --dir ../work/build/v2.2.9-r3
+ *   node scripts/verify-release.mjs --tag v2.2.9-r3 --json
  *
  * Что проверяется:
  *   - релиз с таким тегом существует и не draft;
@@ -73,6 +73,37 @@ async function fetchWithRetry(url, opts, attempts = 6, delayMs = 1000) {
     if (i < attempts) await new Promise((resolve) => setTimeout(resolve, delayMs * i));
   }
   throw lastError || new Error('не удалось загрузить ' + url);
+}
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Байты ассета. Сначала API-эндпоинт ассета: он отдаёт то, что реально лежит в релизе,
+ * и не проходит через CDN. Ссылка releases/download/... после перезаписи ассета какое-то
+ * время отдаёт прошлую копию файла - проверка ловила это как «манифест не сходится».
+ */
+async function fetchAssetBytes(asset, apiUrl, downloadHeaders) {
+  const apiResponse = await fetch(apiUrl + '/releases/assets/' + asset.id, {
+    headers: { 'User-Agent': downloadHeaders['User-Agent'], Accept: 'application/octet-stream' },
+    cache: 'no-store',
+  });
+  if (apiResponse.ok) return apiResponse;
+  return fetchWithRetry(asset.browser_download_url, { headers: downloadHeaders, redirect: 'follow' });
+}
+
+/** Совпадают ли размеры и SHA-256 артефактов из манифеста с тем, что посчитал GitHub. */
+function manifestMatchesAssets(manifest, byName) {
+  const artifacts = (manifest && manifest.RusManifest && Array.isArray(manifest.RusManifest.artifacts))
+    ? manifest.RusManifest.artifacts
+    : [];
+  if (!artifacts.length) return false;
+  for (const a of artifacts) {
+    const asset = byName.get(a.filename);
+    if (!asset || asset.size !== a.size) return false;
+    const ghDigest = asset.digest ? String(asset.digest).replace(/^sha256:/i, '').toUpperCase() : '';
+    if (!ghDigest || ghDigest !== String(a.sha256).toUpperCase()) return false;
+  }
+  return true;
 }
 
 async function main() {
@@ -145,13 +176,24 @@ async function main() {
   if (!manifestAsset) {
     fail('нет манифеста manifest-' + version + '.json, проверять нечего');
   } else {
-    try {
-      const res = await fetchWithRetry(manifestAsset.browser_download_url, { headers: downloadHeaders, redirect: 'follow' });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      manifest = JSON.parse(await res.text());
-    } catch (err) {
-      fail('манифест не скачивается/не разбирается: ' + err.message);
+    // Манифест перезаписывается при каждой публикации, и несколько секунд после загрузки
+    // по ссылке может приходить прошлая копия. Повторяем, пока он не сойдётся с ассетами.
+    let lastError = null;
+    for (let attempt = 1; attempt <= 8; attempt += 1) {
+      try {
+        const res = await fetchAssetBytes(manifestAsset, apiUrl, downloadHeaders);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        manifest = JSON.parse(await res.text());
+        lastError = null;
+        if (manifestMatchesAssets(manifest, byName)) break;
+        lastError = new Error('манифест ещё не совпадает с ассетами (попытка ' + attempt + ' из 8)');
+      } catch (err) {
+        manifest = null;
+        lastError = err;
+      }
+      if (attempt < 8) await sleep(1000 * attempt);
     }
+    if (!manifest) fail('манифест не скачивается/не разбирается: ' + (lastError ? lastError.message : 'неизвестно'));
   }
 
   if (manifest) {
