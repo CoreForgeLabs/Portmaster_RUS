@@ -86,7 +86,7 @@
 
 **Как запустить:** пункт «Проверить обновления» в меню навигации открывает диалог канала: текущая и доступная версии, дата публикации, заметки к релизу, кнопки «Проверить» и «Установить». Установка требует подтверждения (`{"confirm": true}`), случайно она не запустится. Автоматической проверки по расписанию на нашем канале пока нет — обновление инициируется вручную.
 
-**Бэкапы:** `%ProgramData%\Portmaster\ru-backup\<версия>\` — `portmaster.zip` и `portmaster-core.exe` той версии, которую заменяли (например `2.2.9-r3`). Каталог накапливается, старые версии сами не удаляются; откат ручной — скопировать файлы назад при остановленной службе `PortmasterCore`.
+**Бэкапы:** `%ProgramData%\Portmaster\ru-backup\<версия>\` — `portmaster.zip` и `portmaster-core.exe` той версии, которую заменяли (например `2.2.9-r4`). Каталог накапливается, старые версии сами не удаляются; откат ручной — скопировать файлы назад при остановленной службе `PortmasterCore`.
 
 Полное описание — протокол, эндпоинты `GET /api/v1/updates/community`, `POST .../check`, `POST .../install`, коды ошибок и риски — в [docs/UPDATE-CHANNEL.md](docs/UPDATE-CHANNEL.md). Код: `service/updates/community/`, `service/core/community_api.go`, `service/core/update_config.go`; UI — [desktop/angular/src/app/shared/community-updates/](desktop/angular/src/app/shared/community-updates/).
 

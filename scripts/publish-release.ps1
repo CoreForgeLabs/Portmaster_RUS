@@ -455,13 +455,25 @@ if (-not $SkipVerify) {
     # node печатает в UTF-8, а PowerShell читает stdout дочернего процесса в кодировке
     # консоли (OEM/cp866) - без этого кириллица в логе превращается в мусор.
     $__prevOutEnc = [Console]::OutputEncoding
+    $__prevErrPref = $ErrorActionPreference
+    $__prevToken = $env:GITHUB_TOKEN
     try {
       [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+      # Проверка ходит в GitHub API. Без токена расходуется анонимный лимит (60 запросов
+      # в час на адрес), который к моменту публикации уже выбран, и проверка падает с
+      # 403 "API rate limit exceeded" - релиз при этом в порядке. Передаём токен.
+      if ($resolved) { $env:GITHUB_TOKEN = $resolved }
+      # ErrorActionPreference=Stop превращает любую запись node в stderr в terminating
+      # error: публикатор завершался кодом 1, обрывая лог на этой строке, вместо кода 15
+      # с текстом причины. На время вызова stderr не должен валить скрипт.
+      $ErrorActionPreference = "Continue"
       $verifyOut = & $nodeExe $verifyScript --tag $Tag --dir $ArtifactsDir 2>&1
+      $verifyCode = $LASTEXITCODE
     } finally {
+      $ErrorActionPreference = $__prevErrPref
       [Console]::OutputEncoding = $__prevOutEnc
+      if ($null -ne $__prevToken) { $env:GITHUB_TOKEN = $__prevToken } else { Remove-Item Env:\GITHUB_TOKEN -ErrorAction SilentlyContinue }
     }
-    $verifyCode = $LASTEXITCODE
     foreach ($__line in @($verifyOut)) { Write-Log ("  " + [string]$__line) }
     if ($verifyCode -ne 0) {
       Write-Log ("ОШИБКА: релиз " + $Tag + " опубликован, но проверка не прошла (код " + $verifyCode + "). Смотри FAIL выше.")
