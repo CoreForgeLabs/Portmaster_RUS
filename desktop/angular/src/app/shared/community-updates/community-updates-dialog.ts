@@ -9,6 +9,7 @@ import {
   inject,
 } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { ConfigService } from '@safing/portmaster-api';
 import { SfngDialogRef, SFNG_DIALOG_REF } from '@safing/ui';
 import { Subject, takeUntil } from 'rxjs';
 import { ActionIndicatorService } from 'src/app/shared/action-indicator';
@@ -35,6 +36,7 @@ export class CommunityUpdatesDialog implements OnInit, OnDestroy {
   private readonly dialogRef = inject<SfngDialogRef<CommunityUpdatesDialog>>(SFNG_DIALOG_REF);
   private readonly actionIndicator = inject(ActionIndicatorService);
   private readonly translate = inject(TranslateService);
+  private readonly configService = inject(ConfigService);
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly destroy$ = new Subject<void>();
 
@@ -44,8 +46,23 @@ export class CommunityUpdatesDialog implements OnInit, OnDestroy {
   /** Whether the check requested by the navigation menu is still pending. */
   private autoCheckPending = this.data.autoCheck === true;
 
+  /**
+   * The update channels the switcher offers together with their i18n label.
+   *
+   * The labels live in the existing dictionaries only, no keys are added:
+   * `configValues.<value>` is the shared value dictionary of the settings UI.
+   */
+  readonly channelOptions: ReadonlyArray<{ value: UpdateChannel; label: string }> = [
+    { value: 'community', label: 'configValues.community' },
+    { value: 'official', label: 'configValues.official' },
+    { value: 'off', label: 'configValues.off' },
+  ];
+
   /** The configured update channel, `null` while the configuration loads. */
   channel: UpdateChannel | null = null;
+
+  /** Whether the update channel is currently being saved. */
+  channelSaving = false;
 
   /** The last known state of the community update channel. */
   status: CommunityUpdateStatus | null = null;
@@ -205,6 +222,44 @@ export class CommunityUpdatesDialog implements OnInit, OnDestroy {
           this.actionIndicator.error(
             this.translate.instant('updates.failedCheck'),
             this.errorMsg,
+          );
+          this.cdr.markForCheck();
+        },
+      });
+  }
+
+  /**
+   * Switches the update channel by saving `core/updateChannel`.
+   *
+   * The dialog does not keep a local copy of the new value: the channel is
+   * watched from the core configuration, so the switch and the warnings that
+   * depend on it (`updates.officialWarning`, `updates.channelOff`) update as
+   * soon as the core reports the new value.
+   */
+  setChannel(value: UpdateChannel) {
+    if (this.channelSaving || this.channel === value) {
+      return;
+    }
+
+    this.channelSaving = true;
+    this.cdr.markForCheck();
+
+    this.configService.save('core/updateChannel', value)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: () => {
+          this.channelSaving = false;
+          this.actionIndicator.success(
+            this.translate.instant('config.core/updateChannel.name'),
+            this.translate.instant('configValues.' + value),
+          );
+          this.cdr.markForCheck();
+        },
+        error: (err: unknown) => {
+          this.channelSaving = false;
+          this.actionIndicator.error(
+            this.translate.instant('config.core/updateChannel.name'),
+            this.describeError(err),
           );
           this.cdr.markForCheck();
         },

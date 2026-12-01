@@ -4,6 +4,29 @@
   <span *ngIf="status?.tag" class="text-xxs text-tertiary">{{ status?.tag }}</span>
 </div>
 
+<!--
+  Update channel switch: the same `core/updateChannel` option the settings page
+  offers, kept right here so it can be changed without leaving the dialog.
+  The warnings below are bound to the channel and update with it.
+-->
+<div class="channel-switch">
+  <span class="channel-switch__label text-xs text-secondary">
+    {{ 'config.core/updateChannel.name' | translate }}
+  </span>
+  <div class="channel-switch__options"
+    role="group"
+    [attr.aria-label]="'config.core/updateChannel.name' | translate">
+    <button *ngFor="let option of channelOptions" type="button"
+      class="channel-switch__option"
+      [class.channel-switch__option--active]="channel === option.value"
+      [attr.aria-pressed]="channel === option.value"
+      [disabled]="channelSaving || installing"
+      (click)="setChannel(option.value)">
+      {{ option.label | translate }}
+    </button>
+  </div>
+</div>
+
 <!-- The update channel decides whether the community updater may be used. -->
 <div *ngIf="isOfficialChannel"
   class="flex p-4 mb-2 text-sm font-medium rounded-lg bg-yellow-100 text-primary" role="alert">

@@ -8,7 +8,7 @@
 
 | Слой | Файлы | Состояние |
 |---|---|---|
-| UI (Angular) | [assets/data/i18n/ru.json](assets/data/i18n/ru.json) | 1158 ключа, 28 групп; русский — 99%. Словари остальных 21 языка лежат рядом, см. [«Языки интерфейса»](#языки-интерфейса) |
+| UI (Angular) | [assets/data/i18n/ru.json](assets/data/i18n/ru.json) | 1166 ключей, 28 групп; русский — 99%. Словари остальных 21 языка лежат рядом, см. [«Языки интерфейса»](#языки-интерфейса) |
 | Контекстные подсказки (help texts) | [desktop/angular/src/i18n/helptexts.ru.yaml](desktop/angular/src/i18n/helptexts.ru.yaml) | отдельный YAML, подключается импортом |
 | Имена/описания настроек ядра | [base/i18n/translations/ru.json](base/i18n/translations/ru.json) | 79 опций: имена и описания переведены для всех 79 (включая `core/updateChannel`), категории — 65 записей (15 категорий) |
 | Настройки фильтра | [service/firewall/config.go](service/firewall/config.go) | русский текст жёстко вписан в код (см. «Ограничения») |
@@ -17,7 +17,7 @@
 
 Интерфейс переключается между языками без пересборки и без правок кода: список языков — это сгенерированный реестр [assets/data/i18n/languages.json](assets/data/i18n/languages.json), а словари — обычные JSON в [assets/data/i18n/](assets/data/i18n/). Селектор языка — в шапке страницы настроек (и в навигации).
 
-В реестре **22 языка**, у каждого есть словарь. Покрытие ниже посчитано [scripts/verify-i18n.mjs](scripts/verify-i18n.mjs) от **1158 ключей** `en.json` (снимок на 01.12.2026):
+В реестре **22 языка**, у каждого есть словарь. Покрытие ниже посчитано [scripts/verify-i18n.mjs](scripts/verify-i18n.mjs) от **1166 ключей** `en.json` (снимок на 01.12.2026):
 
 | Код | Язык | Направление | Покрытие |
 |---|---|---|---|
@@ -56,7 +56,7 @@
 
 Официальный апдейтер Portmaster работает по подписанному индексу Safing и при обновлении удаляет всё, чего в индексе нет. Для форка это означает: `portmaster.zip` (локализованный UI) и `portmaster-core.exe` (ядро форка) заменяются апстримными сборками, и локализация вместе с исключёнными папками исчезает. Поэтому в сборке есть собственный канал обновлений.
 
-**Где переключатель:** Настройки → Обновления → «Канал обновлений» — это опция ядра `core/updateChannel` (категория `Updates`, уровень «Эксперт», применяется без перезапуска, значение по умолчанию — `community`). То же самое можно задать в `%ProgramData%\Portmaster\config.json` (без BOM):
+**Где переключатель:** в окне **«Что нового»** (меню → «Проверить обновления») сверху есть переключатель из трёх кнопок — «Сообщество / Официальный / Выключено»; текущий канал подсвечен, предупреждения о последствиях меняются сразу. Тот же выбор доступен в настройках: Настройки → Обновления → «Канал обновлений». Внутри это одна опция ядра `core/updateChannel` (категория `Updates`, уровень «Эксперт», применяется без перезапуска, значение по умолчанию — `community`), её название, описание и подписи значений переведены на все 22 языка. То же самое можно задать в `%ProgramData%\Portmaster\config.json` (без BOM):
 
 ```json
 { "core": { "updateChannel": "community" } }
@@ -109,7 +109,7 @@
 
 ### UI (Angular 16 + ngx-translate)
 
-* Словари: [assets/data/i18n/](assets/data/i18n/) — по файлу на язык (`en.json` — эталон, 1158 ключа, 28 групп; вложенные ключи вида `common.save`, `monitor.splitTunnel`).
+* Словари: [assets/data/i18n/](assets/data/i18n/) — по файлу на язык (`en.json` — эталон, 1166 ключей, 28 групп; вложенные ключи вида `common.save`, `monitor.splitTunnel`).
 * Загрузчик — `TranslateHttpLoader` в [app.module.ts](desktop/angular/src/app/app.module.ts), префикс `./assets/i18n/`, суффикс `.json`. В собранном UI это пути `assets/i18n/<код>.json` внутри `portmaster.zip` плюс `assets/i18n/languages.json` — реестр языков, который генерирует `scripts/gen-language-index.mjs` при сборке.
 * Выбор языка — [locale.service.ts](desktop/angular/src/app/services/locale.service.ts): читает реестр, сохраняет выбор в `localStorage` под ключом `portmaster-language`, иначе берёт язык браузера, иначе `en`; выставляет `document.documentElement.lang` и `dir` для языков справа налево.
 * Локали Angular (даты, числа) — [angular-locales.ts](desktop/angular/src/app/shared/i18n/angular-locales.ts): 23 статических импорта, выбор по коду языка.
@@ -205,7 +205,7 @@ go build ./cmds/portmaster-core        # из корня репозитория
    ```
 
 5. Запустить Portmaster и проверить язык (переключатель в навигации, выбор сохраняется в `localStorage`).
-6. Быстрая проверка без UI: `curl http://127.0.0.1:817/ui/modules/portmaster/assets/i18n/ru.json` — API слушает **HTTP** (не HTTPS) и должен вернуть JSON с 1158 ключами; `.../assets/i18n/languages.json` — реестр языков (если вместо JSON пришёл `index.html`, значит zip собран с обратными слэшами).
+6. Быстрая проверка без UI: `curl http://127.0.0.1:817/ui/modules/portmaster/assets/i18n/ru.json` — API слушает **HTTP** (не HTTPS) и должен вернуть JSON с 1166 ключами; `.../assets/i18n/languages.json` — реестр языков (если вместо JSON пришёл `index.html`, значит zip собран с обратными слэшами).
 
 7. Дальше версии можно не собирать руками: еженедельная задача `\PortmasterRUS\SyncUpstream` (регистрируется `powershell -ExecutionPolicy Bypass -File scripts\install-task.ps1`, проверка — с `-WhatIf`) сама проверяет новый тег апстрима, собирает и публикует нашу сборку с тегом `v<версия апстрима>-rN` в нашем репозитории. Приложение забирает её через канал `community` — кнопкой «Проверить обновления» в меню навигации (автопроверки по расписанию на нашем канале пока нет), с бэкапом в `%ProgramData%\Portmaster\ru-backup\<версия>\`.
 

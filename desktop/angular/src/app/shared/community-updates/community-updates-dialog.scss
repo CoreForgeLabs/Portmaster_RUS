@@ -3,3 +3,27 @@
   min-width: 500px;
   width: 60vw;
 }
+
+/**
+ * Update channel switch. Flex based on purpose: no left/right values, so the
+ * row keeps working in RTL locales like the rest of the dialog.
+ */
+.channel-switch {
+  @apply flex flex-row flex-wrap gap-2 items-center;
+}
+
+.channel-switch__label {
+  @apply text-xs text-secondary;
+}
+
+.channel-switch__options {
+  @apply flex flex-row gap-1 p-1 rounded-md bg-gray-200;
+}
+
+.channel-switch__option {
+  min-width: 6.5rem;
+
+  &.channel-switch__option--active {
+    @apply bg-blue;
+  }
+}
