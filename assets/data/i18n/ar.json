@@ -145,6 +145,8 @@
     "shutdownAndRestart": "إيقاف التشغيل وإعادة التشغيل",
     "tooltipCheckUpdates": "بدء التحقق من تحديثات Portmaster وتحديثات بيانات الاستخبارات المتاحة",
     "tooltipViewChangelog": "تصفح جميع ملاحظات إصدارات Portmaster على GitHub",
+    "whatsNew": "ما الجديد",
+    "tooltipWhatsNew": "ملاحظات الإصدار وتحديثات المجتمع",
     "tooltipReloadUI": "إعادة تحميل واجهة Portmaster دون إعادة تشغيل الخدمة",
     "tooltipShowIntro": "إعادة تشغيل شاشات الترحيب",
     "tooltipReinitSPN": "إيقاف SPN ومسح كل الذاكرات المؤقتة ثم إعادة تشغيله؛ لا يتغير الحساب ولا الإعدادات",
@@ -1172,7 +1174,7 @@
       "description": "تفعيل مرشح الخصوصية"
     },
     "filter/endpoints": {
-      "name": "قواعد الصادرة",
+      "name": "قواعد الاتصالات الصادرة",
       "description": "قواعد الاتصالات الصادرة"
     },
     "filter/includeCNAMEs": {
@@ -1204,7 +1206,7 @@
       "description": "فصل DNS العام عن DNS الخاص"
     },
     "filter/serviceEndpoints": {
-      "name": "قواعد الواردة",
+      "name": "قواعد الاتصالات الواردة",
       "description": "قواعد الاتصالات الواردة"
     },
     "history/enable": {
@@ -1430,5 +1432,27 @@
       "plus": "Plus",
       "pro": "Pro"
     }
+  },
+  "updates": {
+    "title": "ما الجديد",
+    "officialWarning": "قناة الإصدار هي \"Official\". التحديث عبر المُحدِّث الرسمي يستبدل الملفات التنفيذية الموطَّنة وحزمة الواجهة، لذا يُفقد التوطين والمجلدات المستثناة.",
+    "channelOff": "فحص تحديثات البرنامج معطَّل، وقناة الإصدار هي \"Off\".",
+    "currentVersion": "النسخة المثبَّتة",
+    "availableVersion": "النسخة المتاحة",
+    "publishedAt": "تاريخ النشر",
+    "loading": "جارٍ تحميل حالة التحديث...",
+    "newerAvailable": "يتوفر إصدار أحدث من المجتمع.",
+    "upToDate": "أنت تستخدم أحدث إصدار من المجتمع.",
+    "releaseNotes": "ملاحظات الإصدار",
+    "noReleaseNotes": "لا توجد ملاحظات لهذا الإصدار.",
+    "checking": "جارٍ الفحص...",
+    "check": "التحقق من التحديثات",
+    "install": "تثبيت التحديث",
+    "installing": "جارٍ التثبيت...",
+    "checked": "اكتمل فحص التحديثات",
+    "installed": "تم تثبيت التحديث",
+    "failedCheck": "تعذّر التحقق من التحديثات",
+    "failedInstall": "تعذّر تثبيت التحديث",
+    "unknownError": "خطأ غير معروف"
   }
 }

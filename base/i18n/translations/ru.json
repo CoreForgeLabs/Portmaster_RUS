@@ -75,6 +75,11 @@
       "description": "Экспериментировать с нестабильными функциями",
       "category": "Обновления"
     },
+    "core/updateChannel": {
+      "name": "Канал обновлений",
+      "description": "Откуда брать обновления: локализованные сборки Portmaster RUS, официальные Safing или не обновляться",
+      "category": "Обновления"
+    },
     "core/useSystemNotifications": {
       "name": "Уведомления",
       "description": "Отправлять уведомления на рабочий стол",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T00:57:12.018Z",
+  "generatedAt": "2026-12-01T01:20:32.197Z",
   "default": "en",
   "languages": [
     {
@@ -98,7 +98,7 @@
       "nativeName": "Türkçe",
       "englishName": "Turkish",
       "dir": "ltr",
-      "coverage": 98
+      "coverage": 99
     },
     {
       "code": "zh-CN",
@@ -154,7 +154,7 @@
       "nativeName": "فارسی",
       "englishName": "Persian",
       "dir": "rtl",
-      "coverage": 11
+      "coverage": 98
     }
   ]
 }

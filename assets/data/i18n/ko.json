@@ -145,6 +145,8 @@
     "shutdownAndRestart": "종료 및 재시작",
     "tooltipCheckUpdates": "Portmaster 및 인텔리전스 업데이트 확인 실행",
     "tooltipViewChangelog": "GitHub에서 Portmaster 릴리스 노트 모두 보기",
+    "whatsNew": "새 소식",
+    "tooltipWhatsNew": "릴리스 노트 및 커뮤니티 업데이트",
     "tooltipReloadUI": "서비스를 다시 시작하지 않고 Portmaster UI 다시 로드",
     "tooltipShowIntro": "환영 안내 화면 다시 보기",
     "tooltipReinitSPN": "SPN을 중지하고 모든 캐시를 지운 뒤 다시 시작합니다. 계정과 설정은 변경되지 않습니다",
@@ -1376,7 +1378,7 @@
     "simple_interface": "간단한 인터페이스",
     "advanced_interface": "고급 인터페이스",
     "developer_interface": "개발자 인터페이스",
-    "stable": "Stable",
+    "stable": "안정",
     "beta": "Beta",
     "experimental": "실험적",
     "support": "지원",
@@ -1430,5 +1432,27 @@
       "plus": "Plus",
       "pro": "Pro"
     }
+  },
+  "updates": {
+    "title": "새 소식",
+    "officialWarning": "릴리스 채널은 \"Official\"입니다. 공식 업데이터로 업데이트하면 현지화된 바이너리와 UI 번들이 교체되므로 현지화와 제외된 폴더가 사라집니다.",
+    "channelOff": "소프트웨어 업데이트 확인이 비활성화되어 있으며 릴리스 채널은 \"Off\"입니다.",
+    "currentVersion": "설치된 버전",
+    "availableVersion": "사용 가능한 버전",
+    "publishedAt": "게시일",
+    "loading": "업데이트 상태를 불러오는 중...",
+    "newerAvailable": "더 새로운 커뮤니티 릴리스가 있습니다.",
+    "upToDate": "최신 커뮤니티 릴리스를 사용 중입니다.",
+    "releaseNotes": "릴리스 노트",
+    "noReleaseNotes": "이 릴리스에는 릴리스 노트가 없습니다.",
+    "checking": "확인 중...",
+    "check": "업데이트 확인",
+    "install": "업데이트 설치",
+    "installing": "설치 중...",
+    "checked": "업데이트 확인 완료",
+    "installed": "업데이트 설치됨",
+    "failedCheck": "업데이트를 확인하지 못했습니다",
+    "failedInstall": "업데이트를 설치하지 못했습니다",
+    "unknownError": "알 수 없는 오류"
   }
 }

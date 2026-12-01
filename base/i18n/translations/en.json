@@ -60,6 +60,11 @@
       "name": "Feature Stability",
       "description": "Decide if you want to experiment with unstable features."
     },
+    "core/updateChannel": {
+      "name": "Update Channel",
+      "description": "Where software updates come from: the localized Portmaster RUS releases, the official Safing releases, or nowhere at all.",
+      "category": "Updates"
+    },
     "core/useSystemNotifications": {
       "name": "Desktop Notifications",
       "description": "In addition to showing notifications in the Portmaster App, also send them to the Desktop."

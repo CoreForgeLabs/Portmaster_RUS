@@ -145,6 +145,8 @@
     "shutdownAndRestart": "Stäng av och starta om",
     "tooltipCheckUpdates": "Utlöser en kontroll av tillgängliga Portmaster- och intelligensuppdateringar",
     "tooltipViewChangelog": "Bläddra bland alla versionsanteckningar för Portmaster på GitHub",
+    "whatsNew": "Nyheter",
+    "tooltipWhatsNew": "Versionsanteckningar och nyheter från communityn",
     "tooltipReloadUI": "Laddar om Portmaster-gränssnittet utan att tjänsten startas om",
     "tooltipShowIntro": "Spela upp välkomstskärmarna igen",
     "tooltipReinitSPN": "Stoppar SPN, rensar alla cachar och startar det igen; konto och inställningar påverkas inte",
@@ -1430,5 +1432,27 @@
       "plus": "Plus",
       "pro": "Pro"
     }
+  },
+  "updates": {
+    "title": "Nyheter",
+    "officialWarning": "Utgivningskanalen är \"Official\". En uppdatering från den officiella uppdateraren ersätter de lokaliserade binärfilerna och UI-paketet, så översättningen och de undantagna mapparna går förlorade.",
+    "channelOff": "Kontrollen av programuppdateringar är avstängd, utgivningskanalen är \"Off\".",
+    "currentVersion": "Installerad version",
+    "availableVersion": "Tillgänglig version",
+    "publishedAt": "Publicerad",
+    "loading": "Läser in uppdateringsstatus ...",
+    "newerAvailable": "En nyare community-utgåva är tillgänglig.",
+    "upToDate": "Du använder den senaste community-utgåvan.",
+    "releaseNotes": "Versionsanteckningar",
+    "noReleaseNotes": "Den här utgåvan har inga anteckningar.",
+    "checking": "Kontrollerar ...",
+    "check": "Sök efter uppdateringar",
+    "install": "Installera uppdatering",
+    "installing": "Installerar ...",
+    "checked": "Uppdateringskontrollen är klar",
+    "installed": "Uppdateringen är installerad",
+    "failedCheck": "Kunde inte söka efter uppdateringar",
+    "failedInstall": "Kunde inte installera uppdateringen",
+    "unknownError": "Okänt fel"
   }
 }

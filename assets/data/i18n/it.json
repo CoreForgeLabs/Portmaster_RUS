@@ -145,6 +145,8 @@
     "shutdownAndRestart": "Arresta e riavvia",
     "tooltipCheckUpdates": "Avvia una verifica degli aggiornamenti disponibili di Portmaster e delle intelligence",
     "tooltipViewChangelog": "Consulta tutte le note di rilascio di Portmaster su GitHub",
+    "whatsNew": "Novità",
+    "tooltipWhatsNew": "Note di rilascio e aggiornamenti della community",
     "tooltipReloadUI": "Ricarica l'interfaccia di Portmaster senza riavviare il servizio",
     "tooltipShowIntro": "Riproduci le schermate di benvenuto",
     "tooltipReinitSPN": "Ferma l'SPN, svuota tutte le cache e riavvialo; account e impostazioni restano invariati",
@@ -1430,5 +1432,27 @@
       "plus": "Plus",
       "pro": "Pro"
     }
+  },
+  "updates": {
+    "title": "Novità",
+    "officialWarning": "Il canale di rilascio è \"Official\". Un aggiornamento dal programma di aggiornamento ufficiale sostituisce i binari localizzati e il bundle dell'interfaccia, quindi la traduzione e le cartelle escluse vanno perse.",
+    "channelOff": "Il controllo degli aggiornamenti software è disattivato, il canale di rilascio è \"Off\".",
+    "currentVersion": "Versione installata",
+    "availableVersion": "Versione disponibile",
+    "publishedAt": "Pubblicato",
+    "loading": "Caricamento dello stato degli aggiornamenti ...",
+    "newerAvailable": "È disponibile una versione della community più recente.",
+    "upToDate": "Stai usando l'ultima versione della community.",
+    "releaseNotes": "Note di rilascio",
+    "noReleaseNotes": "Questa versione non ha note.",
+    "checking": "Verifica in corso ...",
+    "check": "Verifica aggiornamenti",
+    "install": "Installa aggiornamento",
+    "installing": "Installazione in corso ...",
+    "checked": "Verifica degli aggiornamenti completata",
+    "installed": "Aggiornamento installato",
+    "failedCheck": "Verifica degli aggiornamenti non riuscita",
+    "failedInstall": "Installazione dell'aggiornamento non riuscita",
+    "unknownError": "Errore sconosciuto"
   }
 }

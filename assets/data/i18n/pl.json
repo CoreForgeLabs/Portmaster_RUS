@@ -145,6 +145,8 @@
     "shutdownAndRestart": "Wyłącz i uruchom ponownie",
     "tooltipCheckUpdates": "Uruchom sprawdzanie dostępnych aktualizacji Portmaster i danych intel",
     "tooltipViewChangelog": "Przeglądaj wszystkie informacje o wydaniach Portmaster na GitHubie",
+    "whatsNew": "Co nowego",
+    "tooltipWhatsNew": "Lista zmian i nowości ze społeczności",
     "tooltipReloadUI": "Przeładuj interfejs Portmaster bez restartu usługi",
     "tooltipShowIntro": "Odtwórz ekrany powitalne",
     "tooltipReinitSPN": "Zatrzymaj SPN, wyczyść wszystkie pamięci podręczne i uruchom go ponownie; konto i ustawienia pozostają bez zmian",
@@ -1430,5 +1432,27 @@
       "plus": "Plus",
       "pro": "Pro"
     }
+  },
+  "updates": {
+    "title": "Co nowego",
+    "officialWarning": "Kanał wydań to \"Official\". Aktualizacja z oficjalnego aktualizatora zastępuje zlokalizowane pliki binarne i pakiet interfejsu, więc tłumaczenie i wykluczone foldery zostaną utracone.",
+    "channelOff": "Sprawdzanie aktualizacji oprogramowania jest wyłączone, kanał wydań to \"Off\".",
+    "currentVersion": "Zainstalowana wersja",
+    "availableVersion": "Dostępna wersja",
+    "publishedAt": "Opublikowano",
+    "loading": "Ładowanie stanu aktualizacji ...",
+    "newerAvailable": "Dostępne jest nowsze wydanie społeczności.",
+    "upToDate": "Używasz najnowszego wydania społeczności.",
+    "releaseNotes": "Lista zmian",
+    "noReleaseNotes": "To wydanie nie zawiera listy zmian.",
+    "checking": "Sprawdzanie ...",
+    "check": "Sprawdź aktualizacje",
+    "install": "Zainstaluj aktualizację",
+    "installing": "Instalowanie ...",
+    "checked": "Sprawdzanie aktualizacji zakończone",
+    "installed": "Aktualizacja zainstalowana",
+    "failedCheck": "Nie udało się sprawdzić aktualizacji",
+    "failedInstall": "Nie udało się zainstalować aktualizacji",
+    "unknownError": "Nieznany błąd"
   }
 }

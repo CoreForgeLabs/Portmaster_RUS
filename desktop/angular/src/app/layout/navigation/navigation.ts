@@ -10,6 +10,8 @@ import { ActionIndicatorService } from 'src/app/shared/action-indicator';
 import { fadeInAnimation, fadeOutAnimation } from 'src/app/shared/animations';
 import { ExitService } from 'src/app/shared/exit-screen';
 import { TauriIntegrationService } from 'src/app/integration/taur-app';
+import { SfngDialogService } from '@safing/ui';
+import { CommunityUpdatesDialog, CommunityUpdatesDialogData, CommunityUpdatesService, UpdateChannel } from 'src/app/shared/community-updates';
 
 @Component({
   selector: 'app-navigation',
@@ -25,12 +27,19 @@ import { TauriIntegrationService } from 'src/app/integration/taur-app';
 export class NavigationComponent implements OnInit {
   private readonly integration = inject(INTEGRATION_SERVICE);
   private readonly translate = inject(TranslateService);
+  private readonly communityUpdates = inject(CommunityUpdatesService);
 
   /** Emits the current portapi connection state on changes. */
   readonly connected$ = this.portapi.connected$;
 
   /** @private The available and selected resource versions. */
   versions: VersionStatus | null = null;
+
+  /**
+   * The configured update channel. "community" is the default of the fork and
+   * is used until the core reports the configured value.
+   */
+  updateChannel: UpdateChannel = 'community';
 
   /** Whether or not we have new, unseen notifications */
   hasNewNotifications = false;
@@ -86,7 +95,8 @@ export class NavigationComponent implements OnInit {
     private actionIndicator: ActionIndicatorService,
     private notificationService: NotificationsService,
     private spnService: SPNService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private dialog: SfngDialogService
   ) { }
 
   dropDownPositions: ConnectedPosition[] = [
@@ -134,6 +144,12 @@ export class NavigationComponent implements OnInit {
     this.configService.watch<BoolSetting>("spn/enable")
       .subscribe(value => {
         this.spnEnabled = value;
+        this.cdr.markForCheck();
+      });
+
+    this.communityUpdates.channel$
+      .subscribe(channel => {
+        this.updateChannel = channel;
         this.cdr.markForCheck();
       });
 
@@ -249,16 +265,35 @@ export class NavigationComponent implements OnInit {
 
   /**
    * @private
-   * Trigger downloading of updates
+   * Trigger a check for updates on the configured update channel.
+   *
+   * The official updater only knows the official endpoint: it is useless on the
+   * community channel, where the check belongs to the community updater of the
+   * core. So the menu entry follows the channel: on "community" it opens the
+   * community updates dialog which runs the check itself, on "official" it
+   * keeps using the official updater and on "off" it only explains why nothing
+   * is checked at all.
    *
    * @param event - The mouse event
    */
-  downloadUpdates(event: Event) {
-    this.portapi.checkForUpdates()
-      .subscribe(this.actionIndicator.httpObserver(
-        this.translate.instant('nav.downloadingUpdates'),
-        this.translate.instant('nav.failedCheckUpdates'),
-      ))
+  downloadUpdates(_: Event) {
+    switch (this.updateChannel) {
+      case 'community':
+        this.openCommunityUpdatesDialog(true);
+        break;
+
+      case 'official':
+        this.portapi.checkForUpdates()
+          .subscribe(this.actionIndicator.httpObserver(
+            this.translate.instant('nav.downloadingUpdates'),
+            this.translate.instant('nav.failedCheckUpdates'),
+          ))
+        break;
+
+      default:
+        this.actionIndicator.error(this.translate.instant('updates.channelOff'));
+        break;
+    }
   }
 
   /**
@@ -344,9 +379,27 @@ export class NavigationComponent implements OnInit {
       .catch(err => this.actionIndicator.error(this.translate.instant('nav.failedOpenDataDir'), err));
   }
 
-  openChangeLog() {
-    const url = "https://github.com/safing/portmaster/releases";
-    this.integration.openExternal(url);
+  /**
+   * @private
+   * Opens the "What's new" dialog of the community update channel: it shows the
+   * release notes of the latest release and can check for and install a newer
+   * one.
+   */
+  openWhatsNew() {
+    this.openCommunityUpdatesDialog(false);
+  }
+
+  /**
+   * @private
+   * Opens the dialog of the community update channel.
+   *
+   * @param autoCheck Whether the dialog should check for a newer release right
+   * after it was opened.
+   */
+  private openCommunityUpdatesDialog(autoCheck: boolean) {
+    const data: CommunityUpdatesDialogData = { autoCheck };
+
+    this.dialog.create(CommunityUpdatesDialog, { autoclose: true, data });
   }
 
   showIntro() {

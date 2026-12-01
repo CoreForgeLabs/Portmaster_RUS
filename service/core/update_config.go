@@ -1,9 +1,14 @@
 package core
 
 import (
+	"path/filepath"
+
 	"github.com/safing/portmaster/base/config"
+	"github.com/safing/portmaster/base/info"
+	"github.com/safing/portmaster/base/log"
 	"github.com/safing/portmaster/service/configure"
 	"github.com/safing/portmaster/service/mgr"
+	"github.com/safing/portmaster/service/updates/community"
 )
 
 // Release Channel Configuration Keys.
@@ -25,8 +30,29 @@ const (
 	enableIntelUpdatesKey    = "core/automaticIntelUpdates"
 )
 
+// Update Channel Configuration Keys.
+const (
+	UpdateChannelKey     = "core/updateChannel"
+	UpdateChannelJSONKey = "core.updateChannel"
+)
+
+// Update Channels.
+//
+// This is an addition of the RUS fork: the official updater would replace the
+// localized binaries with upstream builds, so it is disabled by default and
+// our own channel of CoreForgeLabs/Portmaster_RUS releases is used instead.
+const (
+	// UpdateChannelCommunity uses our own releases (default).
+	UpdateChannelCommunity = community.ChannelCommunity
+	// UpdateChannelOfficial hands updates back to the official Safing updater.
+	UpdateChannelOfficial = community.ChannelOfficial
+	// UpdateChannelOff disables software update checks entirely.
+	UpdateChannelOff = community.ChannelOff
+)
+
 var (
 	releaseChannel        config.StringOption
+	updateChannel         config.StringOption
 	enableSoftwareUpdates config.BoolOption
 	enableIntelUpdates    config.BoolOption
 
@@ -76,6 +102,45 @@ func registerUpdateConfig() error {
 	}
 
 	err = config.Register(&config.Option{
+		Name: "Update Channel",
+		Key:  UpdateChannelKey,
+		Description: "Choose where software updates come from. \"Community\" uses the localized releases of the Portmaster RUS " +
+			"repository and only replaces the UI bundle and the core binary. \"Official\" disables the RUS update channel and " +
+			"lets the upstream updater install Safing binaries, which removes the localization. \"Off\" disables software " +
+			"update checks entirely.",
+		OptType:         config.OptTypeString,
+		ExpertiseLevel:  config.ExpertiseLevelExpert,
+		ReleaseLevel:    config.ReleaseLevelStable,
+		RequiresRestart: false,
+		DefaultValue:    UpdateChannelCommunity,
+		PossibleValues: []config.PossibleValue{
+			{
+				Name:        "Community",
+				Description: "Localized releases from the Portmaster RUS repository (recommended).",
+				Value:       UpdateChannelCommunity,
+			},
+			{
+				Name:        "Official",
+				Description: "Upstream Safing releases. Replaces the localization and the excluded folders feature.",
+				Value:       UpdateChannelOfficial,
+			},
+			{
+				Name:        "Off",
+				Description: "Do not check for or install any software updates.",
+				Value:       UpdateChannelOff,
+			},
+		},
+		Annotations: config.Annotations{
+			config.DisplayOrderAnnotation: -3,
+			config.DisplayHintAnnotation:  config.DisplayHintOneOf,
+			config.CategoryAnnotation:     "Updates",
+		},
+	})
+	if err != nil {
+		return err
+	}
+
+	err = config.Register(&config.Option{
 		Name:            "Automatic Software Updates",
 		Key:             enableSoftwareUpdatesKey,
 		Description:     "Automatically check for and download software updates. This does not include intelligence data updates.",
@@ -116,6 +181,7 @@ func registerUpdateConfig() error {
 
 func initUpdateConfig() {
 	releaseChannel = config.Concurrent.GetAsString(ReleaseChannelKey, ReleaseChannelStable)
+	updateChannel = config.Concurrent.GetAsString(UpdateChannelKey, UpdateChannelCommunity)
 	enableSoftwareUpdates = config.Concurrent.GetAsBool(enableSoftwareUpdatesKey, true)
 	enableIntelUpdates = config.Concurrent.GetAsBool(enableIntelUpdatesKey, true)
 
@@ -129,6 +195,30 @@ func initUpdateConfig() {
 }
 
 func configureUpdates() {
-	module.instance.BinaryUpdates().Configure(enableSoftwareUpdates(), configure.GetBinaryUpdateURLs(releaseChannel()))
+	channel := updateChannel()
+
+	// Configure the community update channel. It always knows the binary and
+	// backup directories and the version of the running core.
+	err := community.Configure(community.Config{
+		BinDir:         module.instance.BinDir(),
+		BackupDir:      filepath.Join(module.instance.DataDir(), community.DefaultBackupDirName),
+		CurrentVersion: info.VersionNumber(),
+	})
+	if err != nil {
+		log.Warningf("core: failed to configure the community update channel: %s", err)
+	}
+
+	// The official updater is only active on the official channel. On the
+	// community channel it would replace our localized binaries, and on "off"
+	// no software update check should happen at all.
+	officialChannel := channel == UpdateChannelOfficial
+	autoCheck := enableSoftwareUpdates() && officialChannel
+
+	var binaryIndexURLs []string
+	if officialChannel {
+		binaryIndexURLs = configure.GetBinaryUpdateURLs(releaseChannel())
+	}
+
+	module.instance.BinaryUpdates().Configure(autoCheck, binaryIndexURLs)
 	module.instance.IntelUpdates().Configure(enableIntelUpdates(), configure.DefaultIntelIndexURLs)
 }

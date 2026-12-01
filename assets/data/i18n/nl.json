@@ -145,6 +145,8 @@
     "shutdownAndRestart": "Afsluiten en herstarten",
     "tooltipCheckUpdates": "Controleer op beschikbare updates voor Portmaster en de intelligence-gegevens",
     "tooltipViewChangelog": "Bekijk alle releaseopmerkingen van Portmaster op GitHub",
+    "whatsNew": "Wat is er nieuw",
+    "tooltipWhatsNew": "Releaseopmerkingen en nieuws uit de community",
     "tooltipReloadUI": "Herlaad de Portmaster-interface zonder de service te herstarten",
     "tooltipShowIntro": "Speel de welkomstintroductie opnieuw af",
     "tooltipReinitSPN": "Stop de SPN, wis alle caches en start opnieuw; account en instellingen blijven ongewijzigd",
@@ -311,7 +313,7 @@
     "startedAt": "Gestart {{time}}",
     "searchHistory": "Zoekgeschiedenis",
     "loadingChart": "Grafiek laden",
-    "inSeconds": "(in {{interval}} sec)",
+    "inSeconds": "(over {{interval}} sec)",
     "allConnectionsRemoved": "Alle verbindingen zijn meer dan 10 minuten geleden beëindigd en verwijderd.",
     "loadingConnections": "Verbindingen laden ...",
     "proTipPress": "Druk op",
@@ -1430,5 +1432,27 @@
       "plus": "Plus",
       "pro": "Pro"
     }
+  },
+  "updates": {
+    "title": "Wat is er nieuw",
+    "officialWarning": "Het releasekanaal is \"Official\". Een update van de officiële updater vervangt de gelokaliseerde binaries en de UI-bundel, waardoor de vertaling en de uitgesloten mappen verloren gaan.",
+    "channelOff": "Het controleren op software-updates is uitgeschakeld, het releasekanaal is \"Off\".",
+    "currentVersion": "Geïnstalleerde versie",
+    "availableVersion": "Beschikbare versie",
+    "publishedAt": "Gepubliceerd",
+    "loading": "Updatestatus laden ...",
+    "newerAvailable": "Er is een nieuwere community-release beschikbaar.",
+    "upToDate": "U gebruikt de nieuwste community-release.",
+    "releaseNotes": "Releaseopmerkingen",
+    "noReleaseNotes": "Deze release heeft geen opmerkingen.",
+    "checking": "Controleren ...",
+    "check": "Op updates controleren",
+    "install": "Update installeren",
+    "installing": "Installeren ...",
+    "checked": "Updatecontrole voltooid",
+    "installed": "Update geïnstalleerd",
+    "failedCheck": "Controleren op updates mislukt",
+    "failedInstall": "Update installeren mislukt",
+    "unknownError": "Onbekende fout"
   }
 }

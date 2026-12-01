@@ -1,0 +1,1458 @@
+{
+  "common": {
+    "save": "Simpan",
+    "cancel": "Batal",
+    "close": "Tutup",
+    "delete": "Hapus",
+    "edit": "Ubah",
+    "add": "Tambah",
+    "remove": "Singkirkan",
+    "confirm": "Konfirmasi",
+    "yes": "Ya",
+    "no": "Tidak",
+    "ok": "OK",
+    "loading": "Memuat...",
+    "search": "Cari",
+    "filter": "Filter",
+    "clear": "Bersihkan",
+    "reset": "Atur ulang",
+    "apply": "Terapkan",
+    "back": "Kembali",
+    "next": "Berikutnya",
+    "previous": "Sebelumnya",
+    "enabled": "Aktif",
+    "enable": "Aktifkan",
+    "disabled": "Nonaktif",
+    "active": "Aktif",
+    "inactive": "Tidak aktif",
+    "all": "Semua",
+    "none": "Tidak ada",
+    "other": "Lainnya",
+    "unknown": "Tidak diketahui",
+    "never": "tidak pernah",
+    "now": "sekarang",
+    "today": "hari ini",
+    "yesterday": "kemarin",
+    "error": "Kesalahan",
+    "warning": "Peringatan",
+    "info": "Info",
+    "success": "Berhasil",
+    "import": "Impor",
+    "customize": "Sesuaikan",
+    "custom": "Kustom",
+    "tip": "Tips",
+    "status": "Status",
+    "apps": "Aplikasi",
+    "copy": "Salin",
+    "title": "Judul",
+    "faq": "FAQ",
+    "where": "di mana",
+    "by": "oleh",
+    "beta": "Beta",
+    "experimental": "Eksperimental",
+    "advanced": "Lanjutan",
+    "developer": "Pengembang",
+    "home": "Beranda",
+    "exit": "Keluar",
+    "noLocation": "Tanpa Lokasi",
+    "community": "Komunitas",
+    "prompting": "Permintaan",
+    "destination": "Tujuan",
+    "interferingSettings": "Pengaturan aktif berikut mungkin mengganggu",
+    "groupBy": "Kelompokkan menurut",
+    "sort": "Urutkan",
+    "automatic": "Otomatis",
+    "getPro": "Dapatkan Pro",
+    "yourDevice": "Perangkat Anda",
+    "asOrgNotInDB": "Organisasi AS tidak ada di DB",
+    "logout": "Keluar",
+    "refresh": "Segarkan",
+    "reload": "Muat ulang",
+    "clearAll": "Bersihkan Semua",
+    "openAccountPage": "Buka Halaman Akun",
+    "saved": "Tersimpan",
+    "restartRequired": "Perlu mulai ulang",
+    "reloadRequired": "Perlu muat ulang",
+    "invalidValue": "Nilai tidak valid",
+    "lastReload": "Muat Ulang Terakhir",
+    "showMore": "Tampilkan Lebih Banyak Identitas",
+    "showLess": "Tampilkan Lebih Sedikit Identitas",
+    "more": "Lainnya",
+    "comingSoon": "segera hadir",
+    "availableIn": "Tersedia di",
+    "upgrade": "Tingkatkan",
+    "in": "di",
+    "via": "melalui",
+    "expand": "Perluas",
+    "collapse": "Ciutkan",
+    "seeNotifications": "Lihat Notifikasi",
+    "requiresSubscription": "Fitur ini memerlukan langganan.",
+    "caution": "Perhatian",
+    "copiedToClipboard": "Disalin ke Clipboard",
+    "copyFailed": "Gagal menyalin ke Clipboard",
+    "urlCopiedToClipboard": "URL Disalin ke Clipboard",
+    "maybeLater": "Mungkin Nanti",
+    "restartPortmaster": "Mulai ulang Portmaster",
+    "reloadToApplyLanguage": "Muat ulang UI untuk menerapkan bahasa pada tanggal dan teks bantuan"
+  },
+  "search": {
+    "placeholder": "Cari koneksi, tekan ENTER untuk menerapkan",
+    "fullTextSearch": "Pencarian Teks Lengkap",
+    "filterBy": "Filter menurut",
+    "searchFaqs": "Cari FAQ",
+    "summarizeReport": "Ringkas laporan Anda",
+    "loadingSuggestions": "Memuat saran ...",
+    "noSuggestions": "Tidak ada saran untuk kueri Anda. Tekan",
+    "toPerformFullTextSearch": "untuk melakukan pencarian teks lengkap."
+  },
+  "nav": {
+    "dashboard": "Dasbor",
+    "networkActivity": "Aktivitas Jaringan",
+    "appsAndProfiles": "Aplikasi dan Profil",
+    "spn": "Safing Privacy Network",
+    "globalSettings": "Pengaturan Global",
+    "getHelp": "Dapatkan Bantuan",
+    "versionAndTools": "Versi dan Alat",
+    "version": "Versi",
+    "releaseChannel": "Saluran Rilis",
+    "shutdown": "Matikan",
+    "restart": "Mulai ulang",
+    "pause": "Jeda",
+    "resume": "Lanjutkan",
+    "pauseSpn": "Jeda SPN",
+    "pauseAll": "Jeda Semua Perlindungan",
+    "notifications": "Notifikasi",
+    "language": "Bahasa",
+    "checkUpdates": "Periksa Pembaruan",
+    "viewChangelog": "Lihat Changelog",
+    "reloadUI": "Muat Ulang UI",
+    "showIntro": "Tampilkan Layar Perkenalan",
+    "reinitSPN": "Inisialisasi Ulang SPN",
+    "logoutCompletely": "Keluar Sepenuhnya",
+    "resetBroadcast": "Atur Ulang Status Siaran",
+    "clearDNS": "Bersihkan Cache DNS",
+    "openDataDir": "Buka Direktori Data",
+    "copyDebugInfo": "Salin Info Debug",
+    "cleanupHistory": "Bersihkan Riwayat Jaringan",
+    "pauseSpn5min": "Jeda SPN selama 5 menit",
+    "pauseSpn15min": "Jeda SPN selama 15 menit",
+    "pauseSpn1hour": "Jeda SPN selama 1 jam",
+    "pause5min": "Jeda selama 5 menit",
+    "pause15min": "Jeda selama 15 menit",
+    "pause1hour": "Jeda selama 1 jam",
+    "resumeNow": "Lanjutkan sekarang",
+    "pauseAndResume": "Jeda dan Lanjutkan",
+    "shutdownAndRestart": "Matikan dan Mulai Ulang",
+    "tooltipCheckUpdates": "Picu pemeriksaan pembaruan Portmaster dan intelijen yang tersedia",
+    "tooltipViewChangelog": "Jelajahi semua catatan rilis Portmaster di GitHub",
+    "whatsNew": "Yang Baru",
+    "tooltipWhatsNew": "Catatan rilis dan pembaruan komunitas",
+    "tooltipReloadUI": "Muat ulang UI Portmaster tanpa memulai ulang layanan",
+    "tooltipShowIntro": "Putar ulang layar perkenalan selamat datang",
+    "tooltipReinitSPN": "Hentikan SPN, bersihkan semua cache, lalu mulai ulang; akun dan pengaturan tidak berubah",
+    "tooltipLogoutCompletely": "Keluar dan hapus semua data akun SPN lokal dari perangkat ini",
+    "tooltipResetBroadcast": "Bersihkan status diabaikan agar semua notifikasi muncul kembali",
+    "tooltipClearDNS": "Kosongkan cache resolver DNS lokal",
+    "tooltipCleanupHistory": "Terapkan pengaturan penyimpanan riwayat untuk menghapus catatan koneksi yang sudah usang",
+    "tooltipOpenDataDir": "Buka folder tempat Portmaster menyimpan datanya",
+    "tooltipCopyDebugInfo": "Salin informasi diagnostik ke clipboard untuk dukungan",
+    "pausedBoth": "Portmaster dan SPN dijeda",
+    "pausedPortmaster": "Portmaster dijeda",
+    "pausedSpn": "SPN dijeda",
+    "reloadingUi": "Memuat ulang UI ...",
+    "failedReloadUi": "Gagal Memuat Ulang UI",
+    "spnReinitialized": "SPN diinisialisasi ulang",
+    "failedSpnReinit": "Gagal menginisialisasi ulang SPN",
+    "logout": "Keluar",
+    "loggedOutSpn": "Anda telah keluar sepenuhnya dari SPN.",
+    "dnsCacheCleared": "Cache DNS Dibersihkan",
+    "failedDnsClear": "Gagal Membersihkan Cache DNS.",
+    "historyCleaned": "Riwayat Jaringan Dibersihkan",
+    "failedHistoryCleanup": "Gagal Membersihkan Riwayat Jaringan.",
+    "downloadingUpdates": "Mengunduh Pembaruan ...",
+    "failedCheckUpdates": "Gagal Memeriksa Pembaruan",
+    "restarting": "Memulai ulang ...",
+    "failedRestart": "Gagal Memulai Ulang",
+    "pausing": "Menjeda ...",
+    "failedPause": "Gagal Menjeda",
+    "pausingSpn": "Menjeda SPN...",
+    "failedPauseSpn": "Gagal Menjeda SPN",
+    "resuming": "Melanjutkan ...",
+    "resumingBoth": "Melanjutkan Portmaster dan SPN ...",
+    "resumingPortmaster": "Melanjutkan Portmaster ...",
+    "resumingSpn": "Melanjutkan SPN ...",
+    "failedResume": "Gagal Melanjutkan",
+    "failedOpenDataDir": "Gagal membuka direktori data",
+    "notificationsCleared": "Status Notifikasi Dibersihkan",
+    "failedResetNotifications": "Gagal Mengatur Ulang Status Notifikasi.",
+    "failedLoadingDebugData": "Gagal memuat data debug",
+    "connectingToPortmaster": "Menghubungkan ke Portmaster",
+    "shuttingDownPortmaster": "Mematikan Portmaster",
+    "restartingPortmaster": "Memulai Ulang Portmaster",
+    "shutdownWarning": "Mematikan Portmaster akan menghentikan semua komponen Portmaster dan membuat sistem Anda tidak terlindungi!",
+    "shutDownPortmaster": "Matikan Portmaster",
+    "shuttingDown": "Mematikan ...",
+    "failedShutDown": "Gagal Mematikan"
+  },
+  "dashboard": {
+    "title": "Dasbor",
+    "welcomeBack": "Selamat datang kembali",
+    "welcomeBackUser": "Selamat datang kembali, {{username}}!",
+    "currentPlan": "Paket Anda saat ini adalah",
+    "portmasterFree": "Portmaster Free",
+    "endsIn": "dan berakhir dalam",
+    "endsNever": "tidak pernah",
+    "autoRenewsIn": "dan diperpanjang otomatis dalam",
+    "accountDetails": "Detail Akun",
+    "loginSubscribe": "Masuk / Berlangganan",
+    "features": "Fitur",
+    "recentActivity": "Aktivitas Terkini",
+    "connectionsBlocked": "Koneksi Diblokir",
+    "activeConnections": "Koneksi Aktif",
+    "activeApps": "Aplikasi Aktif",
+    "dataReceived": "Data Diterima",
+    "dataSent": "Data Dikirim",
+    "spnIdentities": "Identitas SPN",
+    "availableInPlus": "Tersedia di Portmaster Plus",
+    "availableInPro": "Tersedia di Portmaster Pro",
+    "activeBlockedConnections": "Koneksi Aktif/Diblokir",
+    "connectionsTunneledSpn": "Koneksi yang Diterowongkan melalui SPN",
+    "recentConnectionsPerCountry": "Koneksi Terkini per Negara",
+    "recentlyBlockedApps": "Aplikasi yang Baru Diblokir",
+    "noBlockedApps": "Tidak ada aplikasi yang diblokir dalam 10 menit terakhir.",
+    "recentConnectionCountries": "Negara Koneksi Terkini",
+    "recentTopConsumers": "Pengguna Teratas Terkini",
+    "recentBandwidthUsage": "Penggunaan Bandwidth Terkini",
+    "news": "Berita",
+    "newsUnavailable": "Berita hanya tersedia jika pembaruan data intelijen diaktifkan",
+    "newsLoading": "Sebentar, kami sedang memuat berita terbaru..."
+  },
+  "monitor": {
+    "title": "Monitor Jaringan",
+    "networkActivity": "Aktivitas Jaringan",
+    "connections": "koneksi",
+    "historyAvailable": "Data riwayat jaringan tersedia per",
+    "noHistoryData": "Tidak ada data riwayat jaringan yang tersedia.",
+    "searchHint": "Gunakan bilah pencarian dan menu tarik-turun untuk mencari dan memfilter lalu lintas jaringan 10 menit terakhir. Secara opsional, cari di seluruh data riwayat jaringan jika diaktifkan.",
+    "blocked": "Diblokir",
+    "allowed": "Diizinkan",
+    "failed": "Gagal",
+    "tunneled": "Diterowongkan",
+    "encrypted": "Terenkripsi",
+    "internal": "Internal",
+    "details": "Detail",
+    "process": "Proses",
+    "domain": "Domain",
+    "ip": "Alamat IP",
+    "port": "Port",
+    "protocol": "Protokol",
+    "country": "Negara",
+    "started": "Dimulai",
+    "ended": "Berakhir",
+    "duration": "Durasi",
+    "bytesIn": "Byte Masuk",
+    "bytesOut": "Byte Keluar",
+    "verdict": "Putusan",
+    "reason": "Alasan",
+    "profile": "Profil",
+    "scope": "Cakupan",
+    "exitNode": "Node Keluar",
+    "entryNode": "Node Masuk",
+    "route": "Rute",
+    "dataUsage": "Penggunaan Data",
+    "copyJSON": "Salin JSON",
+    "internetPeerToPeer": "Peer-to-Peer Internet",
+    "internetMulticast": "Multicast Internet",
+    "deviceLocal": "Lokal Perangkat",
+    "lanPeerToPeer": "Peer-to-Peer LAN",
+    "lanMulticast": "Multicast LAN",
+    "spnTunnel": "Tunnel SPN",
+    "results": "Hasil",
+    "ofTotalConnections": "dari {{count}} total koneksi",
+    "useAsFilter": "Gunakan sebagai filter",
+    "copyQueryToClipboard": "Salin kueri ke clipboard",
+    "internalConnectionsDevMode": "Koneksi internal hanya ditampilkan dalam Mode Pengembang",
+    "app": "Aplikasi",
+    "global": "Global",
+    "proTipShiftClick": "Gunakan <pre>Shift + Klik</pre> untuk menambahkan atribut koneksi ke filter saat ini.",
+    "proTipShiftHighlight": "Tahan <pre>Shift</pre> untuk menyorot atribut yang dapat digunakan dalam filter.",
+    "proTipCtrlCopy": "Tahan <pre>CTRL</pre> dan klik atribut untuk menyalinnya ke clipboard.",
+    "splitTunnel": "Split Tunnel",
+    "routedThroughInterface": "Koneksi ini dirutekan melalui antarmuka",
+    "profileRevision": "Revisi Profil",
+    "connectionId": "ID Koneksi",
+    "internalConnection": "Koneksi Internal",
+    "localAddress": "Alamat Lokal",
+    "direction": "Arah",
+    "spnProtected": "Dilindungi SPN",
+    "tlsVersion": "Versi TLS",
+    "tlsSni": "SNI TLS",
+    "tlsCertificate": "Sertifikat TLS",
+    "trustChain": "Rantai Kepercayaan",
+    "query": "Kueri",
+    "response": "Respons",
+    "servedFromCache": "Disajikan dari Cache",
+    "expires": "Kedaluwarsa",
+    "remotePeer": "Peer Jarak Jauh",
+    "asOrg": "Organisasi AS",
+    "binaryPath": "Jalur Biner",
+    "appliedSetting": "Pengaturan yang Diterapkan",
+    "appSetting": "Pengaturan Aplikasi",
+    "globalSetting": "Pengaturan Global",
+    "fromAppSettings": "dari Pengaturan Aplikasi",
+    "fromGlobalSettings": "dari Pengaturan Global",
+    "notRoutedThroughSpn": "Koneksi ini tidak dirutekan melalui Safing Privacy Network.",
+    "tunnelInfoUnavailable": "Koneksi dirutekan melalui Safing Privacy Network, tetapi informasi tunnel tidak tersedia. Coba muat ulang koneksi.",
+    "pathCosts": "Biaya Jalur",
+    "routingAlgorithm": "Algoritma Perutean",
+    "incoming": "Masuk",
+    "outgoing": "Keluar",
+    "dnsRequest": "Permintaan DNS",
+    "endedLower": "berakhir",
+    "startedLower": "dimulai",
+    "startedAt": "Dimulai {{time}}",
+    "searchHistory": "Riwayat Pencarian",
+    "loadingChart": "Memuat Grafik",
+    "inSeconds": "(dalam {{interval}} detik)",
+    "allConnectionsRemoved": "Semua koneksi berakhir lebih dari 10 menit lalu dan telah dihapus.",
+    "loadingConnections": "Memuat koneksi ...",
+    "proTipPress": "Tekan",
+    "proTipQuickSearch": "di halaman mana pun untuk membuka kotak pencarian cepat.",
+    "proTipKeyboardNav": "Gunakan tombol panah keyboard untuk menavigasi saran pencarian. Tekan",
+    "proTipEnterSearch": "untuk mencari saran atau gunakan",
+    "proTipShiftEnterAdd": "untuk menambahkannya ke teks pencarian.",
+    "proTipInsideSearchUse": "Di dalam kotak pencarian, gunakan",
+    "proTipForceLoad": "untuk memaksa memuat saran.",
+    "internalError": "Kesalahan Internal",
+    "failedLoadChart": "Gagal memuat grafik: ",
+    "failedLoadBandwidthChart": "Gagal memuat grafik bandwidth: ",
+    "copiedValues": "Berhasil menyalin {{value}} ke clipboard Anda",
+    "queryCopied": "Kueri disalin ke clipboard",
+    "queryCopiedHint": "Silakan bagikan kueri Anda!",
+    "invalidSearchQuery": "Kueri pencarian tidak valid",
+    "columnNotAllowedGroupBy": "Kolom {{column}} tidak diizinkan untuk groupby",
+    "columnNotAllowedOrderBy": "Kolom {{column}} tidak diizinkan untuk orderby",
+    "columnNotAllowedFilter": "Kolom {{column}} tidak diizinkan untuk pemfilteran",
+    "notConditionsUnsupported": "Kondisi NOT belum didukung",
+    "failedFetchCountryData": "Gagal mengambil data negara"
+  },
+  "apps": {
+    "title": "Aplikasi",
+    "overview": "Ringkasan",
+    "settings": "Pengaturan",
+    "history": "Riwayat",
+    "active": "Aktif",
+    "recentlyUsed": "Baru Digunakan",
+    "recentlyEdited": "Baru Diubah",
+    "other": "Lainnya",
+    "allApps": "Semua Aplikasi",
+    "noApps": "Tidak ada aplikasi ditemukan",
+    "noAppsMatch": "Tidak ada aplikasi yang cocok dengan kata kunci Anda.",
+    "blockConnections": "Blokir Koneksi",
+    "useSPN": "Gunakan SPN",
+    "keepHistory": "Simpan Riwayat",
+    "viewActive": "Lihat Aktif",
+    "viewAll": "Lihat Semua",
+    "quickSettings": "Pengaturan Cepat",
+    "appSettings": "Pengaturan Aplikasi",
+    "globalDefault": "Bawaan Global",
+    "appSpecific": "Khusus Aplikasi",
+    "createProfile": "Buat profil",
+    "importProfile": "Impor Profil",
+    "mergeOrDelete": "Gabungkan atau Hapus profil",
+    "manage": "Kelola",
+    "mergeProfiles": "Gabungkan Profil",
+    "deleteProfiles": "Hapus Profil",
+    "selected": "dipilih",
+    "settingsEdited": "Pengaturan Diubah",
+    "connections": "Koneksi",
+    "dataUsage": "Penggunaan Data",
+    "countries": "Negara",
+    "blocked": "Diblokir",
+    "received": "Diterima",
+    "sent": "Dikirim",
+    "availableInPlus": "Tersedia di Plus",
+    "more": "Lainnya",
+    "editAppProfile": "Ubah Profil Aplikasi",
+    "exportAppProfile": "Ekspor Profil Aplikasi",
+    "deleteAppProfile": "Hapus Profil Aplikasi",
+    "searchSettings": "Cari Pengaturan",
+    "getHelp": "Dapatkan Bantuan",
+    "sortBy": "Urutkan Menurut",
+    "appSpecificSettings": "Pengaturan Khusus Aplikasi",
+    "usingGlobalSettings": "sepenuhnya menggunakan pengaturan global.",
+    "startCreatingExceptions": "Mulai membuat pengecualian untuknya sekarang.",
+    "editSettings": "Ubah Pengaturan",
+    "details": "Detail",
+    "name": "Nama",
+    "path": "Jalur",
+    "binary": "Biner",
+    "activeConnections": "Koneksi Aktif",
+    "networkHistory": "Riwayat Jaringan",
+    "asOf": "Per",
+    "removeConnections": "Hapus semua",
+    "none": "Tidak ada",
+    "networkHistoryTooltip": "Fitur Riwayat Jaringan tersedia di Portmaster Plus",
+    "internal": "Internal",
+    "source": "Sumber",
+    "revision": "Revisi",
+    "layers": "Lapisan",
+    "description": "Deskripsi",
+    "fingerprints": "Sidik Jari",
+    "fingerprintsDescription": "Profil ini akan diterapkan pada proses yang cocok dengan salah satu sidik jari berikut:",
+    "deleteProfile": "Hapus Profil",
+    "deleteProfileDescription": "Anda dapat menghapus profil ini sepenuhnya untuk menyingkirkan semua pengaturan. Profil akan dibuat ulang secara otomatis dengan pengaturan bawaan segera setelah aplikasi mulai menggunakan jaringan.",
+    "debugging": "Penelusuran Kesalahan",
+    "debuggingDescription": "Saat melaporkan masalah dengan aplikasi ini, pastikan untuk menyertakan informasi debug berikut:",
+    "copyDebugInfo": "Salin Informasi Debug",
+    "insights": "Wawasan",
+    "delete": "Hapus",
+    "updated": "diperbarui",
+    "getPlus": "Dapatkan Plus",
+    "enableSplitTunnelingToUse": "Aktifkan Split Tunneling untuk menggunakannya.",
+    "splittunInterfering": "Pengaturan yang mungkin mengganggu Split Tunnel:",
+    "splittunSpnFullOverride": "SPN merutekan semua lalu lintas, sepenuhnya melewati Split Tunnel",
+    "splittunSpnPartialOverride": "SPN merutekan koneksi yang tidak dikecualikan, sebagian melewati Split Tunnel",
+    "profileIdChanged": "ID Profil Berubah",
+    "profileRekeyed": "Perubahan sidik jari menyebabkan profil dikunci ulang. Anda dapat menemukan aplikasi di daftar aplikasi untuk melanjutkan pengeditan.",
+    "historyRemoved": "Riwayat berhasil dihapus",
+    "failedRemoveHistory": "Gagal menghapus riwayat",
+    "failedGetProfile": "Gagal Mendapatkan Profil",
+    "deletingProfile": "Menghapus Profil {{name}}",
+    "deleteProfileWarning": "Apakah Anda benar-benar ingin menghapus profil ini? Semua pengaturan akan hilang.",
+    "confirmDeleteProfile": "Apakah Anda ingin menghapus profil ini?",
+    "confirmProfileDeletion": "Konfirmasi Penghapusan Profil",
+    "yesDelete": "Ya, hapus",
+    "profileDeleted": "Profil Dihapus",
+    "profileDeletedDesc": "Berhasil menghapus profil {{name}}",
+    "deleteSelectedProfiles": {
+      "one": "Apakah Anda yakin ingin menghapus {{count}} profil yang dipilih?",
+      "few": "Apakah Anda yakin ingin menghapus {{count}} profil yang dipilih?",
+      "many": "Apakah Anda yakin ingin menghapus {{count}} profil yang dipilih?",
+      "other": "Apakah Anda yakin ingin menghapus {{count}} profil yang dipilih?"
+    },
+    "selectedProfilesDeleted": "Profil Dihapus",
+    "selectedProfilesDeletedDesc": "Semua profil yang dipilih telah dihapus",
+    "failedDeleteProfiles": "Gagal Menghapus Profil",
+    "failedDeleteProfilesDesc": "Terjadi kesalahan saat menghapus beberapa profil: {{error}}",
+    "profilesMerged": "Profil Berhasil Digabungkan",
+    "profilesMergedDesc": "Semua profil yang dipilih telah digabungkan",
+    "failedMergeProfiles": "Gagal Menggabungkan Profil",
+    "failedDeleteProfile": "Gagal menghapus profil",
+    "profileSaved": "Profil berhasil disimpan",
+    "failedSaveProfile": "Gagal menyimpan profil",
+    "failedGetImage": "Gagal mendapatkan gambar",
+    "failedChangeAppSettings": "Gagal mengubah Pengaturan Aplikasi"
+  },
+  "settings": {
+    "title": "Pengaturan Global",
+    "general": "Umum",
+    "privacy": "Privasi",
+    "security": "Keamanan",
+    "network": "Jaringan",
+    "dns": "DNS",
+    "connections": "Koneksi",
+    "filter": "Filter",
+    "spn": "SPN",
+    "advanced": "Lanjutan",
+    "resetToDefault": "Atur ulang ke Bawaan",
+    "importSettings": "Impor Pengaturan",
+    "exportSettings": "Ekspor Pengaturan",
+    "searchSettings": "Cari pengaturan...",
+    "openSettings": "Buka Pengaturan",
+    "useGlobalSetting": "Gunakan pengaturan global",
+    "cancelExport": "Batalkan Ekspor",
+    "quickSettings": "Pengaturan Cepat",
+    "globalSettings": "Pengaturan Global",
+    "stackedOnGlobal": "Pengaturan ini bertumpuk di atas berikut ini",
+    "globalSetting": "pengaturan global",
+    "inheritedFromGlobal": "Diwarisi dari",
+    "appSpecificConfig": "Konfigurasi khusus aplikasi",
+    "interfaceSimple": "Antarmuka Sederhana",
+    "interfaceAdvanced": "Antarmuka Lanjutan",
+    "interfaceDeveloper": "Antarmuka Pengembang",
+    "subsystem": {
+      "core": {
+        "name": "Inti"
+      },
+      "dns": {
+        "name": "DNS Aman"
+      },
+      "filter": {
+        "name": "Filter Privasi"
+      },
+      "history": {
+        "name": "Riwayat Jaringan"
+      },
+      "spn": {
+        "name": "SPN"
+      },
+      "splittun": {
+        "name": "Split Tunnel"
+      }
+    },
+    "failedSaveSetting": "Gagal menyimpan pengaturan",
+    "confirmRestart": "Apakah Anda ingin memulai ulang Portmaster sekarang?",
+    "category": {
+      "general": "Umum",
+      "advanced": "Lanjutan",
+      "development": "Pengembangan",
+      "user_interface": "Antarmuka Pengguna",
+      "updates": "Pembaruan",
+      "metrics": "Metrik",
+      "network_service": "Layanan Jaringan",
+      "rules": "Aturan",
+      "filter_lists": "Daftar Filter",
+      "dns_filtering": "Pemfilteran DNS",
+      "network_scope": "Cakupan Jaringan",
+      "connection_types": "Jenis Koneksi",
+      "routing": "Perutean",
+      "servers": "Server",
+      "resolving": "Resolusi",
+      "privacy_filter": "Filter Privasi",
+      "other": "lainnya"
+    }
+  },
+  "rules": {
+    "addRule": "Tambah Aturan",
+    "removeRules": "Hapus Aturan",
+    "noEntries": "Tidak ada entri tersedia",
+    "applied": "diterapkan",
+    "fromGlobalSettings": "dari Pengaturan Global",
+    "fromAppSettings": "dari Pengaturan Aplikasi",
+    "selectedCount": "{{ count }} aturan dipilih",
+    "deletion": "Penghapusan Aturan",
+    "confirmDeleteSelected": "Apakah Anda ingin menghapus aturan yang dipilih",
+    "updated": "Aturan Diperbarui",
+    "ruleCreated": "Berhasil membuat aturan baru.",
+    "ruleRemoved": "Berhasil menghapus aturan yang cocok.",
+    "failedUpdate": "Gagal memperbarui aturan"
+  },
+  "spn": {
+    "title": "Safing Privacy Network",
+    "status": "Status",
+    "connected": "Terhubung",
+    "disconnected": "Terputus",
+    "connecting": "Menghubungkan",
+    "disabled": "Nonaktif",
+    "enableToStart": "Aktifkan SPN untuk mulai menggunakannya.",
+    "exit": "Exit SPN",
+    "increaseProtection": "Tingkatkan perlindungan privasi",
+    "youreProtected": "Anda terlindungi",
+    "connectingToSPN": "Menghubungkan ke SPN ...",
+    "map": "Peta",
+    "nodes": "Node",
+    "routes": "Rute",
+    "identities": "Identitas",
+    "home": "Rumah",
+    "exitNode": "Node Keluar",
+    "entryNode": "Node Masuk",
+    "transit": "Transit",
+    "load": "Beban",
+    "latency": "Latensi",
+    "countries": "Negara",
+    "loadingData": "Memuat data, harap tunggu ...",
+    "login": "Masuk",
+    "enableSPN": "Aktifkan SPN",
+    "pricing": "Harga",
+    "proTip": "Tips Pro",
+    "statistics": "Statistik",
+    "totalNodes": "Total Node",
+    "bySafing": "oleh Safing",
+    "byCommunity": "oleh Komunitas",
+    "safingNodes": "Node Safing",
+    "communityNodes": "Node Komunitas",
+    "usedAsTransit": "digunakan sebagai Transit",
+    "usedAsExit": "digunakan sebagai titik keluar",
+    "clickCountryForDetails": "Klik negara untuk detail",
+    "exitNodes": "Node Keluar",
+    "nodesInUse": "Node yang Digunakan",
+    "appsExitingInCountry": "Aplikasi berikut memiliki koneksi yang dirutekan melalui SPN dan menggunakan node keluar di {{countryName}} ({{countryCode}}):",
+    "connections": "koneksi",
+    "name": "Nama",
+    "operator": "Operator",
+    "usedAs": "Digunakan Sebagai",
+    "capacity": "Kapasitas",
+    "homeNode": "Node Rumah",
+    "transitNode": "Node Transit",
+    "showDetails": "Tampilkan Detail",
+    "showExitConnections": "Tampilkan koneksi keluar",
+    "copyNodeID": "Salin ID Node",
+    "runBy": "Dijalankan Oleh",
+    "nodeRunBy": "Node SPN ini dijalankan oleh",
+    "verifiedOperator": "Operator terverifikasi: {{owner}}",
+    "community": "Komunitas",
+    "nodeOffline": "Node Offline",
+    "nodeHasIssues": "Node Bermasalah",
+    "details": "Detail",
+    "verifiedOwner": "Pemilik Terverifikasi",
+    "firstSeen": "Pertama Terlihat",
+    "states": "Status",
+    "sessionActive": "Sesi Aktif",
+    "hopDistance": "Jarak Hop",
+    "hops": "HOP",
+    "exitConnections": "Koneksi Keluar",
+    "showExitInMonitor": "Tampilkan koneksi keluar di monitor.",
+    "route": "Rute",
+    "connectedNodes": "Node Terhubung",
+    "homeNodeHelp": "Node ini tidak mengetahui tujuan koneksi Anda tetapi mungkin mengetahui lokasi Anda",
+    "exitNodeHelp": "Node ini tidak mengetahui siapa Anda tetapi mengetahui tujuan koneksi yang menggunakannya sebagai node keluar",
+    "transitNodeHelp": "Node ini tidak mengetahui siapa Anda dan ke mana Anda terhubung",
+    "failsafeBlocking": "Pemblokiran fail-safe aktif",
+    "failedToConnect": "SPN gagal terhubung",
+    "homeEntryNode": "Node Rumah (Masuk) SPN",
+    "connectedTo": "Terhubung ke",
+    "uplinkEncrypted": "Uplink selalu terenkripsi",
+    "builtWithTransport": "Dibangun dengan transport/decoy",
+    "tips": {
+      "ctrlClick": "Tahan tombol <b><pre>CTRL</pre></b> lalu klik node di peta untuk langsung membuka dialog detail node.",
+      "shiftClick": "Tahan tombol <b><pre>SHIFT</pre></b> untuk membuka lebih dari satu overlay node saat mengklik ikon node.",
+      "moveOverlay": "Agar overlay node tetap terbuka, pindahkan menggunakan ikon pindah. Klik dua kali untuk mengembalikan posisi overlay di peta.",
+      "countryClick": "Klik negara untuk mendapatkan informasi lebih lanjut tentang semua node di negara itu dan daftar Aplikasi yang menggunakan node di negara tersebut sebagai identitas."
+    },
+    "carousel": {
+      "multipleIdentities": "Dapatkan Banyak Identitas untuk Setiap Aplikasi",
+      "multipleIdentitiesDesc": "Dapatkan banyak identitas (alamat IP) secara otomatis. SPN menghitung jalur individual untuk setiap koneksi melalui jaringan privasi. Sebarkan koneksi Anda ke seluruh dunia, tanpa usaha apa pun.",
+      "accessRegional": "Akses Konten Regional dengan Mudah",
+      "accessRegionalDesc": "Apakah situs web diblokir atau dibatasi di negara Anda? Karena SPN membuat koneksi itu keluar di dekat server tujuan, konten akan otomatis terbuka. SPN memiliki cakupan terbaik di Eropa dan Amerika Utara.",
+      "adjustPrivacy": "Sesuaikan dengan Mudah",
+      "yourPrivacy": "Privasi Anda",
+      "adjustPrivacyDesc": "SPN langsung bekerja dan melakukan pekerjaan berat untuk Anda. Tentu saja Anda dapat dengan mudah mengonfigurasi pengaturan agar sesuai kebutuhan: kecualikan aplikasi dan domain tertentu dari SPN. Atau jangan pernah keluar di negara tertentu. Dan banyak lagi...",
+      "builtFromScratch": "Dibangun dari Awal, untuk",
+      "builtFromScratchDesc": "SPN dibangun dari nol. Privasi tertanam di dalamnya. Terinspirasi oleh Tor, dilengkapi perutean bawang dan enkripsi tercanggih. Sepenuhnya terbuka sumbernya sehingga semua klaim kami dapat diverifikasi.",
+      "byeByeVpns": "Selamat Tinggal, VPN",
+      "byeByeVpnsDesc": "Teknologi VPN TIDAK dibangun untuk privasi pengguna, melainkan untuk keamanan perusahaan. Karena itu, Anda hanya dapat memercayai kebijakan penyedia VPN - dan banyak yang tertangkap menyalahgunakan data pengguna. Sejujurnya, langkah terbaik ke depan: berhenti membayar untuk teknologi usang.",
+      "mostVpns": "Kebanyakan VPN",
+      "readComparisonBlog": "Baca Blog Perbandingan",
+      "multipleIdentitiesSimultaneous": "Banyak Identitas (bersamaan)",
+      "individualAppsSettings": "Pengaturan Aplikasi Individual",
+      "easySetup": "Penyiapan Mudah",
+      "browserOnly": "Hanya Peramban",
+      "availability": "Ketersediaan",
+      "openSource": "Sumber Terbuka",
+      "builtForPrivacy": "Dibangun untuk Privasi"
+    },
+    "networkStatus": {
+      "title": "Status Jaringan",
+      "loading": "Memuat Status Jaringan ...",
+      "openOnGithub": "Buka di Github",
+      "opened": "dibuka",
+      "closed": "ditutup",
+      "by": "oleh"
+    },
+    "loggingIn": "Login SPN",
+    "loggingOut": "Logout SPN"
+  },
+  "support": {
+    "title": "Dukungan",
+    "getHelp": "Dapatkan Bantuan",
+    "reportBug": "Laporkan Bug",
+    "documentation": "Dokumentasi",
+    "community": "Komunitas",
+    "email": "Dukungan Email",
+    "github": "Masalah GitHub",
+    "discord": "Discord",
+    "includedDebugInfo": "Info Debug yang Disertakan",
+    "ticket": "Tiket Dukungan",
+    "submitTicket": "Kirim Tiket",
+    "debugInfo": "Informasi Debug",
+    "systemInfo": "Informasi Sistem",
+    "logs": "Log",
+    "copyToClipboard": "Salin ke Clipboard",
+    "downloadLogs": "Unduh Log",
+    "openOnGithub": "Buka di GitHub",
+    "createOnGithub": "Buat di GitHub",
+    "sendPrivateTicket": "Kirim Tiket Privat",
+    "relatedIssues": "Masalah Terkait",
+    "publicIssuesRelated": "Masalah publik yang terkait dengan judul Anda:",
+    "noRelatedIssuesFound": "Tidak ada masalah terkait yang ditemukan.",
+    "opened": "dibuka",
+    "closed": "ditutup",
+    "debugInfoDescription": "Informasi debug berikut akan dikirim bersama laporan Anda. Harap periksa dan hapus informasi yang berpotensi sensitif. Informasi debug yang dikirim bersama laporan Anda akan disimpan di server pastebin milik Safing dan dapat dilihat melalui url yang dibuat. Data dihapus secara otomatis setelah satu bulan.",
+    "portmasterVersion": "Versi Portmaster",
+    "builtOn": "dibangun pada",
+    "page": {
+      "sections": {
+        "resources": "Sumber Daya",
+        "communities": "Komunitas & Dukungan",
+        "makeReport": "Buat Laporan"
+      },
+      "wiki": {
+        "title": "📘 Wiki & FAQ Portmaster",
+        "shortHelp": "Cari basis pengetahuan dan FAQ Portmaster."
+      },
+      "handbook": {
+        "title": "🔖 Buku Panduan Pengaturan",
+        "shortHelp": "Dokumen referensi semua pengaturan Portmaster."
+      },
+      "blog": {
+        "title": "📑 Blog Safing",
+        "shortHelp": "Baca tulisan blog dan pengumuman kami."
+      },
+      "discord": {
+        "title": "Bergabunglah dengan kami di Discord",
+        "shortHelp": "Dapatkan bantuan dari komunitas dan bot AI kami di Discord."
+      },
+      "mastodon": {
+        "title": "Ikuti kami di Mastodon",
+        "shortHelp": "Dapatkan pembaruan dan lelucon privasi di Mastodon."
+      },
+      "twitter": {
+        "title": "Ikuti kami di Twitter",
+        "shortHelp": "Dapatkan pembaruan dan lelucon privasi di Twitter."
+      },
+      "email": {
+        "title": "Dukungan Safing via Email",
+        "shortHelp": "Sebagai pelanggan, hubungi tim Safing secara langsung."
+      },
+      "reportBug": {
+        "title": "🐞 Laporkan Bug",
+        "shortHelp": "Menemukan bug? Laporkan temuan Anda dan buat Portmaster lebih baik bagi semua orang.",
+        "repoHelp": "Di mana bug itu terjadi?"
+      },
+      "feedback": {
+        "title": "💡 Usulkan Peningkatan",
+        "shortHelp": "Usulkan peningkatan atau fitur baru untuk Portmaster.",
+        "repoHelp": "Apa yang ingin Anda tingkatkan?"
+      },
+      "compatibility": {
+        "title": "📝 Buat Laporan Kompatibilitas",
+        "shortHelp": "Laporkan kompatibilitas Portmaster dengan Distro Linux, Klien VPN, atau perangkat lunak umum."
+      }
+    },
+    "form": {
+      "reportBug": {
+        "whatHappened": {
+          "title": "Apa yang terjadi?",
+          "help": "Jelaskan secara rinci apa yang terjadi"
+        },
+        "expected": {
+          "title": "Apa yang Anda harapkan terjadi?",
+          "help": "Jelaskan apa yang Anda harapkan terjadi sebagai gantinya"
+        },
+        "reproduce": {
+          "title": "Bagaimana Anda mereproduksinya?",
+          "help": "Jelaskan cara mereproduksi masalah"
+        },
+        "additionalInfo": {
+          "title": "Informasi tambahan",
+          "help": "Berikan detail tambahan jika perlu"
+        }
+      },
+      "feedback": {
+        "addOrChange": {
+          "title": "Apa yang ingin Anda tambahkan atau ubah?"
+        },
+        "whyNeeded": {
+          "title": "Mengapa Anda dan orang lain membutuhkannya?"
+        }
+      },
+      "compatibility": {
+        "whatWorked": {
+          "title": "Apa yang berhasil?",
+          "help": "Jelaskan apa yang berhasil"
+        },
+        "whatDidntWork": {
+          "title": "Apa yang tidak berhasil?",
+          "help": "Jelaskan secara rinci apa yang tidak berhasil"
+        },
+        "additionalInfo": {
+          "title": "Informasi tambahan",
+          "help": "Berikan detail tambahan jika perlu"
+        }
+      },
+      "debugDataFailed": "Gagal mendapatkan Data Debug",
+      "copiedToClipboard": "Disalin ke Clipboard",
+      "copyFailed": "Gagal menyalin ke Clipboard",
+      "dialog": {
+        "githubCaption": "Perhatian",
+        "githubHeader": "Buat Masalah di GitHub",
+        "githubMessage": "Anda dapat dengan mudah membuat masalah dengan akun GitHub Anda sendiri. Atau buat masalah GitHub secara privat, tetapi kami tidak akan punya cara untuk berkomunikasi dengan Anda untuk informasi lebih lanjut.",
+        "githubWithoutAccount": "Buat Tanpa Akun",
+        "githubUseAccount": "Gunakan Akun Saya",
+        "contactCaption": "Info",
+        "contactHeader": "Bagaimana kami tetap berhubungan?",
+        "contactMessage": "Silakan masukkan alamat email Anda agar kami dapat saling menulis sampai masalah selesai.",
+        "contactEmailPlaceholder": "Email Opsional",
+        "contactCreate": "Buat Tiket"
+      }
+    }
+  },
+  "notifications": {
+    "title": "Notifikasi",
+    "notification": "Notifikasi",
+    "broadcastNotification": "Notifikasi Siaran",
+    "noNotifications": "Tidak ada notifikasi",
+    "markAllRead": "Tandai semua telah dibaca",
+    "clearAll": "Bersihkan semua",
+    "new": "Baru",
+    "read": "Dibaca",
+    "failedPerformAction": "Gagal melakukan tindakan: {{error}}",
+    "cannotHandleActionType": "Tidak dapat menangani jenis tindakan {{type}}"
+  },
+  "prompts": {
+    "title": "Permintaan Koneksi",
+    "noPrompts": "Tidak Ada Permintaan",
+    "allow": "Izinkan",
+    "block": "Blokir",
+    "allowOnce": "Izinkan Sekali",
+    "blockOnce": "Blokir Sekali",
+    "allowAlways": "Selalu Izinkan",
+    "blockAlways": "Selalu Blokir",
+    "remember": "Ingat pilihan ini",
+    "perConnection": "Per Koneksi",
+    "allowAll": "Izinkan Semua",
+    "blockAll": "Blokir Semua",
+    "defaultAction": "Tindakan Bawaan",
+    "allowApp": "Izinkan Aplikasi",
+    "blockApp": "Blokir Aplikasi",
+    "changeDefault": "Ubah Bawaan",
+    "more": "lainnya",
+    "showLess": "Tampilkan lebih sedikit",
+    "allowDomain": "Izinkan Domain",
+    "allowIp": "Izinkan IP",
+    "blockDomain": "Blokir Domain",
+    "blockIp": "Blokir IP",
+    "someAppsWantToConnect": "Beberapa aplikasi ingin membuat koneksi:"
+  },
+  "network": {
+    "rating": "Peringkat Jaringan",
+    "trusted": "Tepercaya",
+    "untrusted": "Tidak Tepercaya",
+    "danger": "Bahaya",
+    "home": "Rumah",
+    "public": "Publik",
+    "unknown": "Tidak diketahui",
+    "notRoutedThroughSpn": "Koneksi dari {{ app }} belum dirutekan melalui SPN."
+  },
+  "security": {
+    "status": "Status Keamanan",
+    "secure": "Aman",
+    "warning": "Peringatan",
+    "critical": "Kritis",
+    "protection": "Perlindungan",
+    "enabled": "Aktif",
+    "disabled": "Nonaktif",
+    "paused": "Dijeda"
+  },
+  "time": {
+    "created": "Dibuat",
+    "lastEdited": "Terakhir Diubah",
+    "seconds": "{{count}} detik",
+    "minutes": "{{count}} menit",
+    "hours": "{{count}} jam",
+    "days": "{{count}} hari",
+    "weeks": "{{count}} minggu",
+    "months": "{{count}} bulan",
+    "years": "{{count}} tahun",
+    "ago": "lalu",
+    "in": "dalam"
+  },
+  "account": {
+    "details": "Detail Akun",
+    "yourPackage": "Paket Anda",
+    "accessUntil": "Akses Sampai",
+    "yourSubscription": "Langganan Anda",
+    "nextPaymentDate": "Tanggal Pembayaran Berikutnya",
+    "accessPaidUntil": "Akses Dibayar Sampai",
+    "username": "Nama Pengguna",
+    "password": "Kata Sandi",
+    "deviceName": "Nama Perangkat",
+    "accountState": "Status Akun",
+    "features": "Fitur",
+    "deviceID": "ID Perangkat",
+    "loggedInSince": "Masuk Sejak",
+    "login": {
+      "title": "Login Akun Safing",
+      "unlockFeatures": "Buka fitur yang canggih.",
+      "forcedLogout": "Anda telah dikeluarkan oleh server akun.",
+      "checkAccount": "Harap periksa akun Anda.",
+      "yourAccount": "akun Anda",
+      "signIn": "MASUK",
+      "signUpSubscribe": "Daftar dan Berlangganan"
+    }
+  },
+  "errors": {
+    "connectionFailed": "Koneksi gagal",
+    "loadingFailed": "Gagal memuat data",
+    "saveFailed": "Gagal menyimpan",
+    "unknownError": "Terjadi kesalahan yang tidak diketahui",
+    "networkError": "Kesalahan jaringan",
+    "serverError": "Kesalahan server",
+    "notFound": "Tidak ditemukan",
+    "unauthorized": "Tidak diizinkan",
+    "forbidden": "Dilarang"
+  },
+  "service": {
+    "connecting": "Menghubungkan ke Layanan Sistem ...",
+    "notRunning": "Layanan Sistem Portmaster tidak berjalan:",
+    "startNow": "Mulai Sekarang",
+    "notFound": "Gagal menemukan Layanan Sistem Portmaster.",
+    "reinstall": "Silakan pasang ulang aplikasi.",
+    "getHelp": "Dapatkan Bantuan",
+    "unsupportedManager": "Manajer Layanan Sistem Anda tidak didukung. Pastikan Portmaster berjalan.",
+    "unknownError": "Kesalahan tidak diketahui:"
+  },
+  "intro": {
+    "step1": {
+      "title": "Portmaster Melindungi Privasi Anda",
+      "description": "Portmaster meningkatkan privasi Anda dengan nilai bawaan yang canggih - tanpa perlu konfigurasi! Tentu saja Anda dapat menyesuaikan semuanya sesuai kebutuhan.",
+      "quickSetup": "Penyiapan Cepat"
+    },
+    "step2": {
+      "title": "Pelacak Diblokir di Seluruh Sistem",
+      "description": "Portmaster secara otomatis memblokir iklan, pelacak, dan host malware di seluruh perangkat Anda. Portmaster mengetahui apa yang harus diblokir melalui daftar domain tepercaya, yang juga digunakan oleh pemblokir iklan di peramban, dll. Anda selalu dapat menyesuaikannya di pengaturan."
+    },
+    "step3": {
+      "title": "DNS Aman untuk Semua Koneksi",
+      "description": "Portmaster secara otomatis mengenkripsi semua kueri DNS Anda untuk melindunginya dari pengintaian. Portmaster menetapkan penyedia bawaan, tetapi Anda selalu dapat beralih ke penyedia DNS-over-TLS khusus di pengaturan global."
+    },
+    "step4": {
+      "title": "Pelajari Lebih Lanjut Saat Menjelajah",
+      "description": "Portmaster masih menawarkan banyak hal lain. Saat Anda memutuskan untuk menyelami lebih dalam, Anda selalu dapat mengklik ikon informasi untuk mempelajari lebih lanjut tentang fitur tertentu. Perhatikan ikon-ikon itu!",
+      "clickMe": "Klik Saya!"
+    }
+  },
+  "dialogs": {
+    "mergeProfileDescription": "Silakan pilih profil utama. Semua profil lain yang dipilih akan digabungkan ke profil utama dengan menyalin metadata, sidik jari, dan ikon ke profil baru. Hanya pengaturan profil utama yang akan dipertahankan.",
+    "primaryProfile": "Profil Utama",
+    "newProfileName": "Nama untuk Profil baru",
+    "newProfileNamePlaceholder": "Nama Profil Baru",
+    "merge": "Gabungkan",
+    "editAppProfile": "Ubah Profil Aplikasi",
+    "createNewAppProfile": "Buat Profil Aplikasi Baru",
+    "general": "Umum",
+    "processMatching": "Pencocokan Proses",
+    "configureBasicInfo": "Konfigurasikan informasi dasar profil seperti nama profil, deskripsinya, dan opsional ikon profil.",
+    "chooseIcon": "Pilih Ikon",
+    "resetIcon": "Atur Ulang Ikon",
+    "iconRequirements": "Ikon harus lebih kecil dari 10kB dan dimensinya tidak boleh melebihi 512x512 px. Hanya file JPG dan PNG yang didukung.",
+    "fingerprintDescription": "Profil ini akan diterapkan pada proses yang cocok dengan salah satu sidik jari berikut:",
+    "noFingerprints": "Belum ada sidik jari yang dikonfigurasi. Silakan tekan 'Tambah Baru' untuk memulai.",
+    "addNew": "Tambah Baru",
+    "save": "Simpan",
+    "cancel": "Batal",
+    "confirmDelete": "Apakah Anda yakin ingin menghapus ini?",
+    "import": "Impor",
+    "export": "Ekspor",
+    "importSettings": "Impor Pengaturan",
+    "exportSettings": "Ekspor Pengaturan",
+    "selectFile": "Pilih File",
+    "downloadFile": "Unduh File",
+    "closeUI": "Tutup Antarmuka Pengguna",
+    "closeUIMessage": "Menutup Antarmuka Pengguna tidak mematikan Portmaster. Anda dapat mematikan Portmaster di Pengaturan atau Notifikator Tray.",
+    "neverShowAgain": "Jangan Tampilkan Lagi",
+    "closeUIButton": "Tutup UI",
+    "progress": {
+      "status": "Status",
+      "uploadingDebug": "Mengunggah data debug ...",
+      "creatingIssue": "Membuat masalah GitHub ...",
+      "creatingTicket": "Membuat tiket dukungan privat ...",
+      "ticketPrepared": "Tiket berhasil disiapkan",
+      "ticketCreated": "Tiket berhasil dibuat!",
+      "useButtonToOpen": "Gunakan tombol berikut untuk membuka formulir masalah GitHub yang sudah terisi:",
+      "createIssue": "Buat Masalah",
+      "issueCreatedSuccess": "Kami berhasil membuat masalah di GitHub untuk Anda.",
+      "useFollowingLink": "Gunakan tautan berikut untuk memeriksa pembaruan:",
+      "willContactYou": "Kami akan menghubungi Anda sesegera mungkin.",
+      "failedToCreate": "Gagal membuat Tiket Dukungan",
+      "errorOccurred": "Terjadi kesalahan saat membuat tiket dukungan Anda:",
+      "openIssue": "Buka Masalah",
+      "copyUrl": "Salin URL"
+    },
+    "exportDialog": {
+      "settingsExport": "Ekspor Pengaturan",
+      "profileExport": "Ekspor Profil",
+      "copyToClipboard": "Salin Ke Clipboard",
+      "settingsExportHint": "Silakan pilih semua pengaturan yang ingin Anda ekspor dan tekan \"Simpan\" untuk menghasilkan ekspor. Perhatikan bahwa pengaturan dengan nilai bawaan sistem tidak dapat diekspor dan disembunyikan."
+    },
+    "importDialog": {
+      "importSettings": "Impor Pengaturan",
+      "importProfile": "Impor Profil",
+      "pasteContent": "Silakan tempel \"Konten Ekspor\" atau gunakan \"Pilih File\" untuk memilih satu dari hard disk Anda.",
+      "configuration": "Konfigurasi",
+      "resetSettings": "Atur ulang semua pengaturan ke bawaan sebelum mengimpor",
+      "allowUnknown": "Izinkan pengaturan tidak dikenal",
+      "allowReplace": "Izinkan mengganti profil yang sudah ada",
+      "autoRestart": "Mulai ulang Portmaster secara otomatis setelah impor berhasil",
+      "warningUnknown": "Ekspor ini berisi pengaturan yang tidak dikenal. Untuk mengimpornya, Anda harus mengaktifkan \"Izinkan pengaturan tidak dikenal\".",
+      "warningOverwriteSettings": "Ekspor ini akan menimpa pengaturan yang telah Anda ubah.",
+      "warningOverwriteProfile": "Ekspor ini akan menimpa profil yang sudah ada.",
+      "deleteMergedProfiles": "Dan menghapus {{count}} profil yang sebelumnya digabungkan",
+      "warningRestart": "Ekspor ini memerlukan mulai ulang Portmaster agar berlaku.",
+      "chooseFile": "Pilih File"
+    },
+    "processDetails": {
+      "title": "Detail Proses",
+      "general": "Umum",
+      "name": "Nama",
+      "user": "Pengguna",
+      "processId": "ID Proses",
+      "processGroupId": "ID Grup Proses",
+      "parentProcessId": "ID Proses Induk",
+      "path": "Jalur",
+      "createProfileForPath": "Buat profil baru untuk semua proses dengan jalur ini",
+      "executableName": "Nama Berkas Eksekusi",
+      "commandLine": "Baris Perintah",
+      "createProfileForCmdline": "Buat profil baru untuk semua proses dengan baris perintah ini",
+      "tags": "Tag",
+      "noTags": "Proses ini tidak memiliki tag apa pun.",
+      "environment": "Lingkungan",
+      "noEnvVars": "Proses ini tidak memiliki variabel lingkungan apa pun.",
+      "createProfileForEnv": "Buat profil baru untuk semua proses dengan variabel lingkungan ini"
+    },
+    "edit": {
+      "idPlaceholder": "Pengenal unik untuk profil. Biarkan kosong untuk menghasilkan yang acak.",
+      "name": "Nama",
+      "namePlaceholder": "Nama untuk profil",
+      "description": "Deskripsi",
+      "descriptionPlaceholder": "Deskripsi opsional profil",
+      "icon": "Ikon",
+      "tag": "Tag",
+      "commandLine": "Baris Perintah",
+      "environment": "Lingkungan",
+      "path": "Jalur",
+      "key": "Kunci",
+      "equals": "Sama dengan",
+      "prefix": "Awalan",
+      "regex": "Regex",
+      "value": "Nilai",
+      "copySettings": "Salin Pengaturan",
+      "selectProfileToCopy": "Pilih Profil untuk menyalin pengaturan dari:",
+      "searchProfiles": "Cari Profil",
+      "add": "Tambah",
+      "copySettingsInfo": "Pengaturan akan disalin dari semua profil yang ditentukan secara berurutan, dengan pengaturan dari profil yang lebih tinggi diutamakan. Pengaturan yang ada dapat ditimpa."
+    }
+  },
+  "config": {
+    "core/apiKeys": {
+      "name": "Kunci API",
+      "description": "Tentukan kunci API untuk akses istimewa"
+    },
+    "core/automaticIntelUpdates": {
+      "name": "Pembaruan Intel Otomatis",
+      "description": "Unduh data intelijen secara otomatis"
+    },
+    "core/automaticUpdates": {
+      "name": "Pembaruan Perangkat Lunak Otomatis",
+      "description": "Unduh pembaruan perangkat lunak secara otomatis"
+    },
+    "core/devMode": {
+      "name": "Mode Pengembangan",
+      "description": "Angkat pembatasan keamanan untuk debugging"
+    },
+    "core/enableProcessDetection": {
+      "name": "Deteksi Proses",
+      "description": "Atribusikan lalu lintas jaringan ke proses"
+    },
+    "core/expertiseLevel": {
+      "name": "Mode UI",
+      "description": "Jumlah pengaturan yang ditampilkan"
+    },
+    "core/listenAddress": {
+      "name": "Alamat API",
+      "description": "IP dan port untuk API internal"
+    },
+    "core/locale": {
+      "name": "Format Waktu",
+      "description": "Format waktu dan tanggal"
+    },
+    "core/log/level": {
+      "name": "Level Log",
+      "description": "Tingkat detail pencatatan log"
+    },
+    "core/metrics/comment": {
+      "name": "Komentar Metrik",
+      "description": "Label komentar metrik"
+    },
+    "core/metrics/instance": {
+      "name": "Instans Metrik",
+      "description": "Nama instans Prometheus"
+    },
+    "core/metrics/push": {
+      "name": "Dorong Metrik",
+      "description": "URL untuk mendorong metrik"
+    },
+    "core/networkService": {
+      "name": "Layanan Jaringan",
+      "description": "Gunakan sebagai layanan jaringan"
+    },
+    "core/releaseChannel": {
+      "name": "Saluran Rilis",
+      "description": "Stabil untuk stabilitas, Beta untuk fitur baru"
+    },
+    "core/releaseLevel": {
+      "name": "Stabilitas Fitur",
+      "description": "Bereksperimen dengan fitur tidak stabil"
+    },
+    "core/useSystemNotifications": {
+      "name": "Notifikasi",
+      "description": "Kirim notifikasi desktop"
+    },
+    "dns/dontResolveSpecialDomains": {
+      "name": "Blokir TLD Khusus",
+      "description": "Blokir .onion, .i2p, dll."
+    },
+    "dns/listenAddress": {
+      "name": "Alamat Server DNS",
+      "description": "IP dan port untuk DNS internal"
+    },
+    "dns/nameserverRetryRate": {
+      "name": "Percobaan Ulang Server DNS",
+      "description": "Interval percobaan ulang untuk DNS yang gagal"
+    },
+    "dns/nameservers": {
+      "name": "Server DNS",
+      "description": "Server untuk resolusi DNS"
+    },
+    "dns/noAssignedNameservers": {
+      "name": "Abaikan DNS Sistem",
+      "description": "Abaikan server DNS sistem"
+    },
+    "dns/noInsecureProtocols": {
+      "name": "Hanya DNS Aman",
+      "description": "Jangan gunakan DNS biasa"
+    },
+    "dns/noMulticastDNS": {
+      "name": "Abaikan DNS Multicast",
+      "description": "Jangan gunakan mDNS"
+    },
+    "dns/useStaleCache": {
+      "name": "Gunakan Cache DNS",
+      "description": "Gunakan cache meskipun kedaluwarsa"
+    },
+    "filter/askTimeout": {
+      "name": "Batas Waktu Permintaan",
+      "description": "Waktu menunggu balasan permintaan"
+    },
+    "filter/askWithSystemNotifications": {
+      "name": "Permintaan Desktop",
+      "description": "Kirim permintaan ke desktop"
+    },
+    "filter/blockInbound": {
+      "name": "Blokir Masuk",
+      "description": "Blokir koneksi masuk"
+    },
+    "filter/blockInternet": {
+      "name": "Blokir Internet",
+      "description": "Blokir akses internet"
+    },
+    "filter/blockLAN": {
+      "name": "Blokir LAN",
+      "description": "Blokir jaringan lokal"
+    },
+    "filter/blockLocal": {
+      "name": "Blokir Localhost",
+      "description": "Blokir koneksi internal"
+    },
+    "filter/blockP2P": {
+      "name": "Blokir P2P",
+      "description": "Blokir koneksi langsung"
+    },
+    "filter/customListFile": {
+      "name": "Daftar Filter Khusus",
+      "description": "Jalur ke file filter"
+    },
+    "filter/defaultAction": {
+      "name": "Tindakan Bawaan",
+      "description": "Tindakan jika tidak ada aturan yang cocok"
+    },
+    "filter/disableAutoPermit": {
+      "name": "Nonaktifkan Izin Otomatis",
+      "description": "Nonaktifkan pemberian izin otomatis"
+    },
+    "filter/dnsQueryInterception": {
+      "name": "DNS Mulus",
+      "description": "Cegat kueri DNS"
+    },
+    "filter/domainHeuristics": {
+      "name": "Heuristik Domain",
+      "description": "Blokir domain mencurigakan"
+    },
+    "filter/enable": {
+      "name": "Filter Privasi",
+      "description": "Aktifkan filter privasi"
+    },
+    "filter/endpoints": {
+      "name": "Aturan Keluar",
+      "description": "Aturan untuk koneksi keluar"
+    },
+    "filter/includeCNAMEs": {
+      "name": "Blokir Alias Domain",
+      "description": "Blokir alias CNAME"
+    },
+    "filter/includeSubdomains": {
+      "name": "Blokir Subdomain",
+      "description": "Blokir subdomain dari daftar"
+    },
+    "filter/lists": {
+      "name": "Daftar Filter",
+      "description": "Aktifkan daftar filter"
+    },
+    "filter/permanentVerdicts": {
+      "name": "Putusan Permanen",
+      "description": "Tingkatkan kinerja"
+    },
+    "filter/preventBypassing": {
+      "name": "Cegah Bypass DNS",
+      "description": "Cegah bypass DNS"
+    },
+    "filter/removeBlockedDNS": {
+      "name": "Tolak IP Diblokir",
+      "description": "Tolak alamat IP yang diblokir"
+    },
+    "filter/removeOutOfScopeDNS": {
+      "name": "DNS Split-View",
+      "description": "Pisahkan DNS global/privat"
+    },
+    "filter/serviceEndpoints": {
+      "name": "Aturan Masuk",
+      "description": "Aturan untuk koneksi masuk"
+    },
+    "history/enable": {
+      "name": "Riwayat Jaringan",
+      "description": "Simpan riwayat koneksi"
+    },
+    "history/keep": {
+      "name": "Simpan Riwayat",
+      "description": "Jumlah hari menyimpan riwayat"
+    },
+    "spn/dnsExitPolicy": {
+      "name": "Aturan Exit DNS",
+      "description": "Negara untuk node keluar DNS"
+    },
+    "spn/enable": {
+      "name": "Modul SPN",
+      "description": "Aktifkan modul SPN"
+    },
+    "spn/exitHubPolicy": {
+      "name": "Aturan Exit",
+      "description": "Negara untuk node keluar"
+    },
+    "spn/homePolicy": {
+      "name": "Aturan Node Rumah",
+      "description": "Negara untuk node rumah"
+    },
+    "spn/routingAlgorithm": {
+      "name": "Algoritma SPN",
+      "description": "Seimbangkan kecepatan dan privasi"
+    },
+    "spn/specialAccessCode": {
+      "name": "Kode Akses SPN",
+      "description": "Kode untuk akses uji"
+    },
+    "spn/transitHubPolicy": {
+      "name": "Node Transit",
+      "description": "Negara untuk node transit"
+    },
+    "spn/trustNodes": {
+      "name": "Node Tepercaya",
+      "description": "Node komunitas yang dipercaya"
+    },
+    "spn/usagePolicy": {
+      "name": "Aturan SPN",
+      "description": "Situs yang dirutekan melalui SPN"
+    },
+    "spn/use": {
+      "name": "Gunakan SPN",
+      "description": "Lindungi lalu lintas melalui SPN"
+    },
+    "spn/useCommunityNodes": {
+      "name": "Node Komunitas",
+      "description": "Gunakan node non-Safing"
+    },
+    "splittun/enable": {
+      "name": "Modul Split Tunnel",
+      "description": "Mulai modul Split Tunnel. Jika dimatikan, fungsi Split Tunnel sepenuhnya dinonaktifkan di perangkat ini."
+    },
+    "splittun/use": {
+      "name": "Gunakan Split Tunnel",
+      "description": "Rutekan lalu lintas tertentu melalui antarmuka jaringan lain, melewati perutean sistem bawaan (berguna untuk menghindari VPN bagi aplikasi tertentu).\n\nSaat Anda mengaktifkan ini dan opsi Antarmuka Jaringan kosong, Portmaster akan mencoba merutekan lalu lintas Anda melalui antarmuka jaringan fisik bawaan.\n\nPenting: SPN diutamakan di atas Split Tunnel. Untuk menggunakan Split Tunnel dengan SPN, konfigurasikan SPN per aplikasi atau tentukan pengecualian yang memungkinkan Split Tunnel berlaku."
+    },
+    "splittun/networkInterface": {
+      "name": "Antarmuka Jaringan",
+      "description": "Tentukan antarmuka jaringan untuk merutekan lalu lintas Split Tunnel. Anda dapat menentukannya dengan:\n- Nama antarmuka: \"Ethernet\", \"Wi-Fi\", \"wlan0\", dll.\n- Alamat IP antarmuka: \"192.168.1.1\", \"10.0.0.1\", dll.\n- Alamat MAC antarmuka: \"00:1A:2B:3C:4D:5E\", \"01:23:45:67:89:AB\", dll.\n\nBiarkan kosong agar Portmaster mendeteksi antarmuka jaringan fisik dan mengabaikan antarmuka VPN virtual. Ini membantu melewati tunnel VPN. Untuk keandalan yang lebih baik, Anda dapat menentukan antarmuka secara manual jika nilai kosong tidak bekerja seperti yang diharapkan.\n\nPenting: Koneksi akan diputus jika antarmuka jaringan tidak dapat dideteksi atau menjadi tidak tersedia.\n\nPenting: SPN diutamakan di atas Split Tunnel. Untuk menggunakan Split Tunnel dengan SPN, konfigurasikan SPN per aplikasi atau tentukan pengecualian yang memungkinkan Split Tunnel berlaku."
+    },
+    "splittun/usagePolicy": {
+      "name": "Aturan Split Tunnel",
+      "description": "Sesuaikan aturan koneksi mana yang harus atau tidak boleh dirutekan melalui Split Tunnel. Hanya aktif jika \"Gunakan Split Tunnel\" diaktifkan.\n\nPenting: SPN diutamakan di atas Split Tunnel. Untuk menggunakan Split Tunnel dengan SPN, konfigurasikan SPN per aplikasi atau tentukan pengecualian yang memungkinkan Split Tunnel berlaku."
+    },
+    "spn/publicHub/name": {
+      "name": "Nama",
+      "description": "Nama Hub yang dapat dibaca manusia."
+    },
+    "spn/publicHub/group": {
+      "name": "Grup",
+      "description": "Nama grup hub tempat Hub ini berada."
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "Alamat Kontak",
+      "description": "Alamat kontak tempat operator Hub dapat dihubungi."
+    },
+    "spn/publicHub/contactService": {
+      "name": "Layanan Kontak",
+      "description": "Nama layanan yang sesuai dengan alamat kontak, jika bukan email."
+    },
+    "spn/publicHub/hosters": {
+      "name": "Penyedia Hosting",
+      "description": "Daftar semua entitas dan organisasi yang terlibat dalam hosting Hub ini."
+    },
+    "spn/publicHub/datacenter": {
+      "name": "Pusat Data",
+      "description": "Pengenal pusat data tempat Hub ini dihosting."
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "Alamat IPv4 Hub ini. Harus dapat dijangkau secara global."
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "Alamat IPv6 Hub ini. Harus dapat dijangkau secara global."
+    },
+    "spn/publicHub/transports": {
+      "name": "Transport",
+      "description": "Daftar transport yang didukung Hub ini."
+    },
+    "spn/publicHub/entry": {
+      "name": "Masuk",
+      "description": "Tentukan kebijakan masuk. Formatnya sama dengan daftar endpoint. Bawaannya izinkan."
+    },
+    "spn/publicHub/exit": {
+      "name": "Keluar",
+      "description": "Tentukan kebijakan keluar. Formatnya sama dengan daftar endpoint. Bawaannya izinkan."
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "Izinkan Koneksi Tidak Terenkripsi",
+      "description": "Umumkan bahwa Hub ini tersedia untuk menangani koneksi tidak terenkripsi, sebagaimana terdeteksi oleh klien."
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "Hubungkan Hanya dari IP yang Diiklankan",
+      "description": "Hanya hubungkan dari (ikat ke) alamat IP yang diiklankan."
+    },
+    "filter/excludePaths": {
+      "name": "Folder Dikecualikan",
+      "description": "Program yang dijalankan dari folder ini atau subfoldernya sepenuhnya melewati filter privasi: tanpa permintaan, tanpa pemblokiran, dan tanpa pemfilteran DNS."
+    },
+    "failedGenerateExport": "Gagal Membuat Ekspor"
+  },
+  "folderExclusions": {
+    "title": "Pilih folder",
+    "select": "Pilih folder ini",
+    "up": "Naik",
+    "refresh": "Segarkan",
+    "manualPath": "Atau masukkan jalur secara manual",
+    "add": "Tambah",
+    "empty": "Tidak ada subfolder",
+    "loading": "Memuat…",
+    "errorTitle": "Tidak dapat membuka folder",
+    "drives": "Drive",
+    "browse": "Jelajahi…",
+    "rootHint": "Seluruh drive tidak dapat dikecualikan — buka folder di dalamnya.",
+    "truncated": "Hanya menampilkan 500 folder pertama — ketik jalur lengkap untuk membuka yang lain."
+  },
+  "ui": {
+    "tipup": {
+      "tip": "Tips",
+      "next": "Berikutnya",
+      "readMore": "Baca Selengkapnya"
+    },
+    "pagination": {
+      "previous": "Sebelumnya",
+      "next": "Berikutnya"
+    },
+    "select": {
+      "selectedCount": "{{count}} dipilih",
+      "add": "Tambah"
+    }
+  },
+  "configValues": {
+    "allow": "Izinkan",
+    "block": "Blokir",
+    "prompt": "Tanya",
+    "critical": "Kritis",
+    "error": "Kesalahan",
+    "warning": "Peringatan",
+    "info": "Info",
+    "debug": "Debug",
+    "trace": "Lacak",
+    "simple_interface": "Antarmuka Sederhana",
+    "advanced_interface": "Antarmuka Lanjutan",
+    "developer_interface": "Antarmuka Pengembang",
+    "stable": "Stabil",
+    "beta": "Beta",
+    "experimental": "Eksperimental",
+    "support": "Dukungan",
+    "staging": "Staging",
+    "24h_dd_mm_yyyy": "24 jam DD-MM-YYYY",
+    "12h_mm_dd_yyyy": "12 jam MM/DD/YYYY",
+    "plain_vpn_mode": "Mode VPN Biasa",
+    "speed_focused": "Berfokus Kecepatan",
+    "balanced": "Seimbang",
+    "privacy_focused": "Berfokus Privasi"
+  },
+  "configUnits": {
+    "seconds": "detik",
+    "days": "hari",
+    "minutes": "menit",
+    "hours": "jam"
+  },
+  "connectionFields": {
+    "domain": "Domain",
+    "profile": "Aplikasi",
+    "path": "Jalur Biner",
+    "scope": "Cakupan",
+    "as_owner": "Penyedia",
+    "country": "Negara",
+    "direction": "Arah",
+    "started": "Dimulai",
+    "ended": "Berakhir",
+    "remote_ip": "IP Jarak Jauh",
+    "verdict": "Putusan",
+    "encrypted": "Terenkripsi",
+    "internal": "Internal",
+    "asn": "ASN",
+    "tunneled": "SPN Aktif",
+    "active": "Aktif",
+    "allowed": "Diizinkan",
+    "from": "Dari",
+    "to": "Ke",
+    "remote_port": "Port",
+    "bytes_sent": "Byte Terkirim",
+    "bytes_received": "Byte Diterima"
+  },
+  "features": {
+    "secure_dns": "DNS Aman",
+    "privacy_filter": "Filter Privasi",
+    "network_history": "Riwayat Jaringan",
+    "bandwidth_visibility": "Visibilitas Bandwidth",
+    "split_tunneling": "Split Tunneling",
+    "safing_privacy_network": "Safing Privacy Network",
+    "packages": {
+      "free": "Free",
+      "plus": "Plus",
+      "pro": "Pro"
+    }
+  },
+  "updates": {
+    "title": "Yang Baru",
+    "officialWarning": "Saluran Rilis adalah \"Official\". Pembaruan dari pembaru resmi menggantikan biner yang telah dilokalkan dan bundel antarmuka, sehingga lokalisasi dan folder yang dikecualikan akan hilang.",
+    "channelOff": "Pemeriksaan pembaruan perangkat lunak dinonaktifkan, saluran rilis adalah \"Off\".",
+    "currentVersion": "Versi terpasang",
+    "availableVersion": "Versi tersedia",
+    "publishedAt": "Diterbitkan",
+    "loading": "Memuat status pembaruan...",
+    "newerAvailable": "Rilis komunitas yang lebih baru tersedia.",
+    "upToDate": "Anda menjalankan rilis komunitas terbaru.",
+    "releaseNotes": "Catatan rilis",
+    "noReleaseNotes": "Rilis ini tidak memiliki catatan.",
+    "checking": "Memeriksa...",
+    "check": "Periksa Pembaruan",
+    "install": "Pasang pembaruan",
+    "installing": "Memasang...",
+    "checked": "Pemeriksaan pembaruan selesai",
+    "installed": "Pembaruan terpasang",
+    "failedCheck": "Gagal memeriksa pembaruan",
+    "failedInstall": "Gagal memasang pembaruan",
+    "unknownError": "Kesalahan tidak diketahui"
+  }
+}

@@ -61,6 +61,10 @@ func prep() error {
 		return err
 	}
 
+	if err := registerCommunityUpdateEndpoints(); err != nil {
+		return err
+	}
+
 	if err := initModulesIntegration(); err != nil {
 		return err
 	}

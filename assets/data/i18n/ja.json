@@ -145,6 +145,8 @@
     "shutdownAndRestart": "シャットダウンと再起動",
     "tooltipCheckUpdates": "Portmaster とインテリジェンスのアップデート確認を実行します",
     "tooltipViewChangelog": "GitHub で Portmaster の全リリースノートを閲覧します",
+    "whatsNew": "新着情報",
+    "tooltipWhatsNew": "リリースノートとコミュニティの更新情報",
     "tooltipReloadUI": "サービスを再起動せずに Portmaster の UI を再読み込みします",
     "tooltipShowIntro": "ようこそ画面を最初から再生します",
     "tooltipReinitSPN": "SPN を停止してすべてのキャッシュを消去し再起動します。アカウントと設定は変更されません",
@@ -222,7 +224,7 @@
     "recentTopConsumers": "最近の通信量上位",
     "recentBandwidthUsage": "最近の帯域使用量",
     "news": "ニュース",
-    "newsUnavailable": "ニュースは intel データの更新が有効な場合のみ利用できます",
+    "newsUnavailable": "ニュースはインテリジェンスデータの更新が有効な場合にのみ利用できます",
     "newsLoading": "最新のニュースを読み込んでいます..."
   },
   "monitor": {
@@ -1376,7 +1378,7 @@
     "simple_interface": "シンプルインターフェース",
     "advanced_interface": "詳細インターフェース",
     "developer_interface": "開発者インターフェース",
-    "stable": "Stable",
+    "stable": "安定版",
     "beta": "Beta",
     "experimental": "試験的",
     "support": "サポート",
@@ -1430,5 +1432,27 @@
       "plus": "Plus",
       "pro": "Pro"
     }
+  },
+  "updates": {
+    "title": "新着情報",
+    "officialWarning": "リリースチャネルは「Official」です。公式アップデーターによるアップデートはローカライズ済みのバイナリと UI バンドルを置き換えるため、ローカライズと除外フォルダは失われます。",
+    "channelOff": "ソフトウェアのアップデート確認は無効です。リリースチャネルは「Off」です。",
+    "currentVersion": "インストール済みのバージョン",
+    "availableVersion": "利用可能なバージョン",
+    "publishedAt": "公開日",
+    "loading": "アップデートの状態を読み込み中...",
+    "newerAvailable": "新しいコミュニティリリースが利用可能です。",
+    "upToDate": "最新のコミュニティリリースを使用しています。",
+    "releaseNotes": "リリースノート",
+    "noReleaseNotes": "このリリースにはリリースノートがありません。",
+    "checking": "確認中...",
+    "check": "アップデートを確認",
+    "install": "アップデートをインストール",
+    "installing": "インストール中...",
+    "checked": "アップデートの確認が完了しました",
+    "installed": "アップデートをインストールしました",
+    "failedCheck": "アップデートの確認に失敗しました",
+    "failedInstall": "アップデートのインストールに失敗しました",
+    "unknownError": "不明なエラー"
   }
 }

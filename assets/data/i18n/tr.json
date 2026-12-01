@@ -145,6 +145,8 @@
     "shutdownAndRestart": "Kapat ve yeniden başlat",
     "tooltipCheckUpdates": "Kullanılabilir Portmaster ve tehdit istihbaratı güncellemelerinin denetimini tetikle",
     "tooltipViewChangelog": "Tüm Portmaster sürüm notlarına GitHub'da göz at",
+    "whatsNew": "Yenilikler",
+    "tooltipWhatsNew": "Sürüm notları ve topluluk güncellemeleri",
     "tooltipReloadUI": "Portmaster hizmetini yeniden başlatmadan arayüzü yeniden yükle",
     "tooltipShowIntro": "Karşılama tanıtım ekranlarını yeniden oynat",
     "tooltipReinitSPN": "SPN'yi durdur, tüm önbellekleri temizle ve yeniden başlat; hesap ve ayarlar değişmez",
@@ -1430,5 +1432,27 @@
       "plus": "Plus",
       "pro": "Pro"
     }
+  },
+  "updates": {
+    "title": "Yenilikler",
+    "officialWarning": "Sürüm kanalı \"Official\". Resmî güncelleyiciden gelen bir güncelleme yerelleştirilmiş ikili dosyaları ve arayüz paketini değiştirir, bu nedenle yerelleştirme ve hariç tutulan klasörler kaybolur.",
+    "channelOff": "Yazılım güncelleme denetimleri devre dışı, sürüm kanalı \"Off\".",
+    "currentVersion": "Kurulu sürüm",
+    "availableVersion": "Kullanılabilir sürüm",
+    "publishedAt": "Yayınlandı",
+    "loading": "Güncelleme durumu yükleniyor...",
+    "newerAvailable": "Daha yeni bir topluluk sürümü mevcut.",
+    "upToDate": "En son topluluk sürümünü kullanıyorsunuz.",
+    "releaseNotes": "Sürüm notları",
+    "noReleaseNotes": "Bu sürümün notları yok.",
+    "checking": "Denetleniyor...",
+    "check": "Güncellemeleri denetle",
+    "install": "Güncellemeyi yükle",
+    "installing": "Yükleniyor...",
+    "checked": "Güncelleme denetimi tamamlandı",
+    "installed": "Güncelleme yüklendi",
+    "failedCheck": "Güncellemeler denetlenemedi",
+    "failedInstall": "Güncelleme yüklenemedi",
+    "unknownError": "Bilinmeyen hata"
   }
 }

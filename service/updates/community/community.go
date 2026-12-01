@@ -1,0 +1,430 @@
+// Package community implements the community update channel of the Portmaster
+// RUS fork.
+//
+// The official updater replaces every file of the binary directory with the
+// contents of a signed index from updates.safing.io. That would replace the
+// localized UI and the localized core with upstream builds and would delete the
+// extra files of this fork.
+//
+// The community channel therefore does not reuse that index. It reads the
+// release information of CoreForgeLabs/Portmaster_RUS from the GitHub API,
+// verifies the SHA-256 sums published in the release manifest and replaces
+// exactly two files: portmaster.zip and portmaster-core.exe. Every other file
+// in the binary directory is untouched.
+package community
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"net"
+	"net/http"
+	"os"
+	"path/filepath"
+	"runtime"
+	"strings"
+	"sync"
+	"time"
+
+	"github.com/safing/portmaster/base/info"
+	"github.com/safing/portmaster/base/log"
+)
+
+// Update channels.
+const (
+	// ChannelCommunity is our own update channel (default).
+	ChannelCommunity = "community"
+	// ChannelOfficial disables this package completely; the official updater
+	// takes care of updates again.
+	ChannelOfficial = "official"
+	// ChannelOff disables update checks entirely.
+	ChannelOff = "off"
+)
+
+// Repository and API defaults.
+const (
+	// RepositoryOwner is the GitHub owner of the community releases.
+	RepositoryOwner = "CoreForgeLabs"
+	// RepositoryName is the GitHub repository of the community releases.
+	RepositoryName = "Portmaster_RUS"
+	// DefaultReleaseAPIURL returns the latest release of the repository.
+	DefaultReleaseAPIURL = "https://api.github.com/repos/" + RepositoryOwner + "/" + RepositoryName + "/releases/latest"
+	// DefaultUserAgent is sent with every request; the GitHub API rejects
+	// requests without a User-Agent.
+	DefaultUserAgent = "PortmasterRUS-CommunityUpdater/1.0"
+	// DefaultBackupDirName is the name of the backup directory below the data
+	// directory (C:\ProgramData\Portmaster on Windows).
+	DefaultBackupDirName = "ru-backup"
+
+	// MaxManifestVersion is the highest supported manifest schema version.
+	MaxManifestVersion = 1
+
+	// Limits for downloads.
+	maxAPIResponseSize = 1 << 20   // 1 MiB
+	maxManifestSize    = 2 << 20   // 2 MiB
+	maxArtifactSize    = 256 << 20 // 256 MiB
+
+	// DefaultTimeout is the default timeout of a single operation.
+	DefaultTimeout = 2 * time.Minute
+)
+
+// DefaultAllowedHosts are the hosts a community update may be downloaded from.
+// All of them are GitHub owned: release assets are served from github.com and
+// redirected to objects.githubusercontent.com.
+var DefaultAllowedHosts = []string{
+	"github.com",
+	"api.github.com",
+	"objects.githubusercontent.com",
+	"release-assets.githubusercontent.com",
+	"raw.githubusercontent.com",
+}
+
+// Config configures the community update channel.
+type Config struct {
+	// BinDir is the binary directory (C:\Program Files\Portmaster).
+	BinDir string
+	// BackupDir is where previous versions are kept
+	// (C:\ProgramData\Portmaster\ru-backup).
+	BackupDir string
+	// ReleaseAPIURL is the GitHub API endpoint of the latest release.
+	ReleaseAPIURL string
+	// CurrentVersion is the version of the running core. Defaults to the
+	// version of this build.
+	CurrentVersion string
+	// UserAgent is sent with every request.
+	UserAgent string
+	// AllowedHosts limits the hosts update files may be downloaded from.
+	AllowedHosts []string
+	// Timeout is the timeout of a single operation.
+	Timeout time.Duration
+	// HTTPClient may be set to use a custom HTTP client.
+	HTTPClient *http.Client
+}
+
+var (
+	configLock sync.Mutex
+	config     Config
+
+	// httpClient is the shared client used when Config.HTTPClient is not set.
+	httpClient = &http.Client{
+		Timeout: DefaultTimeout,
+		CheckRedirect: func(req *http.Request, via []*http.Request) error {
+			if len(via) >= 10 {
+				return errors.New("stopped after 10 redirects")
+			}
+			return nil
+		},
+	}
+
+	statusLock sync.Mutex
+	lastStatus *Status
+)
+
+// Configure applies the given configuration. Zero values are replaced with
+// defaults, so that the caller only has to set the directories.
+func Configure(cfg Config) error {
+	if cfg.ReleaseAPIURL == "" {
+		cfg.ReleaseAPIURL = DefaultReleaseAPIURL
+	}
+	if cfg.UserAgent == "" {
+		cfg.UserAgent = DefaultUserAgent
+	}
+	if cfg.CurrentVersion == "" {
+		cfg.CurrentVersion = info.VersionNumber()
+	}
+	if len(cfg.AllowedHosts) == 0 {
+		cfg.AllowedHosts = append([]string(nil), DefaultAllowedHosts...)
+	}
+	if cfg.Timeout <= 0 {
+		cfg.Timeout = DefaultTimeout
+	}
+	if cfg.BackupDir == "" {
+		cfg.BackupDir = defaultBackupDir()
+	}
+	if cfg.BackupDir == "" {
+		return errors.New("community updates: no backup directory available")
+	}
+
+	configLock.Lock()
+	config = cfg
+	configLock.Unlock()
+
+	return nil
+}
+
+// CurrentConfig returns a copy of the active configuration.
+func CurrentConfig() Config {
+	configLock.Lock()
+	defer configLock.Unlock()
+
+	cfg := config
+	cfg.AllowedHosts = append([]string(nil), cfg.AllowedHosts...)
+	return cfg
+}
+
+func defaultBackupDir() string {
+	if runtime.GOOS == "windows" {
+		if programData := os.Getenv("ProgramData"); programData != "" {
+			return filepath.Join(programData, "Portmaster", DefaultBackupDirName)
+		}
+	}
+	return filepath.Join(os.TempDir(), "portmaster-ru-backup")
+}
+
+// Release is a GitHub release.
+type Release struct {
+	TagName     string         `json:"tag_name"`
+	Name        string         `json:"name"`
+	HTMLURL     string         `json:"html_url"`
+	Body        string         `json:"body"`
+	Draft       bool           `json:"draft"`
+	Prerelease  bool           `json:"prerelease"`
+	PublishedAt time.Time      `json:"published_at"`
+	Assets      []ReleaseAsset `json:"assets"`
+}
+
+// ReleaseAsset is an asset of a GitHub release.
+type ReleaseAsset struct {
+	Name string `json:"name"`
+	URL  string `json:"browser_download_url"`
+	Size int64  `json:"size"`
+}
+
+// AssetInfo is the asset information returned to the UI.
+type AssetInfo struct {
+	Name string `json:"name"`
+	Size int64  `json:"size"`
+	URL  string `json:"url"`
+}
+
+// Status is the state of the community update channel.
+type Status struct {
+	Channel          string      `json:"channel"`
+	CurrentVersion   string      `json:"currentVersion"`
+	AvailableVersion string      `json:"availableVersion"`
+	InstalledVersion string      `json:"installedVersion,omitempty"`
+	Tag              string      `json:"tag"`
+	IsNewer          bool        `json:"isNewer"`
+	ReleaseURL       string      `json:"releaseUrl"`
+	Notes            string      `json:"notes"`
+	PublishedAt      time.Time   `json:"publishedAt,omitempty"`
+	ManifestURL      string      `json:"manifestUrl,omitempty"`
+	Assets           []AssetInfo `json:"assets,omitempty"`
+	CheckedAt        time.Time   `json:"checkedAt,omitempty"`
+}
+
+// CurrentStatus returns the last known state of the community channel without
+// performing a network request.
+func CurrentStatus(channel string) (*Status, error) {
+	if channel != ChannelCommunity {
+		return nil, fmt.Errorf("%w: %q", ErrNotCommunityChannel, channel)
+	}
+
+	statusLock.Lock()
+	defer statusLock.Unlock()
+
+	cfg := CurrentConfig()
+	if lastStatus == nil {
+		return &Status{
+			Channel:        channel,
+			CurrentVersion: cfg.CurrentVersion,
+		}, nil
+	}
+
+	status := *lastStatus
+	status.Assets = append([]AssetInfo(nil), lastStatus.Assets...)
+	return &status, nil
+}
+
+// Check queries the latest community release and returns the result. It fails
+// if the configured channel is not the community channel.
+func Check(ctx context.Context, channel string) (*Status, error) {
+	if channel != ChannelCommunity {
+		return nil, fmt.Errorf("%w: %q", ErrNotCommunityChannel, channel)
+	}
+
+	cfg := CurrentConfig()
+	if cfg.ReleaseAPIURL == "" {
+		return nil, errors.New("community updates: no release API URL configured")
+	}
+
+	checkCtx, cancel := context.WithTimeout(ctx, cfg.Timeout)
+	defer cancel()
+
+	release, err := fetchRelease(checkCtx, cfg)
+	if err != nil {
+		return nil, err
+	}
+
+	remote, err := ParseVersion(release.TagName)
+	if err != nil {
+		return nil, fmt.Errorf("community updates: unsupported release tag: %w", err)
+	}
+
+	status := &Status{
+		Channel:          channel,
+		CurrentVersion:   cfg.CurrentVersion,
+		AvailableVersion: remote.String(),
+		Tag:              release.TagName,
+		ReleaseURL:       release.HTMLURL,
+		Notes:            release.Body,
+		PublishedAt:      release.PublishedAt,
+		CheckedAt:        time.Now().UTC(),
+	}
+
+	// Compare with the running version. A build without a parseable version
+	// (a development build) is always older than any release.
+	current, err := ParseVersion(cfg.CurrentVersion)
+	if err != nil {
+		log.Warningf("community updates: current version %q is not comparable: %s", cfg.CurrentVersion, err)
+		status.IsNewer = true
+	} else {
+		status.IsNewer = remote.IsNewerThan(current)
+	}
+
+	for _, asset := range release.Assets {
+		status.Assets = append(status.Assets, AssetInfo{
+			Name: asset.Name,
+			Size: asset.Size,
+			URL:  asset.URL,
+		})
+	}
+	status.ManifestURL = findManifestAsset(release)
+
+	statusLock.Lock()
+	lastStatus = status
+	statusLock.Unlock()
+
+	log.Infof(
+		"community updates: latest release is %s (current %s, newer: %t)",
+		remote.String(), cfg.CurrentVersion, status.IsNewer,
+	)
+
+	copied := *status
+	copied.Assets = append([]AssetInfo(nil), status.Assets...)
+	return &copied, nil
+}
+
+// findManifestAsset returns the URL of the release manifest.
+func findManifestAsset(release *Release) string {
+	versionedName := "manifest-" + strings.TrimPrefix(release.TagName, "v") + ".json"
+	fallback := ""
+
+	for _, asset := range release.Assets {
+		switch {
+		case strings.EqualFold(asset.Name, versionedName):
+			return asset.URL
+		case fallback == "" && strings.EqualFold(asset.Name, "manifest.json"):
+			fallback = asset.URL
+		}
+	}
+
+	return fallback
+}
+
+func fetchRelease(ctx context.Context, cfg Config) (*Release, error) {
+	data, err := getLimited(ctx, cfg, cfg.ReleaseAPIURL, maxAPIResponseSize, true)
+	if err != nil {
+		return nil, fmt.Errorf("community updates: failed to fetch release: %w", err)
+	}
+
+	release := new(Release)
+	if err := json.Unmarshal(data, release); err != nil {
+		return nil, fmt.Errorf("community updates: failed to parse release: %w", err)
+	}
+	if release.TagName == "" {
+		return nil, errors.New("community updates: release has no tag")
+	}
+
+	return release, nil
+}
+
+// getLimited downloads a small document with a size limit.
+func getLimited(ctx context.Context, cfg Config, rawURL string, limit int64, validateHost bool) ([]byte, error) {
+	if validateHost {
+		if err := validateDownloadURL(rawURL, cfg.AllowedHosts); err != nil {
+			return nil, err
+		}
+	}
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, rawURL, http.NoBody)
+	if err != nil {
+		return nil, fmt.Errorf("failed to create request: %w", err)
+	}
+	req.Header.Set("User-Agent", cfg.UserAgent)
+	req.Header.Set("Accept", "application/vnd.github+json")
+	req.Header.Set("X-GitHub-Api-Version", "2022-11-28")
+
+	resp, err := cfg.client().Do(req)
+	if err != nil {
+		return nil, fmt.Errorf("request failed: %w", err)
+	}
+	defer func() { _ = resp.Body.Close() }()
+
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("unexpected status code %d: %s", resp.StatusCode, readErrorBody(resp.Body))
+	}
+
+	data, err := io.ReadAll(io.LimitReader(resp.Body, limit+1))
+	if err != nil {
+		return nil, fmt.Errorf("failed to read response: %w", err)
+	}
+	if int64(len(data)) > limit {
+		return nil, fmt.Errorf("response exceeds the limit of %d bytes", limit)
+	}
+
+	return data, nil
+}
+
+func readErrorBody(body io.Reader) string {
+	data, err := io.ReadAll(io.LimitReader(body, 512))
+	if err != nil {
+		return ""
+	}
+	return strings.TrimSpace(string(data))
+}
+
+func (cfg Config) client() *http.Client {
+	if cfg.HTTPClient != nil {
+		return cfg.HTTPClient
+	}
+	return httpClient
+}
+
+func isLoopbackHost(host string) bool {
+	if strings.EqualFold(host, "localhost") {
+		return true
+	}
+	ip := net.ParseIP(host)
+	return ip != nil && ip.IsLoopback()
+}
+
+// ensureBackupDir creates the backup directory of the given version.
+//
+// The permissions are intentionally left to the inheritance of the parent
+// directory: the core service runs as LocalSystem, which may write to
+// C:\ProgramData\Portmaster anyway. Setting an explicit read-only ACL here
+// would break the backup when the core runs with fewer privileges.
+func ensureBackupDir(backupRoot, version string) (string, error) {
+	dir := filepath.Join(backupRoot, sanitizeDirName(version))
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return "", fmt.Errorf("failed to create backup directory %q: %w", dir, err)
+	}
+	return dir, nil
+}
+
+func sanitizeDirName(name string) string {
+	cleaned := strings.TrimSpace(name)
+	if cleaned == "" {
+		return "unknown"
+	}
+	replacer := strings.NewReplacer("/", "_", "\\", "_", ":", "_", "*", "_", "?", "_", `"`, "_", "<", "_", ">", "_", "|", "_")
+	cleaned = replacer.Replace(cleaned)
+	cleaned = strings.Trim(cleaned, " .")
+	if cleaned == "" || cleaned == "." || cleaned == ".." {
+		return "unknown"
+	}
+	return cleaned
+}

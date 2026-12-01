@@ -145,6 +145,8 @@
     "shutdownAndRestart": "Arrêt et redémarrage",
     "tooltipCheckUpdates": "Lancer une recherche des mises à jour de Portmaster et des données de renseignement",
     "tooltipViewChangelog": "Parcourir toutes les notes de version de Portmaster sur GitHub",
+    "whatsNew": "Quoi de neuf",
+    "tooltipWhatsNew": "Notes de version et actualités de la communauté",
     "tooltipReloadUI": "Recharger l'interface de Portmaster sans redémarrer le service",
     "tooltipShowIntro": "Rejouer les écrans d'introduction de bienvenue",
     "tooltipReinitSPN": "Arrêter le SPN, vider tous les caches et le redémarrer ; le compte et les réglages restent inchangés",
@@ -1430,5 +1432,27 @@
       "plus": "Plus",
       "pro": "Pro"
     }
+  },
+  "updates": {
+    "title": "Quoi de neuf",
+    "officialWarning": "Le canal de version est \"Official\". Une mise à jour via l'outil officiel de mise à jour remplace les binaires localisés et le bundle de l'interface ; la traduction et les dossiers exclus sont alors perdus.",
+    "channelOff": "La recherche des mises à jour logicielles est désactivée, le canal de version est \"Off\".",
+    "currentVersion": "Version installée",
+    "availableVersion": "Version disponible",
+    "publishedAt": "Publié",
+    "loading": "Chargement de l'état des mises à jour...",
+    "newerAvailable": "Une version communautaire plus récente est disponible.",
+    "upToDate": "Vous utilisez la dernière version communautaire.",
+    "releaseNotes": "Notes de version",
+    "noReleaseNotes": "Cette version n'a pas de notes.",
+    "checking": "Vérification...",
+    "check": "Rechercher des mises à jour",
+    "install": "Installer la mise à jour",
+    "installing": "Installation...",
+    "checked": "Recherche de mises à jour terminée",
+    "installed": "Mise à jour installée",
+    "failedCheck": "Échec de la recherche de mises à jour",
+    "failedInstall": "Échec de l'installation de la mise à jour",
+    "unknownError": "Erreur inconnue"
   }
 }

@@ -145,6 +145,8 @@
     "shutdownAndRestart": "Oprire și repornire",
     "tooltipCheckUpdates": "Declanșează o verificare a actualizărilor disponibile pentru Portmaster și intelligence",
     "tooltipViewChangelog": "Răsfoiește toate notele de lansare Portmaster pe GitHub",
+    "whatsNew": "Ce este nou",
+    "tooltipWhatsNew": "Notele versiunii și noutățile din comunitate",
     "tooltipReloadUI": "Reîncarcă interfața Portmaster fără a reporni serviciul",
     "tooltipShowIntro": "Reia ecranele de bun venit",
     "tooltipReinitSPN": "Oprește SPN, golește toate cache-urile și îl repornește; contul și setările rămân neschimbate",
@@ -1430,5 +1432,27 @@
       "plus": "Plus",
       "pro": "Pro"
     }
+  },
+  "updates": {
+    "title": "Ce este nou",
+    "officialWarning": "Canalul de lansare este \"Official\". O actualizare de la actualizatorul oficial înlocuiește binarele localizate și pachetul de interfață, așa că traducerea și folderele excluse se pierd.",
+    "channelOff": "Verificarea actualizărilor de software este dezactivată, canalul de lansare este \"Off\".",
+    "currentVersion": "Versiune instalată",
+    "availableVersion": "Versiune disponibilă",
+    "publishedAt": "Publicat",
+    "loading": "Se încarcă starea actualizărilor ...",
+    "newerAvailable": "Este disponibilă o versiune mai nouă a comunității.",
+    "upToDate": "Rulezi cea mai recentă versiune a comunității.",
+    "releaseNotes": "Notele versiunii",
+    "noReleaseNotes": "Această versiune nu are note.",
+    "checking": "Se verifică ...",
+    "check": "Verifică actualizările",
+    "install": "Instalează actualizarea",
+    "installing": "Se instalează ...",
+    "checked": "Verificarea actualizărilor s-a încheiat",
+    "installed": "Actualizare instalată",
+    "failedCheck": "Verificarea actualizărilor a eșuat",
+    "failedInstall": "Instalarea actualizării a eșuat",
+    "unknownError": "Eroare necunoscută"
   }
 }

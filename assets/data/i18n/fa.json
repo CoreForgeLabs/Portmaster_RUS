@@ -1,0 +1,1458 @@
+{
+  "common": {
+    "save": "ذخیره",
+    "cancel": "انصراف",
+    "close": "بستن",
+    "delete": "حذف",
+    "edit": "ویرایش",
+    "add": "افزودن",
+    "remove": "حذف",
+    "confirm": "تأیید",
+    "yes": "بله",
+    "no": "خیر",
+    "ok": "تأیید",
+    "loading": "در حال بارگذاری...",
+    "search": "جستجو",
+    "filter": "فیلتر",
+    "clear": "پاک کردن",
+    "reset": "بازنشانی",
+    "apply": "اعمال",
+    "back": "بازگشت",
+    "next": "بعدی",
+    "previous": "قبلی",
+    "enabled": "فعال",
+    "enable": "فعال کردن",
+    "disabled": "غیرفعال",
+    "active": "فعال",
+    "inactive": "غیرفعال",
+    "all": "همه",
+    "none": "هیچ‌کدام",
+    "other": "سایر",
+    "unknown": "ناشناخته",
+    "never": "هرگز",
+    "now": "اکنون",
+    "today": "امروز",
+    "yesterday": "دیروز",
+    "error": "خطا",
+    "warning": "هشدار",
+    "info": "اطلاعات",
+    "success": "موفق",
+    "import": "درون‌ریزی",
+    "customize": "سفارشی‌سازی",
+    "custom": "سفارشی",
+    "tip": "نکته",
+    "status": "وضعیت",
+    "apps": "برنامه‌ها",
+    "copy": "کپی",
+    "title": "عنوان",
+    "faq": "پرسش‌های متداول",
+    "where": "کجا",
+    "by": "توسط",
+    "beta": "Beta",
+    "experimental": "آزمایشی",
+    "advanced": "پیشرفته",
+    "developer": "توسعه‌دهنده",
+    "home": "خانه",
+    "exit": "خروج",
+    "noLocation": "بدون موقعیت",
+    "community": "انجمن",
+    "prompting": "پرسش از کاربر",
+    "destination": "مقصد",
+    "interferingSettings": "تنظیمات فعال زیر ممکن است تداخل ایجاد کنند",
+    "groupBy": "گروه‌بندی بر اساس",
+    "sort": "مرتب‌سازی",
+    "automatic": "خودکار",
+    "getPro": "دریافت Pro",
+    "yourDevice": "دستگاه شما",
+    "asOrgNotInDB": "سازمان AS در پایگاه داده نیست",
+    "logout": "خروج از حساب",
+    "refresh": "بازخوانی",
+    "reload": "بارگذاری مجدد",
+    "clearAll": "پاک کردن همه",
+    "openAccountPage": "باز کردن صفحهٔ حساب",
+    "saved": "ذخیره شد",
+    "restartRequired": "نیاز به راه‌اندازی مجدد",
+    "reloadRequired": "نیاز به بارگذاری مجدد",
+    "invalidValue": "مقدار نامعتبر",
+    "lastReload": "آخرین بارگذاری مجدد",
+    "showMore": "نمایش شناسه‌های بیشتر",
+    "showLess": "نمایش شناسه‌های کمتر",
+    "more": "بیشتر",
+    "comingSoon": "به‌زودی",
+    "availableIn": "موجود در",
+    "upgrade": "ارتقا",
+    "in": "در",
+    "via": "از طریق",
+    "expand": "گسترش",
+    "collapse": "جمع کردن",
+    "seeNotifications": "مشاهدهٔ اعلان‌ها",
+    "requiresSubscription": "این ویژگی به اشتراک نیاز دارد.",
+    "caution": "احتیاط",
+    "copiedToClipboard": "در کلیپ‌بورد کپی شد",
+    "copyFailed": "کپی در کلیپ‌بورد ناموفق بود",
+    "urlCopiedToClipboard": "URL در کلیپ‌بورد کپی شد",
+    "maybeLater": "شاید بعداً",
+    "restartPortmaster": "راه‌اندازی مجدد Portmaster",
+    "reloadToApplyLanguage": "برای اعمال زبان روی تاریخ‌ها و متن‌های راهنما، رابط کاربری را دوباره بارگذاری کنید"
+  },
+  "search": {
+    "placeholder": "جستجوی اتصال‌ها؛ برای اعمال ENTER را بزنید",
+    "fullTextSearch": "جستجوی متن کامل",
+    "filterBy": "فیلتر بر اساس",
+    "searchFaqs": "جستجوی پرسش‌های متداول",
+    "summarizeReport": "خلاصه‌ای از گزارش خود بسازید",
+    "loadingSuggestions": "در حال بارگذاری پیشنهادها ...",
+    "noSuggestions": "برای عبارت شما پیشنهادی وجود ندارد. برای انجام جستجوی متن کامل فشار دهید",
+    "toPerformFullTextSearch": "تا جستجوی متن کامل انجام شود."
+  },
+  "nav": {
+    "dashboard": "داشبورد",
+    "networkActivity": "فعالیت شبکه",
+    "appsAndProfiles": "برنامه‌ها و نمایه‌ها",
+    "spn": "Safing Privacy Network",
+    "globalSettings": "تنظیمات کلی",
+    "getHelp": "دریافت راهنما",
+    "versionAndTools": "نسخه و ابزارها",
+    "version": "نسخه",
+    "releaseChannel": "کانال انتشار",
+    "shutdown": "خاموش کردن",
+    "restart": "راه‌اندازی مجدد",
+    "pause": "توقف موقت",
+    "resume": "ادامه",
+    "pauseSpn": "توقف موقت SPN",
+    "pauseAll": "توقف موقت همهٔ محافظت‌ها",
+    "notifications": "اعلان‌ها",
+    "language": "زبان",
+    "checkUpdates": "بررسی به‌روزرسانی‌ها",
+    "viewChangelog": "مشاهدهٔ تغییرات",
+    "reloadUI": "بارگذاری مجدد رابط کاربری",
+    "showIntro": "نمایش صفحهٔ معرفی",
+    "reinitSPN": "بازراه‌اندازی SPN",
+    "logoutCompletely": "خروج کامل از حساب",
+    "resetBroadcast": "بازنشانی وضعیت اعلان همگانی",
+    "clearDNS": "پاک کردن حافظهٔ نهان DNS",
+    "openDataDir": "باز کردن پوشهٔ داده‌ها",
+    "copyDebugInfo": "کپی اطلاعات اشکال‌زدایی",
+    "cleanupHistory": "پاک‌سازی تاریخچهٔ شبکه",
+    "pauseSpn5min": "توقف موقت SPN برای 5 دقیقه",
+    "pauseSpn15min": "توقف موقت SPN برای 15 دقیقه",
+    "pauseSpn1hour": "توقف موقت SPN برای 1 ساعت",
+    "pause5min": "توقف موقت برای 5 دقیقه",
+    "pause15min": "توقف موقت برای 15 دقیقه",
+    "pause1hour": "توقف موقت برای 1 ساعت",
+    "resumeNow": "ادامه همین حالا",
+    "pauseAndResume": "توقف موقت و ادامه",
+    "shutdownAndRestart": "خاموش کردن و راه‌اندازی مجدد",
+    "tooltipCheckUpdates": "بررسی به‌روزرسانی‌های Portmaster و هوش تهدید را آغاز کنید",
+    "tooltipViewChangelog": "مشاهدهٔ همهٔ یادداشت‌های انتشار Portmaster در GitHub",
+    "whatsNew": "تازه‌ها",
+    "tooltipWhatsNew": "یادداشت‌های انتشار و به‌روزرسانی‌های انجمن",
+    "tooltipReloadUI": "بارگذاری مجدد رابط کاربری Portmaster بدون راه‌اندازی مجدد سرویس",
+    "tooltipShowIntro": "پخش دوبارهٔ صفحه‌های خوش‌آمدگویی",
+    "tooltipReinitSPN": "توقف SPN، پاک کردن همهٔ حافظه‌های نهان و راه‌اندازی دوبارهٔ آن؛ حساب و تنظیمات دست‌نخورده می‌مانند",
+    "tooltipLogoutCompletely": "خروج از حساب و پاک کردن همهٔ داده‌های محلی حساب SPN از این دستگاه",
+    "tooltipResetBroadcast": "پاک کردن وضعیت کنارگذاشته‌شده تا همهٔ اعلان‌ها دوباره نمایش داده شوند",
+    "tooltipClearDNS": "پاک کردن حافظهٔ نهان تجزیه‌کنندهٔ DNS محلی",
+    "tooltipCleanupHistory": "اعمال تنظیمات نگهداری تاریخچه برای حذف رکوردهای اتصال قدیمی",
+    "tooltipOpenDataDir": "باز کردن پوشه‌ای که Portmaster داده‌های خود را در آن ذخیره می‌کند",
+    "tooltipCopyDebugInfo": "کپی اطلاعات تشخیصی در کلیپ‌بورد برای پشتیبانی",
+    "pausedBoth": "Portmaster و SPN متوقف شده‌اند",
+    "pausedPortmaster": "Portmaster متوقف شده است",
+    "pausedSpn": "SPN متوقف شده است",
+    "reloadingUi": "در حال بارگذاری مجدد رابط کاربری ...",
+    "failedReloadUi": "بارگذاری مجدد رابط کاربری ناموفق بود",
+    "spnReinitialized": "SPN بازراه‌اندازی شد",
+    "failedSpnReinit": "بازراه‌اندازی SPN ناموفق بود",
+    "logout": "خروج",
+    "loggedOutSpn": "شما به‌طور کامل از SPN خارج شدید.",
+    "dnsCacheCleared": "حافظهٔ نهان DNS پاک شد",
+    "failedDnsClear": "پاک کردن حافظهٔ نهان DNS ناموفق بود.",
+    "historyCleaned": "تاریخچهٔ شبکه پاک‌سازی شد",
+    "failedHistoryCleanup": "پاک‌سازی تاریخچهٔ شبکه ناموفق بود.",
+    "downloadingUpdates": "در حال دانلود به‌روزرسانی‌ها ...",
+    "failedCheckUpdates": "بررسی به‌روزرسانی‌ها ناموفق بود",
+    "restarting": "در حال راه‌اندازی مجدد ...",
+    "failedRestart": "راه‌اندازی مجدد ناموفق بود",
+    "pausing": "در حال توقف موقت ...",
+    "failedPause": "توقف موقت ناموفق بود",
+    "pausingSpn": "در حال توقف موقت SPN...",
+    "failedPauseSpn": "توقف موقت SPN ناموفق بود",
+    "resuming": "در حال ادامه ...",
+    "resumingBoth": "در حال ادامهٔ Portmaster و SPN ...",
+    "resumingPortmaster": "در حال ادامهٔ Portmaster ...",
+    "resumingSpn": "در حال ادامهٔ SPN ...",
+    "failedResume": "ادامه ناموفق بود",
+    "failedOpenDataDir": "باز کردن پوشهٔ داده‌ها ناموفق بود",
+    "notificationsCleared": "وضعیت اعلان‌ها پاک شد",
+    "failedResetNotifications": "بازنشانی وضعیت اعلان‌ها ناموفق بود.",
+    "failedLoadingDebugData": "بارگذاری داده‌های اشکال‌زدایی ناموفق بود",
+    "connectingToPortmaster": "در حال اتصال به Portmaster",
+    "shuttingDownPortmaster": "در حال خاموش کردن Portmaster",
+    "restartingPortmaster": "در حال راه‌اندازی مجدد Portmaster",
+    "shutdownWarning": "خاموش کردن Portmaster همهٔ اجزای آن را متوقف می‌کند و سیستم شما را بدون محافظت رها می‌کند!",
+    "shutDownPortmaster": "خاموش کردن Portmaster",
+    "shuttingDown": "در حال خاموش کردن ...",
+    "failedShutDown": "خاموش کردن ناموفق بود"
+  },
+  "dashboard": {
+    "title": "داشبورد",
+    "welcomeBack": "خوش آمدید",
+    "welcomeBackUser": "خوش آمدید، {{username}}!",
+    "currentPlan": "طرح فعلی شما",
+    "portmasterFree": "Portmaster Free",
+    "endsIn": "و پایان می‌یابد در",
+    "endsNever": "هرگز",
+    "autoRenewsIn": "و به‌طور خودکار تمدید می‌شود در",
+    "accountDetails": "جزئیات حساب",
+    "loginSubscribe": "ورود / اشتراک",
+    "features": "ویژگی‌ها",
+    "recentActivity": "فعالیت اخیر",
+    "connectionsBlocked": "اتصال‌های مسدودشده",
+    "activeConnections": "اتصال‌های فعال",
+    "activeApps": "برنامه‌های فعال",
+    "dataReceived": "داده‌های دریافتی",
+    "dataSent": "داده‌های ارسالی",
+    "spnIdentities": "شناسه‌های SPN",
+    "availableInPlus": "موجود در Portmaster Plus",
+    "availableInPro": "موجود در Portmaster Pro",
+    "activeBlockedConnections": "اتصال‌های فعال/مسدودشده",
+    "connectionsTunneledSpn": "اتصال‌های تونل‌شده از طریق SPN",
+    "recentConnectionsPerCountry": "اتصال‌های اخیر بر اساس کشور",
+    "recentlyBlockedApps": "برنامه‌های اخیراً مسدودشده",
+    "noBlockedApps": "در 10 دقیقهٔ گذشته هیچ برنامه‌ای مسدود نشده است.",
+    "recentConnectionCountries": "کشورهای اتصال‌های اخیر",
+    "recentTopConsumers": "مصرف‌کنندگان برتر اخیر",
+    "recentBandwidthUsage": "مصرف پهنای باند اخیر",
+    "news": "اخبار",
+    "newsUnavailable": "اخبار تنها زمانی در دسترس است که به‌روزرسانی داده‌های هوش فعال باشد",
+    "newsLoading": "یک لحظه، در حال بارگذاری آخرین اخبار..."
+  },
+  "monitor": {
+    "title": "نمایشگر شبکه",
+    "networkActivity": "فعالیت شبکه",
+    "connections": "اتصال‌ها",
+    "historyAvailable": "داده‌های تاریخچهٔ شبکه موجود از",
+    "noHistoryData": "هیچ دادهٔ تاریخچهٔ شبکه‌ای موجود نیست.",
+    "searchHint": "از نوار جستجو و فهرست‌های کشویی برای جستجو و فیلتر ترافیک شبکهٔ 10 دقیقهٔ گذشته استفاده کنید. در صورت فعال بودن، می‌توانید در کل داده‌های تاریخچهٔ شبکه نیز جستجو کنید.",
+    "blocked": "مسدودشده",
+    "allowed": "مجاز",
+    "failed": "ناموفق",
+    "tunneled": "تونل‌شده",
+    "encrypted": "رمزنگاری‌شده",
+    "internal": "داخلی",
+    "details": "جزئیات",
+    "process": "فرآیند",
+    "domain": "دامنه",
+    "ip": "نشانی IP",
+    "port": "پورت",
+    "protocol": "پروتکل",
+    "country": "کشور",
+    "started": "شروع‌شده",
+    "ended": "پایان‌یافته",
+    "duration": "مدت",
+    "bytesIn": "بایت دریافتی",
+    "bytesOut": "بایت ارسالی",
+    "verdict": "نتیجه",
+    "reason": "دلیل",
+    "profile": "نمایه",
+    "scope": "محدوده",
+    "exitNode": "گرهٔ خروج",
+    "entryNode": "گرهٔ ورود",
+    "route": "مسیر",
+    "dataUsage": "مصرف داده",
+    "copyJSON": "کپی JSON",
+    "internetPeerToPeer": "همتا به همتای اینترنت",
+    "internetMulticast": "چندنشانی اینترنت",
+    "deviceLocal": "محلی دستگاه",
+    "lanPeerToPeer": "همتا به همتای LAN",
+    "lanMulticast": "چندنشانی LAN",
+    "spnTunnel": "تونل SPN",
+    "results": "نتایج",
+    "ofTotalConnections": "از {{count}} اتصال در کل",
+    "useAsFilter": "استفاده به‌عنوان فیلتر",
+    "copyQueryToClipboard": "کپی پرس‌وجو در کلیپ‌بورد",
+    "internalConnectionsDevMode": "اتصال‌های داخلی فقط در حالت توسعه‌دهنده نمایش داده می‌شوند",
+    "app": "برنامه",
+    "global": "کلی",
+    "proTipShiftClick": "برای افزودن ویژگی‌های اتصال به فیلتر فعلی از <pre>Shift + Click</pre> استفاده کنید.",
+    "proTipShiftHighlight": "<pre>Shift</pre> را نگه دارید تا ویژگی‌های قابل استفاده در فیلتر برجسته شوند.",
+    "proTipCtrlCopy": "<pre>CTRL</pre> را نگه دارید و روی ویژگی‌ها کلیک کنید تا در کلیپ‌بورد کپی شوند.",
+    "splitTunnel": "تونل تفکیک‌شده",
+    "routedThroughInterface": "این اتصال از طریق رابط مسیریابی می‌شود",
+    "profileRevision": "بازنگری نمایه",
+    "connectionId": "شناسهٔ اتصال",
+    "internalConnection": "اتصال داخلی",
+    "localAddress": "نشانی محلی",
+    "direction": "جهت",
+    "spnProtected": "محافظت‌شده با SPN",
+    "tlsVersion": "نسخهٔ TLS",
+    "tlsSni": "TLS SNI",
+    "tlsCertificate": "گواهی TLS",
+    "trustChain": "زنجیرهٔ اعتماد",
+    "query": "پرس‌وجو",
+    "response": "پاسخ",
+    "servedFromCache": "از حافظهٔ نهان ارائه‌شده",
+    "expires": "انقضا",
+    "remotePeer": "همتای راه دور",
+    "asOrg": "سازمان AS",
+    "binaryPath": "مسیر فایل اجرایی",
+    "appliedSetting": "تنظیم اعمال‌شده",
+    "appSetting": "تنظیم برنامه",
+    "globalSetting": "تنظیم کلی",
+    "fromAppSettings": "از تنظیمات برنامه",
+    "fromGlobalSettings": "از تنظیمات کلی",
+    "notRoutedThroughSpn": "این اتصال از طریق Safing Privacy Network مسیردهی نشده است.",
+    "tunnelInfoUnavailable": "اتصال از طریق Safing Privacy Network مسیریابی شد، اما اطلاعات تونل در دسترس نیست. اتصال‌ها را دوباره بارگذاری کنید.",
+    "pathCosts": "هزینه‌های مسیر",
+    "routingAlgorithm": "الگوریتم مسیریابی",
+    "incoming": "ورودی",
+    "outgoing": "خروجی",
+    "dnsRequest": "درخواست DNS",
+    "endedLower": "پایان یافت",
+    "startedLower": "شروع شد",
+    "startedAt": "شروع در {{time}}",
+    "searchHistory": "تاریخچهٔ جستجو",
+    "loadingChart": "در حال بارگذاری نمودار",
+    "inSeconds": "(در {{interval}} ثانیه)",
+    "allConnectionsRemoved": "همهٔ اتصال‌ها بیش از 10 دقیقه پیش پایان یافته و حذف شده‌اند.",
+    "loadingConnections": "در حال بارگذاری اتصال‌ها ...",
+    "proTipPress": "فشار دهید",
+    "proTipQuickSearch": "در هر صفحه‌ای برای باز کردن کادر جستجوی سریع.",
+    "proTipKeyboardNav": "با کلیدهای جهت‌دار صفحه‌کلید بین پیشنهادهای جستجو حرکت کنید. فشار دهید",
+    "proTipEnterSearch": "تا جستجوی پیشنهاد انجام شود یا از",
+    "proTipShiftEnterAdd": "استفاده کنید تا به متن جستجو افزوده شود.",
+    "proTipInsideSearchUse": "در داخل کادر جستجو، از",
+    "proTipForceLoad": "برای اجبار به بارگذاری پیشنهادها استفاده کنید.",
+    "internalError": "خطای داخلی",
+    "failedLoadChart": "بارگذاری نمودار ناموفق بود: ",
+    "failedLoadBandwidthChart": "بارگذاری نمودار پهنای باند ناموفق بود: ",
+    "copiedValues": "{{value}} با موفقیت در کلیپ‌بورد کپی شد",
+    "queryCopied": "پرس‌وجو در کلیپ‌بورد کپی شد",
+    "queryCopiedHint": "پرس‌وجوی خود را به اشتراک بگذارید!",
+    "invalidSearchQuery": "پرس‌وجوی جستجوی نامعتبر",
+    "columnNotAllowedGroupBy": "ستون {{column}} برای گروه‌بندی مجاز نیست",
+    "columnNotAllowedOrderBy": "ستون {{column}} برای مرتب‌سازی مجاز نیست",
+    "columnNotAllowedFilter": "ستون {{column}} برای فیلتر کردن مجاز نیست",
+    "notConditionsUnsupported": "شرایط NOT هنوز پشتیبانی نمی‌شوند",
+    "failedFetchCountryData": "دریافت داده‌های کشور ناموفق بود"
+  },
+  "apps": {
+    "title": "برنامه‌ها",
+    "overview": "نمای کلی",
+    "settings": "تنظیمات",
+    "history": "تاریخچه",
+    "active": "فعال",
+    "recentlyUsed": "اخیراً استفاده‌شده",
+    "recentlyEdited": "اخیراً ویرایش‌شده",
+    "other": "سایر",
+    "allApps": "همهٔ برنامه‌ها",
+    "noApps": "برنامه‌ای یافت نشد",
+    "noAppsMatch": "هیچ برنامه‌ای با عبارت جستجوی شما مطابقت ندارد.",
+    "blockConnections": "مسدود کردن اتصال‌ها",
+    "useSPN": "استفاده از SPN",
+    "keepHistory": "نگهداری تاریخچه",
+    "viewActive": "مشاهدهٔ فعال",
+    "viewAll": "مشاهدهٔ همه",
+    "quickSettings": "تنظیمات سریع",
+    "appSettings": "تنظیمات برنامه",
+    "globalDefault": "پیش‌فرض کلی",
+    "appSpecific": "مخصوص برنامه",
+    "createProfile": "ایجاد نمایه",
+    "importProfile": "درون‌ریزی نمایه",
+    "mergeOrDelete": "ادغام یا حذف نمایه‌ها",
+    "manage": "مدیریت",
+    "mergeProfiles": "ادغام نمایه‌ها",
+    "deleteProfiles": "حذف نمایه‌ها",
+    "selected": "انتخاب‌شده",
+    "settingsEdited": "تنظیمات ویرایش شد",
+    "connections": "اتصال‌ها",
+    "dataUsage": "مصرف داده",
+    "countries": "کشورها",
+    "blocked": "مسدودشده",
+    "received": "دریافتی",
+    "sent": "ارسالی",
+    "availableInPlus": "موجود در Plus",
+    "more": "بیشتر",
+    "editAppProfile": "ویرایش نمایهٔ برنامه",
+    "exportAppProfile": "برون‌بری نمایهٔ برنامه",
+    "deleteAppProfile": "حذف نمایهٔ برنامه",
+    "searchSettings": "جستجوی تنظیمات",
+    "getHelp": "دریافت راهنما",
+    "sortBy": "مرتب‌سازی بر اساس",
+    "appSpecificSettings": "تنظیمات مخصوص برنامه",
+    "usingGlobalSettings": "کاملاً از تنظیمات کلی استفاده می‌کند.",
+    "startCreatingExceptions": "همین حالا برای آن استثناها ایجاد کنید.",
+    "editSettings": "ویرایش تنظیمات",
+    "details": "جزئیات",
+    "name": "نام",
+    "path": "مسیر",
+    "binary": "فایل اجرایی",
+    "activeConnections": "اتصال‌های فعال",
+    "networkHistory": "تاریخچهٔ شبکه",
+    "asOf": "تا تاریخ",
+    "removeConnections": "حذف همه",
+    "none": "هیچ‌کدام",
+    "networkHistoryTooltip": "ویژگی تاریخچهٔ شبکه در Portmaster Plus موجود است",
+    "internal": "داخلی",
+    "source": "منبع",
+    "revision": "بازنگری",
+    "layers": "لایه‌ها",
+    "description": "توضیح",
+    "fingerprints": "اثر انگشت",
+    "fingerprintsDescription": "این نمایه برای فرآیندهایی اعمال می‌شود که با یکی از اثر انگشت‌های زیر مطابقت داشته باشند:",
+    "deleteProfile": "حذف نمایه",
+    "deleteProfileDescription": "می‌توانید این نمایه را کاملاً حذف کنید تا از همهٔ تنظیماتش خلاص شوید. به‌محض اینکه برنامه شروع به استفاده از شبکه کند، نمایه به‌طور خودکار با تنظیمات پیش‌فرض دوباره ساخته می‌شود.",
+    "debugging": "اشکال‌زدایی",
+    "debuggingDescription": "هنگام گزارش مشکلات مربوط به این برنامه، لطفاً اطلاعات اشکال‌زدایی زیر را نیز ذکر کنید:",
+    "copyDebugInfo": "کپی اطلاعات اشکال‌زدایی",
+    "insights": "بینش‌ها",
+    "delete": "حذف",
+    "updated": "به‌روزرسانی شد",
+    "getPlus": "دریافت Plus",
+    "enableSplitTunnelingToUse": "برای استفاده، تونل‌زنی تفکیک‌شده را فعال کنید.",
+    "splittunInterfering": "تنظیماتی که ممکن است با تونل تفکیک‌شده تداخل داشته باشند:",
+    "splittunSpnFullOverride": "SPN همهٔ ترافیک را مسیریابی می‌کند و تونل تفکیک‌شده را کاملاً دور می‌زند",
+    "splittunSpnPartialOverride": "SPN اتصال‌های مستثنا‌نشده را مسیریابی می‌کند و تونل تفکیک‌شده را تا حدی دور می‌زند",
+    "profileIdChanged": "شناسهٔ نمایه تغییر کرد",
+    "profileRekeyed": "تغییر اثر انگشت باعث شد نمایه با شناسهٔ جدید بازساخته شود. می‌توانید برنامه را در فهرست برنامه‌ها پیدا کنید و ویرایش را ادامه دهید.",
+    "historyRemoved": "تاریخچه با موفقیت حذف شد",
+    "failedRemoveHistory": "حذف تاریخچه ناموفق بود",
+    "failedGetProfile": "دریافت نمایه ناموفق بود",
+    "deletingProfile": "در حال حذف نمایهٔ {{name}}",
+    "deleteProfileWarning": "آیا واقعاً می‌خواهید این نمایه را حذف کنید؟ همهٔ تنظیمات از دست خواهند رفت.",
+    "confirmDeleteProfile": "آیا می‌خواهید این نمایه را حذف کنید؟",
+    "confirmProfileDeletion": "تأیید حذف نمایه",
+    "yesDelete": "بله، حذف شود",
+    "profileDeleted": "نمایه حذف شد",
+    "profileDeletedDesc": "نمایهٔ {{name}} با موفقیت حذف شد",
+    "deleteSelectedProfiles": {
+      "one": "آیا مطمئن هستید که می‌خواهید {{count}} نمایهٔ انتخاب‌شده را حذف کنید؟",
+      "few": "آیا مطمئن هستید که می‌خواهید {{count}} نمایهٔ انتخاب‌شده را حذف کنید؟",
+      "many": "آیا مطمئن هستید که می‌خواهید {{count}} نمایهٔ انتخاب‌شده را حذف کنید؟",
+      "other": "آیا مطمئن هستید که می‌خواهید {{count}} نمایهٔ انتخاب‌شده را حذف کنید؟"
+    },
+    "selectedProfilesDeleted": "نمایه‌ها حذف شدند",
+    "selectedProfilesDeletedDesc": "همهٔ نمایه‌های انتخاب‌شده حذف شدند",
+    "failedDeleteProfiles": "حذف نمایه‌ها ناموفق بود",
+    "failedDeleteProfilesDesc": "هنگام حذف برخی نمایه‌ها خطایی رخ داد: {{error}}",
+    "profilesMerged": "نمایه‌ها با موفقیت ادغام شدند",
+    "profilesMergedDesc": "همهٔ نمایه‌های انتخاب‌شده ادغام شدند",
+    "failedMergeProfiles": "ادغام نمایه‌ها ناموفق بود",
+    "failedDeleteProfile": "حذف نمایه ناموفق بود",
+    "profileSaved": "نمایه با موفقیت ذخیره شد",
+    "failedSaveProfile": "ذخیرهٔ نمایه ناموفق بود",
+    "failedGetImage": "دریافت تصویر ناموفق بود",
+    "failedChangeAppSettings": "تغییر تنظیمات برنامه ناموفق بود"
+  },
+  "settings": {
+    "title": "تنظیمات کلی",
+    "general": "عمومی",
+    "privacy": "حریم خصوصی",
+    "security": "امنیت",
+    "network": "شبکه",
+    "dns": "DNS",
+    "connections": "اتصال‌ها",
+    "filter": "فیلتر",
+    "spn": "SPN",
+    "advanced": "پیشرفته",
+    "resetToDefault": "بازنشانی به پیش‌فرض",
+    "importSettings": "درون‌ریزی تنظیمات",
+    "exportSettings": "برون‌بری تنظیمات",
+    "searchSettings": "جستجوی تنظیمات...",
+    "openSettings": "باز کردن تنظیمات",
+    "useGlobalSetting": "استفاده از تنظیم کلی",
+    "cancelExport": "انصراف از برون‌بری",
+    "quickSettings": "تنظیمات سریع",
+    "globalSettings": "تنظیمات کلی",
+    "stackedOnGlobal": "این تنظیم روی تنظیم زیر انباشته می‌شود",
+    "globalSetting": "تنظیم کلی",
+    "inheritedFromGlobal": "به ارث رسیده از",
+    "appSpecificConfig": "پیکربندی مخصوص برنامه",
+    "interfaceSimple": "رابط ساده",
+    "interfaceAdvanced": "رابط پیشرفته",
+    "interfaceDeveloper": "رابط توسعه‌دهنده",
+    "subsystem": {
+      "core": {
+        "name": "هسته"
+      },
+      "dns": {
+        "name": "DNS امن"
+      },
+      "filter": {
+        "name": "فیلتر حریم خصوصی"
+      },
+      "history": {
+        "name": "تاریخچهٔ شبکه"
+      },
+      "spn": {
+        "name": "SPN"
+      },
+      "splittun": {
+        "name": "تونل تفکیک‌شده"
+      }
+    },
+    "failedSaveSetting": "ذخیرهٔ تنظیم ناموفق بود",
+    "confirmRestart": "آیا می‌خواهید Portmaster را همین حالا راه‌اندازی مجدد کنید؟",
+    "category": {
+      "general": "عمومی",
+      "advanced": "پیشرفته",
+      "development": "توسعه",
+      "user_interface": "رابط کاربری",
+      "updates": "به‌روزرسانی‌ها",
+      "metrics": "سنجه‌ها",
+      "network_service": "سرویس شبکه",
+      "rules": "قاعده‌ها",
+      "filter_lists": "فهرست‌های فیلتر",
+      "dns_filtering": "فیلتر DNS",
+      "network_scope": "دامنهٔ شبکه",
+      "connection_types": "انواع اتصال",
+      "routing": "مسیریابی",
+      "servers": "سرورها",
+      "resolving": "تجزیهٔ نام",
+      "privacy_filter": "فیلتر حریم خصوصی",
+      "other": "سایر"
+    }
+  },
+  "rules": {
+    "addRule": "افزودن قاعده",
+    "removeRules": "حذف قاعده‌ها",
+    "noEntries": "ورودی‌ای موجود نیست",
+    "applied": "اعمال‌شده",
+    "fromGlobalSettings": "از تنظیمات کلی",
+    "fromAppSettings": "از تنظیمات برنامه",
+    "selectedCount": "{{ count }} قاعده انتخاب‌شده",
+    "deletion": "حذف قاعده",
+    "confirmDeleteSelected": "آیا می‌خواهید قاعده‌های انتخاب‌شده را حذف کنید",
+    "updated": "قاعده‌ها به‌روزرسانی شدند",
+    "ruleCreated": "قاعدهٔ جدید با موفقیت ایجاد شد.",
+    "ruleRemoved": "قاعدهٔ مطابق با موفقیت حذف شد.",
+    "failedUpdate": "به‌روزرسانی قاعده‌ها ناموفق بود"
+  },
+  "spn": {
+    "title": "Safing Privacy Network",
+    "status": "وضعیت",
+    "connected": "متصل",
+    "disconnected": "قطع‌شده",
+    "connecting": "در حال اتصال",
+    "disabled": "غیرفعال",
+    "enableToStart": "برای شروع استفاده، SPN را فعال کنید.",
+    "exit": "خروج SPN",
+    "increaseProtection": "افزایش محافظت از حریم خصوصی",
+    "youreProtected": "شما محافظت می‌شوید",
+    "connectingToSPN": "در حال اتصال به SPN ...",
+    "map": "نقشه",
+    "nodes": "گره‌ها",
+    "routes": "مسیرها",
+    "identities": "شناسه‌ها",
+    "home": "خانه",
+    "exitNode": "گرهٔ خروج",
+    "entryNode": "گرهٔ ورود",
+    "transit": "عبور",
+    "load": "بار",
+    "latency": "تأخیر",
+    "countries": "کشورها",
+    "loadingData": "در حال بارگذاری داده‌ها، لطفاً صبر کنید ...",
+    "login": "ورود",
+    "enableSPN": "فعال کردن SPN",
+    "pricing": "قیمت‌ها",
+    "proTip": "نکتهٔ حرفه‌ای",
+    "statistics": "آمار",
+    "totalNodes": "کل گره‌ها",
+    "bySafing": "توسط Safing",
+    "byCommunity": "توسط انجمن",
+    "safingNodes": "گره‌های Safing",
+    "communityNodes": "گره‌های انجمن",
+    "usedAsTransit": "استفاده‌شده به‌عنوان عبور",
+    "usedAsExit": "استفاده‌شده به‌عنوان خروج",
+    "clickCountryForDetails": "برای جزئیات روی کشور کلیک کنید",
+    "exitNodes": "گره‌های خروج",
+    "nodesInUse": "گره‌های در حال استفاده",
+    "appsExitingInCountry": "برنامه‌های زیر اتصال‌هایی دارند که از طریق SPN مسیریابی می‌شوند و از گرهٔ خروجی در {{countryName}} ({{countryCode}}) استفاده می‌کنند:",
+    "connections": "اتصال‌ها",
+    "name": "نام",
+    "operator": "اپراتور",
+    "usedAs": "استفاده به‌عنوان",
+    "capacity": "ظرفیت",
+    "homeNode": "گرهٔ خانه",
+    "transitNode": "گرهٔ عبور",
+    "showDetails": "نمایش جزئیات",
+    "showExitConnections": "نمایش اتصال‌های خروج",
+    "copyNodeID": "کپی شناسهٔ گره",
+    "runBy": "اجرا‌شده توسط",
+    "nodeRunBy": "این گرهٔ SPN اجرا می‌شود توسط",
+    "verifiedOperator": "اپراتور تأییدشده: {{owner}}",
+    "community": "انجمن",
+    "nodeOffline": "گره آفلاین است",
+    "nodeHasIssues": "گره مشکلاتی دارد",
+    "details": "جزئیات",
+    "verifiedOwner": "مالک تأییدشده",
+    "firstSeen": "اولین مشاهده",
+    "states": "حالت‌ها",
+    "sessionActive": "نشست فعال",
+    "hopDistance": "فاصلهٔ گام",
+    "hops": "گام‌ها",
+    "exitConnections": "اتصال‌های خروج",
+    "showExitInMonitor": "نمایش اتصال‌های خروج در نمایشگر.",
+    "route": "مسیر",
+    "connectedNodes": "گره‌های متصل",
+    "homeNodeHelp": "این گره مقصد اتصال‌های شما را نمی‌داند، اما ممکن است بداند شما کجا هستید",
+    "exitNodeHelp": "این گره نمی‌داند شما چه کسی هستید، اما مقصد اتصال‌هایی را می‌داند که به‌عنوان گرهٔ خروج برایشان استفاده می‌شود",
+    "transitNodeHelp": "این گره نمی‌داند شما چه کسی هستید و به کجا متصل می‌شوید",
+    "failsafeBlocking": "مسدودسازی حالت امن فعال است",
+    "failedToConnect": "SPN نتوانست متصل شود",
+    "homeEntryNode": "گرهٔ خانه (ورود) SPN",
+    "connectedTo": "متصل به",
+    "uplinkEncrypted": "پیوند بالادست همیشه رمزنگاری‌شده است",
+    "builtWithTransport": "ساخته‌شده با ترابری/فریب",
+    "tips": {
+      "ctrlClick": "کلید <b><pre>CTRL</pre></b> را نگه دارید و روی یک گره در نقشه کلیک کنید تا کادر جزئیات گره فوراً باز شود.",
+      "shiftClick": "کلید <b><pre>SHIFT</pre></b> را نگه دارید تا هنگام کلیک روی نماد گره، بیش از یک پوشش گره باز شود.",
+      "moveOverlay": "برای باز نگه داشتن پوشش‌های گره، آن‌ها را با نماد جابه‌جایی حرکت دهید. برای بازگرداندن موقعیت پوشش روی نقشه دوبار کلیک کنید.",
+      "countryClick": "روی یک کشور کلیک کنید تا اطلاعات بیشتر دربارهٔ همهٔ گره‌های آن کشور و فهرستی از برنامه‌هایی که از گره‌های آن کشور به‌عنوان شناسه استفاده می‌کنند را ببینید."
+    },
+    "carousel": {
+      "multipleIdentities": "دریافت چندین شناسه برای هر برنامه",
+      "multipleIdentitiesDesc": "به‌طور خودکار شمار زیادی شناسه (نشانی IP) دریافت کنید. SPN برای هر اتصال یک مسیر جداگانه از طریق شبکهٔ حریم خصوصی محاسبه می‌کند. بدون هیچ تلاشی اتصال‌های خود را در سراسر جهان پخش کنید.",
+      "accessRegional": "دسترسی آسان به محتوای منطقه‌ای",
+      "accessRegionalDesc": "آیا وبسایتی در کشور شما مسدود یا محدود شده است؟ چون SPN آن اتصال را نزدیک سرور مقصد خارج می‌کند، محتوا به‌طور خودکار رفع مسدودی می‌شود. SPN بهترین پوشش را در اروپا و آمریکای شمالی دارد.",
+      "adjustPrivacy": "تنظیم آسان",
+      "yourPrivacy": "حریم خصوصی شما",
+      "adjustPrivacyDesc": "SPN بدون دردسر کار می‌کند و کارهای سنگین را برای شما انجام می‌دهد. اما البته می‌توانید تنظیمات را به‌راحتی پیکربندی کنید تا با نیازهای شما جور درآید: برنامه‌ها و دامنه‌های خاصی را از SPN مستثنا کنید. یا هرگز در کشورهای مشخصی خارج نشوید. و بسیاری موارد دیگر...",
+      "builtFromScratch": "از صفر ساخته‌شده، برای",
+      "builtFromScratchDesc": "SPN از پایه ساخته شده است. حریم خصوصی درون آن پخته شده است. با الهام از Tor، با مسیریابی پیازی و رمزنگاری پیشرفته ارائه می‌شود. کاملاً متن‌باز تا همهٔ ادعاهای ما قابل راستی‌آزمایی باشد.",
+      "byeByeVpns": "خداحافظ، VPNها",
+      "byeByeVpnsDesc": "فناوری VPN برای حریم خصوصی کاربر ساخته نشد، بلکه برای امنیت شرکت‌ها ساخته شد. به همین دلیل فقط می‌توانید به سیاست ارائه‌دهندهٔ VPN اعتماد کنید — و بسیاری از آن‌ها در سوءاستفاده از داده‌های کاربران گرفتار شده‌اند. صادقانه، بهترین راه: دیگر برای فناوری منسوخ پول نپردازید.",
+      "mostVpns": "بیشتر VPNها",
+      "readComparisonBlog": "مطالعهٔ وبلاگ مقایسه",
+      "multipleIdentitiesSimultaneous": "چندین شناسه (همزمان)",
+      "individualAppsSettings": "تنظیمات جداگانهٔ برنامه‌ها",
+      "easySetup": "راه‌اندازی آسان",
+      "browserOnly": "فقط مرورگر",
+      "availability": "دسترسی‌پذیری",
+      "openSource": "متن‌باز",
+      "builtForPrivacy": "ساخته‌شده برای حریم خصوصی"
+    },
+    "networkStatus": {
+      "title": "وضعیت شبکه",
+      "loading": "در حال بارگذاری وضعیت شبکه ...",
+      "openOnGithub": "باز کردن در Github",
+      "opened": "بازشده",
+      "closed": "بسته‌شده",
+      "by": "توسط"
+    },
+    "loggingIn": "ورود SPN",
+    "loggingOut": "خروج SPN"
+  },
+  "support": {
+    "title": "پشتیبانی",
+    "getHelp": "دریافت راهنما",
+    "reportBug": "گزارش یک اشکال",
+    "documentation": "مستندات",
+    "community": "انجمن",
+    "email": "پشتیبانی ایمیلی",
+    "github": "مشکلات GitHub",
+    "discord": "Discord",
+    "includedDebugInfo": "اطلاعات اشکال‌زدایی پیوست‌شده",
+    "ticket": "تیکت پشتیبانی",
+    "submitTicket": "ارسال تیکت",
+    "debugInfo": "اطلاعات اشکال‌زدایی",
+    "systemInfo": "اطلاعات سیستم",
+    "logs": "گزارش‌ها",
+    "copyToClipboard": "کپی در کلیپ‌بورد",
+    "downloadLogs": "دانلود گزارش‌ها",
+    "openOnGithub": "باز کردن در GitHub",
+    "createOnGithub": "ایجاد در GitHub",
+    "sendPrivateTicket": "ارسال تیکت خصوصی",
+    "relatedIssues": "مشکلات مرتبط",
+    "publicIssuesRelated": "مشکلات عمومی مرتبط با عنوان شما:",
+    "noRelatedIssuesFound": "هیچ مشکل مرتبطی یافت نشد.",
+    "opened": "بازشده",
+    "closed": "بسته‌شده",
+    "debugInfoDescription": "اطلاعات اشکال‌زدایی زیر همراه گزارش شما ارسال می‌شود. لطفاً آن را بررسی کنید و اطلاعات بالقوه حساس را حذف کنید. اطلاعات اشکال‌زدایی ارسال‌شده با گزارش‌های شما در سرور pastebin خودمیزبان Safing ذخیره می‌شود و از طریق URL ایجادشده قابل مشاهده است. داده‌ها به‌طور خودکار پس از یک ماه نابود می‌شوند.",
+    "portmasterVersion": "نسخهٔ Portmaster",
+    "builtOn": "ساخته‌شده در",
+    "page": {
+      "sections": {
+        "resources": "منابع",
+        "communities": "انجمن‌ها و پشتیبانی",
+        "makeReport": "ایجاد گزارش"
+      },
+      "wiki": {
+        "title": "📘 ویکی و پرسش‌های متداول Portmaster",
+        "shortHelp": "پایگاه دانش و پرسش‌های متداول Portmaster را جستجو کنید."
+      },
+      "handbook": {
+        "title": "🔖 راهنمای تنظیمات",
+        "shortHelp": "سندی مرجع از همهٔ تنظیمات Portmaster."
+      },
+      "blog": {
+        "title": "📑 وبلاگ Safing",
+        "shortHelp": "پست‌های وبلاگ و اعلان‌های ما را بخوانید."
+      },
+      "discord": {
+        "title": "در Discord به ما بپیوندید",
+        "shortHelp": "از انجمن و ربات هوش مصنوعی ما در Discord کمک بگیرید."
+      },
+      "mastodon": {
+        "title": "در Mastodon ما را دنبال کنید",
+        "shortHelp": "به‌روزرسانی‌ها و شوخی‌های حریم خصوصی را در Mastodon دریافت کنید."
+      },
+      "twitter": {
+        "title": "در Twitter ما را دنبال کنید",
+        "shortHelp": "به‌روزرسانی‌ها و شوخی‌های حریم خصوصی را در Twitter دریافت کنید."
+      },
+      "email": {
+        "title": "پشتیبانی Safing از طریق ایمیل",
+        "shortHelp": "به‌عنوان مشترک، مستقیماً با تیم Safing تماس بگیرید."
+      },
+      "reportBug": {
+        "title": "🐞 گزارش یک اشکال",
+        "shortHelp": "اشکالی پیدا کرده‌اید؟ کشف خود را گزارش دهید و Portmaster را برای همه بهتر کنید.",
+        "repoHelp": "اشکال کجا رخ داد؟"
+      },
+      "feedback": {
+        "title": "💡 پیشنهاد یک بهبود",
+        "shortHelp": "یک بهبود یا ویژگی جدید برای Portmaster پیشنهاد دهید.",
+        "repoHelp": "چه چیزی را می‌خواهید بهبود دهید؟"
+      },
+      "compatibility": {
+        "title": "📝 ایجاد گزارش سازگاری",
+        "shortHelp": "سازگاری یا ناسازگاری Portmaster با توزیع‌های Linux، کلاینت‌های VPN یا نرم‌افزارهای عمومی را گزارش دهید."
+      }
+    },
+    "form": {
+      "reportBug": {
+        "whatHappened": {
+          "title": "چه اتفاقی افتاد؟",
+          "help": "آنچه رخ داد را با جزئیات شرح دهید"
+        },
+        "expected": {
+          "title": "انتظار داشتید چه اتفاقی بیفتد؟",
+          "help": "به‌جای آن انتظار داشتید چه اتفاقی بیفتد را شرح دهید"
+        },
+        "reproduce": {
+          "title": "چگونه آن را بازتولید کردید؟",
+          "help": "روش بازتولید مشکل را شرح دهید"
+        },
+        "additionalInfo": {
+          "title": "اطلاعات تکمیلی",
+          "help": "در صورت نیاز جزئیات بیشتری ارائه دهید"
+        }
+      },
+      "feedback": {
+        "addOrChange": {
+          "title": "چه چیزی را می‌خواهید بیفزایید یا تغییر دهید؟"
+        },
+        "whyNeeded": {
+          "title": "چرا شما و دیگران به این نیاز دارید؟"
+        }
+      },
+      "compatibility": {
+        "whatWorked": {
+          "title": "چه چیزی کار کرد؟",
+          "help": "آنچه کار کرد را شرح دهید"
+        },
+        "whatDidntWork": {
+          "title": "چه چیزی کار نکرد؟",
+          "help": "آنچه کار نکرد را با جزئیات شرح دهید"
+        },
+        "additionalInfo": {
+          "title": "اطلاعات تکمیلی",
+          "help": "در صورت نیاز جزئیات بیشتری ارائه دهید"
+        }
+      },
+      "debugDataFailed": "دریافت داده‌های اشکال‌زدایی ناموفق بود",
+      "copiedToClipboard": "در کلیپ‌بورد کپی شد",
+      "copyFailed": "کپی در کلیپ‌بورد ناموفق بود",
+      "dialog": {
+        "githubCaption": "احتیاط",
+        "githubHeader": "ایجاد مشکل در GitHub",
+        "githubMessage": "می‌توانید به‌راحتی با حساب GitHub خود مشکل را ایجاد کنید. یا مشکل را به‌صورت خصوصی در GitHub ایجاد کنید، اما در آن صورت هیچ راهی برای ارتباط با شما برای اطلاعات بیشتر نخواهیم داشت.",
+        "githubWithoutAccount": "ایجاد بدون حساب",
+        "githubUseAccount": "استفاده از حساب من",
+        "contactCaption": "اطلاعات",
+        "contactHeader": "چگونه در تماس بمانیم؟",
+        "contactMessage": "لطفاً نشانی ایمیل خود را وارد کنید تا بتوانیم تا حل مشکل با شما مکاتبه کنیم.",
+        "contactEmailPlaceholder": "ایمیل اختیاری",
+        "contactCreate": "ایجاد تیکت"
+      }
+    }
+  },
+  "notifications": {
+    "title": "اعلان‌ها",
+    "notification": "اعلان",
+    "broadcastNotification": "اعلان همگانی",
+    "noNotifications": "اعلانی وجود ندارد",
+    "markAllRead": "علامت‌گذاری همه به‌عنوان خوانده‌شده",
+    "clearAll": "پاک کردن همه",
+    "new": "جدید",
+    "read": "خوانده‌شده",
+    "failedPerformAction": "انجام عمل ناموفق بود: {{error}}",
+    "cannotHandleActionType": "نوع عمل {{type}} قابل پردازش نیست"
+  },
+  "prompts": {
+    "title": "درخواست‌های اتصال",
+    "noPrompts": "درخواستی وجود ندارد",
+    "allow": "مجاز کردن",
+    "block": "مسدود کردن",
+    "allowOnce": "یک‌بار مجاز",
+    "blockOnce": "یک‌بار مسدود",
+    "allowAlways": "همیشه مجاز",
+    "blockAlways": "همیشه مسدود",
+    "remember": "این انتخاب را به یاد بسپار",
+    "perConnection": "برای هر اتصال",
+    "allowAll": "مجاز کردن همه",
+    "blockAll": "مسدود کردن همه",
+    "defaultAction": "عمل پیش‌فرض",
+    "allowApp": "مجاز کردن برنامه",
+    "blockApp": "مسدود کردن برنامه",
+    "changeDefault": "تغییر پیش‌فرض",
+    "more": "بیشتر",
+    "showLess": "نمایش کمتر",
+    "allowDomain": "مجاز کردن دامنه",
+    "allowIp": "مجاز کردن IP",
+    "blockDomain": "مسدود کردن دامنه",
+    "blockIp": "مسدود کردن IP",
+    "someAppsWantToConnect": "برخی برنامه‌ها می‌خواهند اتصال برقرار کنند:"
+  },
+  "network": {
+    "rating": "امتیاز شبکه",
+    "trusted": "قابل اعتماد",
+    "untrusted": "غیرقابل اعتماد",
+    "danger": "خطر",
+    "home": "خانه",
+    "public": "عمومی",
+    "unknown": "ناشناخته",
+    "notRoutedThroughSpn": "اتصال‌های {{ app }} از طریق SPN مسیردهی نشده‌اند."
+  },
+  "security": {
+    "status": "وضعیت امنیت",
+    "secure": "ایمن",
+    "warning": "هشدار",
+    "critical": "بحرانی",
+    "protection": "محافظت",
+    "enabled": "فعال",
+    "disabled": "غیرفعال",
+    "paused": "متوقف موقت"
+  },
+  "time": {
+    "created": "ایجادشده",
+    "lastEdited": "آخرین ویرایش",
+    "seconds": "{{count}} ثانیه",
+    "minutes": "{{count}} دقیقه",
+    "hours": "{{count}} ساعت",
+    "days": "{{count}} روز",
+    "weeks": "{{count}} هفته",
+    "months": "{{count}} ماه",
+    "years": "{{count}} سال",
+    "ago": "پیش",
+    "in": "در"
+  },
+  "account": {
+    "details": "جزئیات حساب",
+    "yourPackage": "بستهٔ شما",
+    "accessUntil": "دسترسی تا",
+    "yourSubscription": "اشتراک شما",
+    "nextPaymentDate": "تاریخ پرداخت بعدی",
+    "accessPaidUntil": "دسترسی پرداخت‌شده تا",
+    "username": "نام کاربری",
+    "password": "رمز عبور",
+    "deviceName": "نام دستگاه",
+    "accountState": "وضعیت حساب",
+    "features": "ویژگی‌ها",
+    "deviceID": "شناسهٔ دستگاه",
+    "loggedInSince": "وارد‌شده از",
+    "login": {
+      "title": "ورود به حساب Safing",
+      "unlockFeatures": "ویژگی‌های قدرتمند را باز کنید.",
+      "forcedLogout": "سرور حساب شما را از حساب خارج کرده است.",
+      "checkAccount": "لطفاً حساب خود را بررسی کنید.",
+      "yourAccount": "حساب شما",
+      "signIn": "ورود",
+      "signUpSubscribe": "ثبت‌نام و اشتراک"
+    }
+  },
+  "errors": {
+    "connectionFailed": "اتصال ناموفق بود",
+    "loadingFailed": "بارگذاری داده‌ها ناموفق بود",
+    "saveFailed": "ذخیره ناموفق بود",
+    "unknownError": "خطای ناشناخته‌ای رخ داد",
+    "networkError": "خطای شبکه",
+    "serverError": "خطای سرور",
+    "notFound": "یافت نشد",
+    "unauthorized": "غیرمجاز",
+    "forbidden": "ممنوع"
+  },
+  "service": {
+    "connecting": "در حال اتصال به سرویس سیستم ...",
+    "notRunning": "سرویس سیستم Portmaster در حال اجرا نیست:",
+    "startNow": "اکنون شروع کنید",
+    "notFound": "یافتن سرویس سیستم Portmaster ناموفق بود.",
+    "reinstall": "لطفاً برنامه را دوباره نصب کنید.",
+    "getHelp": "دریافت راهنما",
+    "unsupportedManager": "مدیر سرویس سیستم شما پشتیبانی نمی‌شود. لطفاً مطمئن شوید Portmaster در حال اجراست.",
+    "unknownError": "خطای ناشناخته:"
+  },
+  "intro": {
+    "step1": {
+      "title": "Portmaster از حریم خصوصی شما محافظت می‌کند",
+      "description": "Portmaster با پیش‌فرض‌های قدرتمند حریم خصوصی شما را تقویت می‌کند — بدون نیاز به پیکربندی! البته می‌توانید همه چیز را مطابق نیاز خود سفارشی کنید.",
+      "quickSetup": "راه‌اندازی سریع"
+    },
+    "step2": {
+      "title": "ردیاب‌ها در کل سیستم مسدود می‌شوند",
+      "description": "Portmaster به‌طور خودکار تبلیغات، ردیاب‌ها و میزبان‌های بدافزار را در کل دستگاه شما مسدود می‌کند. Portmaster از طریق فهرست‌های دامنهٔ مورد اعتماد می‌داند چه چیزی را مسدود کند؛ همان فهرست‌هایی که مسدودکننده‌های تبلیغات در مرورگرها نیز از آن‌ها استفاده می‌کنند. همیشه می‌توانید این را در تنظیمات سفارشی کنید."
+    },
+    "step3": {
+      "title": "DNS امن برای همهٔ اتصال‌ها",
+      "description": "Portmaster به‌طور خودکار همهٔ پرس‌وجوهای DNS شما را رمزنگاری می‌کند تا از چشم‌های کنجکاو محفوظ بمانند. Portmaster یک ارائه‌دهندهٔ پیش‌فرض تعیین می‌کند، اما همیشه می‌توانید در تنظیمات کلی به یک ارائه‌دهندهٔ سفارشی DNS-over-TLS سوئیچ کنید."
+    },
+    "step4": {
+      "title": "در حین کاوش بیشتر بیاموزید",
+      "description": "Portmaster چیزهای بیشتری برای ارائه دارد. وقتی تصمیم گرفتید عمیق‌تر شوید، همیشه می‌توانید روی نماد اطلاعات کلیک کنید تا دربارهٔ یک ویژگی خاص بیشتر بدانید. به آن‌ها توجه کنید!",
+      "clickMe": "روی من کلیک کن!"
+    }
+  },
+  "dialogs": {
+    "mergeProfileDescription": "لطفاً نمایهٔ اصلی را انتخاب کنید. همهٔ نمایه‌های انتخاب‌شدهٔ دیگر با کپی متاداده، اثر انگشت‌ها و نمادها در نمایهٔ اصلی ادغام می‌شوند. فقط تنظیمات نمایهٔ اصلی حفظ می‌شود.",
+    "primaryProfile": "نمایهٔ اصلی",
+    "newProfileName": "نام نمایهٔ جدید",
+    "newProfileNamePlaceholder": "نام نمایهٔ جدید",
+    "merge": "ادغام",
+    "editAppProfile": "ویرایش نمایهٔ برنامه",
+    "createNewAppProfile": "ایجاد نمایهٔ جدید برنامه",
+    "general": "عمومی",
+    "processMatching": "تطبیق فرآیند",
+    "configureBasicInfo": "اطلاعات پایهٔ نمایه مانند نام، توضیح و به‌صورت اختیاری نماد آن را پیکربندی کنید.",
+    "chooseIcon": "انتخاب نماد",
+    "resetIcon": "بازنشانی نماد",
+    "iconRequirements": "نماد باید کوچک‌تر از 10kB باشد و ابعاد آن از 512x512 پیکسل بیشتر نشود. فقط فایل‌های JPG و PNG پشتیبانی می‌شوند.",
+    "fingerprintDescription": "این نمایه برای فرآیندهایی اعمال می‌شود که با یکی از اثر انگشت‌های زیر مطابقت داشته باشند:",
+    "noFingerprints": "هیچ اثر انگشتی پیکربندی نشده است. برای شروع «افزودن جدید» را فشار دهید.",
+    "addNew": "افزودن جدید",
+    "save": "ذخیره",
+    "cancel": "انصراف",
+    "confirmDelete": "آیا مطمئن هستید که می‌خواهید این را حذف کنید؟",
+    "import": "درون‌ریزی",
+    "export": "برون‌بری",
+    "importSettings": "درون‌ریزی تنظیمات",
+    "exportSettings": "برون‌بری تنظیمات",
+    "selectFile": "انتخاب فایل",
+    "downloadFile": "دانلود فایل",
+    "closeUI": "بستن رابط کاربری",
+    "closeUIMessage": "بستن رابط کاربری، Portmaster را خاموش نمی‌کند. می‌توانید Portmaster را در تنظیمات یا از نماد سینی خاموش کنید.",
+    "neverShowAgain": "دیگر هرگز نشان نده",
+    "closeUIButton": "بستن رابط",
+    "progress": {
+      "status": "وضعیت",
+      "uploadingDebug": "در حال بارگذاری داده‌های اشکال‌زدایی ...",
+      "creatingIssue": "در حال ایجاد مشکل در GitHub ...",
+      "creatingTicket": "در حال ایجاد تیکت پشتیبانی خصوصی ...",
+      "ticketPrepared": "تیکت با موفقیت آماده شد",
+      "ticketCreated": "تیکت با موفقیت ایجاد شد!",
+      "useButtonToOpen": "از دکمهٔ زیر برای باز کردن فرم پیش‌پرشدهٔ GitHub استفاده کنید:",
+      "createIssue": "ایجاد مشکل",
+      "issueCreatedSuccess": "مشکل را با موفقیت برای شما در GitHub ایجاد کردیم.",
+      "useFollowingLink": "از پیوند زیر برای بررسی به‌روزرسانی‌ها استفاده کنید:",
+      "willContactYou": "در اسرع وقت با شما تماس خواهیم گرفت.",
+      "failedToCreate": "ایجاد تیکت پشتیبانی ناموفق بود",
+      "errorOccurred": "هنگام ایجاد تیکت پشتیبانی شما خطایی رخ داد:",
+      "openIssue": "باز کردن مشکل",
+      "copyUrl": "کپی URL"
+    },
+    "exportDialog": {
+      "settingsExport": "برون‌بری تنظیمات",
+      "profileExport": "برون‌بری نمایه",
+      "copyToClipboard": "کپی در کلیپ‌بورد",
+      "settingsExportHint": "لطفاً همهٔ تنظیماتی را که می‌خواهید برون‌بری کنید انتخاب کنید و برای تولید برون‌بری «ذخیره» را فشار دهید. توجه کنید که تنظیمات دارای پیش‌فرض سیستم قابل برون‌بری نیستند و پنهان می‌شوند."
+    },
+    "importDialog": {
+      "importSettings": "درون‌ریزی تنظیمات",
+      "importProfile": "درون‌ریزی نمایه",
+      "pasteContent": "لطفاً «محتوای برون‌بری» را جایگذاری کنید یا با «انتخاب فایل» یکی را از دیسک خود انتخاب کنید.",
+      "configuration": "پیکربندی",
+      "resetSettings": "بازنشانی همهٔ تنظیمات به پیش‌فرض پیش از درون‌ریزی",
+      "allowUnknown": "اجازهٔ تنظیمات ناشناخته",
+      "allowReplace": "اجازهٔ جایگزینی نمایهٔ موجود",
+      "autoRestart": "راه‌اندازی مجدد خودکار Portmaster پس از درون‌ریزی موفق",
+      "warningUnknown": "این برون‌بری شامل تنظیمات ناشناخته است. برای درون‌ریزی آن باید «اجازهٔ تنظیمات ناشناخته» را فعال کنید.",
+      "warningOverwriteSettings": "این برون‌بری تنظیماتی را که شما تغییر داده‌اید بازنویسی می‌کند.",
+      "warningOverwriteProfile": "این برون‌بری یک نمایهٔ موجود را بازنویسی می‌کند.",
+      "deleteMergedProfiles": "و {{count}} نمایهٔ قبلاً ادغام‌شده را حذف می‌کند",
+      "warningRestart": "برای اعمال این برون‌بری، راه‌اندازی مجدد Portmaster لازم است.",
+      "chooseFile": "انتخاب فایل"
+    },
+    "processDetails": {
+      "title": "جزئیات فرآیند",
+      "general": "عمومی",
+      "name": "نام",
+      "user": "کاربر",
+      "processId": "شناسهٔ فرآیند",
+      "processGroupId": "شناسهٔ گروه فرآیند",
+      "parentProcessId": "شناسهٔ فرآیند والد",
+      "path": "مسیر",
+      "createProfileForPath": "ایجاد نمایهٔ جدید برای همهٔ فرآیندهای دارای این مسیر",
+      "executableName": "نام فایل اجرایی",
+      "commandLine": "خط فرمان",
+      "createProfileForCmdline": "ایجاد نمایهٔ جدید برای همهٔ فرآیندهای دارای این خط فرمان",
+      "tags": "برچسب‌ها",
+      "noTags": "این فرآیند هیچ برچسبی ندارد.",
+      "environment": "محیط",
+      "noEnvVars": "این فرآیند هیچ متغیر محیطی ندارد.",
+      "createProfileForEnv": "ایجاد نمایهٔ جدید برای همهٔ فرآیندهای دارای این متغیر محیطی"
+    },
+    "edit": {
+      "idPlaceholder": "یک شناسهٔ یکتا برای نمایه. برای تولید شناسهٔ تصادفی آن را خالی بگذارید.",
+      "name": "نام",
+      "namePlaceholder": "نامی برای نمایه",
+      "description": "توضیح",
+      "descriptionPlaceholder": "توضیحی اختیاری برای نمایه",
+      "icon": "نماد",
+      "tag": "برچسب",
+      "commandLine": "خط فرمان",
+      "environment": "محیط",
+      "path": "مسیر",
+      "key": "کلید",
+      "equals": "برابر با",
+      "prefix": "پیشوند",
+      "regex": "عبارت باقاعده",
+      "value": "مقدار",
+      "copySettings": "کپی تنظیمات",
+      "selectProfileToCopy": "یک نمایه برای کپی تنظیمات از آن انتخاب کنید:",
+      "searchProfiles": "جستجوی نمایه‌ها",
+      "add": "افزودن",
+      "copySettingsInfo": "تنظیمات از همهٔ نمایه‌های مشخص‌شده به ترتیب کپی می‌شوند و تنظیمات نمایه‌های بالاتر اولویت دارند. تنظیمات موجود ممکن است بازنویسی شوند."
+    }
+  },
+  "config": {
+    "core/apiKeys": {
+      "name": "کلیدهای API",
+      "description": "تعریف کلیدهای API برای دسترسی ممتاز"
+    },
+    "core/automaticIntelUpdates": {
+      "name": "به‌روزرسانی خودکار هوش",
+      "description": "دانلود خودکار داده‌های هوش تهدید"
+    },
+    "core/automaticUpdates": {
+      "name": "به‌روزرسانی خودکار نرم‌افزار",
+      "description": "دانلود خودکار به‌روزرسانی‌های نرم‌افزار"
+    },
+    "core/devMode": {
+      "name": "حالت توسعه",
+      "description": "برداشتن محدودیت‌های امنیتی برای اشکال‌زدایی"
+    },
+    "core/enableProcessDetection": {
+      "name": "تشخیص فرآیند",
+      "description": "نسبت دادن ترافیک شبکه به فرآیندها"
+    },
+    "core/expertiseLevel": {
+      "name": "حالت رابط کاربری",
+      "description": "میزان تنظیمات نمایش‌داده‌شده"
+    },
+    "core/listenAddress": {
+      "name": "نشانی API",
+      "description": "IP و پورت برای API داخلی"
+    },
+    "core/locale": {
+      "name": "قالب زمان",
+      "description": "قالب زمان و تاریخ"
+    },
+    "core/log/level": {
+      "name": "سطح گزارش",
+      "description": "سطح جزئیات گزارش"
+    },
+    "core/metrics/comment": {
+      "name": "توضیح سنجه‌ها",
+      "description": "برچسب توضیح سنجه‌ها"
+    },
+    "core/metrics/instance": {
+      "name": "نمونهٔ سنجه‌ها",
+      "description": "نام نمونهٔ Prometheus"
+    },
+    "core/metrics/push": {
+      "name": "ارسال سنجه‌ها",
+      "description": "URL برای ارسال سنجه‌ها"
+    },
+    "core/networkService": {
+      "name": "سرویس شبکه",
+      "description": "استفاده به‌عنوان سرویس شبکه"
+    },
+    "core/releaseChannel": {
+      "name": "کانال انتشار",
+      "description": "پایدار برای پایداری، Beta برای ویژگی‌های جدید"
+    },
+    "core/releaseLevel": {
+      "name": "پایداری ویژگی‌ها",
+      "description": "آزمایش ویژگی‌های ناپایدار"
+    },
+    "core/useSystemNotifications": {
+      "name": "اعلان‌ها",
+      "description": "ارسال اعلان‌های رومیزی"
+    },
+    "dns/dontResolveSpecialDomains": {
+      "name": "مسدود کردن TLDهای ویژه",
+      "description": "مسدود کردن .onion، .i2p و غیره."
+    },
+    "dns/listenAddress": {
+      "name": "نشانی سرور DNS",
+      "description": "IP و پورت برای DNS داخلی"
+    },
+    "dns/nameserverRetryRate": {
+      "name": "تلاش مجدد سرور DNS",
+      "description": "فاصلهٔ تلاش مجدد برای DNS ناموفق"
+    },
+    "dns/nameservers": {
+      "name": "سرورهای DNS",
+      "description": "سرورها برای تجزیهٔ DNS"
+    },
+    "dns/noAssignedNameservers": {
+      "name": "نادیده گرفتن DNS سیستم",
+      "description": "نادیده گرفتن سرورهای DNS سیستم"
+    },
+    "dns/noInsecureProtocols": {
+      "name": "فقط DNS امن",
+      "description": "از DNS ساده استفاده نشود"
+    },
+    "dns/noMulticastDNS": {
+      "name": "نادیده گرفتن DNS چندنشانی",
+      "description": "از mDNS استفاده نشود"
+    },
+    "dns/useStaleCache": {
+      "name": "استفاده از حافظهٔ نهان DNS",
+      "description": "استفاده از حافظهٔ نهان حتی اگر منقضی شده باشد"
+    },
+    "filter/askTimeout": {
+      "name": "مهلت پرسش",
+      "description": "مدت انتظار برای پاسخ به پرسش"
+    },
+    "filter/askWithSystemNotifications": {
+      "name": "پرسش‌های رومیزی",
+      "description": "ارسال پرسش‌ها به میزکار"
+    },
+    "filter/blockInbound": {
+      "name": "مسدود کردن ورودی",
+      "description": "مسدود کردن اتصال‌های ورودی"
+    },
+    "filter/blockInternet": {
+      "name": "مسدود کردن اینترنت",
+      "description": "مسدود کردن دسترسی به اینترنت"
+    },
+    "filter/blockLAN": {
+      "name": "مسدود کردن LAN",
+      "description": "مسدود کردن شبکهٔ محلی"
+    },
+    "filter/blockLocal": {
+      "name": "مسدود کردن میزبان محلی",
+      "description": "مسدود کردن اتصال‌های داخلی"
+    },
+    "filter/blockP2P": {
+      "name": "مسدود کردن P2P",
+      "description": "مسدود کردن اتصال‌های مستقیم"
+    },
+    "filter/customListFile": {
+      "name": "فهرست فیلتر سفارشی",
+      "description": "مسیر فایل فیلتر"
+    },
+    "filter/defaultAction": {
+      "name": "عمل پیش‌فرض",
+      "description": "عمل زمانی که هیچ قاعده‌ای مطابقت ندارد"
+    },
+    "filter/disableAutoPermit": {
+      "name": "غیرفعال کردن مجاز خودکار",
+      "description": "غیرفعال کردن مجاز کردن خودکار"
+    },
+    "filter/dnsQueryInterception": {
+      "name": "DNS یکپارچه",
+      "description": "رهگیری پرس‌وجوهای DNS"
+    },
+    "filter/domainHeuristics": {
+      "name": "هیوریستیک دامنه",
+      "description": "مسدود کردن دامنه‌های مشکوک"
+    },
+    "filter/enable": {
+      "name": "فیلتر حریم خصوصی",
+      "description": "فعال کردن فیلتر حریم خصوصی"
+    },
+    "filter/endpoints": {
+      "name": "قواعد خروجی",
+      "description": "قواعد برای اتصال‌های خروجی"
+    },
+    "filter/includeCNAMEs": {
+      "name": "مسدود کردن نام‌های مستعار دامنه",
+      "description": "مسدود کردن نام‌های مستعار CNAME"
+    },
+    "filter/includeSubdomains": {
+      "name": "مسدود کردن زیردامنه‌ها",
+      "description": "مسدود کردن زیردامنه‌ها از فهرست‌ها"
+    },
+    "filter/lists": {
+      "name": "فهرست‌های فیلتر",
+      "description": "فعال کردن فهرست‌های فیلتر"
+    },
+    "filter/permanentVerdicts": {
+      "name": "نتیجه‌های دائمی",
+      "description": "بهبود عملکرد"
+    },
+    "filter/preventBypassing": {
+      "name": "جلوگیری از دور زدن DNS",
+      "description": "جلوگیری از دور زدن DNS"
+    },
+    "filter/removeBlockedDNS": {
+      "name": "رد IPهای مسدود",
+      "description": "رد کردن نشانی‌های IP مسدودشده"
+    },
+    "filter/removeOutOfScopeDNS": {
+      "name": "DNS دید تفکیک‌شده",
+      "description": "تفکیک DNS عمومی و خصوصی"
+    },
+    "filter/serviceEndpoints": {
+      "name": "قواعد ورودی",
+      "description": "قواعد برای اتصال‌های ورودی"
+    },
+    "history/enable": {
+      "name": "تاریخچهٔ شبکه",
+      "description": "ذخیرهٔ تاریخچهٔ اتصال"
+    },
+    "history/keep": {
+      "name": "نگهداری تاریخچه",
+      "description": "تعداد روز نگهداری تاریخچه"
+    },
+    "spn/dnsExitPolicy": {
+      "name": "قواعد خروج DNS",
+      "description": "کشورها برای گره‌های خروج DNS"
+    },
+    "spn/enable": {
+      "name": "ماژول SPN",
+      "description": "فعال کردن ماژول SPN"
+    },
+    "spn/exitHubPolicy": {
+      "name": "قواعد خروج",
+      "description": "کشورها برای گره‌های خروج"
+    },
+    "spn/homePolicy": {
+      "name": "قواعد گرهٔ خانه",
+      "description": "کشورها برای گرهٔ خانه"
+    },
+    "spn/routingAlgorithm": {
+      "name": "الگوریتم SPN",
+      "description": "توازن بین سرعت و حریم خصوصی"
+    },
+    "spn/specialAccessCode": {
+      "name": "کد دسترسی SPN",
+      "description": "کد برای دسترسی آزمایشی"
+    },
+    "spn/transitHubPolicy": {
+      "name": "گره‌های عبور",
+      "description": "کشورها برای گره‌های عبور"
+    },
+    "spn/trustNodes": {
+      "name": "گره‌های مورد اعتماد",
+      "description": "گره‌های انجمن مورد اعتماد"
+    },
+    "spn/usagePolicy": {
+      "name": "قواعد SPN",
+      "description": "سایت‌هایی که باید از SPN مسیریابی شوند"
+    },
+    "spn/use": {
+      "name": "استفاده از SPN",
+      "description": "محافظت از ترافیک از طریق SPN"
+    },
+    "spn/useCommunityNodes": {
+      "name": "گره‌های انجمن",
+      "description": "استفاده از گره‌های غیر Safing"
+    },
+    "splittun/enable": {
+      "name": "ماژول تونل تفکیک‌شده",
+      "description": "راه‌اندازی ماژول تونل تفکیک‌شده. اگر خاموش باشد، قابلیت تونل تفکیک‌شده روی این دستگاه کاملاً غیرفعال می‌شود."
+    },
+    "splittun/use": {
+      "name": "استفاده از تونل تفکیک‌شده",
+      "description": "ترافیک مشخصی را از طریق یک رابط شبکهٔ دیگر مسیریابی کنید و مسیریابی پیش‌فرض سیستم را دور بزنید (برای دور زدن VPNها در برنامه‌های خاص مفید است).\n\nوقتی این را فعال کنید و گزینهٔ رابط شبکه خالی باشد، Portmaster تلاش می‌کند ترافیک شما را از رابط شبکهٔ فیزیکی پیش‌فرض مسیریابی کند.\n\nمهم: SPN بر تونل تفکیک‌شده اولویت دارد. برای استفاده از تونل تفکیک‌شده همراه با SPN، SPN را برای هر برنامه جداگانه پیکربندی کنید یا استثناهایی تعریف کنید تا تونل تفکیک‌شده اعمال شود."
+    },
+    "splittun/networkInterface": {
+      "name": "رابط شبکه",
+      "description": "رابط شبکه‌ای را که ترافیک تونل تفکیک‌شده باید از آن مسیریابی شود مشخص کنید. می‌توانید آن را با این موارد تعریف کنید:\n- نام رابط: \"Ethernet\"، \"Wi-Fi\"، \"wlan0\" و غیره.\n- نشانی IP رابط: \"192.168.1.1\"، \"10.0.0.1\" و غیره.\n- نشانی MAC رابط: \"00:1A:2B:3C:4D:5E\"، \"01:23:45:67:89:AB\" و غیره.\n\nبرای اینکه Portmaster خودش رابط شبکهٔ فیزیکی را تشخیص دهد و رابط‌های VPN مجازی را نادیده بگیرد، خالی بگذارید. این به دور زدن تونل‌های VPN کمک می‌کند. برای اطمینان بیشتر، اگر مقدار خالی آن‌گونه که انتظار دارید کار نکرد، می‌توانید رابط را دستی مشخص کنید.\n\nمهم: اگر رابط شبکه تشخیص داده نشود یا در دسترس نباشد، اتصال قطع می‌شود.\n\nمهم: SPN بر تونل تفکیک‌شده اولویت دارد. برای استفاده از تونل تفکیک‌شده همراه با SPN، SPN را برای هر برنامه جداگانه پیکربندی کنید یا استثناهایی تعریف کنید تا تونل تفکیک‌شده اعمال شود."
+    },
+    "splittun/usagePolicy": {
+      "name": "قواعد تونل تفکیک‌شده",
+      "description": "قواعد این‌که کدام اتصال‌ها باید یا نباید از تونل تفکیک‌شده مسیریابی شوند را سفارشی کنید. فقط زمانی فعال است که «استفاده از تونل تفکیک‌شده» فعال باشد.\n\nمهم: SPN بر تونل تفکیک‌شده اولویت دارد. برای استفاده از تونل تفکیک‌شده همراه با SPN، SPN را برای هر برنامه جداگانه پیکربندی کنید یا استثناهایی تعریف کنید تا تونل تفکیک‌شده اعمال شود."
+    },
+    "spn/publicHub/name": {
+      "name": "نام",
+      "description": "نام خوانا برای این Hub."
+    },
+    "spn/publicHub/group": {
+      "name": "گروه",
+      "description": "نام گروهی که این Hub به آن تعلق دارد."
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "نشانی تماس",
+      "description": "نشانی تماسی که اپراتور Hub از طریق آن در دسترس است."
+    },
+    "spn/publicHub/contactService": {
+      "name": "سرویس تماس",
+      "description": "نام سرویسی که نشانی تماس به آن مربوط است، اگر ایمیل نیست."
+    },
+    "spn/publicHub/hosters": {
+      "name": "میزبان‌ها",
+      "description": "فهرست همهٔ نهادها و سازمان‌های درگیر در میزبانی این Hub."
+    },
+    "spn/publicHub/datacenter": {
+      "name": "مرکز داده",
+      "description": "شناسهٔ مرکز داده‌ای که این Hub در آن میزبانی می‌شود."
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "نشانی IPv4 این Hub. باید از سراسر جهان قابل دسترسی باشد."
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "نشانی IPv6 این Hub. باید از سراسر جهان قابل دسترسی باشد."
+    },
+    "spn/publicHub/transports": {
+      "name": "ترابری‌ها",
+      "description": "فهرست ترابری‌هایی که این Hub پشتیبانی می‌کند."
+    },
+    "spn/publicHub/entry": {
+      "name": "ورود",
+      "description": "تعریف یک سیاست ورود. قالب مانند فهرست‌های نقطهٔ پایانی است. پیش‌فرض مجاز است."
+    },
+    "spn/publicHub/exit": {
+      "name": "خروج",
+      "description": "تعریف یک سیاست خروج. قالب مانند فهرست‌های نقطهٔ پایانی است. پیش‌فرض مجاز است."
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "اجازهٔ اتصال‌های رمزنگاری‌نشده",
+      "description": "اعلام اینکه این Hub برای پردازش اتصال‌های رمزنگاری‌نشده در دسترس است، همان‌طور که کلاینت‌ها تشخیص می‌دهند."
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "فقط از IPهای اعلام‌شده متصل شو",
+      "description": "فقط از نشانی‌های IP اعلام‌شده متصل شوید (به آن‌ها مقید شوید)."
+    },
+    "filter/excludePaths": {
+      "name": "پوشه‌های مستثنا‌شده",
+      "description": "برنامه‌هایی که از این پوشه‌ها یا زیرپوشه‌های آن‌ها اجرا می‌شوند، کاملاً از فیلتر حریم خصوصی عبور می‌کنند: بدون پرسش، بدون مسدودسازی و بدون فیلتر DNS."
+    },
+    "failedGenerateExport": "تولید برون‌بری ناموفق بود"
+  },
+  "folderExclusions": {
+    "title": "انتخاب پوشه",
+    "select": "انتخاب این پوشه",
+    "up": "بالا",
+    "refresh": "بازخوانی",
+    "manualPath": "یا مسیر را دستی وارد کنید",
+    "add": "افزودن",
+    "empty": "زیرپوشه‌ای وجود ندارد",
+    "loading": "در حال بارگذاری…",
+    "errorTitle": "پوشه باز نمی‌شود",
+    "drives": "درایوها",
+    "browse": "مرور…",
+    "rootHint": "کل یک درایو را نمی‌توان مستثنا کرد — پوشه‌ای درون آن را باز کنید.",
+    "truncated": "فقط 500 پوشهٔ اول نمایش داده می‌شود — برای باز کردن پوشه‌ای دیگر مسیر کامل را تایپ کنید."
+  },
+  "ui": {
+    "tipup": {
+      "tip": "نکته",
+      "next": "بعدی",
+      "readMore": "بیشتر بخوانید"
+    },
+    "pagination": {
+      "previous": "قبلی",
+      "next": "بعدی"
+    },
+    "select": {
+      "selectedCount": "{{count}} انتخاب‌شده",
+      "add": "افزودن"
+    }
+  },
+  "configValues": {
+    "allow": "مجاز",
+    "block": "مسدود",
+    "prompt": "پرسش",
+    "critical": "بحرانی",
+    "error": "خطا",
+    "warning": "هشدار",
+    "info": "اطلاعات",
+    "debug": "اشکال‌زدایی",
+    "trace": "ردیابی",
+    "simple_interface": "رابط ساده",
+    "advanced_interface": "رابط پیشرفته",
+    "developer_interface": "رابط توسعه‌دهنده",
+    "stable": "پایدار",
+    "beta": "Beta",
+    "experimental": "آزمایشی",
+    "support": "پشتیبانی",
+    "staging": "Staging",
+    "24h_dd_mm_yyyy": "24h DD-MM-YYYY",
+    "12h_mm_dd_yyyy": "12h MM/DD/YYYY",
+    "plain_vpn_mode": "حالت VPN ساده",
+    "speed_focused": "متمرکز بر سرعت",
+    "balanced": "متعادل",
+    "privacy_focused": "متمرکز بر حریم خصوصی"
+  },
+  "configUnits": {
+    "seconds": "ثانیه",
+    "days": "روز",
+    "minutes": "دقیقه",
+    "hours": "ساعت"
+  },
+  "connectionFields": {
+    "domain": "دامنه",
+    "profile": "برنامه",
+    "path": "مسیر فایل اجرایی",
+    "scope": "محدوده",
+    "as_owner": "ارائه‌دهنده",
+    "country": "کشور",
+    "direction": "جهت",
+    "started": "شروع‌شده",
+    "ended": "پایان‌یافته",
+    "remote_ip": "IP راه دور",
+    "verdict": "نتیجه",
+    "encrypted": "رمزنگاری‌شده",
+    "internal": "داخلی",
+    "asn": "ASN",
+    "tunneled": "SPN فعال",
+    "active": "فعال",
+    "allowed": "مجاز",
+    "from": "از",
+    "to": "به",
+    "remote_port": "پورت",
+    "bytes_sent": "بایت‌های ارسالی",
+    "bytes_received": "بایت‌های دریافتی"
+  },
+  "features": {
+    "secure_dns": "DNS امن",
+    "privacy_filter": "فیلتر حریم خصوصی",
+    "network_history": "تاریخچهٔ شبکه",
+    "bandwidth_visibility": "نمایش پهنای باند",
+    "split_tunneling": "تونل‌زنی تفکیک‌شده",
+    "safing_privacy_network": "Safing Privacy Network",
+    "packages": {
+      "free": "Free",
+      "plus": "Plus",
+      "pro": "Pro"
+    }
+  },
+  "updates": {
+    "title": "تازه‌ها",
+    "officialWarning": "کانال به‌روزرسانی «Official» است. به‌روزرسانی از به‌روزرسان رسمی، فایل‌های اجرایی محلی‌سازی‌شده و بستهٔ رابط کاربری را جایگزین می‌کند، بنابراین محلی‌سازی و پوشه‌های مستثنا‌شده از دست می‌روند.",
+    "channelOff": "بررسی به‌روزرسانی نرم‌افزار غیرفعال است، کانال به‌روزرسانی «Off» است.",
+    "currentVersion": "نسخهٔ نصب‌شده",
+    "availableVersion": "نسخهٔ موجود",
+    "publishedAt": "منتشرشده",
+    "loading": "در حال بارگذاری وضعیت به‌روزرسانی...",
+    "newerAvailable": "یک نسخهٔ انجمنی جدیدتر موجود است.",
+    "upToDate": "شما آخرین نسخهٔ انجمنی را اجرا می‌کنید.",
+    "releaseNotes": "یادداشت‌های انتشار",
+    "noReleaseNotes": "این نسخه یادداشتی ندارد.",
+    "checking": "در حال بررسی...",
+    "check": "بررسی به‌روزرسانی‌ها",
+    "install": "نصب به‌روزرسانی",
+    "installing": "در حال نصب...",
+    "checked": "بررسی به‌روزرسانی پایان یافت",
+    "installed": "به‌روزرسانی نصب شد",
+    "failedCheck": "بررسی به‌روزرسانی‌ها ناموفق بود",
+    "failedInstall": "نصب به‌روزرسانی ناموفق بود",
+    "unknownError": "خطای ناشناخته"
+  }
+}

@@ -145,6 +145,8 @@
     "shutdownAndRestart": "Tắt và khởi động lại",
     "tooltipCheckUpdates": "Kích hoạt kiểm tra cập nhật Portmaster và dữ liệu intelligence",
     "tooltipViewChangelog": "Xem tất cả ghi chú phát hành Portmaster trên GitHub",
+    "whatsNew": "Có gì mới",
+    "tooltipWhatsNew": "Ghi chú phát hành và cập nhật cộng đồng",
     "tooltipReloadUI": "Tải lại giao diện Portmaster mà không khởi động lại dịch vụ",
     "tooltipShowIntro": "Phát lại các màn hình giới thiệu",
     "tooltipReinitSPN": "Dừng SPN, xóa mọi bộ nhớ đệm rồi khởi động lại; tài khoản và cài đặt không thay đổi",
@@ -1121,7 +1123,7 @@
     },
     "filter/askTimeout": {
       "name": "Thời hạn lời nhắc",
-      "description": "Thời gian chờ trả lời lời nhắc"
+      "description": "Thời gian chờ phản hồi lời nhắc"
     },
     "filter/askWithSystemNotifications": {
       "name": "Lời nhắc trên màn hình",
@@ -1430,5 +1432,27 @@
       "plus": "Plus",
       "pro": "Pro"
     }
+  },
+  "updates": {
+    "title": "Có gì mới",
+    "officialWarning": "Kênh phát hành là \"Official\". Bản cập nhật từ trình cập nhật chính thức sẽ thay thế các tệp nhị phân đã bản địa hóa và gói giao diện, do đó bản địa hóa và các thư mục loại trừ sẽ bị mất.",
+    "channelOff": "Kiểm tra cập nhật phần mềm đã bị tắt, kênh phát hành là \"Off\".",
+    "currentVersion": "Phiên bản đã cài đặt",
+    "availableVersion": "Phiên bản khả dụng",
+    "publishedAt": "Đã phát hành",
+    "loading": "Đang tải trạng thái cập nhật...",
+    "newerAvailable": "Có bản phát hành cộng đồng mới hơn.",
+    "upToDate": "Bạn đang dùng bản phát hành cộng đồng mới nhất.",
+    "releaseNotes": "Ghi chú phát hành",
+    "noReleaseNotes": "Bản phát hành này không có ghi chú.",
+    "checking": "Đang kiểm tra...",
+    "check": "Kiểm tra cập nhật",
+    "install": "Cài đặt cập nhật",
+    "installing": "Đang cài đặt...",
+    "checked": "Đã kiểm tra xong cập nhật",
+    "installed": "Đã cài đặt cập nhật",
+    "failedCheck": "Kiểm tra cập nhật thất bại",
+    "failedInstall": "Cài đặt cập nhật thất bại",
+    "unknownError": "Lỗi không xác định"
   }
 }

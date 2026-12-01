@@ -145,6 +145,8 @@
     "shutdownAndRestart": "Shutdown and Restart",
     "tooltipCheckUpdates": "Trigger a check for available Portmaster and intelligence updates",
     "tooltipViewChangelog": "Browse all Portmaster release notes on GitHub",
+    "whatsNew": "What's new",
+    "tooltipWhatsNew": "Release notes and community updates",
     "tooltipReloadUI": "Reload the Portmaster UI without restarting the service",
     "tooltipShowIntro": "Replay the welcome introduction screens",
     "tooltipReinitSPN": "Stop the SPN, clear all caches, and restart it; account and settings are unchanged",
@@ -1430,5 +1432,27 @@
       "plus": "Plus",
       "pro": "Pro"
     }
+  },
+  "updates": {
+    "title": "What's new",
+    "officialWarning": "The update channel is \"Official\". An update from the official updater replaces the localized binaries and the UI bundle, so the localization and the excluded folders are lost.",
+    "channelOff": "Software update checks are disabled, the update channel is \"Off\".",
+    "currentVersion": "Installed version",
+    "availableVersion": "Available version",
+    "publishedAt": "Published",
+    "loading": "Loading the update state...",
+    "newerAvailable": "A newer community release is available.",
+    "upToDate": "You are running the latest community release.",
+    "releaseNotes": "Release notes",
+    "noReleaseNotes": "This release has no notes.",
+    "checking": "Checking...",
+    "check": "Check for updates",
+    "install": "Install update",
+    "installing": "Installing...",
+    "checked": "Update check finished",
+    "installed": "Update installed",
+    "failedCheck": "Failed to check for updates",
+    "failedInstall": "Failed to install the update",
+    "unknownError": "Unknown error"
   }
 }
