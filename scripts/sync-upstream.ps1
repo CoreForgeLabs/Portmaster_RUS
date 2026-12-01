@@ -50,7 +50,10 @@ param(
   [switch]$NoRelease,
   [switch]$NoPush,
   [switch]$Force,
-  [switch]$SkipTests
+  [switch]$SkipTests,
+  # -NoNotice убирает всплывающее уведомление: нужно для дрели, CI и запусков на
+  # сервере, где тост некому показывать.
+  [switch]$NoNotice
 )
 
 $ErrorActionPreference = "Stop"
@@ -126,6 +129,7 @@ function Write-Log([string]$Message) {
 function Write-Step([string]$Message) { Write-Log ("---- " + $Message) }
 
 function Send-Notice([string]$Title, [string]$Text) {
+  if ($NoNotice) { Write-Log ("уведомление подавлено (-NoNotice): " + $Title + " | " + $Text); return }
   # Тост без внешних модулей (BurntToast может быть не установлен).
   try {
     Add-Type -AssemblyName System.Windows.Forms | Out-Null
