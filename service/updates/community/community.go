@@ -260,11 +260,18 @@ func CurrentStatus(channel string) (*Status, error) {
 // Check queries the latest community release and returns the result. It fails
 // if the configured channel is not the community channel.
 func Check(ctx context.Context, channel string) (*Status, error) {
+	return checkWithConfig(ctx, channel, CurrentConfig())
+}
+
+// checkWithConfig is Check against an explicit configuration. Installation uses it
+// with the cache turned off: a conditional request (If-None-Match) can be answered
+// with 304 by a stale CDN edge right after a release is published, and installing
+// from that answer would bring an older build than the one the user asked for.
+func checkWithConfig(ctx context.Context, channel string, cfg Config) (*Status, error) {
 	if channel != ChannelCommunity {
 		return nil, fmt.Errorf("%w: %q", ErrNotCommunityChannel, channel)
 	}
 
-	cfg := CurrentConfig()
 	if cfg.ReleaseAPIURL == "" {
 		return nil, errors.New("community updates: no release API URL configured")
 	}

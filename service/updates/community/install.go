@@ -90,7 +90,12 @@ func Install(ctx context.Context, channel string, opts InstallOptions) (*Install
 	installCtx, cancel := context.WithTimeout(ctx, cfg.Timeout)
 	defer cancel()
 
-	status, err := Check(installCtx, channel)
+	// Ставим только по свежему ответу API: кэш нужен, чтобы показать обновление,
+	// но решение «что именно ставить» не должно опираться на документ, которому
+	// мог ответить 304 устаревший край CDN сразу после публикации релиза.
+	freshCfg := cfg
+	freshCfg.CacheFile = ""
+	status, err := checkWithConfig(installCtx, channel, freshCfg)
 	if err != nil {
 		return nil, err
 	}

@@ -6,6 +6,7 @@
  *   node scripts/verify-release.mjs --tag v2.2.9-r3
  *   node scripts/verify-release.mjs --tag v2.2.9-r3 --dir ../work/build/v2.2.9-r3
  *   node scripts/verify-release.mjs --tag v2.2.9-r3 --json
+ *   node scripts/verify-release.mjs --tag v2.2.9-r8 --commitish 786caf29   (тег стоит на этом коммите)
  *
  * Что проверяется:
  *   - релиз с таким тегом существует и не draft;
@@ -15,7 +16,10 @@
  *   - у каждого артефакта в манифесте корректный SHA-256 (64 hex), размер и https-URL
  *     с разрешённого хоста (тот же белый список, что в service/updates/community);
  *   - SHA-256 и размеры из манифеста совпадают с дайджестами, которые посчитал GitHub;
- *   - если задан --dir: локальные файлы побайтово те же (SHA-256 + размер).
+ *   - если задан --dir: локальные файлы побайтово те же (SHA-256 + размер);
+ *   - если задан --commitish: тег на GitHub указывает ровно на этот коммит. Это ловит
+ *     случай, когда релиз создан через API без target_commitish и GitHub поставил тег
+ *     на вершину ветки по умолчанию (у нас development) вместо собранного коммита.
  *
  * Коды возврата: 0 — всё сошлось, 1 — есть расхождения, 2 — проверку не удалось выполнить
  * (нет сети, нет ответа API).
@@ -49,6 +53,7 @@ function parseArgs(argv) {
     owner: arg('--owner', 'CoreForgeLabs'),
     repo: arg('--repo', 'Portmaster_RUS'),
     localDir: arg('--dir'),
+    commitish: arg('--commitish'),
     token: process.env.GITHUB_TOKEN || process.env.PORTMASTER_RU_GH_TOKEN || '',
   };
 }
@@ -157,6 +162,38 @@ async function main() {
 
   if (release.draft) fail('релиз помечен как draft');
   if (release.tag_name !== args.tag) fail('тег ответа ' + release.tag_name + ' не равен запрошенному ' + args.tag);
+
+// Тег должен указывать на тот коммит, из которого собраны артефакты: иначе релиз
+// помечен чужим кодом и по нему нельзя воспроизвести сборку.
+if (args.commitish) {
+  const want = String(args.commitish).trim().toLowerCase();
+  try {
+    const refRes = await fetch(apiUrl + '/git/ref/tags/' + encodeURIComponent(args.tag), { headers, cache: 'no-store' });
+    if (!refRes.ok) {
+      fail('не удалось прочитать тег ' + args.tag + ' через API: HTTP ' + refRes.status);
+    } else {
+      const ref = await refRes.json();
+      let sha = ref && ref.object ? String(ref.object.sha || '') : '';
+      const kind = ref && ref.object ? String(ref.object.type || '') : '';
+      if (kind === 'tag' && sha) {
+        const tagRes = await fetch(apiUrl + '/git/tags/' + sha, { headers, cache: 'no-store' });
+        if (!tagRes.ok) fail('тег аннотированный, но объект тега не читается: HTTP ' + tagRes.status);
+        else {
+          const tagObj = await tagRes.json();
+          sha = tagObj && tagObj.object ? String(tagObj.object.sha || '') : '';
+        }
+      }
+      if (!sha) fail('у тега ' + args.tag + ' не удалось определить коммит');
+      else if (!sha.toLowerCase().startsWith(want) && !want.startsWith(sha.toLowerCase())) {
+        fail('тег ' + args.tag + ' стоит на коммите ' + sha.slice(0, 7) + ', а собран из ' + want.slice(0, 7));
+      } else {
+        note('тег ' + args.tag + ' -> коммит ' + sha.slice(0, 7) + ' (' + (kind === 'tag' ? 'аннотированный' : 'легковесный') + ')');
+      }
+    }
+  } catch (err) {
+    fail('проверка коммита тега не удалась: ' + (err && err.message ? err.message : err));
+  }
+}
   note('релиз: ' + release.html_url);
 
   const assets = Array.isArray(release.assets) ? release.assets : [];

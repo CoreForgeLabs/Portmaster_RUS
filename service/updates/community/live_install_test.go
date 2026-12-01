@@ -162,14 +162,17 @@ func TestLiveCommunityInstall(t *testing.T) {
 
 	// 6. Установленное ядро сообщает версию с русской ревизией: именно эту строку канал
 	// обновлений берёт как текущую, поэтому после установки релиз уже не предлагается.
+	// Сравниваем с тем, что реально установлено (result.Version), а не со статусом,
+	// прочитанным раньше по сети: сразу после публикации край CDN ещё отдаёт прошлый
+	// /releases/latest, и такая проверка падала бы на гонке, а не на дефекте.
 	selfVersion := exec.CommandContext(ctx, filepath.Join(bin, "portmaster-core.exe"), "version")
 	selfVersion.Dir = bin
 	versionOut, err := selfVersion.Output()
 	if err != nil {
 		t.Fatalf("version установленного ядра: %s", err)
 	}
-	if !strings.Contains(string(versionOut), status.AvailableVersion) {
-		t.Errorf("ядро сообщает %q, ожидалась версия %q", strings.SplitN(string(versionOut), "\n", 2)[0], status.AvailableVersion)
+	if !strings.Contains(string(versionOut), result.Version) {
+		t.Errorf("ядро сообщает %q, ожидалась версия %q", strings.SplitN(string(versionOut), "\n", 2)[0], result.Version)
 	}
 	t.Logf("установленное ядро: %s", strings.SplitN(string(versionOut), "\n", 2)[0])
 

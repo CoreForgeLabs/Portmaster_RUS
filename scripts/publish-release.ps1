@@ -33,6 +33,7 @@ param(
   [string]$Owner         = "",
   [string]$RepoName      = "",
   [string]$Tag           = "",
+  [string]$Commitish     = "",   # коммит, на который встанет тег (по умолчанию HEAD)
   [string]$Version       = "",
   [string]$UpstreamTag   = "",
   [string]$UpstreamVersion = "",
@@ -269,6 +270,38 @@ if ($NotesFile -and (Test-Path $NotesFile)) {
 
 if (-not $UpstreamVersion) { $UpstreamVersion = (($Version -split "-r")[0]) }
 
+# ---- тег ----------------------------------------------------------------------
+# GitHub при создании релиза ставит тег на target_commitish, а если его не передать —
+# на вершину ветки по умолчанию (у нас development, то есть старый коммит).
+# Поэтому тег готовим сами: аннотированный, ровно на том коммите, из которого собрано.
+if (-not $Commitish) { $Commitish = (& $script:GitExe -C $Repo rev-parse HEAD 2>$null) }
+if (-not $Commitish) { throw "не удалось определить коммит для тега (git rev-parse HEAD в $Repo)" }
+$Commitish = ($Commitish -replace "\s", "")
+if ($Commitish.Length -gt 40) { $Commitish = $Commitish.Substring(0, 40) }
+Write-Log ("тег " + $Tag + " ставится на коммит " + $Commitish.Substring(0, 7))
+if ($WhatIf) {
+  Write-Log ("  WHATIF: тег " + $Tag + " не создаётся и не отправляется")
+} else {
+  $tagType = ""
+  try { $tagType = (& $script:GitExe -C $Repo cat-file -t $Tag 2>$null) } catch { $tagType = "" }
+  $localTagSha = ""
+  if ($tagType) { try { $localTagSha = (& $script:GitExe -C $Repo rev-parse ($Tag + "^{commit}") 2>$null) } catch { $localTagSha = "" } }
+  if ($tagType -and $localTagSha -eq $Commitish -and $tagType -eq "tag") {
+    Write-Log ("  тег уже есть и указывает на нужный коммит")
+  } else {
+    if ($tagType) {
+      Write-Log ("  пересоздаю тег (был " + $tagType + " на " + $localTagSha.Substring(0, [Math]::Min(7, $localTagSha.Length)) + ")")
+      & $script:GitExe -C $Repo tag -d $Tag | Out-Null
+    }
+    & $script:GitExe -C $Repo tag -a $Tag $Commitish -m ("Portmaster RUS " + $Version + ": сборка из " + $Commitish) | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw ("не удалось создать тег " + $Tag + " на " + $Commitish) }
+    Write-Log ("  создан аннотированный тег " + $Tag)
+  }
+  & $script:GitExe -C $Repo push origin ("refs/tags/" + $Tag) --force | Out-Null
+  if ($LASTEXITCODE -ne 0) { throw ("не удалось отправить тег " + $Tag + " в origin") }
+  Write-Log ("  тег отправлен в origin")
+}
+
 # ------------------------------------------------------- создание/обновление --
 $existing = $null
 try {
@@ -290,14 +323,23 @@ if ($existing) {
   $rel = Invoke-RestMethod -Uri ($apiBase + "/releases/" + $existing.id) -Headers $headers -Method Patch -Body ([Text.Encoding]::UTF8.GetBytes($patch)) -ContentType "application/json; charset=utf-8" -TimeoutSec 40
 } else {
   $payload = @{
-    tag_name   = $Tag
-    name       = $releaseName
-    body       = $body
-    draft      = [bool]$Draft
-    prerelease = [bool]$Prerelease
+    target_commitish  = $Commitish
+    tag_name          = $Tag
+    name              = $releaseName
+    body              = $body
+    draft            = [bool]$Draft
+    prerelease        = [bool]$Prerelease
   } | ConvertTo-Json -Depth 4
   $rel = Invoke-RestMethod -Uri ($apiBase + "/releases") -Headers $headers -Method Post -Body ([Text.Encoding]::UTF8.GetBytes($payload)) -ContentType "application/json; charset=utf-8" -TimeoutSec 60
   Write-Log ("релиз создан: " + $rel.html_url)
+
+# Релиз, созданный не через веб-интерфейс, иногда приезжает черновиком: снимаем флаг,
+# иначе канал обновлений его не увидит (ядро читает только опубликованные релизы).
+if (-not $Draft -and $rel.draft) {
+  Write-Log "  релиз приехал черновиком, снимаю флаг draft"
+  $rel = Invoke-RestMethod -Uri ($apiBase + "/releases/" + $rel.id) -Headers $headers -Method Patch -Body ([Text.Encoding]::UTF8.GetBytes((@{ draft = $false } | ConvertTo-Json))) -ContentType "application/json; charset=utf-8" -TimeoutSec 40
+  if ($rel.draft) { throw ("релиз " + $Tag + " остался черновиком: канал обновлений его не увидит") }
+}
 }
 
 # ------------------------------------------------------------------- загрузка --
@@ -467,7 +509,7 @@ if (-not $SkipVerify) {
       # error: публикатор завершался кодом 1, обрывая лог на этой строке, вместо кода 15
       # с текстом причины. На время вызова stderr не должен валить скрипт.
       $ErrorActionPreference = "Continue"
-      $verifyOut = & $nodeExe $verifyScript --tag $Tag --dir $ArtifactsDir 2>&1
+      $verifyOut = & $nodeExe $verifyScript --tag $Tag --dir $ArtifactsDir --commitish $Commitish 2>&1
       $verifyCode = $LASTEXITCODE
     } finally {
       $ErrorActionPreference = $__prevErrPref
@@ -479,7 +521,25 @@ if (-not $SkipVerify) {
       Write-Log ("ОШИБКА: релиз " + $Tag + " опубликован, но проверка не прошла (код " + $verifyCode + "). Смотри FAIL выше.")
       exit 15
     }
-    Write-Log "проверка релиза: OK"
+    # тег на GitHub должен указывать на тот же коммит, из которого собраны артефакты
+$remoteTag = ""
+try { $remoteTag = (& $script:GitExe -C $Repo ls-remote --tags origin ("refs/tags/" + $Tag) 2>$null) } catch { $remoteTag = "" }
+try { $localHead = (& $script:GitExe -C $Repo rev-parse ($Tag + "^{commit}") 2>$null) } catch { $localHead = "" }
+if (-not ($remoteTag -match [regex]::Escape($Commitish.Substring(0,7)))) {
+  throw ("тег " + $Tag + " на origin не содержит коммит " + $Commitish.Substring(0,7) + ": релиз помечен не тем кодом")
+}
+Write-Log ("  тег " + $Tag + " -> коммит " + $Commitish.Substring(0,7) + " (аннотированный, на origin)")
+
+# Поиск релиза по тегу должен возвращать именно этот релиз: если тег пересоздавали,
+# GitHub какое-то время отдаёт 404 и публикатор мог создать второй релиз с тем же тегом.
+$byTag = $null
+try { $byTag = Invoke-RestMethod -Uri ($apiBase + "/releases/tags/" + $Tag) -Headers $headers -Method Get -TimeoutSec 40 } catch { $byTag = $null }
+if (-not $byTag) { throw ("релиз не находится по тегу " + $Tag + ": канал обновлений его не увидит") }
+if ($byTag.id -ne $rel.id) { throw ("по тегу " + $Tag + " находится другой релиз (id " + $byTag.id + ", публиковали " + $rel.id + ")") }
+if ($byTag.draft) { throw ("релиз " + $Tag + " помечен черновиком") }
+Write-Log ("  релиз находится по тегу: id " + $byTag.id)
+
+Write-Log "проверка релиза: OK"
   }
 }
 
