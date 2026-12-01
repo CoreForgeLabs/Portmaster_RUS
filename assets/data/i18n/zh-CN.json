@@ -4,39 +4,39 @@
     "cancel": "取消",
     "close": "关闭",
     "delete": "删除",
-    "edit": "",
+    "edit": "编辑",
     "add": "添加",
-    "remove": "",
-    "confirm": "",
+    "remove": "删除",
+    "confirm": "确认",
     "yes": "是",
     "no": "否",
-    "ok": "",
-    "loading": "",
+    "ok": "确定",
+    "loading": "加载中...",
     "search": "搜索",
-    "filter": "",
+    "filter": "筛选",
     "clear": "清除",
-    "reset": "",
-    "apply": "",
-    "back": "",
+    "reset": "重置",
+    "apply": "应用",
+    "back": "返回",
     "next": "下一步",
-    "previous": "",
-    "enabled": "",
+    "previous": "上一步",
+    "enabled": "已启用",
     "enable": "启用",
     "disabled": "已禁用",
     "active": "活动",
-    "inactive": "",
+    "inactive": "未启用",
     "all": "全部",
-    "none": "",
+    "none": "无",
     "other": "其他",
-    "unknown": "",
+    "unknown": "未知",
     "never": "永不过期",
-    "now": "",
+    "now": "刚刚",
     "today": "今天",
-    "yesterday": "",
-    "error": "",
+    "yesterday": "昨天",
+    "error": "错误",
     "warning": "警告",
     "info": "信息",
-    "success": "",
+    "success": "成功",
     "import": "导入",
     "customize": "自定义",
     "custom": "自定义",
@@ -47,42 +47,42 @@
     "title": "标题",
     "faq": "常见问题",
     "where": "其中",
-    "by": "",
+    "by": "由",
     "beta": "测试版",
     "experimental": "实验性",
     "advanced": "高级",
     "developer": "开发者",
     "home": "入口",
     "exit": "出口",
-    "noLocation": "",
-    "community": "",
+    "noLocation": "无位置",
+    "community": "社区",
     "prompting": "连接询问",
     "destination": "目标位置",
     "interferingSettings": "以下已启用设置可能造成干扰：",
-    "groupBy": "",
-    "sort": "",
+    "groupBy": "分组方式",
+    "sort": "排序",
     "automatic": "自动",
     "getPro": "获取 Pro",
     "yourDevice": "你的设备",
-    "asOrgNotInDB": "",
+    "asOrgNotInDB": "AS 组织不在数据库中",
     "logout": "退出登录",
     "refresh": "刷新",
     "reload": "重新加载",
     "clearAll": "全部清除",
     "openAccountPage": "打开账户页面",
-    "saved": "",
-    "restartRequired": "",
-    "reloadRequired": "",
-    "invalidValue": "",
-    "lastReload": "",
-    "showMore": "",
-    "showLess": "",
+    "saved": "已保存",
+    "restartRequired": "需要重启",
+    "reloadRequired": "需要重新加载",
+    "invalidValue": "无效值",
+    "lastReload": "上次重新加载",
+    "showMore": "显示更多身份",
+    "showLess": "显示更少身份",
     "more": "更多",
-    "comingSoon": "",
+    "comingSoon": "即将推出",
     "availableIn": "可用于",
     "upgrade": "升级",
-    "in": "",
-    "via": "",
+    "in": "于",
+    "via": "经由",
     "expand": "展开",
     "collapse": "折叠",
     "seeNotifications": "查看通知",
@@ -92,24 +92,24 @@
     "copyFailed": "复制到剪贴板失败",
     "urlCopiedToClipboard": "网址已复制到剪贴板",
     "maybeLater": "稍后再说",
-    "restartPortmaster": "",
-    "reloadToApplyLanguage": ""
+    "restartPortmaster": "重启 Portmaster",
+    "reloadToApplyLanguage": "重新加载界面以将语言应用到日期和帮助文本"
   },
   "search": {
     "placeholder": "搜索连接，按 Enter 应用",
     "fullTextSearch": "全文搜索：",
-    "filterBy": "",
+    "filterBy": "筛选条件",
     "searchFaqs": "搜索常见问题",
     "summarizeReport": "简要描述你的报告",
-    "loadingSuggestions": "",
-    "noSuggestions": "",
-    "toPerformFullTextSearch": ""
+    "loadingSuggestions": "正在加载建议...",
+    "noSuggestions": "没有与您的查询匹配的建议。按",
+    "toPerformFullTextSearch": "执行全文搜索。"
   },
   "nav": {
     "dashboard": "仪表盘",
     "networkActivity": "网络活动",
     "appsAndProfiles": "应用与配置档案",
-    "spn": "",
+    "spn": "Safing Privacy Network",
     "globalSettings": "全局设置",
     "getHelp": "获取帮助",
     "versionAndTools": "版本与工具",
@@ -117,19 +117,19 @@
     "releaseChannel": "发布通道：",
     "shutdown": "关闭 Portmaster",
     "restart": "重启 Portmaster",
-    "pause": "",
-    "resume": "",
-    "pauseSpn": "",
-    "pauseAll": "",
+    "pause": "暂停",
+    "resume": "恢复",
+    "pauseSpn": "暂停 SPN",
+    "pauseAll": "暂停全部保护",
     "notifications": "通知",
-    "language": "",
+    "language": "语言",
     "checkUpdates": "检查更新",
     "viewChangelog": "查看更新日志",
     "reloadUI": "重新加载界面",
     "showIntro": "显示入门界面",
-    "reinitSPN": "",
+    "reinitSPN": "重新初始化 SPN",
     "logoutCompletely": "完全退出登录",
-    "resetBroadcast": "",
+    "resetBroadcast": "重置广播状态",
     "clearDNS": "清除 DNS 缓存",
     "openDataDir": "打开数据目录",
     "copyDebugInfo": "复制调试信息",
@@ -143,27 +143,27 @@
     "resumeNow": "立即恢复",
     "pauseAndResume": "暂停与恢复",
     "shutdownAndRestart": "关闭与重启",
-    "tooltipCheckUpdates": "",
-    "tooltipViewChangelog": "",
-    "tooltipReloadUI": "",
-    "tooltipShowIntro": "",
-    "tooltipReinitSPN": "",
-    "tooltipLogoutCompletely": "",
-    "tooltipResetBroadcast": "",
-    "tooltipClearDNS": "",
-    "tooltipCleanupHistory": "",
-    "tooltipOpenDataDir": "",
-    "tooltipCopyDebugInfo": "",
-    "pausedBoth": "",
-    "pausedPortmaster": "",
-    "pausedSpn": "",
+    "tooltipCheckUpdates": "立即检查可用的 Portmaster 和情报更新",
+    "tooltipViewChangelog": "在 GitHub 上浏览所有 Portmaster 发行说明",
+    "tooltipReloadUI": "在不重启服务的情况下重新加载 Portmaster 界面",
+    "tooltipShowIntro": "重新播放欢迎介绍界面",
+    "tooltipReinitSPN": "停止 SPN、清除所有缓存并重新启动；账户和设置保持不变",
+    "tooltipLogoutCompletely": "退出登录并从本设备清除所有本地 SPN 账户数据",
+    "tooltipResetBroadcast": "清除已忽略状态，使所有通知重新显示",
+    "tooltipClearDNS": "清空本地 DNS 解析器缓存",
+    "tooltipCleanupHistory": "应用历史记录保留设置，删除过期的连接记录",
+    "tooltipOpenDataDir": "打开 Portmaster 存储数据的文件夹",
+    "tooltipCopyDebugInfo": "将诊断信息复制到剪贴板以提供支持",
+    "pausedBoth": "Portmaster 和 SPN 已暂停",
+    "pausedPortmaster": "Portmaster 已暂停",
+    "pausedSpn": "SPN 已暂停",
     "reloadingUi": "正在重新加载界面…",
     "failedReloadUi": "重新加载界面失败",
-    "spnReinitialized": "",
+    "spnReinitialized": "已重新初始化 SPN",
     "failedSpnReinit": "重新初始化 SPN 失败",
     "logout": "退出登录",
     "loggedOutSpn": "你已完全退出 SPN 登录。",
-    "dnsCacheCleared": "",
+    "dnsCacheCleared": "DNS 缓存已清空",
     "failedDnsClear": "清除 DNS 缓存失败。",
     "historyCleaned": "网络历史已清理",
     "failedHistoryCleanup": "清理网络历史失败。",
@@ -180,25 +180,25 @@
     "resumingPortmaster": "正在恢复 Portmaster…",
     "resumingSpn": "正在恢复 SPN…",
     "failedResume": "恢复失败",
-    "failedOpenDataDir": "",
+    "failedOpenDataDir": "无法打开数据目录",
     "notificationsCleared": "通知状态已清除",
     "failedResetNotifications": "重置通知状态失败。",
     "failedLoadingDebugData": "加载调试数据失败",
-    "connectingToPortmaster": "",
-    "shuttingDownPortmaster": "",
-    "restartingPortmaster": "",
+    "connectingToPortmaster": "正在连接 Portmaster",
+    "shuttingDownPortmaster": "正在关闭 Portmaster",
+    "restartingPortmaster": "正在重启 Portmaster",
     "shutdownWarning": "关闭 Portmaster 将停止其全部组件，并使系统失去 Portmaster 的保护！",
-    "shutDownPortmaster": "",
+    "shutDownPortmaster": "关闭 Portmaster",
     "shuttingDown": "正在关闭",
-    "failedShutDown": ""
+    "failedShutDown": "关闭失败"
   },
   "dashboard": {
     "title": "仪表盘",
     "welcomeBack": "欢迎回来！",
-    "welcomeBackUser": "",
+    "welcomeBackUser": "欢迎回来，{{username}}！",
     "currentPlan": "你当前的套餐是",
-    "portmasterFree": "",
-    "endsIn": "",
+    "portmasterFree": "Portmaster Free",
+    "endsIn": "结束于",
     "endsNever": "永不过期",
     "autoRenewsIn": "，并将在以下时间后自动续订",
     "accountDetails": "账户详情",
@@ -210,9 +210,9 @@
     "activeApps": "活动应用",
     "dataReceived": "接收数据",
     "dataSent": "发送数据",
-    "spnIdentities": "",
+    "spnIdentities": "SPN 身份",
     "availableInPlus": "Portmaster Plus 版可用",
-    "availableInPro": "",
+    "availableInPro": "在 Portmaster Pro 中可用",
     "activeBlockedConnections": "活动 / 已阻止连接",
     "connectionsTunneledSpn": "通过 SPN 隧道的连接",
     "recentConnectionsPerCountry": "各国家/地区的近期连接",
@@ -229,52 +229,52 @@
     "title": "网络活动",
     "networkActivity": "网络活动",
     "connections": "连接",
-    "historyAvailable": "",
-    "noHistoryData": "",
-    "searchHint": "",
+    "historyAvailable": "网络历史数据可追溯至",
+    "noHistoryData": "没有可用的网络历史数据。",
+    "searchHint": "使用搜索栏和下拉菜单搜索并筛选最近 10 分钟的网络流量。如已启用，还可搜索全部网络历史数据。",
     "blocked": "已阻止",
     "allowed": "已允许",
-    "failed": "",
-    "tunneled": "",
+    "failed": "失败",
+    "tunneled": "已隧道传输",
     "encrypted": "已加密",
     "internal": "内部连接",
     "details": "详情",
     "process": "进程",
     "domain": "域名",
-    "ip": "",
+    "ip": "IP 地址",
     "port": "端口",
     "protocol": "协议：",
     "country": "国家/地区",
     "started": "开始于",
     "ended": "已结束",
     "duration": "持续时间：",
-    "bytesIn": "",
-    "bytesOut": "",
+    "bytesIn": "接收字节",
+    "bytesOut": "发送字节",
     "verdict": "判定结果",
     "reason": "原因：",
-    "profile": "",
+    "profile": "配置档案",
     "scope": "范围",
     "exitNode": "出口节点",
-    "entryNode": "",
+    "entryNode": "入口节点",
     "route": "路由",
     "dataUsage": "数据用量",
-    "copyJSON": "",
+    "copyJSON": "复制 JSON",
     "internetPeerToPeer": "互联网点对点",
     "internetMulticast": "互联网组播",
     "deviceLocal": "设备本地",
     "lanPeerToPeer": "局域网点对点",
     "lanMulticast": "局域网组播",
-    "spnTunnel": "",
-    "results": "",
-    "ofTotalConnections": "",
+    "spnTunnel": "SPN 隧道",
+    "results": "结果",
+    "ofTotalConnections": "共 {{count}} 个连接中的",
     "useAsFilter": "用作筛选条件",
     "copyQueryToClipboard": "复制查询到剪贴板",
     "internalConnectionsDevMode": "内部连接仅在开发者模式下显示",
     "app": "应用",
-    "global": "",
-    "proTipShiftClick": "",
-    "proTipShiftHighlight": "",
-    "proTipCtrlCopy": "",
+    "global": "全局",
+    "proTipShiftClick": "使用 <pre>Shift + 单击</pre> 将连接属性添加到当前筛选条件。",
+    "proTipShiftHighlight": "按住 <pre>Shift</pre> 可高亮显示可用于筛选的属性。",
+    "proTipCtrlCopy": "按住 <pre>CTRL</pre> 并单击属性即可将其复制到剪贴板。",
     "splitTunnel": "分流隧道",
     "routedThroughInterface": "此连接通过以下网络接口路由",
     "profileRevision": "配置档案修订号：",
@@ -282,69 +282,69 @@
     "internalConnection": "内部连接：",
     "localAddress": "本地地址：",
     "direction": "方向",
-    "spnProtected": "",
-    "tlsVersion": "",
-    "tlsSni": "",
-    "tlsCertificate": "",
+    "spnProtected": "SPN 保护",
+    "tlsVersion": "TLS 版本",
+    "tlsSni": "TLS SNI",
+    "tlsCertificate": "TLS 证书",
     "trustChain": "信任链",
     "query": "查询：",
     "response": "响应：",
     "servedFromCache": "来自缓存：",
     "expires": "过期时间：",
     "remotePeer": "远端节点：",
-    "asOrg": "",
+    "asOrg": "AS 组织",
     "binaryPath": "程序文件路径",
     "appliedSetting": "命中的设置：",
     "appSetting": "应用设置",
     "globalSetting": "全局设置",
-    "fromAppSettings": "",
+    "fromAppSettings": "来自应用设置",
     "fromGlobalSettings": "来自全局设置",
     "notRoutedThroughSpn": "此连接未通过 Safing Privacy Network 路由。",
-    "tunnelInfoUnavailable": "",
+    "tunnelInfoUnavailable": "该连接经 Safing Privacy Network 路由，但隧道信息不可用。请尝试重新加载连接。",
     "pathCosts": "路径成本：",
     "routingAlgorithm": "路由算法：",
-    "incoming": "",
-    "outgoing": "",
+    "incoming": "入站",
+    "outgoing": "出站",
     "dnsRequest": "DNS 请求",
     "endedLower": "已结束",
     "startedLower": "开始于",
-    "startedAt": "",
+    "startedAt": "开始于 {{time}}",
     "searchHistory": "搜索历史：",
     "loadingChart": "正在加载图表",
-    "inSeconds": "",
+    "inSeconds": "（{{interval}} 秒后）",
     "allConnectionsRemoved": "所有在 10 分钟前结束的连接均已移除。",
     "loadingConnections": "正在加载连接…",
     "proTipPress": "按下",
     "proTipQuickSearch": "可在任意页面调出快速搜索框。",
     "proTipKeyboardNav": "使用键盘方向键浏览搜索建议。按",
-    "proTipEnterSearch": "",
+    "proTipEnterSearch": "以搜索该建议，或使用",
     "proTipShiftEnterAdd": "将其添加到搜索文本中。",
     "proTipInsideSearchUse": "在搜索框中，使用",
     "proTipForceLoad": "可强制加载搜索建议。",
     "internalError": "内部错误",
     "failedLoadChart": "加载图表失败：",
-    "failedLoadBandwidthChart": "",
-    "copiedValues": "",
-    "queryCopied": "",
-    "queryCopiedHint": "",
-    "invalidSearchQuery": "",
-    "columnNotAllowedGroupBy": "",
-    "columnNotAllowedOrderBy": "",
-    "columnNotAllowedFilter": "",
+    "failedLoadBandwidthChart": "无法加载带宽图表：",
+    "copiedValues": "已成功将 {{value}} 复制到剪贴板",
+    "queryCopied": "查询已复制到剪贴板",
+    "queryCopiedHint": "现在就去分享您的查询吧！",
+    "invalidSearchQuery": "无效的搜索查询",
+    "columnNotAllowedGroupBy": "列 {{column}} 不允许用于分组",
+    "columnNotAllowedOrderBy": "列 {{column}} 不允许用于排序",
+    "columnNotAllowedFilter": "列 {{column}} 不允许用于筛选",
     "notConditionsUnsupported": "暂不支持 NOT 条件",
-    "failedFetchCountryData": ""
+    "failedFetchCountryData": "无法获取国家/地区数据"
   },
   "apps": {
-    "title": "",
-    "overview": "",
+    "title": "应用程序",
+    "overview": "概览",
     "settings": "设置",
     "history": "历史记录",
     "active": "活动",
-    "recentlyUsed": "",
+    "recentlyUsed": "最近使用",
     "recentlyEdited": "最近编辑",
     "other": "其他",
     "allApps": "所有应用",
-    "noApps": "",
+    "noApps": "未找到应用程序",
     "noAppsMatch": "没有应用与搜索词匹配。",
     "blockConnections": "阻止连接",
     "useSPN": "使用 SPN",
@@ -353,15 +353,15 @@
     "viewAll": "查看全部",
     "quickSettings": "快捷设置",
     "appSettings": "应用设置",
-    "globalDefault": "",
-    "appSpecific": "",
+    "globalDefault": "全局默认",
+    "appSpecific": "应用专属",
     "createProfile": "新建配置档案",
     "importProfile": "导入配置档案",
     "mergeOrDelete": "合并或删除配置档案",
     "manage": "管理",
     "mergeProfiles": "合并配置档案",
     "deleteProfiles": "删除配置档案",
-    "selected": "",
+    "selected": "已选择",
     "settingsEdited": "设置已编辑",
     "connections": "连接",
     "dataUsage": "数据用量",
@@ -387,79 +387,79 @@
     "binary": "程序文件：",
     "activeConnections": "活动连接",
     "networkHistory": "网络历史：",
-    "asOf": "",
-    "removeConnections": "",
-    "none": "",
-    "networkHistoryTooltip": "",
+    "asOf": "截至",
+    "removeConnections": "全部移除",
+    "none": "无",
+    "networkHistoryTooltip": "网络历史功能在 Portmaster Plus 中可用",
     "internal": "内部连接",
     "source": "来源：",
     "revision": "修订号：",
     "layers": "层级：",
     "description": "说明",
     "fingerprints": "指纹",
-    "fingerprintsDescription": "",
+    "fingerprintsDescription": "此配置档案将应用于匹配以下任一指纹的进程：",
     "deleteProfile": "删除配置档案",
-    "deleteProfileDescription": "",
+    "deleteProfileDescription": "您可以完全删除此配置档案以清除所有设置。应用一旦开始使用网络，该配置档案将自动以默认设置重新创建。",
     "debugging": "调试",
-    "debuggingDescription": "",
+    "debuggingDescription": "报告此应用的问题时，请务必附上以下调试信息：",
     "copyDebugInfo": "复制调试信息",
     "insights": "洞察",
     "delete": "删除",
-    "updated": "",
+    "updated": "已更新",
     "getPlus": "获取 Plus",
     "enableSplitTunnelingToUse": "请先启用分流隧道。",
     "splittunInterfering": "可能干扰分流隧道的设置：",
-    "splittunSpnFullOverride": "",
-    "splittunSpnPartialOverride": "",
+    "splittunSpnFullOverride": "SPN 正在路由所有流量，完全绕过分割隧道",
+    "splittunSpnPartialOverride": "SPN 正在路由未排除的连接，部分绕过分割隧道",
     "profileIdChanged": "配置档案 ID 已更改",
     "profileRekeyed": "指纹变更导致配置档案重新生成了标识。请在应用列表中重新打开该应用以继续编辑。",
     "historyRemoved": "历史记录已成功删除",
     "failedRemoveHistory": "删除历史记录失败",
     "failedGetProfile": "获取配置档案失败",
-    "deletingProfile": "",
+    "deletingProfile": "正在删除配置档案 {{name}}",
     "deleteProfileWarning": "确定要删除此配置档案吗？其中全部设置都将丢失。",
     "confirmDeleteProfile": "确定要删除此配置档案吗？",
     "confirmProfileDeletion": "确认删除配置档案",
     "yesDelete": "是，删除",
     "profileDeleted": "配置档案已删除",
-    "profileDeletedDesc": "",
+    "profileDeletedDesc": "已成功删除配置档案 {{name}}",
     "deleteSelectedProfiles": {
-      "one": "",
-      "few": "",
-      "many": "",
-      "other": ""
+      "one": "确定要删除 {{count}} 个选定的配置档案吗？",
+      "few": "确定要删除 {{count}} 个选定的配置档案吗？",
+      "many": "确定要删除 {{count}} 个选定的配置档案吗？",
+      "other": "确定要删除 {{count}} 个选定的配置档案吗？"
     },
-    "selectedProfilesDeleted": "",
+    "selectedProfilesDeleted": "配置档案已删除",
     "selectedProfilesDeletedDesc": "所有选中的配置档案均已删除",
     "failedDeleteProfiles": "删除配置档案失败",
-    "failedDeleteProfilesDesc": "",
-    "profilesMerged": "",
-    "profilesMergedDesc": "",
+    "failedDeleteProfilesDesc": "删除某些配置档案时出错：{{error}}",
+    "profilesMerged": "配置档案合并成功",
+    "profilesMergedDesc": "所有选定的配置档案已合并",
     "failedMergeProfiles": "合并配置档案失败",
     "failedDeleteProfile": "删除配置档案失败",
     "profileSaved": "配置档案保存成功",
     "failedSaveProfile": "保存配置档案失败",
     "failedGetImage": "读取图像失败",
-    "failedChangeAppSettings": ""
+    "failedChangeAppSettings": "无法更改应用设置"
   },
   "settings": {
     "title": "全局设置",
     "general": "常规",
-    "privacy": "",
-    "security": "",
-    "network": "",
-    "dns": "",
+    "privacy": "隐私",
+    "security": "安全",
+    "network": "网络",
+    "dns": "DNS",
     "connections": "连接",
-    "filter": "",
-    "spn": "",
+    "filter": "过滤",
+    "spn": "SPN",
     "advanced": "高级",
-    "resetToDefault": "",
+    "resetToDefault": "重置为默认值",
     "importSettings": "导入设置",
-    "exportSettings": "",
+    "exportSettings": "导出设置",
     "searchSettings": "搜索设置",
     "openSettings": "打开设置",
-    "useGlobalSetting": "",
-    "cancelExport": "",
+    "useGlobalSetting": "使用全局设置",
+    "cancelExport": "取消导出",
     "quickSettings": "快捷设置",
     "globalSettings": "全局设置",
     "stackedOnGlobal": "此设置叠加于以下",
@@ -471,19 +471,19 @@
     "interfaceDeveloper": "开发者界面",
     "subsystem": {
       "core": {
-        "name": ""
+        "name": "核心"
       },
       "dns": {
-        "name": ""
+        "name": "安全 DNS"
       },
       "filter": {
-        "name": ""
+        "name": "隐私过滤器"
       },
       "history": {
         "name": "网络历史："
       },
       "spn": {
-        "name": ""
+        "name": "SPN"
       },
       "splittun": {
         "name": "分流隧道"
@@ -494,20 +494,20 @@
     "category": {
       "general": "常规",
       "advanced": "高级",
-      "development": "",
-      "user_interface": "",
-      "updates": "",
-      "metrics": "",
-      "network_service": "",
-      "rules": "",
-      "filter_lists": "",
-      "dns_filtering": "",
+      "development": "开发",
+      "user_interface": "用户界面",
+      "updates": "更新",
+      "metrics": "指标",
+      "network_service": "网络服务",
+      "rules": "规则",
+      "filter_lists": "过滤列表",
+      "dns_filtering": "DNS 过滤",
       "network_scope": "网络范围",
-      "connection_types": "",
-      "routing": "",
-      "servers": "",
-      "resolving": "",
-      "privacy_filter": "",
+      "connection_types": "连接类型",
+      "routing": "路由",
+      "servers": "服务器",
+      "resolving": "解析",
+      "privacy_filter": "隐私过滤器",
       "other": "其他"
     }
   },
@@ -518,20 +518,20 @@
     "applied": "已应用",
     "fromGlobalSettings": "来自全局设置",
     "fromAppSettings": "来自应用设置",
-    "selectedCount": "",
+    "selectedCount": "已选择 {{ count }} 条规则",
     "deletion": "删除规则",
     "confirmDeleteSelected": "确定要删除选中的规则吗？",
-    "updated": "",
-    "ruleCreated": "",
-    "ruleRemoved": "",
+    "updated": "规则已更新",
+    "ruleCreated": "已成功创建新规则。",
+    "ruleRemoved": "已成功删除匹配的规则。",
     "failedUpdate": "更新规则失败"
   },
   "spn": {
-    "title": "",
+    "title": "Safing Privacy Network",
     "status": "状态",
-    "connected": "",
-    "disconnected": "",
-    "connecting": "",
+    "connected": "已连接",
+    "disconnected": "已断开",
+    "connecting": "正在连接",
     "disabled": "已禁用",
     "enableToStart": "请先启用 SPN。",
     "exit": "SPN 出口",
@@ -540,13 +540,13 @@
     "connectingToSPN": "正在连接 SPN…",
     "map": "地图",
     "nodes": "节点",
-    "routes": "",
+    "routes": "路由",
     "identities": "身份",
     "home": "入口",
     "exitNode": "出口节点",
-    "entryNode": "",
-    "transit": "",
-    "load": "",
+    "entryNode": "入口节点",
+    "transit": "中转",
+    "load": "负载",
     "latency": "延迟",
     "countries": "国家/地区",
     "loadingData": "正在加载数据，请稍候…",
@@ -565,7 +565,7 @@
     "clickCountryForDetails": "点击国家/地区查看详情",
     "exitNodes": "出口节点",
     "nodesInUse": "使用中的节点",
-    "appsExitingInCountry": "",
+    "appsExitingInCountry": "以下应用有经由 SPN 路由且使用位于 {{countryName}}（{{countryCode}}）出口节点的连接：",
     "connections": "连接",
     "name": "名称",
     "operator": "运营者",
@@ -575,58 +575,58 @@
     "transitNode": "中转节点",
     "showDetails": "显示详情",
     "showExitConnections": "显示出口连接",
-    "copyNodeID": "",
+    "copyNodeID": "复制节点 ID",
     "runBy": "运营方",
     "nodeRunBy": "此 SPN 节点的运营方是",
-    "verifiedOperator": "",
-    "community": "",
+    "verifiedOperator": "已验证的运营者：{{owner}}",
+    "community": "社区",
     "nodeOffline": "节点离线",
     "nodeHasIssues": "节点存在问题",
     "details": "详情",
     "verifiedOwner": "已验证所有者",
     "firstSeen": "首次发现",
     "states": "状态",
-    "sessionActive": "",
-    "hopDistance": "",
+    "sessionActive": "会话活跃",
+    "hopDistance": "跃点距离",
     "hops": "跳数：",
     "exitConnections": "出口连接",
     "showExitInMonitor": "在网络活动中显示出口连接。",
     "route": "路由",
     "connectedNodes": "已连接节点",
-    "homeNodeHelp": "",
-    "exitNodeHelp": "",
-    "transitNodeHelp": "",
+    "homeNodeHelp": "此节点不知道您的连接的目标地址，但可能知道您所在的位置",
+    "exitNodeHelp": "此节点不知道您是谁，但知道以它为出口节点的连接的目标地址",
+    "transitNodeHelp": "此节点既不知道您是谁，也不知道您要连接到哪里",
     "failsafeBlocking": "已启用故障保护拦截",
-    "failedToConnect": "",
+    "failedToConnect": "SPN 连接失败",
     "homeEntryNode": "SPN 入口节点",
-    "connectedTo": "",
+    "connectedTo": "已连接到",
     "uplinkEncrypted": "上行链路始终加密",
-    "builtWithTransport": "",
+    "builtWithTransport": "使用传输/诱饵构建",
     "tips": {
-      "ctrlClick": "",
-      "shiftClick": "",
-      "moveOverlay": "",
-      "countryClick": ""
+      "ctrlClick": "按住 <b><pre>CTRL</pre></b> 键并单击地图上的节点，即可立即打开节点详情对话框。",
+      "shiftClick": "按住 <b><pre>SHIFT</pre></b> 键单击节点图标，可同时打开多个节点浮层。",
+      "moveOverlay": "如需保持节点浮层打开，请使用移动图标拖动它们。双击可将浮层位置恢复到地图上的原处。",
+      "countryClick": "单击某个国家/地区，可查看该国所有节点的信息，以及将该国节点用作身份的应用程序列表。"
     },
     "carousel": {
-      "multipleIdentities": "",
-      "multipleIdentitiesDesc": "",
+      "multipleIdentities": "为每个应用获取多个身份",
+      "multipleIdentitiesDesc": "自动获取大量身份（IP 地址）。SPN 会为每个连接计算一条独立的隐私网络路径。无需任何操作，即可将您的连接分散到全球各地。",
       "accessRegional": "轻松访问地区限定内容",
-      "accessRegionalDesc": "",
-      "adjustPrivacy": "",
-      "yourPrivacy": "",
-      "adjustPrivacyDesc": "",
-      "builtFromScratch": "",
-      "builtFromScratchDesc": "",
+      "accessRegionalDesc": "网站是否在您所在的国家/地区被封锁或限制？由于 SPN 会让该连接在目标服务器附近出口，内容将自动解锁。SPN 在欧洲和北美的覆盖最佳。",
+      "adjustPrivacy": "轻松调整",
+      "yourPrivacy": "您的隐私",
+      "adjustPrivacyDesc": "SPN 开箱即用，繁重的工作都由它完成。当然，您也可以轻松调整设置以符合自身需求：将某些应用和域名排除在 SPN 之外，或永远不在特定国家/地区出口。还有更多……",
+      "builtFromScratch": "从零打造，只为",
+      "builtFromScratchDesc": "SPN 是从底层构建的，隐私被深度融入其中。它受 Tor 启发，具备洋葱路由和最先进的加密技术。完全开源，我们的一切声明都可被验证。",
       "byeByeVpns": "告别 VPN",
-      "byeByeVpnsDesc": "",
+      "byeByeVpnsDesc": "VPN 技术并非为用户隐私而建，而是为了企业安全。因此您只能信任 VPN 供应商的政策——而许多供应商已被发现滥用用户数据。说实话，最好的出路就是：别再为过时的技术付费了。",
       "mostVpns": "大多数 VPN",
       "readComparisonBlog": "阅读对比文章",
       "multipleIdentitiesSimultaneous": "多个身份（同时使用）",
       "individualAppsSettings": "按应用单独设置",
       "easySetup": "轻松设置",
       "browserOnly": "仅限浏览器",
-      "availability": "",
+      "availability": "可用性",
       "openSource": "开源",
       "builtForPrivacy": "为隐私而生"
     },
@@ -634,41 +634,41 @@
       "title": "网络状态",
       "loading": "正在加载网络状态…",
       "openOnGithub": "在 GitHub 上打开",
-      "opened": "",
-      "closed": "",
-      "by": ""
+      "opened": "已开启",
+      "closed": "已关闭",
+      "by": "由"
     },
-    "loggingIn": "",
-    "loggingOut": ""
+    "loggingIn": "SPN 登录",
+    "loggingOut": "SPN 退出"
   },
   "support": {
-    "title": "",
+    "title": "支持",
     "getHelp": "获取帮助",
     "reportBug": "报告错误",
-    "documentation": "",
-    "community": "",
-    "email": "",
-    "github": "",
-    "discord": "",
+    "documentation": "文档",
+    "community": "社区",
+    "email": "邮件支持",
+    "github": "GitHub 问题",
+    "discord": "Discord",
     "includedDebugInfo": "附带的调试信息",
-    "ticket": "",
-    "submitTicket": "",
-    "debugInfo": "",
-    "systemInfo": "",
-    "logs": "",
+    "ticket": "支持工单",
+    "submitTicket": "提交工单",
+    "debugInfo": "调试信息",
+    "systemInfo": "系统信息",
+    "logs": "日志",
     "copyToClipboard": "复制到剪贴板",
-    "downloadLogs": "",
+    "downloadLogs": "下载日志",
     "openOnGithub": "在 GitHub 上打开",
-    "createOnGithub": "",
+    "createOnGithub": "在 GitHub 上创建",
     "sendPrivateTicket": "发送私人工单",
     "relatedIssues": "相关问题",
     "publicIssuesRelated": "与你的标题相关的公开问题：",
     "noRelatedIssuesFound": "未找到相关问题。",
-    "opened": "",
-    "closed": "",
-    "debugInfoDescription": "",
-    "portmasterVersion": "",
-    "builtOn": "",
+    "opened": "已开启",
+    "closed": "已关闭",
+    "debugInfoDescription": "以下调试信息将随您的报告一同发送。请检查并删除可能敏感的信息。随报告发送的调试信息会保存在 Safing 自托管的 pastebin 服务器上，可通过生成的链接查看。数据将在一个月后自动销毁。",
+    "portmasterVersion": "Portmaster 版本",
+    "builtOn": "构建于",
     "page": {
       "sections": {
         "resources": "资源",
@@ -676,15 +676,15 @@
         "makeReport": "提交报告"
       },
       "wiki": {
-        "title": "",
+        "title": "📘 Portmaster 维基与常见问题",
         "shortHelp": "搜索 Portmaster 知识库和常见问题。"
       },
       "handbook": {
-        "title": "",
+        "title": "🔖 设置手册",
         "shortHelp": "Portmaster 全部设置项的参考文档。"
       },
       "blog": {
-        "title": "",
+        "title": "📑 Safing 博客",
         "shortHelp": "阅读博客文章和公告。"
       },
       "discord": {
@@ -704,17 +704,17 @@
         "shortHelp": "订阅用户可直接联系 Safing 团队。"
       },
       "reportBug": {
-        "title": "",
+        "title": "🐞 报告错误",
         "shortHelp": "发现错误？提交你的发现，帮助 Portmaster 变得更好。",
         "repoHelp": "错误发生在哪里？"
       },
       "feedback": {
-        "title": "",
+        "title": "💡 提出改进建议",
         "shortHelp": "为 Portmaster 建议改进或新增功能。",
         "repoHelp": "你希望改进什么？"
       },
       "compatibility": {
-        "title": "",
+        "title": "📝 提交兼容性报告",
         "shortHelp": "报告 Portmaster 与 Linux 发行版、VPN 客户端或其他软件的兼容或不兼容情况。"
       }
     },
@@ -780,24 +780,24 @@
     "title": "通知",
     "notification": "通知",
     "broadcastNotification": "广播通知",
-    "noNotifications": "",
-    "markAllRead": "",
+    "noNotifications": "没有通知",
+    "markAllRead": "全部标为已读",
     "clearAll": "全部清除",
-    "new": "",
-    "read": "",
-    "failedPerformAction": "",
-    "cannotHandleActionType": ""
+    "new": "新",
+    "read": "已读",
+    "failedPerformAction": "无法执行操作：{{error}}",
+    "cannotHandleActionType": "无法处理操作类型 {{type}}"
   },
   "prompts": {
-    "title": "",
+    "title": "连接提示",
     "noPrompts": "暂无连接询问",
     "allow": "允许",
     "block": "阻止",
-    "allowOnce": "",
-    "blockOnce": "",
-    "allowAlways": "",
-    "blockAlways": "",
-    "remember": "",
+    "allowOnce": "允许一次",
+    "blockOnce": "阻止一次",
+    "allowAlways": "始终允许",
+    "blockAlways": "始终阻止",
+    "remember": "记住此选择",
     "perConnection": "逐条连接处理",
     "allowAll": "全部允许",
     "blockAll": "全部阻止",
@@ -807,44 +807,44 @@
     "changeDefault": "更改默认值",
     "more": "更多",
     "showLess": "收起",
-    "allowDomain": "",
-    "allowIp": "",
-    "blockDomain": "",
-    "blockIp": "",
+    "allowDomain": "允许域名",
+    "allowIp": "允许 IP",
+    "blockDomain": "阻止域名",
+    "blockIp": "阻止 IP",
     "someAppsWantToConnect": "部分应用想要建立网络连接："
   },
   "network": {
     "rating": "网络可信等级",
-    "trusted": "",
-    "untrusted": "",
-    "danger": "",
+    "trusted": "受信任",
+    "untrusted": "不受信任",
+    "danger": "危险",
     "home": "入口",
-    "public": "",
-    "unknown": "",
-    "notRoutedThroughSpn": ""
+    "public": "公共",
+    "unknown": "未知",
+    "notRoutedThroughSpn": "来自 {{ app }} 的连接未经过 SPN 路由。"
   },
   "security": {
-    "status": "",
+    "status": "安全状态",
     "secure": "安全",
     "warning": "警告",
-    "critical": "",
-    "protection": "",
-    "enabled": "",
+    "critical": "严重",
+    "protection": "保护",
+    "enabled": "已启用",
     "disabled": "已禁用",
-    "paused": ""
+    "paused": "已暂停"
   },
   "time": {
     "created": "创建时间：",
     "lastEdited": "上次编辑：",
-    "seconds": "",
-    "minutes": "",
-    "hours": "",
-    "days": "",
-    "weeks": "",
-    "months": "",
-    "years": "",
+    "seconds": "{{count}} 秒",
+    "minutes": "{{count}} 分钟",
+    "hours": "{{count}} 小时",
+    "days": "{{count}} 天",
+    "weeks": "{{count}} 周",
+    "months": "{{count}} 个月",
+    "years": "{{count}} 年",
     "ago": "前",
-    "in": ""
+    "in": "后"
   },
   "account": {
     "details": "账户详情",
@@ -858,88 +858,88 @@
     "deviceName": "设备名称",
     "accountState": "账户状态",
     "features": "功能",
-    "deviceID": "",
+    "deviceID": "设备 ID",
     "loggedInSince": "登录时间",
     "login": {
       "title": "登录 Safing 账户",
       "unlockFeatures": "解锁更多强大功能。",
       "forcedLogout": "账户服务器已将你退出登录。",
-      "checkAccount": "",
-      "yourAccount": "",
-      "signIn": "",
-      "signUpSubscribe": ""
+      "checkAccount": "请检查您的账户。",
+      "yourAccount": "您的账户",
+      "signIn": "登录",
+      "signUpSubscribe": "注册并订阅"
     }
   },
   "errors": {
-    "connectionFailed": "",
-    "loadingFailed": "",
-    "saveFailed": "",
-    "unknownError": "",
-    "networkError": "",
-    "serverError": "",
-    "notFound": "",
-    "unauthorized": "",
-    "forbidden": ""
+    "connectionFailed": "连接失败",
+    "loadingFailed": "无法加载数据",
+    "saveFailed": "保存失败",
+    "unknownError": "发生未知错误",
+    "networkError": "网络错误",
+    "serverError": "服务器错误",
+    "notFound": "未找到",
+    "unauthorized": "未授权",
+    "forbidden": "禁止访问"
   },
   "service": {
-    "connecting": "",
-    "notRunning": "",
-    "startNow": "",
-    "notFound": "",
-    "reinstall": "",
+    "connecting": "正在连接系统服务...",
+    "notRunning": "Portmaster 系统服务未运行：",
+    "startNow": "立即启动",
+    "notFound": "无法找到 Portmaster 系统服务。",
+    "reinstall": "请重新安装该应用。",
     "getHelp": "获取帮助",
-    "unsupportedManager": "",
-    "unknownError": ""
+    "unsupportedManager": "不支持您的系统服务管理器。请确保 Portmaster 正在运行。",
+    "unknownError": "未知错误："
   },
   "intro": {
     "step1": {
-      "title": "",
-      "description": "",
+      "title": "Portmaster 保护您的隐私",
+      "description": "Portmaster 通过强大的默认配置提升您的隐私——无需任何设置！当然，您也可以按自己的具体需求自定义一切。",
       "quickSetup": "快速设置"
     },
     "step2": {
       "title": "在整个系统范围阻止跟踪器",
-      "description": ""
+      "description": "Portmaster 会在整个设备上自动阻止广告、跟踪器和恶意主机。Portmaster 通过可信域名列表得知要阻止什么，这些列表也被浏览器中的广告拦截器所使用。您随时可以在设置中自定义。"
     },
     "step3": {
       "title": "为所有连接启用安全 DNS",
-      "description": ""
+      "description": "Portmaster 会自动加密您所有的 DNS 查询，以防窥探。Portmaster 会预设一个服务商，但您随时可以在全局设置中改用自定义的 DNS-over-TLS 服务商。"
     },
     "step4": {
       "title": "在探索中了解更多",
-      "description": "",
+      "description": "Portmaster 还有更多功能。当您决定深入了解时，随时可以单击信息图标来进一步了解某项功能。留意它们！",
       "clickMe": "点我！"
     }
   },
   "dialogs": {
-    "mergeProfileDescription": "",
+    "mergeProfileDescription": "请选择主要配置档案。所有其他选定的配置档案都将被合并到主要配置档案中，其元数据、指纹和图标会被复制到新的配置档案中。仅保留主要配置档案的设置。",
     "primaryProfile": "主配置档案：",
     "newProfileName": "新配置档案的名称",
     "newProfileNamePlaceholder": "新配置档案名称",
     "merge": "合并",
     "editAppProfile": "编辑应用配置档案",
-    "createNewAppProfile": "",
+    "createNewAppProfile": "创建新的应用配置档案",
     "general": "常规",
     "processMatching": "进程匹配",
-    "configureBasicInfo": "",
-    "chooseIcon": "",
-    "resetIcon": "",
-    "iconRequirements": "",
-    "fingerprintDescription": "",
-    "noFingerprints": "",
+    "configureBasicInfo": "配置配置档案的基本信息，例如配置档案名称、描述，以及可选的配置档案图标。",
+    "chooseIcon": "选择图标",
+    "resetIcon": "重置图标",
+    "iconRequirements": "图标必须小于 10kB，且尺寸不得超过 512x512 像素。仅支持 JPG 和 PNG 文件。",
+    "fingerprintDescription": "此配置档案将应用于匹配以下任一指纹的进程：",
+    "noFingerprints": "尚未配置指纹。请按“添加新的”开始。",
     "addNew": "新增",
     "save": "保存",
     "cancel": "取消",
-    "confirmDelete": "",
+    "confirmDelete": "确定要删除此项吗？",
     "import": "导入",
-    "export": "",
+    "export": "导出",
     "importSettings": "导入设置",
-    "exportSettings": "",
-    "selectFile": "",
-    "downloadFile": "",
+    "exportSettings": "导出设置",
+    "selectFile": "选择文件",
+    "downloadFile": "下载文件",
     "closeUI": "关闭用户界面",
-    "closeUIMessage": "",
-    "neverShowAgain": "",
+    "closeUIMessage": "关闭用户界面不会关闭 Portmaster。您可以在设置或托盘通知器中关闭 Portmaster。",
+    "neverShowAgain": "不再显示",
     "closeUIButton": "关闭界面",
     "progress": {
       "status": "状态",
@@ -950,33 +950,33 @@
       "ticketCreated": "工单创建成功！",
       "useButtonToOpen": "点击下方按钮打开已预填内容的 GitHub 问题表单：",
       "createIssue": "创建问题",
-      "issueCreatedSuccess": "",
+      "issueCreatedSuccess": "我们已成功在 GitHub 上为您创建了问题。",
       "useFollowingLink": "使用以下链接查看更新：",
-      "willContactYou": "",
+      "willContactYou": "我们会尽快与您联系。",
       "failedToCreate": "创建支持工单失败",
-      "errorOccurred": "",
+      "errorOccurred": "创建支持工单时出错：",
       "openIssue": "打开问题",
       "copyUrl": "复制网址"
     },
     "exportDialog": {
       "settingsExport": "导出设置",
-      "profileExport": "",
+      "profileExport": "配置档案导出",
       "copyToClipboard": "复制到剪贴板",
       "settingsExportHint": "请选择要导出的设置，然后点击“保存”生成导出内容。使用系统默认值的设置无法导出，因此不会显示。"
     },
     "importDialog": {
       "importSettings": "导入设置",
       "importProfile": "导入配置档案",
-      "pasteContent": "",
+      "pasteContent": "请粘贴“导出的内容”，或使用“选择文件”从硬盘中选择一个。",
       "configuration": "配置",
       "resetSettings": "导入前将所有设置重置为默认值",
       "allowUnknown": "允许未知设置",
       "allowReplace": "允许替换现有配置档案",
-      "autoRestart": "",
-      "warningUnknown": "",
-      "warningOverwriteSettings": "",
-      "warningOverwriteProfile": "",
-      "deleteMergedProfiles": "",
+      "autoRestart": "导入成功后自动重启 Portmaster",
+      "warningUnknown": "此导出包含未知设置。要导入它，您必须启用“允许未知设置”。",
+      "warningOverwriteSettings": "此导出将覆盖您已更改的设置。",
+      "warningOverwriteProfile": "此导出将覆盖现有配置档案。",
+      "deleteMergedProfiles": "并删除 {{count}} 个先前合并的配置档案",
       "warningRestart": "导入后需要重启 Portmaster 才能生效。",
       "chooseFile": "选择文件"
     },
@@ -985,9 +985,9 @@
       "general": "常规",
       "name": "名称",
       "user": "用户",
-      "processId": "",
-      "processGroupId": "",
-      "parentProcessId": "",
+      "processId": "进程 ID",
+      "processGroupId": "进程组 ID",
+      "parentProcessId": "父进程 ID",
       "path": "路径",
       "createProfileForPath": "为使用此路径的所有进程新建配置档案",
       "executableName": "可执行文件名",
@@ -1002,7 +1002,7 @@
     "edit": {
       "idPlaceholder": "配置档案的唯一标识符。留空则随机生成。",
       "name": "名称",
-      "namePlaceholder": "",
+      "namePlaceholder": "配置档案的名称",
       "description": "说明",
       "descriptionPlaceholder": "配置档案的可选说明",
       "icon": "图标",
@@ -1017,336 +1017,336 @@
       "value": "值",
       "copySettings": "复制设置",
       "selectProfileToCopy": "选择要从中复制设置的配置档案：",
-      "searchProfiles": "",
+      "searchProfiles": "搜索配置档案",
       "add": "添加",
-      "copySettingsInfo": ""
+      "copySettingsInfo": "将按顺序从所有指定的配置档案复制设置，层级较高的配置档案中的设置优先。现有设置可能会被覆盖。"
     }
   },
   "config": {
     "core/apiKeys": {
-      "name": "",
-      "description": ""
+      "name": "API 密钥",
+      "description": "定义用于特权访问的 API 密钥"
     },
     "core/automaticIntelUpdates": {
-      "name": "",
-      "description": ""
+      "name": "自动情报更新",
+      "description": "自动下载情报数据"
     },
     "core/automaticUpdates": {
-      "name": "",
-      "description": ""
+      "name": "自动软件更新",
+      "description": "自动下载软件更新"
     },
     "core/devMode": {
-      "name": "",
-      "description": ""
+      "name": "开发模式",
+      "description": "解除调试所需的安全限制"
     },
     "core/enableProcessDetection": {
-      "name": "",
-      "description": ""
+      "name": "进程检测",
+      "description": "将网络流量归属到进程"
     },
     "core/expertiseLevel": {
       "name": "界面模式",
-      "description": ""
+      "description": "显示的设置数量"
     },
     "core/listenAddress": {
-      "name": "",
-      "description": ""
+      "name": "API 地址",
+      "description": "内部 API 的 IP 和端口"
     },
     "core/locale": {
-      "name": "",
-      "description": ""
+      "name": "时间格式",
+      "description": "时间和日期格式"
     },
     "core/log/level": {
-      "name": "",
-      "description": ""
+      "name": "日志级别",
+      "description": "日志详细程度"
     },
     "core/metrics/comment": {
-      "name": "",
-      "description": ""
+      "name": "指标注释",
+      "description": "指标注释标签"
     },
     "core/metrics/instance": {
-      "name": "",
-      "description": ""
+      "name": "指标实例",
+      "description": "Prometheus 实例名称"
     },
     "core/metrics/push": {
-      "name": "",
-      "description": ""
+      "name": "推送指标",
+      "description": "指标推送的 URL"
     },
     "core/networkService": {
-      "name": "",
-      "description": ""
+      "name": "网络服务",
+      "description": "作为网络服务使用"
     },
     "core/releaseChannel": {
       "name": "发布通道：",
-      "description": ""
+      "description": "稳定版更可靠，Beta 版提供新功能"
     },
     "core/releaseLevel": {
-      "name": "",
-      "description": ""
+      "name": "功能稳定性",
+      "description": "试用不稳定的功能"
     },
     "core/useSystemNotifications": {
       "name": "通知",
-      "description": ""
+      "description": "发送桌面通知"
     },
     "dns/dontResolveSpecialDomains": {
-      "name": "",
-      "description": ""
+      "name": "屏蔽特殊顶级域",
+      "description": "屏蔽 .onion、.i2p 等"
     },
     "dns/listenAddress": {
-      "name": "",
-      "description": ""
+      "name": "DNS 服务器地址",
+      "description": "内部 DNS 的 IP 和端口"
     },
     "dns/nameserverRetryRate": {
-      "name": "",
-      "description": ""
+      "name": "DNS 服务器重试",
+      "description": "DNS 失败时的重试间隔"
     },
     "dns/nameservers": {
-      "name": "",
-      "description": ""
+      "name": "DNS 服务器",
+      "description": "用于 DNS 解析的服务器"
     },
     "dns/noAssignedNameservers": {
-      "name": "",
-      "description": ""
+      "name": "忽略系统 DNS",
+      "description": "忽略系统 DNS 服务器"
     },
     "dns/noInsecureProtocols": {
-      "name": "",
-      "description": ""
+      "name": "仅限安全 DNS",
+      "description": "不使用明文 DNS"
     },
     "dns/noMulticastDNS": {
-      "name": "",
-      "description": ""
+      "name": "忽略多播 DNS",
+      "description": "不使用 mDNS"
     },
     "dns/useStaleCache": {
-      "name": "",
-      "description": ""
+      "name": "使用 DNS 缓存",
+      "description": "即使已过期也使用缓存"
     },
     "filter/askTimeout": {
-      "name": "",
-      "description": ""
+      "name": "提示超时",
+      "description": "等待提示回复的时间"
     },
     "filter/askWithSystemNotifications": {
-      "name": "",
-      "description": ""
+      "name": "桌面提示",
+      "description": "将提示发送到桌面"
     },
     "filter/blockInbound": {
-      "name": "",
-      "description": ""
+      "name": "阻止入站",
+      "description": "阻止入站连接"
     },
     "filter/blockInternet": {
-      "name": "",
-      "description": ""
+      "name": "阻止互联网",
+      "description": "阻止互联网访问"
     },
     "filter/blockLAN": {
-      "name": "",
-      "description": ""
+      "name": "阻止局域网",
+      "description": "阻止本地网络"
     },
     "filter/blockLocal": {
-      "name": "",
-      "description": ""
+      "name": "阻止本地主机",
+      "description": "阻止内部连接"
     },
     "filter/blockP2P": {
-      "name": "",
-      "description": ""
+      "name": "阻止 P2P",
+      "description": "阻止直接连接"
     },
     "filter/customListFile": {
-      "name": "",
-      "description": ""
+      "name": "自定义过滤列表",
+      "description": "过滤文件的路径"
     },
     "filter/defaultAction": {
       "name": "默认操作",
-      "description": ""
+      "description": "没有规则匹配时执行的操作"
     },
     "filter/disableAutoPermit": {
-      "name": "",
-      "description": ""
+      "name": "禁用自动允许",
+      "description": "禁用自动放行"
     },
     "filter/dnsQueryInterception": {
-      "name": "",
-      "description": ""
+      "name": "无缝 DNS",
+      "description": "拦截 DNS 查询"
     },
     "filter/domainHeuristics": {
-      "name": "",
-      "description": ""
+      "name": "域名启发式",
+      "description": "阻止可疑域名"
     },
     "filter/enable": {
-      "name": "",
-      "description": ""
+      "name": "隐私过滤器",
+      "description": "启用隐私过滤器"
     },
     "filter/endpoints": {
-      "name": "",
-      "description": ""
+      "name": "出站规则",
+      "description": "出站连接的规则"
     },
     "filter/includeCNAMEs": {
-      "name": "",
-      "description": ""
+      "name": "阻止域名别名",
+      "description": "阻止 CNAME 别名"
     },
     "filter/includeSubdomains": {
-      "name": "",
-      "description": ""
+      "name": "阻止子域名",
+      "description": "阻止列表中的子域名"
     },
     "filter/lists": {
-      "name": "",
-      "description": ""
+      "name": "过滤列表",
+      "description": "启用过滤列表"
     },
     "filter/permanentVerdicts": {
-      "name": "",
-      "description": ""
+      "name": "永久判定",
+      "description": "提升性能"
     },
     "filter/preventBypassing": {
-      "name": "",
-      "description": ""
+      "name": "防止 DNS 绕过",
+      "description": "防止 DNS 绕过"
     },
     "filter/removeBlockedDNS": {
-      "name": "",
-      "description": ""
+      "name": "拒绝被阻止的 IP",
+      "description": "拒绝被阻止的 IP 地址"
     },
     "filter/removeOutOfScopeDNS": {
-      "name": "",
-      "description": ""
+      "name": "分离视图 DNS",
+      "description": "分离全局/私有 DNS"
     },
     "filter/serviceEndpoints": {
-      "name": "",
-      "description": ""
+      "name": "入站规则",
+      "description": "入站连接的规则"
     },
     "history/enable": {
       "name": "网络历史：",
-      "description": ""
+      "description": "保存连接历史记录"
     },
     "history/keep": {
       "name": "保留历史记录",
-      "description": ""
+      "description": "历史记录的保留天数"
     },
     "spn/dnsExitPolicy": {
-      "name": "",
-      "description": ""
+      "name": "DNS 出口规则",
+      "description": "DNS 出口节点的国家/地区"
     },
     "spn/enable": {
-      "name": "",
-      "description": ""
+      "name": "SPN 模块",
+      "description": "启用 SPN 模块"
     },
     "spn/exitHubPolicy": {
-      "name": "",
-      "description": ""
+      "name": "出口规则",
+      "description": "出口节点的国家/地区"
     },
     "spn/homePolicy": {
-      "name": "",
-      "description": ""
+      "name": "主节点规则",
+      "description": "主节点的国家/地区"
     },
     "spn/routingAlgorithm": {
-      "name": "",
-      "description": ""
+      "name": "SPN 算法",
+      "description": "平衡速度与隐私"
     },
     "spn/specialAccessCode": {
-      "name": "",
-      "description": ""
+      "name": "SPN 访问码",
+      "description": "用于测试访问的访问码"
     },
     "spn/transitHubPolicy": {
-      "name": "",
-      "description": ""
+      "name": "中转节点",
+      "description": "中转节点的国家/地区"
     },
     "spn/trustNodes": {
-      "name": "",
-      "description": ""
+      "name": "信任节点",
+      "description": "要信任的社区节点"
     },
     "spn/usagePolicy": {
-      "name": "",
-      "description": ""
+      "name": "SPN 规则",
+      "description": "经 SPN 路由的站点"
     },
     "spn/use": {
       "name": "使用 SPN",
-      "description": ""
+      "description": "通过 SPN 保护流量"
     },
     "spn/useCommunityNodes": {
       "name": "社区节点",
-      "description": ""
+      "description": "使用非 Safing 节点"
     },
     "splittun/enable": {
-      "name": "",
-      "description": ""
+      "name": "分割隧道模块",
+      "description": "启动分割隧道模块。若关闭，此设备上的分割隧道功能将完全禁用。"
     },
     "splittun/use": {
-      "name": "",
-      "description": ""
+      "name": "使用分割隧道",
+      "description": "将特定流量通过其他网络接口路由，从而绕过系统默认路由（适用于让某些应用避开 VPN）。\n\n启用此项且网络接口选项为空时，Portmaster 会尝试通过默认的物理网络接口路由您的流量。\n\n重要：SPN 优先于分割隧道。要将分割隧道与 SPN 一起使用，请按应用配置 SPN，或定义例外以使分割隧道生效。"
     },
     "splittun/networkInterface": {
-      "name": "",
-      "description": ""
+      "name": "网络接口",
+      "description": "指定分割隧道流量所经由的网络接口。您可以通过以下方式定义：\n- 接口名称：“Ethernet”、“Wi-Fi”、“wlan0” 等。\n- 接口 IP 地址：“192.168.1.1”、“10.0.0.1” 等。\n- 接口 MAC 地址：“00:1A:2B:3C:4D:5E”、“01:23:45:67:89:AB” 等。\n\n留空可让 Portmaster 自动检测物理网络接口并忽略虚拟 VPN 接口。这有助于绕过 VPN 隧道。若留空时未按预期工作，为更可靠起见可手动指定接口。\n\n重要：如果无法检测到该网络接口或该接口变得不可用，连接将被断开。\n\n重要：SPN 优先于分割隧道。要将分割隧道与 SPN 一起使用，请按应用配置 SPN，或定义例外以使分割隧道生效。"
     },
     "splittun/usagePolicy": {
-      "name": "",
-      "description": ""
+      "name": "分割隧道规则",
+      "description": "自定义哪些连接应或不应经过分割隧道路由。仅在启用“使用分割隧道”时生效。\n\n重要：SPN 优先于分割隧道。要将分割隧道与 SPN 一起使用，请按应用配置 SPN，或定义例外以使分割隧道生效。"
     },
     "spn/publicHub/name": {
       "name": "名称",
-      "description": ""
+      "description": "中心节点的人类可读名称。"
     },
     "spn/publicHub/group": {
-      "name": "",
-      "description": ""
+      "name": "组",
+      "description": "此中心节点所属组的名称。"
     },
     "spn/publicHub/contactAddress": {
-      "name": "",
-      "description": ""
+      "name": "联系地址",
+      "description": "可联系到中心节点运营者的联系地址。"
     },
     "spn/publicHub/contactService": {
-      "name": "",
-      "description": ""
+      "name": "联系服务",
+      "description": "联系地址对应的服务名称（若非电子邮件）。"
     },
     "spn/publicHub/hosters": {
-      "name": "",
-      "description": ""
+      "name": "托管商",
+      "description": "参与托管此中心节点的所有实体和组织列表。"
     },
     "spn/publicHub/datacenter": {
-      "name": "",
-      "description": ""
+      "name": "数据中心",
+      "description": "此中心节点所在数据中心的标识符。"
     },
     "spn/publicHub/ip4": {
-      "name": "",
-      "description": ""
+      "name": "IPv4",
+      "description": "此中心节点的 IPv4 地址。必须可从全球访问。"
     },
     "spn/publicHub/ip6": {
-      "name": "",
-      "description": ""
+      "name": "IPv6",
+      "description": "此中心节点的 IPv6 地址。必须可从全球访问。"
     },
     "spn/publicHub/transports": {
-      "name": "",
-      "description": ""
+      "name": "传输方式",
+      "description": "此中心节点支持的传输方式列表。"
     },
     "spn/publicHub/entry": {
-      "name": "",
-      "description": ""
+      "name": "入口",
+      "description": "定义入口策略。格式与端点列表相同。默认值为允许。"
     },
     "spn/publicHub/exit": {
       "name": "出口",
-      "description": ""
+      "description": "定义出口策略。格式与端点列表相同。默认值为允许。"
     },
     "spn/publicHub/allowUnencrypted": {
-      "name": "",
-      "description": ""
+      "name": "允许未加密连接",
+      "description": "声明此中心节点可用于处理客户端检测到的未加密连接。"
     },
     "spn/publicHub/bindToAdvertised": {
-      "name": "",
-      "description": ""
+      "name": "仅从公布的 IP 连接",
+      "description": "仅从（绑定到）已公布的 IP 地址发起连接。"
     },
     "filter/excludePaths": {
-      "name": "",
-      "description": ""
+      "name": "排除的文件夹",
+      "description": "从这些文件夹或其子文件夹启动的程序将完全绕过隐私过滤器：不提示、不阻止，也不进行 DNS 过滤。"
     },
     "failedGenerateExport": "生成导出内容失败"
   },
   "folderExclusions": {
-    "title": "",
-    "select": "",
-    "up": "",
+    "title": "选择文件夹",
+    "select": "选择此文件夹",
+    "up": "上一级",
     "refresh": "刷新",
-    "manualPath": "",
+    "manualPath": "或手动输入路径",
     "add": "添加",
-    "empty": "",
-    "loading": "",
-    "errorTitle": "",
-    "drives": "",
-    "browse": "",
-    "rootHint": "",
-    "truncated": ""
+    "empty": "没有子文件夹",
+    "loading": "加载中…",
+    "errorTitle": "无法打开文件夹",
+    "drives": "驱动器",
+    "browse": "浏览…",
+    "rootHint": "无法排除整个驱动器——请打开其中的一个文件夹。",
+    "truncated": "仅显示前 500 个文件夹——请输入完整路径以打开其他文件夹。"
   },
   "ui": {
     "tipup": {
@@ -1355,11 +1355,11 @@
       "readMore": "了解更多"
     },
     "pagination": {
-      "previous": "",
+      "previous": "上一步",
       "next": "下一步"
     },
     "select": {
-      "selectedCount": "",
+      "selectedCount": "已选择 {{count}} 项",
       "add": "添加"
     }
   },
@@ -1367,32 +1367,32 @@
     "allow": "允许",
     "block": "阻止",
     "prompt": "连接询问",
-    "critical": "",
-    "error": "",
+    "critical": "严重",
+    "error": "错误",
     "warning": "警告",
     "info": "信息",
-    "debug": "",
-    "trace": "",
+    "debug": "调试",
+    "trace": "跟踪",
     "simple_interface": "简洁界面",
     "advanced_interface": "高级界面",
     "developer_interface": "开发者界面",
-    "stable": "",
+    "stable": "稳定版",
     "beta": "测试版",
     "experimental": "实验性",
-    "support": "",
-    "staging": "",
-    "24h_dd_mm_yyyy": "",
-    "12h_mm_dd_yyyy": "",
-    "plain_vpn_mode": "",
-    "speed_focused": "",
-    "balanced": "",
-    "privacy_focused": ""
+    "support": "支持版",
+    "staging": "测试版（Staging）",
+    "24h_dd_mm_yyyy": "24 小时制 DD-MM-YYYY",
+    "12h_mm_dd_yyyy": "12 小时制 MM/DD/YYYY",
+    "plain_vpn_mode": "纯 VPN 模式",
+    "speed_focused": "偏向速度",
+    "balanced": "均衡",
+    "privacy_focused": "偏向隐私"
   },
   "configUnits": {
-    "seconds": "",
-    "days": "",
-    "minutes": "",
-    "hours": ""
+    "seconds": "秒",
+    "days": "天",
+    "minutes": "分钟",
+    "hours": "小时"
   },
   "connectionFields": {
     "domain": "域名",
@@ -1404,12 +1404,12 @@
     "direction": "方向",
     "started": "开始于",
     "ended": "已结束",
-    "remote_ip": "",
+    "remote_ip": "远程 IP",
     "verdict": "判定结果",
     "encrypted": "已加密",
     "internal": "内部连接",
-    "asn": "",
-    "tunneled": "",
+    "asn": "ASN",
+    "tunneled": "SPN 活跃",
     "active": "活动",
     "allowed": "已允许",
     "from": "从",
@@ -1419,16 +1419,16 @@
     "bytes_received": "接收字节数"
   },
   "features": {
-    "secure_dns": "",
-    "privacy_filter": "",
+    "secure_dns": "安全 DNS",
+    "privacy_filter": "隐私过滤器",
     "network_history": "网络历史：",
-    "bandwidth_visibility": "",
-    "split_tunneling": "",
-    "safing_privacy_network": "",
+    "bandwidth_visibility": "带宽可见性",
+    "split_tunneling": "分割隧道",
+    "safing_privacy_network": "Safing Privacy Network",
     "packages": {
-      "free": "",
-      "plus": "",
-      "pro": ""
+      "free": "Free",
+      "plus": "Plus",
+      "pro": "Pro"
     }
   }
 }
