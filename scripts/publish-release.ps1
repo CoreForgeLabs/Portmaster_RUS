@@ -201,6 +201,9 @@ $headers = @{
   "X-GitHub-Api-Version" = "2022-11-28"
 }
 $apiBase = "https://api.github.com/repos/" + $Owner + "/" + $RepoName
+# Имя релиза: версия и ревизия. В теге ревизия есть всегда, а "Portmaster RUS 2.2.9" у трёх
+# разных сборок выглядело одинаково - по имени нельзя было отличить r1 от r3.
+$releaseName = "Portmaster RUS " + $Version + "-r" + $Revision
 
 # ---------------------------------------------------------------- артефакты ---
 $assets = @()
@@ -283,12 +286,12 @@ if ($WhatIf) {
 $rel = $null
 if ($existing) {
   Write-Log ("релиз " + $Tag + " уже есть: " + $existing.html_url + " (обновляю описание)")
-  $patch = @{ body = $body; name = "Portmaster RUS " + $Version } | ConvertTo-Json -Depth 4
+  $patch = @{ body = $body; name = $releaseName } | ConvertTo-Json -Depth 4
   $rel = Invoke-RestMethod -Uri ($apiBase + "/releases/" + $existing.id) -Headers $headers -Method Patch -Body ([Text.Encoding]::UTF8.GetBytes($patch)) -ContentType "application/json; charset=utf-8" -TimeoutSec 40
 } else {
   $payload = @{
     tag_name   = $Tag
-    name       = "Portmaster RUS " + $Version
+    name       = $releaseName
     body       = $body
     draft      = [bool]$Draft
     prerelease = [bool]$Prerelease
