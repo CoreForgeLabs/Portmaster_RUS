@@ -76,11 +76,16 @@ function Run($exe, $argv, $cwd) {
     $arg = "$_"
     if ($arg -match "\s" -or $arg -eq "") { [char]34 + $arg + [char]34 } else { $arg }
   }) -join " "
-  $so = Join-Path $OutDir "build-stdout.txt"
-  $se = Join-Path $OutDir "build-stderr.txt"
+  # Вывод дочерних процессов - во временный каталог, НЕ в $OutDir: публикатор берёт
+  # из каталога артефактов все файлы, и build-stdout.txt / build-stderr.txt уезжали
+  # в релиз третьим-четвёртым ассетом (verify-release.mjs валит релиз при >2 ассетах).
+  $tmpBase = Join-Path ([System.IO.Path]::GetTempPath()) ("pmrus-build-" + [guid]::NewGuid().ToString("N"))
+  $so = $tmpBase + "-stdout.txt"
+  $se = $tmpBase + "-stderr.txt"
   $p = Start-Process -FilePath $exe -ArgumentList $quoted -WorkingDirectory $cwd -NoNewWindow -PassThru -Wait -RedirectStandardOutput $so -RedirectStandardError $se
   $out = Get-Content $so -Raw -ErrorAction Ignore
   $err = Get-Content $se -Raw -ErrorAction Ignore
+  foreach ($tmpFile in @($so, $se)) { Remove-Item $tmpFile -Force -ErrorAction Ignore }
   if ($out) { Add-Content -Path $log -Value $out.TrimEnd() -Encoding utf8 }
   if ($err) { Add-Content -Path $log -Value ("STDERR: " + $err.TrimEnd()) -Encoding utf8 }
   Log ("exit=" + $p.ExitCode)
@@ -190,7 +195,10 @@ if (-not $SkipCore) {
       $coreLdFlags += " -X github.com/safing/portmaster/base/info.revision=$Revision"
       Log ("core revision: " + $Revision)
     }
-    Run $go @("build", "-ldflags", $coreLdFlags, "-o", $coreOut, "./cmds/portmaster-core") $repo
+    # -buildvcs=false: без флагов VCS Go вшивает в бинарник commit/time/dirty штамп,
+    # поэтому пересборка из того же тега давала другой SHA-256. С флагом байты
+    # совпадают с опубликованным артефактом (проверено на 2.2.9-r11).
+    Run $go @("build", "-buildvcs=false", "-ldflags", $coreLdFlags, "-o", $coreOut, "./cmds/portmaster-core") $repo
   Log ("core: " + $coreOut + " size=" + (Get-Item $coreOut).Length)
   Log ("core sha256-16=" + (Get-FileHash $coreOut -Algorithm SHA256).Hash.Substring(0,16))
 }

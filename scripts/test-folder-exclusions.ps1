@@ -65,6 +65,11 @@ Say ("тестовый бинарь: " + (Join-Path $TestDir "curl.exe") + " (" 
 
 $backupCfg = Join-Path $work "backup\config.json.excl-test.bak"
 Copy-Item $ConfigPath $backupCfg -Force
+# Всё, что меняет живой config.json и службу, идёт в try: восстановление в finally
+# выполняется ВСЕГДА (ошибка, Ctrl+C, провал проверки) - иначе в рабочем конфиге
+# остаётся исключение на тестовую папку и debug-уровень логов.
+$exitCode = 1
+try {
 $conf = [IO.File]::ReadAllText($ConfigPath) | ConvertFrom-Json
 Set-ConfValue $conf "filter/excludePaths" @($TestDir)
 Set-ConfValue $conf "core/log/level" "debug"
@@ -82,10 +87,10 @@ for ($i = 0; $i -lt 60; $i++) {
     if ($r.StatusCode -eq 200) { $up = $true; Say ("API поднялся через " + ($i * 2 + 2) + " с"); break }
   } catch { }
 }
-if (-not $up) { Say "API не ответил, восстанавливаю конфиг"; Copy-Item $backupCfg $ConfigPath -Force; Start-Service PortmasterCore -ErrorAction Continue; exit 1 }
+if (-not $up) { throw "API не ответил за 120 с после перезапуска службы" }
 
 $logFile = Get-ChildItem $LogDir -Filter "*.log" -ErrorAction Ignore | Sort-Object LastWriteTime -Descending | Select-Object -First 1
-if (-not $logFile) { Say ("нет файла лога в " + $LogDir); exit 1 }
+if (-not $logFile) { throw ("нет файла лога в " + $LogDir) }
 Say ("лог ядра: " + $logFile.FullName + " (" + $logFile.Length + " b)")
 $offset = $logFile.Length
 
@@ -108,10 +113,19 @@ $ctrl = @(($new -split "\r?\n") | Where-Object { $_ -match "System32" })
 Say ("строк про System32 в том же промежутке: " + $ctrl.Count)
 $ctrl | Select-Object -First 10 | ForEach-Object { Say ("  " + $_) }
 
+if ($hits.Count -eq 0) { throw "в логе нет строк про обход фильтра - исключение папки не подтверждено" }
+$exitCode = 0
+} catch {
+Say ("ОШИБКА: " + $_.Exception.Message)
+$exitCode = 1
+} finally {
+# Восстановление живого конфига и службы - независимо от исхода проверки.
 Copy-Item $backupCfg $ConfigPath -Force
 [IO.File]::WriteAllText($ConfigPath, [IO.File]::ReadAllText($backupCfg), (New-Object Text.UTF8Encoding($false)))
 Stop-Service PortmasterCore -Force -ErrorAction Continue
 Start-Sleep -Seconds 2
-Start-Service PortmasterCore
+try { Start-Service PortmasterCore -ErrorAction Continue } catch { Say ("не удалось поднять службу: " + $_.Exception.Message) }
 Say "config.json восстановлен, служба перезапущена"
+}
 Say "=== готово ==="
+exit $exitCode

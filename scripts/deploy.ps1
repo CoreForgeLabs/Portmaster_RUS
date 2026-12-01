@@ -10,6 +10,8 @@
   Артефакты по умолчанию берутся из ..\work:
     portmaster-ru-2.2.9.zip, portmaster-core-2.2.9-ru.exe
   Резервные копии заменяемых файлов: ..\work\backup\install\<имя>.<метка времени>.bak
+  Коды выхода: 0 - установлено и служба отвечает; 2 - сбой, файлы откачены из .bak,
+  служба поднята; 3 - сбой и откат не удался (нужно вмешательство).
   Драйвер portmaster-kext.sys НЕ трогается: 2.1.2.0 из состава 2.2.9 исправляет BSOD 0xD1.
 #>
 param(
@@ -65,6 +67,21 @@ if (-not $CoreOnly) { $jobs += @{ Src = $Zip;  Name = "portmaster.zip" } }
 if (-not $ZipOnly)  { $jobs += @{ Src = $Core; Name = "portmaster-core.exe" } }
 foreach ($j in $jobs) { if (-not (Test-Path $j.Src)) { throw ("нет артефакта: " + $j.Src) } }
 
+# Сторож службы (задача Планировщика) поднимает ядро сам. Если его не остановить, он
+# поднимет службу прямо посреди замены файлов: замена упрётся в «файл занят», а служба
+# останется на старом бинаре при уже заменённом zip.
+$wdTask = $null
+try {
+  $wdTask = Get-ScheduledTask -TaskPath "\PortmasterRUS\" -TaskName "PortmasterCoreWatchdog" -ErrorAction Ignore
+  if ($wdTask -and $wdTask.State -eq "Running") {
+    Stop-ScheduledTask -TaskPath "\PortmasterRUS\" -TaskName "PortmasterCoreWatchdog" -ErrorAction Stop
+    Log "сторож службы остановлен"
+  }
+} catch { Log ("не удалось остановить сторожа: " + $_.Exception.Message) }
+
+$replaced = @()
+try {
+
 # 1. остановить службу и приложение
 # Штатная остановка занимает до 30 с (ядро снимает фильтры драйвера). Жёсткое
 # убийство процесса оставляет драйвер «занятым», и следующий Start-Service
@@ -95,6 +112,7 @@ foreach ($j in $jobs) {
     $bak = Join-Path $bk ($j.Name + "." + $ts + ".bak")
     Copy-Item $dst $bak -Force
     Log ("backup " + $j.Name + " -> " + $bak)
+    $replaced += [pscustomobject]@{ Name = $j.Name; Dst = $dst; Bak = $bak }
   }
   Copy-Item $j.Src $dst -Force
   $srcHash = (Get-FileHash $j.Src -Algorithm SHA256).Hash
@@ -122,10 +140,31 @@ if (-not $NoRestart) {
     Log ("служба не поднялась с попытки " + $attempt + ", ждём 15 с")
     Start-Sleep -Seconds 15
   }
-  if (-not $up) { Log "ВНИМАНИЕ: API не ответил за 3 попытки" }
+  # Раньше здесь было предупреждение и код выхода 0: deploy "успешно" завершался,
+  # оставив машину со службой, которая не поднимается.
+  if (-not $up) { throw "служба не поднялась: API не ответил за 3 попытки (около 90 с)" }
+}
+} catch {
+$msg = $_.Exception.Message
+Log ("СБОЙ: " + $msg)
+if ($replaced.Count -eq 0) { Log "файлы ещё не заменялись, откатывать нечего" }
+foreach ($b in $replaced) {
+  if (Test-Path $b.Bak) {
+    try { Copy-Item $b.Bak $b.Dst -Force -ErrorAction Stop; Log ("откат " + $b.Name + " <- " + $b.Bak) }
+    catch { Log ("не удалось откатить " + $b.Name + ": " + $_.Exception.Message) }
+  }
+}
+$svcBack = $false
+try { Start-Service PortmasterCore -ErrorAction Stop; $svcBack = $true } catch { Log ("служба после отката не поднялась: " + $_.Exception.Message) }
+if ($wdTask) { try { Start-ScheduledTask -TaskPath "\PortmasterRUS\" -TaskName "PortmasterCoreWatchdog" -ErrorAction Stop; Log "сторож службы запущен" } catch { } }
+$s3 = Get-Service PortmasterCore -ErrorAction Ignore
+Log ("после отката: PortmasterCore = " + $s3.Status + ", лог: " + $log)
+# 2 - откатились и служба поднялась, 3 - откат не удался (нужен человек)
+if ($svcBack) { exit 2 } else { exit 3 }
 }
 
 # 4. итог
+if ($wdTask) { try { Start-ScheduledTask -TaskPath "\PortmasterRUS\" -TaskName "PortmasterCoreWatchdog" -ErrorAction Stop; Log "сторож службы запущен" } catch { } }
 $s = Get-Service PortmasterCore -ErrorAction Ignore
 Log ("service PortmasterCore = " + $s.Status)
 $drv = Get-CimInstance Win32_SystemDriver -Filter "Name='PortmasterKext'" -ErrorAction Ignore
@@ -133,3 +172,4 @@ if ($drv) { Log ("driver PortmasterKext = " + $drv.State) }
 Log ("kext version = " + (Get-Item (Join-Path $Target "portmaster-kext.sys")).VersionInfo.FileVersion)
 Log ("log: " + $log)
 Log "=== deploy done ==="
+exit 0

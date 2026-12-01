@@ -105,15 +105,18 @@ if ($Unregister) {
 }
 
 $ps51 = Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\powershell.exe"
-# Код 2 у sync-upstream.ps1 означает "нового тега нет, делать нечего" - это НЕ сбой,
-# но Планировщик считает любой ненулевой код ошибкой и запускает задачу повторно.
-# Поэтому оборачиваем запуск: 0 и 2 -> успех, остальные коды пробрасываем как есть.
-# Шаблон в одинарных кавычках: иначе PowerShell подставит $__c и $LASTEXITCODE
-# прямо при регистрации, и в задаче останется пустая подстановка.
+# Обёртка нужна только ради одного: Планировщик считает ненулевой код ошибкой и
+# повторяет задачу. "Нечего делать" sync-upstream.ps1 уже сообщает кодом 0 сам,
+# поэтому коды НЕ переприсваиваем - любой ненулевой код (2 = грязное дерево и т.д.)
+# должен дойти до Планировщика и до Task Scheduler History как ошибка.
+# Пути подставляются в одинарные кавычки (пробелы в путях больше не ломают запуск),
+# одинарные кавычки внутри пути экранируются удвоением.
+# Шаблон в одинарных кавычках: иначе PowerShell подставит переменные прямо при
+# регистрации, и в задаче останется пустая подстановка.
 $__innerTpl = @'
-& "__FULL__" -Repo "__REPO__"; $__c = $LASTEXITCODE; if ($__c -eq 2) { exit 0 }; exit $__c
+$__exe = '__FULL__'; $__repo = '__REPO__'; & $__exe -Repo $__repo; $__c = $LASTEXITCODE; if ($null -eq $__c) { $__c = 0 }; exit $__c
 '@
-$__inner = $__innerTpl.Replace("__FULL__", $full).Replace("__REPO__", $Repo)
+$__inner = $__innerTpl.Replace("__FULL__", ($full -replace "'", "''")).Replace("__REPO__", ($Repo -replace "'", "''"))
 $argument = '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -Command "' + $__inner + '"'
 
 $action = New-ScheduledTaskAction -Execute $ps51 -Argument $argument -WorkingDirectory (Split-Path $full -Parent)

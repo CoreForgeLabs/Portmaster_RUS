@@ -310,6 +310,12 @@ Add-CheckStep -Name 'i18n-gate' -Group 'i18n' -Title 'node scripts/verify-i18n-g
   New-Command -Exe $nodeExe -Arguments @('scripts/verify-i18n-gate.mjs')
 }
 
+Add-CheckStep -Name 'i18n-quality' -Group 'i18n' -Title 'node scripts/verify-i18n-quality.mjs' -Plan {
+  if (-not $nodeExe) { throw 'node не найден (ни в PATH, ни в C:Program Files
+odejs)' }
+  New-Command -Exe $nodeExe -Arguments @('scripts/verify-i18n-quality.mjs')
+}
+
 Add-CheckStep -Name 'core-i18n' -Group 'i18n' -Title 'node scripts/verify-core-i18n.mjs' -Plan {
   if (-not $nodeExe) { throw 'node не найден (ни в PATH, ни в C:\Program Files\nodejs)' }
   New-Command -Exe $nodeExe -Arguments @('scripts/verify-core-i18n.mjs')
@@ -662,6 +668,13 @@ foreach ($r in $results) {
 }
 
 Write-Output ''
+# Ноль отработавших проверок - это НЕ успех: пустой фильтр -Only, все шаги в SKIP
+# (например, нет собранного UI или установленной сборки) давали "ЗЕЛЁНЫЙ" и 0.
+if (($failCount -eq 0) -and ($okCount -eq 0)) {
+  Write-LogLines @('', '# ИТОГ: ни одна проверка не отработала - это не зелёный результат')
+  Write-Output ('РЕЗУЛЬТАТ: КРАСНЫЙ (ни одна проверка не отработала: ' + $results.Count + ' шагов, все ' + $skipCount + ' пропущено) - подробности в ' + $logFile)
+  exit 1
+}
 if ($failCount -gt 0) {
   Write-Output ('РЕЗУЛЬТАТ: КРАСНЫЙ (' + $failCount + ' упало) - подробности в ' + $logFile)
   exit 1

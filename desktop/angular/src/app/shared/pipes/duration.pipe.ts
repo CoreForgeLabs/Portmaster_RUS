@@ -49,9 +49,11 @@ export function formatDuration(millis: number, skipDays = false, skipMillis = fa
     }
   }
 
-  if (str.endsWith("")) {
-    str = str.substring(0, str.length - 1)
-  }
+  // Каждая единица добавляется с пробелом-разделителем, поэтому хвостовой пробел
+  // надо срезать. Раньше стояло str.endsWith(""), что истинно ВСЕГДА, и код
+  // безусловно срезал последний символ: работало только потому, что это пробел,
+  // но ломало бы строку без него.
+  str = str.replace(/\s+$/, '');
 
   return sign + str;
 }
@@ -87,10 +89,6 @@ export class DurationPipe implements PipeTransform {
       }
 
       value = secondNum - firstNum
-    }
-
-    if (value < second) {
-
     }
 
     const result = formatDuration(value);

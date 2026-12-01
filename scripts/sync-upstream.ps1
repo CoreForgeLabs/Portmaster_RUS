@@ -4,7 +4,8 @@
 
   ЧТО ДЕЛАЕТ (одним прогоном, идемпотентно):
     1. Узнаёт последний релизный тег safing/portmaster (git ls-remote --tags).
-    2. Сравнивает с состоянием в work\state\sync-state.json. Нет нового тега - выходит с кодом 2.
+    2. Сравнивает с состоянием в work\state\sync-state.json. Нет нового тега - выходит с кодом 0
+       (это не ошибка: задача Планировщика не должна краснеть раз в неделю без повода).
     3. Создаёт ветку sync/<tag> от нашей ветки, делает git merge тега.
        Конфликт - откат (merge --abort), отчёт в work\logs\conflict-<tag>.md, код 10, уведомление.
     4. Досоздаёт отсутствующие ключи словарей: scripts\i18n-discover.mjs -> scripts\merge-i18n-frags.mjs.
@@ -20,8 +21,9 @@
     powershell -NoProfile -ExecutionPolicy Bypass -File scripts\sync-upstream.ps1 -NoRelease -NoBuild
 
   КОДЫ ВОЗВРАТА:
-    0  успех (сборка собрана, релиз опубликован или -NoRelease)
-    2  нового тега нет / уже синхронизировано / рабочее дерево грязное
+    0  успех; в том числе "делать нечего" (нового тега нет или наша сборка уже есть).
+       С -DryRun: план напечатан, ни одного изменения не внесено (строго read-only).
+    2  рабочее дерево грязное (незакоммиченные изменения; обойти - -Force)
     10 конфликт слияния (нужно ручное разрешение)
     11 сбой git (fetch/commit/push)
     12 сбой проверок i18n
@@ -70,10 +72,16 @@ $script:GitExe = ""
 $__git = @(Get-Command git -CommandType Application -ErrorAction SilentlyContinue)
 if ($__git.Count -gt 0) { $script:GitExe = [string]$__git[0].Source }
 if (-not $script:GitExe) {
+  # $env:ProgramFiles / ProgramFiles(x86) / LOCALAPPDATA могут быть пусты (служебный
+  # запуск): Join-Path с NULL бросает исключение, поэтому подставляем значения по
+  # умолчанию - этот блок выполняется раньше нормализации окружения.
+  $__pf   = if ($env:ProgramFiles) { $env:ProgramFiles } else { "C:\Program Files" }
+  $__pf86 = if (${env:ProgramFiles(x86)}) { ${env:ProgramFiles(x86)} } else { "C:\Program Files (x86)" }
+  $__lad  = if ($env:LOCALAPPDATA) { $env:LOCALAPPDATA } else { Join-Path ("C:\Users\" + [Environment]::UserName) "AppData\Local" }
   $__cands = @(
-    (Join-Path $env:ProgramFiles "Git\cmd\git.exe"),
-    (Join-Path ${env:ProgramFiles(x86)} "Git\cmd\git.exe"),
-    (Join-Path $env:LOCALAPPDATA "Programs\Git\cmd\git.exe")
+    (Join-Path $__pf "Git\cmd\git.exe"),
+    (Join-Path $__pf86 "Git\cmd\git.exe"),
+    (Join-Path $__lad "Programs\Git\cmd\git.exe")
   )
   foreach ($__c in $__cands) { if ($__c -and (Test-Path $__c)) { $script:GitExe = $__c; break } }
 }
@@ -89,6 +97,9 @@ if (-not $env:HOME)        { $env:HOME = $env:USERPROFILE }
 if (-not $env:LOCALAPPDATA){ $env:LOCALAPPDATA = Join-Path $env:USERPROFILE "AppData\Local" }
 if (-not $env:TEMP)        { $env:TEMP = Join-Path $env:LOCALAPPDATA "Temp" }
 if (-not $env:SystemRoot)  { $env:SystemRoot = "C:\Windows" }
+if (-not $env:SystemDrive) { $env:SystemDrive = "C:" }
+if (-not $env:ProgramFiles) { $env:ProgramFiles = Join-Path $env:SystemDrive "Program Files" }
+if (-not $env:ProgramData)  { $env:ProgramData = Join-Path $env:SystemDrive "ProgramData" }
 if (-not $env:PATHEXT -or $env:PATHEXT -notmatch '(?i)(^|;)\.EXE(;|$)')     { $env:PATHEXT = ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC" }
 if (-not $env:ComSpec)     { $env:ComSpec = Join-Path $env:SystemRoot "System32\cmd.exe" }
 if (-not $env:GOPATH)      { $env:GOPATH = Join-Path $env:USERPROFILE "go" }
@@ -270,6 +281,19 @@ if ($already.Count -gt 0 -and -not $Force) {
   }
 }
 
+# --- сухой прогон ------------------------------------------------------------
+# DryRun обязан быть строго read-only, поэтому выходим ДО любых побочных эффектов:
+# раньше проверка стояла после git config, git switch и создания каталога сборки,
+# и "сухой прогон" менял репозиторий снаружи (этим пользовался шаг sync-dryrun
+# в run-all-checks.ps1, который заявлен read-only).
+if ($DryRun) {
+  $planBranch = "sync/" + $target.Tag
+  $planStage  = Join-Path (Join-Path $WorkRoot "build") $target.Tag
+  Write-Log ("DRY-RUN: были бы fetch " + $target.Tag + ", merge в " + $planBranch + ", сборка в " + $planStage + ", тег, публикация релиза. Изменений не вносил.")
+  Write-Step "DRY-RUN завершён, ничего не изменено"
+  exit 0
+}
+
 # --- git-идентичность -------------------------------------------------------
 # Копия репозитория (например в work\drill) не наследует repo-локальные user.name/
 # user.email, а без них merge и commit падают с "unable to auto-detect email address".
@@ -324,11 +348,6 @@ $syncBranch = "sync/" + $target.Tag
 $stage      = Join-Path (Join-Path $WorkRoot "build") $target.Tag
 New-Item -ItemType Directory -Force -Path $stage | Out-Null
 Write-Step ("ветка синхронизации: " + $syncBranch + ", каталог: " + $stage)
-
-if ($DryRun) {
-  Write-Log ("DRY-RUN: дальше были бы fetch " + $target.Tag + ", merge в " + $syncBranch + ", сборка, тег и релиз. Останов.")
-  exit 0
-}
 
 # ------------------------------------------------------------ 4. fetch и merge
 $localSha = (Invoke-Git @("rev-parse", "-q", "--verify", ("refs/tags/" + $target.Tag + "^{commit}")) -AllowFail -Quiet).Output.Trim()
@@ -597,7 +616,11 @@ if (-not $NoRelease) {
   if (-not (Test-Path $publish)) { Fail 15 ("нет " + $publish) }
   Write-Step ("публикация GitHub Release " + $ourTag)
   $pubArgs = @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $publish,
-               "-Repo", $Repo, "-Tag", $ourTag, "-Version", $ourVersion,
+               # -Version это версия приложения (2.2.9): из неё публикатор делает
+               # manifest-2.2.9.json и поле Version манифеста. Наша версия с ревизией
+               # (2.2.9-r11) давала manifest-2.2.9-r11.json, и verify-release.mjs
+               # валил релиз (exit 15), а запись состояния не выполнялась.
+               "-Repo", $Repo, "-Tag", $ourTag, "-Version", $upVersion,
                "-UpstreamTag", $target.Tag, "-UpstreamVersion", $upVersion,
                "-Revision", ("" + $rev), "-ArtifactsDir", $artifacts,
                "-LogFile", $script:Log)

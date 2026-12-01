@@ -86,8 +86,13 @@ const dynamicPrefixes = [
   'folderExclusions.',
   'apps.deleteSelectedProfiles.',
   'features.',
+  // netquery/utils.ts собирает "connectionFields." + ключ поля соединения
+  'connectionFields.',
 ];
-const isDynamicOk = (k) => dynamicPrefixes.some((prefix) => k.startsWith(prefix));
+// Ключи, которые используются, но собираются в константу и рендерятся переменной
+// (exit.service.ts -> app.component.html): статический поиск их не видит.
+const dynamicKeys = ['nav.connectingToPortmaster', 'nav.restartingPortmaster'];
+const isDynamicOk = (k) => dynamicKeys.includes(k) || dynamicPrefixes.some((prefix) => k.startsWith(prefix));
 const isReferenced = (k) =>
   k.endsWith('.') ? [...enL.keys()].some((x) => x.startsWith(k)) : enL.has(k);
 const referencedButMissing = [...refs.keys()].filter((k) => !isReferenced(k) && !isDynamicOk(k));
@@ -272,6 +277,10 @@ if (referencedButMissing.length) problems.push('ссылки на отсутст
 for (const lang of report.languages) {
   if (lang.code === DEFAULT_LANGUAGE) continue;
   if (lang.missingCount) problems.push(lang.code + ': нет ключей ' + lang.missingCount);
+  // Пустое значение = пустая подпись в интерфейсе (ngx-translate вернёт ""), и это
+  // не ловил ни один гейт: у ru пустые проверял только verify-i18n-gate.mjs,
+  // у остальных 20 языков - никто.
+  if (lang.emptyCount) problems.push(lang.code + ': пустые значения ' + lang.emptyCount);
   if (lang.placeholderMismatchCount) problems.push(lang.code + ': разъехались плейсхолдеры ' + lang.placeholderMismatchCount);
   if (minCoverage !== null && lang.coverage < minCoverage) problems.push(lang.code + ': покрытие ' + lang.coverage + '% < ' + minCoverage + '%');
 }

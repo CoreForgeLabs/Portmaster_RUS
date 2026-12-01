@@ -36,7 +36,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run-all-checks.ps1
 | Параметр | Смысл |
 | --- | --- |
 | `-SkipGo` | не запускать `go-vet`, `go-test-core`, `go-test-i18n` |
-| `-SkipI18n` | не запускать `i18n`, `i18n-gate`, `core-i18n`, `helptexts` |
+| `-SkipI18n` | не запускать `i18n`, `i18n-gate`, `i18n-quality`, `core-i18n`, `helptexts` |
 | `-SkipUi` | не запускать `ui-tests` |
 | `-SkipLive` | не запускать живые шаги (они и так выключены без `-Live`) |
 | `-Live` | включить `live-install` и `sync-dryrun` |
@@ -52,11 +52,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run-all-checks.ps1
 | 3 | `go-test-i18n` | `go test ./base/i18n/ -count=1` | не `-SkipGo` |
 | 4 | `i18n` | `node scripts/verify-i18n.mjs --strict` | не `-SkipI18n` |
 | 5 | `i18n-gate` | `node scripts/verify-i18n-gate.mjs` | не `-SkipI18n` |
-| 6 | `core-i18n` | `node scripts/verify-core-i18n.mjs` | не `-SkipI18n` |
-| 7 | `helptexts` | `node scripts/verify-helptexts.mjs` + `node scripts/build-helptexts-ts.mjs --check` | не `-SkipI18n` |
-| 8 | `ui-tests` | `ng test portmaster --watch=false --browsers=ChromeHeadless` (через `node node_modules/@angular/cli/bin/ng.js`) | не `-SkipUi` и есть `node_modules`, `@angular/cli`, `karma`, Chrome/Edge |
-| 9 | `live-install` | `powershell -File scripts\verify-install.ps1 -ExpectVersion <версия из portmaster-core.exe version>` | только `-Live` |
-| 10 | `sync-dryrun` | `powershell -File scripts\sync-upstream.ps1 -DryRun` | только `-Live` |
+| 6 | `i18n-quality` | `node scripts/verify-i18n-quality.mjs` (дубли ключей, пустые значения, терминология) | не `-SkipI18n` |
+| 7 | `core-i18n` | `node scripts/verify-core-i18n.mjs` | не `-SkipI18n` |
+| 8 | `helptexts` | `node scripts/verify-helptexts.mjs` + `node scripts/build-helptexts-ts.mjs --check` | не `-SkipI18n` |
+| 9 | `ui-tests` | `ng test portmaster --watch=false --browsers=ChromeHeadless` (через `node node_modules/@angular/cli/bin/ng.js`) | не `-SkipUi` и есть `node_modules`, `@angular/cli`, `karma`, Chrome/Edge |
+| 10 | `live-install` | `powershell -File scripts\verify-install.ps1 -ExpectVersion <версия из portmaster-core.exe version>` | только `-Live` |
+| 11 | `sync-dryrun` | `powershell -File scripts\sync-upstream.ps1 -DryRun` | только `-Live` |
 
 Внутри шага команды идут по порядку и останавливаются на первой красной.
 
@@ -65,6 +66,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run-all-checks.ps1
 - Успех — код возврата `0` (для `ui-tests` / `live-install` / `sync-dryrun` то же).
 - `verify-install.ps1` запускается с версией, которую сам установленный
   `portmaster-core.exe version` и сообщает, — сверять руками ничего не нужно.
+- Ноль отработавших проверок (пустой `-Only`, либо все шаги в SKIP) — это КРАСНЫЙ результат: скрипт выходит с кодом 1 и пишет «ни одна проверка не отработала», а не «зелёный».
 - Пропуск (SKIP) — шаг не запускался: нет зависимости (`node_modules`, `karma`,
   Chrome), нет установленного Portmaster, или не передан `-Live`. Пропуск
   печатается с причиной и на код выхода не влияет.

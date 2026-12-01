@@ -25,8 +25,13 @@
 
   Коды выхода:
     0  - успех (релиз опубликован и прошёл проверку verify-release.mjs);
-    2  - ошибка параметров/подготовки, до публикации дело не дошло;
-    15 - релиз опубликован, но проверка verify-release.mjs не прошла (см. строки FAIL в логе).
+    2  - ошибка параметров/подготовки, до публикации дело не дошло (нет каталога,
+         в каталоге нет артефактов .zip/.exe, манифест не сериализуется);
+    1  - необработанная ошибка на любом шаге публикации (throw: сеть, 4xx/5xx GitHub,
+         тег не на том коммите, релиз не находится по тегу);
+    15 - релиз опубликован, но проверка verify-release.mjs не прошла (см. FAIL в логе).
+  В ассеты идут только файлы .zip и .exe из -ArtifactsDir; всё остальное (логи, txt)
+  пропускается с записью в лог - иначе служебные файлы уезжали в релиз.
 #>
 param(
   [string]$Repo          = "",
@@ -224,9 +229,15 @@ $releaseName = "Portmaster RUS " + $Version + "-r" + $Revision
 
 # ---------------------------------------------------------------- артефакты ---
 $assets = @()
+# В ассеты идут ТОЛЬКО файлы сборки: .zip (UI) и .exe (ядро). Раньше бралось всё,
+# кроме manifest-* и *.log, и служебный build-stdout.txt из каталога сборки уезжал
+# в релиз третьим ассетом - verify-release.mjs валит такой релиз (>2 артефактов).
 foreach ($f in (Get-ChildItem -LiteralPath $ArtifactsDir -File | Sort-Object Name)) {
   if ($f.Name -like "manifest-*") { continue }
-  if ($f.Name -like "*.log") { continue }
+  if ($f.Extension -ne ".zip" -and $f.Extension -ne ".exe") {
+    Write-Log ("  пропуск (не артефакт сборки): " + $f.Name + " " + $f.Length + " б")
+    continue
+  }
   $sha = (Get-FileHash -LiteralPath $f.FullName -Algorithm SHA256).Hash
   $platform = "any"
   $installPath = ""
