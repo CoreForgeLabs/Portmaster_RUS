@@ -146,7 +146,13 @@ function Fail([int]$Code, [string]$Message) {
 
 function Invoke-Git {
   param([string[]]$GitArgs, [switch]$AllowFail, [switch]$Quiet)
-  $out  = & $script:GitExe -C $Repo @GitArgs 2>&1
+  # git пишет часть сообщений в stderr, а при $ErrorActionPreference = "Stop" любой
+  # такой вывод через 2>&1 становится исключением. Ожидаемые "не найдено" (например,
+  # git branch -D несуществующей ветки) обязаны давать код возврата, а не ронять скрипт.
+  $__prevEap = $ErrorActionPreference
+  $ErrorActionPreference = "Continue"
+  try { $out = & $script:GitExe -C $Repo @GitArgs 2>&1 }
+  finally { $ErrorActionPreference = $__prevEap }
   $code = $LASTEXITCODE
   if (-not $Quiet) {
     foreach ($line in @($out)) { if ($null -ne $line) { Write-Log ("  git " + ($GitArgs -join " ") + " -> " + $line) } }
@@ -159,8 +165,8 @@ function Invoke-Git {
 
 function Resolve-Exe([string]$Configured, [string]$Command, [string[]]$Fallbacks) {
   if ($Configured -and (Test-Path $Configured)) { return $Configured }
-  $c = Get-Command $Command -ErrorAction SilentlyContinue
-  if ($c) { return $c.Source }
+  $c = @(Get-Command $Command -ErrorAction SilentlyContinue)
+  if ($c.Count -gt 0) { return [string]$c[0].Source }
   foreach ($f in $Fallbacks) { if ($f -and (Test-Path $f)) { return $f } }
   return ""
 }
