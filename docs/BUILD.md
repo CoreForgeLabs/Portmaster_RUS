@@ -224,6 +224,19 @@ Remove-Item Env:PORTMASTER_RU_LIVE
 совпадает с тегом, канал в манифесте `stable-ru`, база апстрима `2.2.9`, план установки — ровно
 два файла (`portmaster.zip`, `portmaster-core.exe`) с суммами и размерами из релиза, повторная
 проверка проходит по кэшу ETag. Это доказательство того, что ядро увидит релиз **до** установки
+
+Второй живой тест проверяет саму установку — во **временный** каталог, рабочая установка
+Portmaster не затрагивается:
+
+```powershell
+$env:PORTMASTER_RU_LIVE=1
+go test -tags live -run TestLiveCommunityInstall -v ./service/updates/community/
+```
+
+Он скачивает настоящие `portmaster.zip` и `portmaster-core.exe` (~46 МБ), проверяет SHA-256 и
+размеры из манифеста, бэкап старых файлов, отсутствие `.ru-update`/`.ru-old`, содержимое
+установленного zip (31 запись, словари `assets/i18n/{ru,en,ar}.json`) и отказ при
+`confirm: false`. Проверено 01.12.2026: установка `2.2.9-r7` за 2–3 с, `PASS`.
 на рабочую машину.
 Windows валит `TestPerformUpdate` и `TestPerformUpdateRepairsCorruptedResourcesAtSameVersion` с
 `Access is denied` при попытке перенести файл в purge-каталог (блокировка файла в Windows).
@@ -239,6 +252,22 @@ go test ./service/updates/ -run TestPerformUpdate -count=1
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-all.ps1 -SkipLibs -SkipCore
+
+**Ревизия сборки.** Для релиза ядро собирается с `-Revision N` (N — номер релиза в теге
+`v2.2.9-rN`):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-all.ps1 -SkipLibs -Revision 8 `
+  -OutDir ..\work\build\r8
+```
+
+Ревизия уходит в ядро через `-X github.com/safing/portmaster/base/info.revision=8`, а
+`info.VersionWithRevision()` собирает из неё `2.2.9-r8` — эту строку канал обновлений берёт
+как текущую версию. Без ревизии ядро сообщает `2.2.9`, считает себя старше любого релиза
+форка и предлагает установить уже установленный `v2.2.9-rN` после каждого перезапуска.
+Команда `portmaster-core.exe version` показывает `Portmaster 2.2.9-r8`; `versionNumber` для
+кода апстрима остаётся чистым semver (`2.2.9`), сборка из грязного дерева дополнительно
+помечается `dev build`.
 ```
 
 Ожидаемо: `exit=0`, в логе только предсуществующие предупреждения (бюджет бандла 4.91 МБ при

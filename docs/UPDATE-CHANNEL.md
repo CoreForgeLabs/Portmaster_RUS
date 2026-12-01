@@ -244,6 +244,9 @@ Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:817/api/v1/updates/communi
 * `service/updates/community/community.go` — конфигурация, проверка релиза, статус, лимиты.
 * `service/updates/community/manifest.go` — разбор манифеста, план установки, валидация URL и сумм.
 * `service/updates/community/install.go` — скачивание, бэкап, атомарная замена, rollback.
+  Ядро сверяет манифест с тегом так: номер версии в `Version` (это версия апстрима, `2.2.9`)
+  должен совпасть с номером в теге, `RusManifest.tag` — с тегом целиком, а ревизия из
+  `RusManifest.revision` — с ревизией тега.
 * `service/updates/community/version.go` — версия и русская ревизия `-rN`.
 * `service/updates/community/whitelist.go` — жёсткий белый список двух файлов.
 * `service/core/community_api.go` — эндпоинты и отображение ошибок в HTTP-коды.
