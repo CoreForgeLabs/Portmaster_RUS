@@ -40,7 +40,7 @@
     </div>
 
     <div class="hint" *ngIf="listing.dirs.length === 0">
-      {{ 'folderExclusions.empty' | translate }}
+      {{ 'folderExclusions.emptyFolder' | translate }}
     </div>
 
     <button type="button" class="dir" *ngFor="let dir of listing.dirs" (click)="enter(dir)">

@@ -1,12 +1,18 @@
 import { TranslateService } from '@ngx-translate/core';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, HostBinding, OnDestroy, OnInit, TrackByFunction } from '@angular/core';
 import { AppProfile, AppProfileService, deepClone, setAppSetting } from '@safing/portmaster-api';
+import { SfngDialogService } from '@safing/ui';
 import { combineLatest, forkJoin, Observable, Subscription } from 'rxjs';
 import { map, switchMap } from 'rxjs/operators';
 import { Action, ConnectionPrompt, NotificationsService, NotificationType } from 'src/app/services';
 import { moveInOutAnimation, moveInOutListAnimation } from 'src/app/shared/animations';
 import { ParsedDomain, parseDomain } from 'src/app/shared/utils';
 import { ActionIndicatorService } from '../action-indicator';
+import {
+  AddFolderExclusionDialog,
+  AddFolderExclusionDialogData,
+  directoryOfPath,
+} from '../folder-exclusions';
 
 // ExtendedConnectionPrompt extends the normal connection prompt
 // with parsed domain information.
@@ -56,7 +62,8 @@ export class PromptListComponent implements OnInit, OnDestroy {
     private profileService: AppProfileService,
     public notifService: NotificationsService,
     public uai: ActionIndicatorService,
-    private translate: TranslateService
+    private translate: TranslateService,
+    private dialog: SfngDialogService
   ) { }
 
   trackPrompts: TrackByFunction<ExtendedConnectionPrompt> = this.notifService.trackBy;
@@ -187,6 +194,25 @@ export class PromptListComponent implements OnInit, OnDestroy {
         return;
       }
     }
+  }
+
+  /**
+   * Opens the "add folder to exclusions" dialog with the folder of the
+   * application preselected. If the folder is unknown the dialog is opened
+   * without a preselection.
+   */
+  openFolderExclusionDialog(profile: ProfilePrompts) {
+    const data: AddFolderExclusionDialogData = {
+      prefillPath: directoryOfPath(profile.PresentationPath),
+    };
+
+    this.dialog.create(AddFolderExclusionDialog, {
+      data,
+      // the dialog opens a nested folder picker: with autoclose the CDK
+      // outside click dispatcher would close the picker and the dialog at once
+      autoclose: false,
+      backdrop: 'light',
+    });
   }
 
   changeDefault(profile: ProfilePrompts, newDefault: 'permit' | 'block') {

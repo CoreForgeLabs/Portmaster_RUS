@@ -58,6 +58,12 @@ import {
 } from 'src/app/shared/config/export-dialog/export-dialog.component';
 import { SaveSettingEvent } from 'src/app/shared/config/generic-setting/generic-setting';
 import { ExpertiseService } from 'src/app/shared/expertise';
+import {
+  AddFolderExclusionDialog,
+  AddFolderExclusionDialogData,
+  FolderExclusionsService,
+  toExclusionPath,
+} from 'src/app/shared/folder-exclusions';
 import { SfngNetqueryViewer } from 'src/app/shared/netquery';
 import { EditProfileDialog } from './../../shared/edit-profile-dialog/edit-profile-dialog';
 
@@ -69,6 +75,12 @@ import { EditProfileDialog } from './../../shared/edit-profile-dialog/edit-profi
 export class AppViewComponent implements OnInit, OnDestroy {
   private readonly integration = inject(INTEGRATION_SERVICE);
   private readonly translate = inject(TranslateService);
+
+  /**
+   * Instantiated with the page (not with the dialog) so the watch on
+   * "filter/excludePaths" is already running when the exclusions dialog opens.
+   */
+  private readonly exclusions = inject(FolderExclusionsService);
 
   @ViewChild(SfngNetqueryViewer)
   netqueryViewer?: SfngNetqueryViewer;
@@ -206,6 +218,28 @@ export class AppViewComponent implements OnInit, OnDestroy {
     private expertiseService: ExpertiseService,
     private portapi: PortapiService
   ) { }
+
+  /**
+   * Opens the "add folder to exclusions" dialog with the directory of this
+   * application preselected.
+   */
+  openFolderExclusionDialog() {
+    // the eagerly injected service keeps the option watch alive, see above
+    void this.exclusions;
+
+    const data: AddFolderExclusionDialogData = {
+      // a drive root can not be excluded, so leave the dialog empty then
+      prefillPath: toExclusionPath(this.applicationDirectory),
+    };
+
+    this.dialog.create(AddFolderExclusionDialog, {
+      data,
+      // the dialog opens a nested folder picker: with autoclose the CDK
+      // outside click dispatcher would close the picker and the dialog at once
+      autoclose: false,
+      backdrop: 'light',
+    });
+  }
 
   /**
    * @private

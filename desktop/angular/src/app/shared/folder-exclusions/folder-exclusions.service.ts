@@ -1,0 +1,326 @@
+import { Injectable, inject } from '@angular/core';
+import { ConfigService, StringArraySetting } from '@safing/portmaster-api';
+import { Observable, firstValueFrom, map, shareReplay, take, timeout } from 'rxjs';
+import {
+  FOLDER_EXCLUSIONS_SETTING_KEY,
+  FolderExclusionError,
+} from './folder-exclusions.types';
+
+/** Matches a windows drive root, for example "C:" or the long path form "\\?\C:". */
+const DriveRoot = /^(?:\\\\\?\\)?[a-zA-Z]:$/;
+
+/** Matches the unix root and paths that only consist of separators. */
+const UnixRoot = /^[\\/]+$/;
+
+/** Matches the root of a UNC share, for example "\\server\share". */
+const UncRoot = /^\\\\[^\\]+\\[^\\]+$/;
+
+/** Matches the root of a long path UNC share, for example "\\?\UNC\server\share". */
+const LongUncRoot = /^\\\\\?\\UNC\\[^\\]+\\[^\\]+$/i;
+
+/** Matches an absolute windows drive path, for example "C:\Users" or "\\?\C:\Users". */
+const DriveAbsolute = /^(?:\\\\\?\\)?[a-zA-Z]:[\\/]/;
+
+/** Matches an absolute UNC path, for example "\\server\share\folder". */
+const UncAbsolute = /^\\\\[^\\/]+[\\/][^\\/]+/;
+
+/** Matches an absolute long path UNC path, for example "\\?\UNC\server\share\folder". */
+const LongUncAbsolute = /^\\\\\?\\UNC\\[^\\/]+[\\/][^\\/]+/i;
+
+/**
+ * The time (in milliseconds) to wait for the core to report the current value
+ * of the option. Without it a broken or restarting core would leave the dialog
+ * in its loading/busy state forever.
+ */
+const READ_TIMEOUT_MS = 10_000;
+
+/**
+ * Returns true if the path denotes a filesystem root. Roots can not be
+ * excluded because that would exclude every program of the system.
+ */
+export function isRootPath(path: string): boolean {
+  const p = path.trim();
+
+  return DriveRoot.test(p) || UnixRoot.test(p) || UncRoot.test(p) || LongUncRoot.test(p);
+}
+
+/**
+ * Returns true if the given path is absolute, which is what the core requires
+ * for every entry of "filter/excludePaths".
+ *
+ * Recognized forms are "C:\folder", "\\server\share\folder", "/folder",
+ * "\\?\C:\folder" and "\\?\UNC\server\share\folder".
+ */
+export function isAbsolutePath(path: string | null | undefined): boolean {
+  const p = (path ?? '').trim();
+
+  if (p === '') {
+    return false;
+  }
+
+  // unix style absolute path, including the root "/" itself
+  if (p.startsWith('/')) {
+    return true;
+  }
+
+  return DriveAbsolute.test(p) || LongUncAbsolute.test(p) || UncAbsolute.test(p);
+}
+
+/**
+ * Normalizes a folder path: surrounding whitespace and trailing path
+ * separators are removed, everything else is kept as entered by the user.
+ */
+export function normalizeExclusionPath(path: string | null | undefined): string {
+  let p = (path ?? '').trim();
+
+  // keep "/" and "\\" intact, strip everything that is only a trailing separator
+  while (p.length > 1 && (p.endsWith('\\') || p.endsWith('/'))) {
+    p = p.slice(0, -1);
+  }
+
+  return p;
+}
+
+/**
+ * Normalizes the given paths and removes empty entries as well as duplicates.
+ * Paths are compared case-insensitively and the first occurrence wins.
+ */
+export function dedupePaths(paths: readonly string[] | null | undefined): string[] {
+  const seen = new Set<string>();
+  const result: string[] = [];
+
+  for (const path of paths ?? []) {
+    const normalized = normalizeExclusionPath(path);
+    if (normalized === '') {
+      continue;
+    }
+
+    const key = normalized.toLowerCase();
+    if (seen.has(key)) {
+      continue;
+    }
+
+    seen.add(key);
+    result.push(normalized);
+  }
+
+  return result;
+}
+
+/**
+ * Returns the path that can be offered as an exclusion or an empty string if
+ * the path is empty or a filesystem root.
+ */
+export function toExclusionPath(path: string | null | undefined): string {
+  const p = normalizeExclusionPath(path);
+
+  if (p === '' || isRootPath(p)) {
+    return '';
+  }
+
+  return p;
+}
+
+/**
+ * Returns the folder of the given binary path, for example
+ * "C:/Program Files/App/app.exe" becomes "C:/Program Files/App".
+ *
+ * An empty string is returned if there is no usable folder.
+ */
+export function directoryOfPath(path: string | null | undefined): string {
+  const p = normalizeExclusionPath(path);
+
+  if (p === '') {
+    return '';
+  }
+
+  const separator = Math.max(p.lastIndexOf('\\'), p.lastIndexOf('/'));
+  if (separator <= 0) {
+    return '';
+  }
+
+  return toExclusionPath(p.slice(0, separator));
+}
+
+/** Case-insensitive comparison of two exclusion paths. */
+function isSamePath(a: string, b: string): boolean {
+  return normalizeExclusionPath(a).toLowerCase() === normalizeExclusionPath(b).toLowerCase();
+}
+
+/** Returns a printable message for an unknown error value. */
+export function errorMessage(err: unknown): string {
+  if (err instanceof Error) {
+    return err.message;
+  }
+
+  if (typeof err === 'string') {
+    return err;
+  }
+
+  return String(err);
+}
+
+/**
+ * FolderExclusionsService reads and writes the "filter/excludePaths" option of
+ * the core. This is the same option that is rendered in the settings page as
+ * an ordered list with a "Browse" button.
+ *
+ * All write operations are serialized through a queue and always start from the
+ * value that is known to be current, so two quick add/remove requests can not
+ * overwrite each other.
+ */
+@Injectable({ providedIn: 'root' })
+export class FolderExclusionsService {
+  private readonly configService = inject(ConfigService);
+
+  /** All folders that are currently excluded, always free of duplicates. */
+  readonly paths$: Observable<string[]> = this.configService
+    .watch<StringArraySetting>(FOLDER_EXCLUSIONS_SETTING_KEY)
+    .pipe(
+      map(paths => dedupePaths(paths)),
+      shareReplay({ bufferSize: 1, refCount: true }),
+    );
+
+  /** The last known value of the option, used for read-modify-write. */
+  private knownPaths: string[] | null = null;
+
+  /** Tail of the write queue. */
+  private writeQueue: Promise<unknown> = Promise.resolve();
+
+  /** Number of writes that are queued or in flight. */
+  private pendingWrites = 0;
+
+  constructor() {
+    // The echo of the core is authoritative while no write is queued: as soon
+    // as a write is in flight the value saved by us wins (see savePaths()).
+    this.paths$.subscribe(paths => {
+      if (this.pendingWrites === 0) {
+        this.knownPaths = paths;
+      }
+    });
+  }
+
+  /**
+   * Adds the given folder to the exclusions.
+   *
+   * @throws {FolderExclusionError} if the path is empty, not absolute, a
+   * filesystem root, already excluded or if the value can not be saved.
+   */
+  add(path: string): Promise<void> {
+    return this.enqueue(() => this.addNow(path));
+  }
+
+  /** Removes the given folder from the exclusions. Unknown paths are ignored. */
+  remove(path: string): Promise<void> {
+    return this.enqueue(() => this.removeNow(path));
+  }
+
+  /** Runs the given task after all previously queued writes have finished. */
+  private enqueue<T>(task: () => Promise<T>): Promise<T> {
+    this.pendingWrites++;
+
+    // the queue must continue even if the previous write failed
+    const run = this.writeQueue.then(task, task);
+
+    this.writeQueue = run.then(
+      () => {
+        this.pendingWrites--;
+      },
+      () => {
+        this.pendingWrites--;
+      },
+    );
+
+    return run;
+  }
+
+  /** Implementation of {@link add}, executed inside the write queue. */
+  private async addNow(path: string): Promise<void> {
+    const normalized = normalizeExclusionPath(path);
+
+    if (normalized === '') {
+      throw new FolderExclusionError('emptyPath', 'no folder was selected', normalized);
+    }
+
+    // a root is an absolute path as well, so this has to be checked first
+    if (isRootPath(normalized)) {
+      throw new FolderExclusionError(
+        'rootPath',
+        'the root "' + normalized + '" can not be excluded',
+        normalized,
+      );
+    }
+
+    if (!isAbsolutePath(normalized)) {
+      throw new FolderExclusionError(
+        'notAbsolute',
+        '"' + normalized + '" is not an absolute path',
+        normalized,
+      );
+    }
+
+    // inside the queue no other write is in flight, so the current value is
+    // the value we have to base our update on
+    const paths = await this.readPaths();
+
+    if (paths.some(existing => isSamePath(existing, normalized))) {
+      throw new FolderExclusionError(
+        'duplicate',
+        '"' + normalized + '" is already excluded',
+        normalized,
+      );
+    }
+
+    await this.savePaths([...paths, normalized]);
+  }
+
+  /** Implementation of {@link remove}, executed inside the write queue. */
+  private async removeNow(path: string): Promise<void> {
+    const normalized = normalizeExclusionPath(path);
+    const paths = await this.readPaths();
+    const remaining = paths.filter(existing => !isSamePath(existing, normalized));
+
+    if (remaining.length === paths.length) {
+      return;
+    }
+
+    await this.savePaths(remaining);
+  }
+
+  /** Returns the current value of the option, using the cached value if possible. */
+  private async readPaths(): Promise<string[]> {
+    if (this.knownPaths !== null) {
+      return [...this.knownPaths];
+    }
+
+    let paths: string[];
+
+    try {
+      paths = await firstValueFrom(this.paths$.pipe(take(1), timeout(READ_TIMEOUT_MS)));
+    } catch (err) {
+      throw new FolderExclusionError(
+        'readFailed',
+        'could not read the excluded folders within ' + (READ_TIMEOUT_MS / 1000) + 's: ' + errorMessage(err),
+      );
+    }
+
+    this.knownPaths = paths;
+
+    return [...paths];
+  }
+
+  /** Writes the list of excluded folders back to the core. */
+  private async savePaths(paths: string[]): Promise<void> {
+    try {
+      await firstValueFrom(this.configService.save(FOLDER_EXCLUSIONS_SETTING_KEY, paths));
+    } catch (err) {
+      throw new FolderExclusionError('saveFailed', errorMessage(err));
+    }
+
+    // The value we have just saved is the current one. The echo of the watcher
+    // may arrive later (or not at all), until then the cache must not fall back
+    // to the previous value, otherwise the next read-modify-write would lose
+    // the change.
+    this.knownPaths = [...paths];
+  }
+}

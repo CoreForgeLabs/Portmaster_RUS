@@ -25,6 +25,15 @@
   </app-menu>
 
   <div class="flex flex-row gap-2 items-center">
+    <button
+      type="button"
+      *ngIf="!selectMode"
+      class="flex flex-row gap-2 items-center text-xs font-light"
+      (click)="openFolderExclusionDialog()"
+    >
+      {{ 'folderExclusions.quickAdd' | translate }}
+    </button>
+
     <app-menu-trigger
       *ngIf="!selectMode"
       [menu]="profileMenu"

@@ -89,6 +89,7 @@
           </button>
 
           <app-menu #profileMenu>
+            <app-menu-item (click)="openFolderExclusionDialog()">{{ 'folderExclusions.fromApp' | translate }}</app-menu-item>
             <app-menu-item (click)="editProfile()">{{ 'apps.editAppProfile' | translate }}</app-menu-item>
             <app-menu-item (click)="exportProfile()">{{ 'apps.exportAppProfile' | translate }}</app-menu-item>
             <app-menu-item (click)="deleteProfile()">{{ 'apps.deleteAppProfile' | translate }}</app-menu-item>

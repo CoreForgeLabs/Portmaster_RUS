@@ -138,7 +138,13 @@ if (-not $SkipUi) {
 
 if (-not $SkipCore) {
   $coreOut = Join-Path $OutDir "portmaster-core-2.2.9-ru.exe"
-  Run $go @("build", "-o", $coreOut, "./cmds/portmaster-core") $repo
+  $coreVersion = "2.2.9"
+    $coreBuildSource = "Portmaster_RUS_Community_Build"
+    $coreBuildTime = (Get-Date).ToUniversalTime().ToString("yyyy-MM-dd HH:mm:ss")
+    # Version metadata is injected via ldflags, otherwise base/info reports "0.0.0"
+    # and the community update channel can not compare versions.
+    $coreLdFlags = "-X github.com/safing/portmaster/base/info.version=$coreVersion -X github.com/safing/portmaster/base/info.buildSource=$($coreBuildSource -replace ' ','_') -X github.com/safing/portmaster/base/info.buildTime=$($coreBuildTime -replace ' ','_')"
+    Run $go @("build", "-ldflags", $coreLdFlags, "-o", $coreOut, "./cmds/portmaster-core") $repo
   Log ("core: " + $coreOut + " size=" + (Get-Item $coreOut).Length)
   Log ("core sha256-16=" + (Get-FileHash $coreOut -Algorithm SHA256).Hash.Substring(0,16))
 }

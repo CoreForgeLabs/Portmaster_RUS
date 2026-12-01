@@ -1,0 +1,132 @@
+:host {
+  @apply flex flex-col gap-3;
+  min-width: 34rem;
+  max-width: 48rem;
+  width: 45vw;
+}
+
+.dialog-header {
+  @apply flex flex-row items-center justify-between;
+
+  h1 {
+    @apply text-sm font-light m-0;
+  }
+
+  .close {
+    @apply bg-transparent;
+    @apply text-secondary;
+
+    &:hover {
+      @apply text-primary;
+    }
+  }
+}
+
+.hint {
+  @apply m-0 text-tertiary text-sm;
+}
+
+.picker {
+  @apply flex flex-row items-center gap-2;
+  @apply p-2;
+  @apply rounded;
+  @apply bg-cards-secondary;
+
+  .chosen {
+    @apply flex-grow;
+    @apply overflow-hidden;
+    @apply text-primary text-sm;
+    @apply truncate;
+  }
+
+  .browse {
+    flex-shrink: 0;
+  }
+
+  .primary {
+    @apply bg-blue;
+    @apply text-white;
+    flex-shrink: 0;
+  }
+
+  .primary:disabled {
+    @apply opacity-50;
+    cursor: default;
+  }
+}
+
+.list {
+  @apply flex flex-col gap-1;
+
+  h2 {
+    @apply m-0 text-tertiary text-sm font-light;
+  }
+
+  .empty {
+    @apply p-2;
+    @apply text-tertiary text-sm;
+  }
+
+  .entries {
+    @apply m-0 p-0;
+    @apply flex flex-col gap-1;
+    @apply overflow-y-auto;
+    max-height: 14rem;
+    list-style: none;
+
+    li {
+      @apply flex flex-row items-center gap-2;
+      @apply p-1 px-2;
+      @apply rounded;
+      @apply bg-cards-secondary;
+    }
+
+    .path {
+      @apply flex-grow;
+      @apply overflow-hidden;
+      @apply text-primary text-sm;
+      @apply truncate;
+    }
+
+    .remove {
+      @apply bg-transparent;
+      @apply text-secondary;
+      @apply text-sm;
+      flex-shrink: 0;
+
+      &:hover {
+        @apply text-red;
+      }
+    }
+
+    .remove:disabled {
+      @apply opacity-50;
+      cursor: default;
+    }
+  }
+}
+
+.error {
+  @apply p-2;
+  @apply rounded;
+  @apply bg-red;
+  @apply bg-opacity-25;
+  @apply border;
+  @apply border-red;
+  @apply text-sm;
+}
+
+.actions {
+  @apply flex flex-row justify-end items-center gap-2;
+
+  .link {
+    @apply mr-auto;
+    @apply bg-transparent;
+    @apply text-secondary;
+    @apply text-sm;
+
+    &:hover {
+      @apply text-primary;
+    }
+  }
+}

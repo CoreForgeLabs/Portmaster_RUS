@@ -14,6 +14,8 @@
         <app-menu-item (click)="changeDefault(profile, 'permit')">{{ 'prompts.allowApp' | translate }}</app-menu-item>
         <app-menu-item (click)="changeDefault(profile, 'block')">{{ 'prompts.blockApp' | translate }}</app-menu-item>
 
+        <app-menu-item (click)="openFolderExclusionDialog(profile)">{{ 'folderExclusions.fromApp' | translate }}</app-menu-item>
+
         <app-menu-item class="item-seperator" [routerLink]="['/', 'app', profile.Source, profile.ID]"
           [queryParams]="{setting: 'filter/defaultAction', tab: 'settings'}">{{ 'prompts.changeDefault' | translate }}</app-menu-item>
 

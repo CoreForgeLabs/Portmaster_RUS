@@ -6,6 +6,7 @@ import {
   OnDestroy,
   OnInit,
   TrackByFunction,
+  inject,
 } from '@angular/core';
 import {
   AppProfile,
@@ -31,6 +32,10 @@ import {
   ImportConfig,
   ImportDialogComponent,
 } from 'src/app/shared/config/import-dialog/import-dialog.component';
+import {
+  AddFolderExclusionDialog,
+  FolderExclusionsService,
+} from 'src/app/shared/folder-exclusions';
 
 interface LocalAppProfile extends AppProfile {
   hasConfigChanges: boolean;
@@ -44,6 +49,14 @@ interface LocalAppProfile extends AppProfile {
   animations: [fadeInAnimation, fadeInListAnimation, moveInOutListAnimation],
 })
 export class AppOverviewComponent implements OnInit, OnDestroy {
+  /**
+   * The exclusions service is instantiated as soon as this page is opened, not
+   * when the dialog is created: the subscription on "filter/excludePaths" is
+   * expensive to establish (the first value of the option takes seconds to
+   * arrive) and the dialog would show its loading state until then.
+   */
+  private readonly exclusions = inject(FolderExclusionsService);
+
   private subscription = Subscription.EMPTY;
 
   /** Whether or not we are currently loading */
@@ -141,6 +154,22 @@ export class AppOverviewComponent implements OnInit, OnDestroy {
     if (!text) return '';  
     // Only strip if we have proper HTML tags (opening and closing with same tag name)
     return text.replace(/<([a-zA-Z][a-zA-Z0-9]*)[^>]*>([^<]*)<\/\1>/g, '$2');
+  }
+
+  /**
+   * Opens the "add folder to exclusions" dialog without a preselected folder.
+   */
+  openFolderExclusionDialog() {
+    // the service is injected eagerly (see the field above) so the option is
+    // already watched when the dialog opens; this keeps the reference alive.
+    void this.exclusions;
+
+    this.dialog.create(AddFolderExclusionDialog, {
+      // the dialog opens a nested folder picker: with autoclose the CDK
+      // outside click dispatcher would close the picker and the dialog at once
+      autoclose: false,
+      backdrop: 'light',
+    });
   }
 
   openMergeDialog() {
