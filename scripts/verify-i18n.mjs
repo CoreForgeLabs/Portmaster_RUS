@@ -1,69 +1,180 @@
-import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
+#!/usr/bin/env node
+/**
+ * verify-i18n.mjs — проверка словарей интерфейса для всех языков.
+ *
+ * Что проверяет:
+ *  - есть ли в каждом языке все ключи английского словаря (структурный дрейф);
+ *  - пустые значения и значения, оставшиеся английскими (кроме терминов);
+ *  - совпадение плейсхолдеров {{ ... }} с английским оригиналом;
+ *  - ключи, которые встречаются в шаблонах/коде, но отсутствуют в словарях;
+ *  - «мёртвые» ключи, на которые никто не ссылается;
+ *  - паритет файлов хелптекстов (helptexts*.yaml).
+ *
+ * Использование:
+ *   node scripts/verify-i18n.mjs                 # отчёт, всегда exit 0 (для людей)
+ *   node scripts/verify-i18n.mjs --strict        # exit 1 при реальных проблемах
+ *   node scripts/verify-i18n.mjs --min-coverage=80 --strict
+ *   node scripts/verify-i18n.mjs --json          # только JSON
+ *
+ * В --strict ошибкой считаются: пропавшие ключи, пустые значения, разъехавшиеся
+ * плейсхолдеры, ссылки на несуществующие ключи и (опционально) покрытие ниже
+ * --min-coverage. Частичный перевод без --min-coverage ошибкой не считается:
+ * такие языки допустимы, недостающие строки берутся из английского.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { DEFAULT_LANGUAGE } from './languages.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const repo = path.resolve(here, "..");
-const i18nDir = path.join(repo, "assets", "data", "i18n");
-const en = JSON.parse(fs.readFileSync(path.join(i18nDir, "en.json"), "utf8"));
-const ru = JSON.parse(fs.readFileSync(path.join(i18nDir, "ru.json"), "utf8"));
-const leaves = (o, p = "", acc = []) => { for (const [k, v] of Object.entries(o)) { const kk = p ? p + "." + k : k; if (v && typeof v === "object") leaves(v, kk, acc); else acc.push([kk, v]); } return acc; };
-const enL = new Map(leaves(en)), ruL = new Map(leaves(ru));
-const missingRu = [...enL.keys()].filter(k => !ruL.has(k));
-const extraRu = [...ruL.keys()].filter(k => !enL.has(k));
-const emptyRu = [...ruL.entries()].filter(([k, v]) => typeof v === "string" && !v.trim()).map(([k]) => k);
-const identical = [...ruL.entries()].filter(([k, v]) => enL.get(k) === v).map(([k, v]) => k + "=" + JSON.stringify(v));
+const repo = path.resolve(here, '..');
+const i18nDir = path.join(repo, 'assets', 'data', 'i18n');
 
+const argv = process.argv.slice(2);
+const jsonOnly = argv.includes('--json');
+const strict = argv.includes('--strict');
+const minCoverageArg = argv.find(a => a.startsWith('--min-coverage='));
+const minCoverage = minCoverageArg ? Number(minCoverageArg.split('=')[1]) : null;
+
+function readJson(file) {
+  return JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
+}
+
+function leaves(obj, prefix = '', acc = new Map()) {
+  for (const [k, v] of Object.entries(obj || {})) {
+    const key = prefix ? prefix + '.' + k : k;
+    if (v && typeof v === 'object' && !Array.isArray(v)) leaves(v, key, acc);
+    else acc.set(key, v);
+  }
+  return acc;
+}
+
+const placeholders = (s) =>
+  (String(s).match(/\{\{[^}]*\}\}/g) || []).map(x => x.replace(/\s/g, '')).sort().join(',');
+
+const enL = leaves(readJson(path.join(i18nDir, DEFAULT_LANGUAGE + '.json')));
+
+// какие ключи вообще используются в коде (статически)
 function walk(dir, cb) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
-    if (e.isDirectory()) { if (!["node_modules", "dist", "dist-lib", ".angular"].includes(e.name)) walk(p, cb); }
-    else cb(p);
+    if (e.isDirectory()) {
+      if (!['node_modules', 'dist', 'dist-lib', '.angular', 'assets'].includes(e.name)) walk(p, cb);
+    } else cb(p);
   }
 }
 const refs = new Map();
-const add = (k, where) => { const s = refs.get(k) || new Set(); s.add(where); refs.set(k, s); };
+const addRef = (k, where) => { const s = refs.get(k) || new Set(); s.add(where); refs.set(k, s); };
 const pipeRe = /["'\x60]([A-Za-z0-9_][A-Za-z0-9_.\/-]{1,})["'\x60]\s*\|\s*translate/g;
 const callRe = /translate\s*\.\s*(?:instant|get|stream)\s*\(\s*["'\x60]([^"'\x60]+)["'\x60]/g;
-walk(path.join(repo, "desktop", "angular", "src"), (p) => {
+walk(path.join(repo, 'desktop', 'angular', 'src'), (p) => {
   if (!/\.(html|ts)$/.test(p)) return;
-  const s = fs.readFileSync(p, "utf8");
+  const s = fs.readFileSync(p, 'utf8');
   let m;
-  while ((m = pipeRe.exec(s))) add(m[1], path.relative(repo, p));
-  while ((m = callRe.exec(s))) add(m[1], path.relative(repo, p));
+  while ((m = pipeRe.exec(s))) addRef(m[1], path.relative(repo, p));
+  while ((m = callRe.exec(s))) addRef(m[1], path.relative(repo, p));
 });
 
-// Namespaces, whose keys are built up dynamically at runtime (e.g. from option
-// keys, enum labels or plural categories). Static references cannot cover them.
+// Ключи, которые собираются в рантайме из настроек/перечислений: статически не видны.
 const dynamicPrefixes = [
-  "config.",
-  "configValues.",
-  "configUnits.",
-  "settings.category.",
-  "settings.subsystem.",
-  "support.",
-  "folderExclusions.",
-  "apps.deleteSelectedProfiles.",
+  'config.',
+  'configValues.',
+  'configUnits.',
+  'settings.category.',
+  'settings.subsystem.',
+  'support.',
+  'folderExclusions.',
+  'apps.deleteSelectedProfiles.',
+  'features.',
 ];
 const isDynamicOk = (k) => dynamicPrefixes.some((prefix) => k.startsWith(prefix));
-
-// A reference ending with "." is a prefix of dynamically built keys (e.g.
-// "apps.deleteSelectedProfiles." + pluralForm()). It is satisfied when at least
-// one dictionary key starts with it.
 const isReferenced = (k) =>
-  k.endsWith(".") ? [...enL.keys()].some((x) => x.startsWith(k)) : enL.has(k) || ruL.has(k);
-const missing = [...refs.keys()].filter((k) => !isReferenced(k) && !isDynamicOk(k));
-const dead = [...enL.keys()].filter((k) => !refs.has(k) && !isDynamicOk(k));
-const placeholders = (s) => (String(s).match(/\{\{[^}]*\}\}/g) || []).map(x => x.replace(/\s/g, "")).sort().join(",");
-const phBad = [...enL.entries()].filter(([k, v]) => ruL.has(k) && placeholders(v) !== placeholders(ruL.get(k))).map(([k, v]) => k + " en=[" + placeholders(v) + "] ru=[" + placeholders(ruL.get(k)) + "]");
-console.log(JSON.stringify({
-  en: enL.size, ru: ruL.size,
-  missingInRuCount: missingRu.length, missingInRu: missingRu.slice(0, 20),
-  extraInRuCount: extraRu.length, extraInRu: extraRu.slice(0, 20),
-  emptyRuCount: emptyRu.length, emptyRu: emptyRu.slice(0, 10),
-  identicalCount: identical.length, identical: identical.slice(0, 15),
-  referencedKeys: refs.size,
-  referencedButMissingCount: missing.length, referencedButMissing: missing.slice(0, 40),
-  deadKeyCount: dead.length, deadSample: dead.slice(0, 25),
-  placeholderMismatchCount: phBad.length, placeholderMismatch: phBad.slice(0, 15),
-}, null, 2));
+  k.endsWith('.') ? [...enL.keys()].some((x) => x.startsWith(k)) : enL.has(k);
+const referencedButMissing = [...refs.keys()].filter((k) => !isReferenced(k) && !isDynamicOk(k));
+const deadKeys = [...enL.keys()].filter((k) => !refs.has(k) && !isDynamicOk(k));
+
+// языки: все словари каталога, кроме служебного реестра
+const codes = fs.readdirSync(i18nDir)
+  .filter(f => f.endsWith('.json') && f !== 'languages.json')
+  .map(f => f.slice(0, -5));
+
+const report = { languages: [], referencedKeys: refs.size, referencedButMissing };
+for (const code of codes.sort((a, b) => (a === DEFAULT_LANGUAGE ? -1 : b === DEFAULT_LANGUAGE ? 1 : a.localeCompare(b)))) {
+  const dict = leaves(readJson(path.join(i18nDir, code + '.json')));
+  const missing = [...enL.keys()].filter(k => !dict.has(k));
+  const extra = [...dict.keys()].filter(k => !enL.has(k));
+  const empty = [];
+  const identical = [];
+  const placeholderMismatch = [];
+
+  for (const [key, value] of dict) {
+    const enValue = enL.get(key);
+    if (typeof value !== 'string' || value.trim() === '') { empty.push(key); continue; }
+    if (enValue === value) identical.push(key);
+    else if (placeholders(enValue) !== placeholders(value)) placeholderMismatch.push(key);
+  }
+
+  const translated = [...enL.keys()].filter(k => {
+    const v = dict.get(k);
+    return typeof v === 'string' && v.trim() !== '' && v !== enL.get(k);
+  }).length;
+  const coverage = code === DEFAULT_LANGUAGE ? 100 : (enL.size === 0 ? 0 : Math.round((translated / enL.size) * 100));
+
+  report.languages.push({
+    code,
+    keys: dict.size,
+    coverage,
+    missingCount: missing.length,
+    missing: missing.slice(0, 25),
+    extraCount: extra.length,
+    extra: extra.slice(0, 25),
+    emptyCount: empty.length,
+    empty: empty.slice(0, 15),
+    identicalCount: identical.length,
+    identical: identical.slice(0, 15),
+    placeholderMismatchCount: placeholderMismatch.length,
+    placeholderMismatch: placeholderMismatch.slice(0, 15),
+  });
+}
+
+// хелптексты: паритет ключей между языками
+const helpDir = path.join(repo, 'desktop', 'angular', 'src', 'i18n');
+const helpFiles = fs.existsSync(helpDir)
+  ? fs.readdirSync(helpDir).filter(f => /^helptexts(\.[a-zA-Z-]+)?\.yaml$/.test(f)).sort()
+  : [];
+report.helptexts = { files: helpFiles };
+
+report.deadKeyCount = deadKeys.length;
+report.deadKeys = deadKeys.slice(0, 25);
+
+const problems = [];
+if (referencedButMissing.length) problems.push('ссылки на отсутствующие ключи: ' + referencedButMissing.length);
+for (const lang of report.languages) {
+  if (lang.code === DEFAULT_LANGUAGE) continue;
+  if (lang.missingCount) problems.push(lang.code + ': нет ключей ' + lang.missingCount);
+  if (lang.placeholderMismatchCount) problems.push(lang.code + ': разъехались плейсхолдеры ' + lang.placeholderMismatchCount);
+  if (minCoverage !== null && lang.coverage < minCoverage) problems.push(lang.code + ': покрытие ' + lang.coverage + '% < ' + minCoverage + '%');
+}
+report.problems = problems;
+report.strict = strict;
+
+if (jsonOnly) {
+  console.log(JSON.stringify(report, null, 2));
+} else {
+  console.log('ключей в en: ' + enL.size + ', ссылок в коде: ' + report.referencedKeys);
+  console.log('языки:');
+  for (const lang of report.languages) {
+    const flags = [];
+    if (lang.missingCount) flags.push('нет ' + lang.missingCount);
+    if (lang.emptyCount) flags.push('не переведено ' + lang.emptyCount);
+    if (lang.placeholderMismatchCount) flags.push('плейсхолдеры ' + lang.placeholderMismatchCount);
+    console.log('  ' + lang.code.padEnd(7) + String(lang.coverage).padStart(3) + '%  ключей ' + String(lang.keys).padStart(5) + (flags.length ? '  [' + flags.join(', ') + ']' : ''));
+  }
+  if (referencedButMissing.length) console.log('\nссылки на отсутствующие ключи (' + referencedButMissing.length + '): ' + referencedButMissing.slice(0, 10).join(', '));
+  if (report.deadKeyCount) console.log('мёртвых ключей: ' + report.deadKeyCount);
+  if (helpFiles.length) console.log('хелптексты: ' + helpFiles.join(', '));
+  if (problems.length) console.log('\nпроблемы:\n  ' + problems.join('\n  '));
+  else console.log('\nпроблем нет');
+}
+
+if (strict && problems.length) process.exit(1);

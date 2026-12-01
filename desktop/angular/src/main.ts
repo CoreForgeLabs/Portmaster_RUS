@@ -14,6 +14,7 @@ import { provideRouter } from '@angular/router';
 import { PortmasterAPIModule } from '@safing/portmaster-api';
 import { NotificationsService } from './app/services';
 import { TauriIntegrationService } from './app/integration/taur-app';
+import { firstValueFrom } from 'rxjs';
 
 if (environment.production) {
   enableProdMode();
@@ -102,17 +103,42 @@ if (location.pathname !== "/prompt") {
       })),
       {
         provide: APP_INITIALIZER,
-        useFactory: (translate: TranslateService) => () => {
-          // Mirror LocaleService: the language choice is stored under the same key.
-          const stored = localStorage.getItem('portmaster-language');
-          const lang = stored || translate.getBrowserLang() || 'en';
-          const supported = ['en', 'ru'].indexOf(lang) !== -1 ? lang : 'en';
-          document.documentElement.lang = supported;
+        useFactory: (translate: TranslateService, http: HttpClient) => async () => {
+          // /prompt — отдельная точка входа: язык берём из того же реестра,
+          // что и основной интерфейс (раньше здесь был зашит список en/ru).
+          let language = 'en';
+          try {
+            const file = await firstValueFrom(
+              http.get<{ languages?: { code: string }[] }>('./assets/i18n/languages.json')
+            );
+            const codes = (file?.languages || []).map(l => l.code).filter(Boolean);
+            const pick = (candidate: string | null | undefined) => {
+              if (!candidate) return undefined;
+              const raw = candidate.toLowerCase();
+              return codes.find(c => c.toLowerCase() === raw)
+                  || codes.find(c => c.toLowerCase().split('-')[0] === raw.split(/[-_]/)[0]);
+            };
+
+            const stored = localStorage.getItem('portmaster-language');
+            const browser = typeof navigator !== 'undefined' ? navigator.language : undefined;
+            language = pick(stored) || pick(browser) || codes.find(c => c === 'en') || codes[0] || 'en';
+          } catch (err) {
+            console.warn('[prompt] failed to load the language registry', err);
+            const stored = localStorage.getItem('portmaster-language');
+            language = stored === 'ru' || stored === 'en' ? stored : 'en';
+          }
+
+          try {
+            document.documentElement.lang = language;
+          } catch {
+            // не критично
+          }
+
           return new Promise<void>(resolve => {
-            translate.use(supported).subscribe({ next: () => resolve(), error: () => resolve(), complete: () => resolve() });
+            translate.use(language).subscribe({ next: () => resolve(), error: () => resolve(), complete: () => resolve() });
           });
         },
-        deps: [TranslateService],
+        deps: [TranslateService, HttpClient],
         multi: true,
       },
       NotificationsService,
