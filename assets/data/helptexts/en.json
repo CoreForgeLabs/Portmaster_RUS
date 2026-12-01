@@ -1,0 +1,193 @@
+{
+  "myKey": {
+    "title": "Tipup Example",
+    "content": "This is the Markdown formatted content.\n\nThis is a super cool, new feature that you will love!\nIt even supports markdown features like:\n- order lists\n- with multiple items\n\nAnd :rocket: emojis\n\n### :tada: :facepalm:\n",
+    "url": "https://docs.safing.io/?source=Portmaster",
+    "urlText": "Show me!",
+    "nextKey": "navMonitor"
+  },
+  "introTipup": {
+    "title": "Hey there!",
+    "content": "Thanks for installing the Portmaster.\n"
+  },
+  "intro": {
+    "title": "Portmaster Tips",
+    "content": "Open tips to learn how the Portmaster work.\n\nTips like this one are found throughout the Portmaster. With some tips you can tour an element or a feature, like this:\n",
+    "nextKey": "navShield"
+  },
+  "navShield": {
+    "title": "Status Shield & Dashboard",
+    "content": "The shield gives you a high level overview of Portmaster's status. If turns any other color than green, look for a notification that tells you what is going on.\n\n__Click the shield in order to open the dashboard.__\n",
+    "nextKey": "navMonitor"
+  },
+  "navMonitor": {
+    "title": "Network Monitor",
+    "content": "Oversee and investigate everything happening on your device.\n",
+    "nextKey": "navApps",
+    "buttons": [
+      {
+        "name": "Take the tour",
+        "action": {
+          "Type": "open-page",
+          "Payload": "monitor"
+        },
+        "nextKey": "networkMonitor"
+      }
+    ]
+  },
+  "navApps": {
+    "title": "Per-App Settings",
+    "content": "Configure per-app settings which override the global default.\n",
+    "nextKey": "navMap",
+    "buttons": [
+      {
+        "name": "Take the tour",
+        "action": {
+          "Type": "open-page",
+          "Payload": "apps"
+        },
+        "nextKey": "appsTitle"
+      }
+    ]
+  },
+  "navMap": {
+    "title": "SPN Map",
+    "content": "View the SPN map and see how your connections are routed.\n",
+    "nextKey": "navSettings"
+  },
+  "navSettings": {
+    "title": "Global Settings",
+    "content": "Configure global Portmaster settings.\n",
+    "nextKey": "navSupport",
+    "buttons": [
+      {
+        "name": "Take the tour",
+        "action": {
+          "Type": "open-page",
+          "Payload": "settings"
+        },
+        "nextKey": "globalSettings"
+      }
+    ]
+  },
+  "navSupport": {
+    "title": "Get Help",
+    "content": "Report a bug, contact support or view the extended Portmaster docs.\n",
+    "nextKey": "navTools",
+    "buttons": [
+      {
+        "name": "Open Page",
+        "action": {
+          "Type": "open-page",
+          "Payload": "support"
+        }
+      }
+    ]
+  },
+  "navTools": {
+    "title": "Version and Tools",
+    "content": "View the Portmaster's version and use special actions and tools.\n",
+    "nextKey": "navPause"
+  },
+  "navPause": {
+    "title": "Pause and Resume",
+    "content": "Temporarily disable Portmaster's protection and network monitoring.\n\nChoose to pause SPN only or disable all protection completely.\n",
+    "nextKey": "navPower"
+  },
+  "navPower": {
+    "title": "Shutdown and Restart",
+    "content": "Shutdown or Restart Portmaster.\n",
+    "nextKey": "uiMode"
+  },
+  "uiMode": {
+    "title": "UI Mode",
+    "content": "Quickly change the amount of settings and information shown.\n\nHidden settings are still in effect. After closing the User Interface it changes back to the default.\n",
+    "buttons": [
+      {
+        "name": "Change Default UI Mode",
+        "action": {
+          "Type": "open-setting",
+          "Payload": {
+            "Key": "core/expertiseLevel"
+          }
+        }
+      }
+    ]
+  },
+  "pilot-widget": {
+    "title": "Portmaster Status",
+    "content": "This shield shows you the current state of the Portmaster:\n\n- 🟢 all is well\n- 🟡 something is off, please investigate\n- 🔴 dangerous condition, respond immediately\n\nThis color code is also displayed as part of the icon in the system tray.\n"
+  },
+  "pilot-widget-NetworkRating": {
+    "title": "Network Rating",
+    "content": "Control your privacy even when connecting to new networks.\n\nIn the Portmaster you configure settings to be active in one environment but not in the other, like allowing sensitive connections at home but not at the public library.\n\nThe only thing you have to do is to change the network rating whenever you connect to a different network.\n",
+    "nextKey": "pilot-widget-NetworkRating-Trusted"
+  },
+  "pilot-widget-NetworkRating-Trusted": {
+    "title": "Network Rating: Trusted",
+    "content": "You trust the current network to be secure and protect you.\n\nExamples:\n - your home network\n - network of a trusted friends\n",
+    "nextKey": "pilot-widget-NetworkRating-Untrusted"
+  },
+  "pilot-widget-NetworkRating-Untrusted": {
+    "title": "Network Rating: Untrusted",
+    "content": "You do not trust the current network and question if it will keep you secure and private.\n\nExamples:\n - public WiFi of a coffeeshop, a library, a train, a hotel, ...\n - network of a non-tech-savvy relative\n",
+    "nextKey": "pilot-widget-NetworkRating-Danger"
+  },
+  "pilot-widget-NetworkRating-Danger": {
+    "title": "Network Rating: Danger",
+    "content": "You think that the current network is hacked or otherwise hostile towards you.\n\nExamples:\n - something suspicious is going on in your home network\n\n<small>_Note: In the \"Danger\" rating the Portmaster will become very protective. This might break functionality of apps or render them useless._</small>\n"
+  },
+  "broadcast-info": {
+    "title": "Broadcast Notifications",
+    "content": "Broadcast Notifications are public messages downloaded by the Portmaster when checking for updates.\n\nThe Portmaster then locally decides which messages should be displayed.\n",
+    "url": "https://github.com/safing/portmaster/issues/703",
+    "urlText": "Learn More"
+  },
+  "dashboardIntro": {
+    "title": "Dashboard",
+    "content": "The Dashboard gives you a first overview of Portmaster's active features and what is happening on your device.\n\nUnless noted otherwise, all graphs and statistics shown are based on what Portmaster has seen in the last 10 minutes and are refreshed every 10 seconds.\n"
+  },
+  "networkMonitor": {
+    "title": "Network Activity",
+    "content": "Oversee everything happening on your device.\n\nLook at all network connections of all applications and processes that were active in the last 10 minutes. Click on any app or process to investigate further.\n"
+  },
+  "networkMonitor-App-Focus-connection-history": {
+    "title": "Network Activity",
+    "content": "Monitor connections as they happen. Click on any connection to view details and to take action.\n<br /><br />\n<span class=\"inline-block\">\n  <span class=\"pill-container\">\n    <span class=\"counter\">2k+</span>\n    <span class=\"pill\">\n      <span class=\"percentage\"></span>\n    </span>\n  </span>\n</span> <b>Status Summary</b>\n<br /><br />\nGrouped connections have a colored bar showing the total amount of connections,\nas well as the percentage between allowed (green) and blocked/failed connections (grey).\n<br /><br />\nAn individual connection has three states:<br />\n<span class=\"verdict accept\"></span><span class=\"verdict accept outdated\"></span> <b>Allowed</b> <br />\n<span class=\"block verdict\"></span><span class=\"block verdict outdated\"></span> <b>Blocked</b> <br />\n<span class=\"verdict failed\"></span><span class=\"verdict failed outdated\"></span> <b>Failed</b> <br />\n\nIf the circle is full, your _current_ settings allowed or blocked the connection.<br />\nIf the circle is empty, _previous_ settings allowed or blocked the connection.\nYour current settings could decide differently.\n"
+  },
+  "globalSettings": {
+    "title": "Global Settings",
+    "content": "Here you can set system-wide preferences and configure default rules for all your apps and connections.\n\nIt is easy to create a stricter global ruleset and then create exceptions in the app settings, which override the global default.\n"
+  },
+  "appsTitle": {
+    "title": "Application Overview",
+    "content": "All applications or processes that the Portmaster saw being active on the network are listed and can be configured here.\n\nApps are categorized and only appear once:\n\n- **Active:** apps that are currently active and visible in the Network Monitor\n- **Recently Used:** apps that were active some time within the last week\n- **Recently Edited:** apps whose settings were edited within the last week\n- **Other:** all other apps\n"
+  },
+  "appSettings": {
+    "title": "App Settings",
+    "content": "Here you can configure app-specific settings which override the global settings.\n\nIt is easy to create a stricter global ruleset and then create exceptions in the app settings, which override the global default.\n",
+    "nextKey": "appSettings-Filter"
+  },
+  "appSettings-Filter": {
+    "title": "Display Mode",
+    "content": "Quickly change what settings are displayed:\n\n**View Active:**<br>\nOnly show app-specific settings which override the global default.\n\n**View All:**<br>\nShow all settings. App-specific settings which override the global default are highlighted.\n"
+  },
+  "appSettings-QuickSettings": {
+    "title": "Quickly Change the Most Important Settings",
+    "content": "__Block Connections__\n\nSet the default action for when nothing else allows or blocks an outgoing connection.\n\nWhen other settings might overwrite this, a yellow dot next to the toggle will inform you of possible exceptions.\n\n__SPN__\n\nQuickly enable or disable SPN for this app.\n\nWhen other settings might overwrite this, a yellow dot next to the toggle will inform you of possible exceptions.\n\n__Keep History__\n\nSave connections in a database (on disk) in order to view and search them later.\n\nChanges might take a couple minutes to apply to all connections.\n"
+  },
+  "support-page-related-issues": {
+    "title": "Local Issue Search",
+    "content": "Public issues are only searched for locally so no data leaves your device until you decide so.\n\nThe public GitHub issues are downloaded via our support system to prevent exposure to GitHub.\n"
+  },
+  "spn": {
+    "title": "Safing Privacy Network",
+    "content": "The Safing Privacy Network (SPN) is a Portmaster Add-On that protects your identity\nand Internet traffic from prying eyes. It spreads your connections over multiple server,\nletting you access the Internet from many places at once in order to effectively hide\nyour tracks.\n",
+    "url": "https://safing.io/spn/?source=Portmaster",
+    "urlText": "Learn More"
+  },
+  "process-tags": {
+    "title": "Process Tags",
+    "content": "Tags holds special metadata of processes and are gathered by Portmaster. You can use these tags in fingerprints to better match processes, which would otherwise be a lot more difficult or impossible to match correctly."
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "myKey": {
+    "title": "Exemplu Tipup",
+    "content": "Acesta este conținut formatat în Markdown.\n\nAceasta este o funcție nouă super tare, care îți va plăcea!\nSuportă chiar și funcții Markdown precum:\n- liste ordonate\n- cu mai multe elemente\n\nȘi emoji :rocket:\n\n### :tada: :facepalm:\n",
+    "url": "https://docs.safing.io/?source=Portmaster",
+    "urlText": "Arată-mi!",
+    "nextKey": "navMonitor"
+  },
+  "introTipup": {
+    "title": "Salut!",
+    "content": "Mulțumim că ai instalat Portmaster.\n"
+  },
+  "intro": {
+    "title": "Sfaturi Portmaster",
+    "content": "Deschide sfaturile pentru a afla cum funcționează Portmaster.\n\nSfaturi ca acesta se găsesc în tot Portmaster. Cu unele sfaturi poți face un tur al unui element sau al unei funcții, astfel:\n",
+    "nextKey": "navShield"
+  },
+  "navShield": {
+    "title": "Scutul de stare și panoul de control",
+    "content": "Scutul îți oferă o privire de ansamblu asupra stării Portmaster. Dacă devine orice altă culoare decât verde, caută o notificare care îți spune ce se întâmplă.\n\n__Fă clic pe scut pentru a deschide panoul de control.__\n",
+    "nextKey": "navMonitor"
+  },
+  "navMonitor": {
+    "title": "Monitorul de rețea",
+    "content": "Supraveghează și investighează tot ce se întâmplă pe dispozitivul tău.\n",
+    "nextKey": "navApps",
+    "buttons": [
+      {
+        "name": "Începe turul",
+        "action": {
+          "Type": "open-page",
+          "Payload": "monitor"
+        },
+        "nextKey": "networkMonitor"
+      }
+    ]
+  },
+  "navApps": {
+    "title": "Setări per aplicație",
+    "content": "Configurează setări per aplicație care suprascriu valoarea globală implicită.\n",
+    "nextKey": "navMap",
+    "buttons": [
+      {
+        "name": "Începe turul",
+        "action": {
+          "Type": "open-page",
+          "Payload": "apps"
+        },
+        "nextKey": "appsTitle"
+      }
+    ]
+  },
+  "navMap": {
+    "title": "Harta SPN",
+    "content": "Vezi harta SPN și cum îți sunt direcționate conexiunile.\n",
+    "nextKey": "navSettings"
+  },
+  "navSettings": {
+    "title": "Setări globale",
+    "content": "Configurează setările globale ale Portmaster.\n",
+    "nextKey": "navSupport",
+    "buttons": [
+      {
+        "name": "Începe turul",
+        "action": {
+          "Type": "open-page",
+          "Payload": "settings"
+        },
+        "nextKey": "globalSettings"
+      }
+    ]
+  },
+  "navSupport": {
+    "title": "Obține ajutor",
+    "content": "Raportează o eroare, contactează suportul sau consultă documentația extinsă Portmaster.\n",
+    "nextKey": "navTools",
+    "buttons": [
+      {
+        "name": "Deschide pagina",
+        "action": {
+          "Type": "open-page",
+          "Payload": "support"
+        }
+      }
+    ]
+  },
+  "navTools": {
+    "title": "Versiune și instrumente",
+    "content": "Vezi versiunea Portmaster și folosește acțiuni și instrumente speciale.\n",
+    "nextKey": "navPause"
+  },
+  "navPause": {
+    "title": "Pauză și reluare",
+    "content": "Dezactivează temporar protecția Portmaster și monitorizarea rețelei.\n\nAlege să pui în pauză doar SPN sau să dezactivezi complet toată protecția.\n",
+    "nextKey": "navPower"
+  },
+  "navPower": {
+    "title": "Oprire și repornire",
+    "content": "Oprește sau repornește Portmaster.\n",
+    "nextKey": "uiMode"
+  },
+  "uiMode": {
+    "title": "Modul interfeței",
+    "content": "Schimbă rapid cantitatea de setări și informații afișate.\n\nSetările ascunse sunt încă active. După închiderea interfeței utilizator, modul revine la cel implicit.\n",
+    "buttons": [
+      {
+        "name": "Schimbă modul implicit al interfeței",
+        "action": {
+          "Type": "open-setting",
+          "Payload": {
+            "Key": "core/expertiseLevel"
+          }
+        }
+      }
+    ]
+  },
+  "pilot-widget": {
+    "title": "Starea Portmaster",
+    "content": "Acest scut îți arată starea actuală a Portmaster:\n\n- 🟢 totul este în regulă\n- 🟡 ceva nu este în regulă, te rugăm să investighezi\n- 🔴 stare periculoasă, reacționează imediat\n\nAcest cod de culori este afișat și ca parte a pictogramei din zona de notificare.\n"
+  },
+  "pilot-widget-NetworkRating": {
+    "title": "Evaluarea rețelei",
+    "content": "Controlează-ți confidențialitatea chiar și atunci când te conectezi la rețele noi.\n\nÎn Portmaster configurezi setări care să fie active într-un mediu, dar nu în altul, cum ar fi să permiți conexiuni sensibile acasă, dar nu la biblioteca publică.\n\nSingurul lucru pe care trebuie să îl faci este să schimbi evaluarea rețelei ori de câte ori te conectezi la o altă rețea.\n",
+    "nextKey": "pilot-widget-NetworkRating-Trusted"
+  },
+  "pilot-widget-NetworkRating-Trusted": {
+    "title": "Evaluarea rețelei: de încredere",
+    "content": "Ai încredere că rețeaua actuală este sigură și te protejează.\n\nExemple:\n - rețeaua ta de acasă\n - rețeaua unor prieteni de încredere\n",
+    "nextKey": "pilot-widget-NetworkRating-Untrusted"
+  },
+  "pilot-widget-NetworkRating-Untrusted": {
+    "title": "Evaluarea rețelei: fără încredere",
+    "content": "Nu ai încredere în rețeaua actuală și te întrebi dacă te va ține în siguranță și cu confidențialitate.\n\nExemple:\n - WiFi public dintr-o cafenea, o bibliotecă, un tren, un hotel, ...\n - rețeaua unei rude care nu se pricepe la tehnologie\n",
+    "nextKey": "pilot-widget-NetworkRating-Danger"
+  },
+  "pilot-widget-NetworkRating-Danger": {
+    "title": "Evaluarea rețelei: pericol",
+    "content": "Crezi că rețeaua actuală este spartă sau altfel ostilă față de tine.\n\nExemple:\n - se întâmplă ceva suspect în rețeaua ta de acasă\n\n<small>_Notă: la evaluarea „Pericol”, Portmaster devine foarte protector. Acest lucru poate strica funcționalitatea aplicațiilor sau le poate face inutilizabile._</small>\n"
+  },
+  "broadcast-info": {
+    "title": "Notificări de difuzare",
+    "content": "Notificările de difuzare sunt mesaje publice descărcate de Portmaster când verifică actualizările.\n\nPortmaster decide apoi local ce mesaje ar trebui afișate.\n",
+    "url": "https://github.com/safing/portmaster/issues/703",
+    "urlText": "Află mai multe"
+  },
+  "dashboardIntro": {
+    "title": "Panoul de control",
+    "content": "Panoul de control îți oferă o primă privire de ansamblu asupra funcțiilor active ale Portmaster și asupra a ceea ce se întâmplă pe dispozitivul tău.\n\nDacă nu se specifică altfel, toate graficele și statisticile afișate se bazează pe ce a văzut Portmaster în ultimele 10 minute și sunt actualizate la fiecare 10 secunde.\n"
+  },
+  "networkMonitor": {
+    "title": "Activitatea rețelei",
+    "content": "Supraveghează tot ce se întâmplă pe dispozitivul tău.\n\nVezi toate conexiunile de rețea ale tuturor aplicațiilor și proceselor care au fost active în ultimele 10 minute. Fă clic pe orice aplicație sau proces pentru a investiga mai departe.\n"
+  },
+  "networkMonitor-App-Focus-connection-history": {
+    "title": "Activitatea rețelei",
+    "content": "Monitorizează conexiunile pe măsură ce apar. Fă clic pe orice conexiune pentru a vedea detalii și a acționa.\n<br /><br />\n<span class=\"inline-block\">\n  <span class=\"pill-container\">\n    <span class=\"counter\">2k+</span>\n    <span class=\"pill\">\n      <span class=\"percentage\"></span>\n    </span>\n  </span>\n</span> <b>Rezumatul stării</b>\n<br /><br />\nConexiunile grupate au o bară colorată care arată numărul total de conexiuni,\nprecum și procentul dintre conexiunile permise (verde) și cele blocate/eșuate (gri).\n<br /><br />\nO conexiune individuală are trei stări:<br />\n<span class=\"verdict accept\"></span><span class=\"verdict accept outdated\"></span> <b>Permisă</b> <br />\n<span class=\"block verdict\"></span><span class=\"block verdict outdated\"></span> <b>Blocată</b> <br />\n<span class=\"verdict failed\"></span><span class=\"verdict failed outdated\"></span> <b>Eșuată</b> <br />\n\nDacă cercul este plin, setările tale _actuale_ au permis sau au blocat conexiunea.<br />\nDacă cercul este gol, setările _anterioare_ au permis sau au blocat conexiunea.\nSetările tale actuale ar putea decide altfel.\n"
+  },
+  "globalSettings": {
+    "title": "Setări globale",
+    "content": "Aici poți stabili preferințe la nivel de sistem și configura reguli implicite pentru toate aplicațiile și conexiunile tale.\n\nEste ușor să creezi un set de reguli globale mai strict și apoi să creezi excepții în setările aplicațiilor, care suprascriu valoarea globală implicită.\n"
+  },
+  "appsTitle": {
+    "title": "Prezentarea generală a aplicațiilor",
+    "content": "Toate aplicațiile sau procesele pe care Portmaster le-a văzut active în rețea sunt listate aici și pot fi configurate.\n\nAplicațiile sunt categorisite și apar o singură dată:\n\n- **Active:** aplicații care sunt active acum și vizibile în Monitorul de rețea\n- **Utilizate recent:** aplicații care au fost active la un moment dat în ultima săptămână\n- **Editate recent:** aplicații ale căror setări au fost modificate în ultima săptămână\n- **Altele:** toate celelalte aplicații\n"
+  },
+  "appSettings": {
+    "title": "Setările aplicației",
+    "content": "Aici poți configura setări specifice aplicației care suprascriu setările globale.\n\nEste ușor să creezi un set de reguli globale mai strict și apoi să creezi excepții în setările aplicațiilor, care suprascriu valoarea globală implicită.\n",
+    "nextKey": "appSettings-Filter"
+  },
+  "appSettings-Filter": {
+    "title": "Mod de afișare",
+    "content": "Schimbă rapid ce setări sunt afișate:\n\n**Vezi active:**<br>\nAfișează doar setările specifice aplicației care suprascriu valoarea globală implicită.\n\n**Vezi toate:**<br>\nAfișează toate setările. Setările specifice aplicației care suprascriu valoarea globală implicită sunt evidențiate.\n"
+  },
+  "appSettings-QuickSettings": {
+    "title": "Schimbă rapid cele mai importante setări",
+    "content": "__Blochează conexiunile__\n\nSetează acțiunea implicită pentru cazul în care nimic altceva nu permite sau nu blochează o conexiune de ieșire.\n\nCând alte setări ar putea suprascrie aceasta, un punct galben lângă comutator te informează despre posibilele excepții.\n\n__SPN__\n\nActivează sau dezactivează rapid SPN pentru această aplicație.\n\nCând alte setări ar putea suprascrie aceasta, un punct galben lângă comutator te informează despre posibilele excepții.\n\n__Păstrează istoricul__\n\nSalvează conexiunile într-o bază de date (pe disc) pentru a le putea vedea și căuta mai târziu.\n\nModificările pot dura câteva minute până se aplică tuturor conexiunilor.\n"
+  },
+  "support-page-related-issues": {
+    "title": "Căutare locală a problemelor",
+    "content": "Problemele publice sunt căutate doar local, astfel încât nicio dată nu părăsește dispozitivul până nu decizi tu.\n\nProblemele publice de pe GitHub sunt descărcate prin sistemul nostru de suport pentru a evita expunerea la GitHub.\n"
+  },
+  "spn": {
+    "title": "Safing Privacy Network",
+    "content": "Safing Privacy Network (SPN) este un supliment Portmaster care îți protejează identitatea\nși traficul de internet de ochii curioși. Îți împrăștie conexiunile pe mai multe servere,\npermițându-ți să accesezi internetul din multe locuri deodată pentru a-ți ascunde\neficient urmele.\n",
+    "url": "https://safing.io/spn/?source=Portmaster",
+    "urlText": "Află mai multe"
+  },
+  "process-tags": {
+    "title": "Etichetele proceselor",
+    "content": "Etichetele conțin metadate speciale ale proceselor și sunt colectate de Portmaster. Poți folosi aceste etichete în amprente pentru a potrivi mai bine procesele, ceea ce altfel ar fi mult mai dificil sau imposibil de potrivit corect."
+  }
+}

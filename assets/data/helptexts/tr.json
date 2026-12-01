@@ -1,0 +1,193 @@
+{
+  "myKey": {
+    "title": "Örnek İpucu",
+    "content": "Bu, Markdown biçiminde hazırlanmış bir içeriktir.\n\nBu, çok seveceğiniz yepyeni ve bir o kadar da harika bir özellik!\nŞu Markdown özelliklerini bile destekler:\n- sıralı listeler\n- birden fazla öğe ile\n\nVe :rocket: emojiler\n\n### :tada: :facepalm:\n",
+    "url": "https://docs.safing.io/?source=Portmaster",
+    "urlText": "Göster!",
+    "nextKey": "navMonitor"
+  },
+  "introTipup": {
+    "title": "Merhaba!",
+    "content": "Portmaster'ı yüklediğiniz için teşekkürler.\n"
+  },
+  "intro": {
+    "title": "Portmaster İpuçları",
+    "content": "Portmaster'ın nasıl çalıştığını öğrenmek için ipuçlarını açın.\n\nBunun gibi ipuçları Portmaster'ın her yerinde karşınıza çıkar. Bazı ipuçlarıyla bir öğe veya özellik için tura çıkabilirsiniz, tıpkı şöyle:\n",
+    "nextKey": "navShield"
+  },
+  "navShield": {
+    "title": "Durum Kalkanı ve Panel",
+    "content": "Kalkan, Portmaster'ın durumuna dair üst düzey bir genel bakış sunar. Yeşil dışında bir renk alırsa, ne olup bittiğini anlatan bir bildirim arayın.\n\n__Paneli açmak için kalkana tıklayın.__\n",
+    "nextKey": "navMonitor"
+  },
+  "navMonitor": {
+    "title": "Ağ Monitörü",
+    "content": "Cihazınızda olup biten her şeyi gözlemleyin ve inceleyin.\n",
+    "nextKey": "navApps",
+    "buttons": [
+      {
+        "name": "Turu başlat",
+        "action": {
+          "Type": "open-page",
+          "Payload": "monitor"
+        },
+        "nextKey": "networkMonitor"
+      }
+    ]
+  },
+  "navApps": {
+    "title": "Uygulama Bazlı Ayarlar",
+    "content": "Genel varsayılanı geçersiz kılan uygulama bazlı ayarları yapılandırın.\n",
+    "nextKey": "navMap",
+    "buttons": [
+      {
+        "name": "Turu başlat",
+        "action": {
+          "Type": "open-page",
+          "Payload": "apps"
+        },
+        "nextKey": "appsTitle"
+      }
+    ]
+  },
+  "navMap": {
+    "title": "SPN Haritası",
+    "content": "SPN haritasını görüntüleyin ve bağlantılarınızın nasıl yönlendirildiğini görün.\n",
+    "nextKey": "navSettings"
+  },
+  "navSettings": {
+    "title": "Genel Ayarlar",
+    "content": "Portmaster'ın genel ayarlarını yapılandırın.\n",
+    "nextKey": "navSupport",
+    "buttons": [
+      {
+        "name": "Turu başlat",
+        "action": {
+          "Type": "open-page",
+          "Payload": "settings"
+        },
+        "nextKey": "globalSettings"
+      }
+    ]
+  },
+  "navSupport": {
+    "title": "Yardım Alın",
+    "content": "Hata bildirin, destek ekibiyle iletişime geçin veya ayrıntılı Portmaster belgelerine göz atın.\n",
+    "nextKey": "navTools",
+    "buttons": [
+      {
+        "name": "Sayfayı Aç",
+        "action": {
+          "Type": "open-page",
+          "Payload": "support"
+        }
+      }
+    ]
+  },
+  "navTools": {
+    "title": "Sürüm ve Araçlar",
+    "content": "Portmaster'ın sürümünü görüntüleyin, özel eylemleri ve araçları kullanın.\n",
+    "nextKey": "navPause"
+  },
+  "navPause": {
+    "title": "Duraklat ve Devam Et",
+    "content": "Portmaster'ın korumasını ve ağ izlemesini geçici olarak devre dışı bırakın.\n\nYalnızca SPN'yi duraklatmayı ya da tüm korumayı tamamen kapatmayı seçin.\n",
+    "nextKey": "navPower"
+  },
+  "navPower": {
+    "title": "Kapat ve Yeniden Başlat",
+    "content": "Portmaster'ı kapatın veya yeniden başlatın.\n",
+    "nextKey": "uiMode"
+  },
+  "uiMode": {
+    "title": "Arayüz Modu",
+    "content": "Gösterilen ayar ve bilgi miktarını hızlıca değiştirin.\n\nGizlenen ayarlar yürürlükte kalmaya devam eder. Kullanıcı arayüzünü kapattığınızda mod varsayılana döner.\n",
+    "buttons": [
+      {
+        "name": "Varsayılan Arayüz Modunu Değiştir",
+        "action": {
+          "Type": "open-setting",
+          "Payload": {
+            "Key": "core/expertiseLevel"
+          }
+        }
+      }
+    ]
+  },
+  "pilot-widget": {
+    "title": "Portmaster Durumu",
+    "content": "Bu kalkan size Portmaster'ın güncel durumunu gösterir:\n\n- 🟢 her şey yolunda\n- 🟡 bir şeyler ters gidiyor, ilgi gerekiyor\n- 🔴 tehlikeli durum, hemen müdahale edin\n\nBu renk kodu sistem tepsisindeki simgenin bir parçası olarak da gösterilir.\n"
+  },
+  "pilot-widget-NetworkRating": {
+    "title": "Ağ Derecelendirmesi",
+    "content": "Yeni ağlara bağlanırken bile gizliliğinizi kendi elinizde tutun.\n\nPortmaster'da ayarları bir ortamda geçerli, diğerinde geçersiz olacak şekilde yapılandırırsınız; örneğin evde hassas bağlantılara izin verip halk kütüphanesinde vermemek gibi.\n\nTek yapmanız gereken, farklı bir ağa her bağlandığınızda ağ derecelendirmesini değiştirmek.\n",
+    "nextKey": "pilot-widget-NetworkRating-Trusted"
+  },
+  "pilot-widget-NetworkRating-Trusted": {
+    "title": "Ağ Derecelendirmesi: Güvenilir",
+    "content": "Mevcut ağın güvenli olduğuna ve sizi koruduğuna güveniyorsunuz.\n\nÖrnekler:\n - ev ağınız\n - güvendiğiniz bir arkadaşınızın ağı\n",
+    "nextKey": "pilot-widget-NetworkRating-Untrusted"
+  },
+  "pilot-widget-NetworkRating-Untrusted": {
+    "title": "Ağ Derecelendirmesi: Güvenilmez",
+    "content": "Mevcut ağa güvenmiyorsunuz ve sizi güvende ve gizli tutup tutmayacağından kuşkuluyorsunuz.\n\nÖrnekler:\n - bir kafenin, kütüphanenin, trenin veya otelin halka açık WiFi ağı, ...\n - teknolojiye pek hâkim olmayan bir akrabanızın ağı\n",
+    "nextKey": "pilot-widget-NetworkRating-Danger"
+  },
+  "pilot-widget-NetworkRating-Danger": {
+    "title": "Ağ Derecelendirmesi: Tehlike",
+    "content": "Mevcut ağın ele geçirildiğini veya size karşı düşmanca davrandığını düşünüyorsunuz.\n\nÖrnekler:\n - ev ağınızda şüpheli bir şeyler oluyor\n\n<small>_Not: \"Tehlike\" derecelendirmesinde Portmaster fazlasıyla korumacı olur. Bu durum uygulamaların işlevlerini bozabilir veya onları kullanılamaz hale getirebilir._</small>\n"
+  },
+  "broadcast-info": {
+    "title": "Yayın Bildirimleri",
+    "content": "Yayın bildirimleri, Portmaster'ın güncellemeleri denetlerken indirdiği herkese açık mesajlardır.\n\nArdından Portmaster hangi mesajların gösterileceğine kendi cihazınızda karar verir.\n",
+    "url": "https://github.com/safing/portmaster/issues/703",
+    "urlText": "Daha Fazla Bilgi"
+  },
+  "dashboardIntro": {
+    "title": "Panel",
+    "content": "Panel, Portmaster'ın etkin özelliklerine ve cihazınızda neler olup bittiğine dair ilk genel bakışı sunar.\n\nAksi belirtilmedikçe gösterilen tüm grafikler ve istatistikler, Portmaster'ın son 10 dakikada gördüklerine dayanır ve her 10 saniyede bir yenilenir.\n"
+  },
+  "networkMonitor": {
+    "title": "Ağ Etkinliği",
+    "content": "Cihazınızda olup biten her şeyi gözlemleyin.\n\nSon 10 dakikada etkin olan tüm uygulamaların ve süreçlerin bütün ağ bağlantılarına bakın. Daha ayrıntılı incelemek için herhangi bir uygulamaya veya sürece tıklayın.\n"
+  },
+  "networkMonitor-App-Focus-connection-history": {
+    "title": "Ağ Etkinliği",
+    "content": "Bağlantıları gerçekleştikleri anda izleyin. Ayrıntıları görmek ve işlem yapmak için herhangi bir bağlantıya tıklayın.\n<br /><br />\n<span class=\"inline-block\">\n  <span class=\"pill-container\">\n    <span class=\"counter\">2k+</span>\n    <span class=\"pill\">\n      <span class=\"percentage\"></span>\n    </span>\n  </span>\n</span> <b>Durum Özeti</b>\n<br /><br />\nGruplanmış bağlantılarda, toplam bağlantı sayısını gösteren renkli bir çubuk bulunur;\nayrıca izin verilen (yeşil) ile engellenen/başarısız (gri) bağlantılar arasındaki yüzdeyi de gösterir.\n<br /><br />\nTek bir bağlantının üç durumu vardır:<br />\n<span class=\"verdict accept\"></span><span class=\"verdict accept outdated\"></span> <b>İzin Verildi</b> <br />\n<span class=\"block verdict\"></span><span class=\"block verdict outdated\"></span> <b>Engellendi</b> <br />\n<span class=\"verdict failed\"></span><span class=\"verdict failed outdated\"></span> <b>Başarısız</b> <br />\n\nDaire doluysa, bağlantıya _mevcut_ ayarlarınız izin vermiş veya engellemiştir.<br />\nDaire boşsa, bağlantıya _önceki_ ayarlar izin vermiş veya engellemiştir.\nMevcut ayarlarınız farklı karar verebilir.\n"
+  },
+  "globalSettings": {
+    "title": "Genel Ayarlar",
+    "content": "Burada sistem genelinde tercihler belirleyebilir ve tüm uygulamalarınız ile bağlantılarınız için varsayılan kurallar yapılandırabilirsiniz.\n\nDaha katı bir genel kural kümesi oluşturup ardından uygulama ayarlarında genel varsayılanı geçersiz kılan istisnalar tanımlamak kolaydır.\n"
+  },
+  "appsTitle": {
+    "title": "Uygulamalara Genel Bakış",
+    "content": "Portmaster'ın ağda etkin olduğunu gördüğü tüm uygulamalar veya süreçler burada listelenir ve burada yapılandırılabilir.\n\nUygulamalar sınıflandırılır ve yalnızca bir kez görünür:\n\n- **Etkin:** hâlihazırda etkin olan ve Ağ Monitörü'nde görünen uygulamalar\n- **Son Kullanılanlar:** son bir hafta içinde bir süre etkin olmuş uygulamalar\n- **Son Düzenlenenler:** ayarları son bir hafta içinde düzenlenmiş uygulamalar\n- **Diğer:** diğer tüm uygulamalar\n"
+  },
+  "appSettings": {
+    "title": "Uygulama Ayarları",
+    "content": "Burada genel ayarları geçersiz kılan uygulamaya özel ayarları yapılandırabilirsiniz.\n\nDaha katı bir genel kural kümesi oluşturup ardından uygulama ayarlarında genel varsayılanı geçersiz kılan istisnalar tanımlamak kolaydır.\n",
+    "nextKey": "appSettings-Filter"
+  },
+  "appSettings-Filter": {
+    "title": "Görüntüleme Modu",
+    "content": "Hangi ayarların gösterileceğini hızlıca değiştirin:\n\n**Etkin Olanları Göster:**<br>\nYalnızca genel varsayılanı geçersiz kılan uygulamaya özel ayarları göster.\n\n**Tümünü Göster:**<br>\nTüm ayarları göster. Genel varsayılanı geçersiz kılan uygulamaya özel ayarlar vurgulanır.\n"
+  },
+  "appSettings-QuickSettings": {
+    "title": "En Önemli Ayarları Hızlıca Değiştirin",
+    "content": "__Bağlantıları Engelleyin__\n\nBaşka hiçbir şey giden bir bağlantıya izin vermediğinde veya onu engellemediğinde geçerli olacak varsayılan eylemi belirleyin.\n\nDiğer ayarlar bunun üzerine yazabildiğinde, anahtarın yanındaki sarı nokta olası istisnalar konusunda sizi bilgilendirir.\n\n__SPN__\n\nBu uygulama için SPN'yi hızlıca açıp kapatın.\n\nDiğer ayarlar bunun üzerine yazabildiğinde, anahtarın yanındaki sarı nokta olası istisnalar konusunda sizi bilgilendirir.\n\n__Geçmişi Sakla__\n\nDaha sonra görüntülemek ve aramak için bağlantıları bir veritabanına (disk üzerine) kaydedin.\n\nDeğişikliklerin tüm bağlantılara uygulanması birkaç dakika sürebilir.\n"
+  },
+  "support-page-related-issues": {
+    "title": "Yerel Sorun Araması",
+    "content": "Herkese açık sorunlar yalnızca cihazınızda aranır; siz istemedikçe hiçbir veri cihazınızdan çıkmaz.\n\nHerkese açık GitHub sorunları, GitHub ile doğrudan teması önlemek için destek sistemimiz aracılığıyla indirilir.\n"
+  },
+  "spn": {
+    "title": "Safing Gizlilik Ağı",
+    "content": "Safing Gizlilik Ağı (SPN), kimliğinizi ve\nİnternet trafiğinizi meraklı gözlerden koruyan bir Portmaster eklentisidir. Bağlantılarınızı birden çok sunucuya dağıtır,\nizlerinizi etkili biçimde gizlemek için İnternet'e aynı anda birçok yerden\nerişmenizi sağlar.\n",
+    "url": "https://safing.io/spn/?source=Portmaster",
+    "urlText": "Daha Fazla Bilgi"
+  },
+  "process-tags": {
+    "title": "Süreç Etiketleri",
+    "content": "Etiketler, süreçlere ait özel üst verilerdir ve Portmaster tarafından toplanır. Bu etiketleri parmak izlerinde kullanarak, aksi hâlde doğru eşleştirilmesi çok daha zor hatta imkânsız olan süreçleri daha iyi eşleştirebilirsiniz."
+  }
+}

@@ -18,8 +18,7 @@ import { far } from '@fortawesome/free-regular-svg-icons';
 import { fas } from '@fortawesome/free-solid-svg-icons';
 import { ConfigService, PortmasterAPIModule, StringSetting, getActualValue } from '@safing/portmaster-api';
 import { OverlayStepperModule, SfngAccordionModule, SfngDialogModule, SfngDropDownModule, SfngPaginationModule, SfngSelectModule, SfngTipUpModule, SfngToggleSwitchModule, SfngTooltipModule, TabModule, UiModule } from '@safing/ui';
-import helptextsEn from 'js-yaml-loader!../i18n/helptexts.yaml';
-import helptextsRu from 'js-yaml-loader!../i18n/helptexts.ru.yaml';
+import { getHelpTextsFor } from '../i18n/helptexts.generated';
 import * as i18n from 'ng-zorro-antd/i18n';
 import { MarkdownModule } from 'ngx-markdown';
 import { firstValueFrom } from 'rxjs';
@@ -128,15 +127,12 @@ function getStoredLanguage(): string {
   }
 }
 
-// Select helptexts based on stored language
+// Подсказки для выбранного языка. Раньше здесь был switch на en/ru с прямыми YAML-
+// импортами: остальные языки получали английские подсказки. Теперь словари приходят
+// из сгенерированного модуля (scripts/build-helptexts-ts.mjs), а неизвестный язык
+// откатывается на английский внутри getHelpTextsFor.
 function getHelpTexts() {
-  const lang = getStoredLanguage();
-  switch (lang) {
-    case 'ru':
-      return helptextsRu;
-    default:
-      return helptextsEn;
-  }
+  return getHelpTextsFor(getStoredLanguage());
 }
 
 const localeConfig = {
@@ -209,7 +205,7 @@ const localeConfig = {
     ScrollingModule,
     SfngAccordionModule,
     TabModule,
-    SfngTipUpModule.forRoot(getHelpTexts(), NotificationsService),
+    SfngTipUpModule.forRoot(getHelpTexts() as any, NotificationsService),
     SfngTooltipModule,
     ActionIndicatorModule,
     SfngDialogModule,

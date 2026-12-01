@@ -119,6 +119,30 @@ $langs = (Get-Content (Join-Path $dst "languages.json") -Raw | ConvertFrom-Json)
 $langList = ($langs | ForEach-Object { $_.code + " " + $_.coverage + "%" }) -join ", "
 Log ("i18n synced: " + $dicts.Count + " файлов; языки: " + $langList)
 
+# 0b. подсказки интерфейса (helptexts): канонические JSON -> сгенерированный TS-модуль.
+#     en/ru приходят из YAML-источников (scripts\helptexts-to-json.mjs), остальные языки -
+#     файлами assets\data\helptexts\<lang>.json. Без этого шага UI собирается со старым
+#     набором языков подсказок.
+$psHelptexts = Join-Path $repo "scripts\helptexts-to-json.mjs"
+$psHelptextsTs = Join-Path $repo "scripts\build-helptexts-ts.mjs"
+$psHelptextsVerify = Join-Path $repo "scripts\verify-helptexts.mjs"
+$script:RanHelptexts = $false
+foreach ($script2 in @($psHelptexts, $psHelptextsTs)) {
+  if (-not (Test-Path $script2)) { continue }
+  $hLog = Join-Path $env:TEMP ("helptexts-" + [guid]::NewGuid().ToString("N") + ".log")
+  $hErr = $hLog + ".err"
+  $hRun = Start-Process -FilePath $node -ArgumentList @($script2) -Wait -PassThru -NoNewWindow -RedirectStandardOutput $hLog -RedirectStandardError $hErr
+  foreach ($f in @($hLog, $hErr)) { if (Test-Path $f) { Get-Content $f | ForEach-Object { if ($_.Trim()) { Log ("  helptexts: " + $_) } }; Remove-Item $f -Force } }
+  if ($hRun.ExitCode -ne 0) { throw ("шаг подсказок не удался: " + (Split-Path $script2 -Leaf) + " (exit " + $hRun.ExitCode + ")") }
+}
+if (Test-Path $psHelptextsVerify) {
+  $vLog = Join-Path $env:TEMP ("helptexts-verify-" + [guid]::NewGuid().ToString("N") + ".log")
+  $vRun = Start-Process -FilePath $node -ArgumentList @($psHelptextsVerify, "--quiet") -Wait -PassThru -NoNewWindow -RedirectStandardOutput $vLog -RedirectStandardError ($vLog + ".err")
+  foreach ($f in @($vLog, ($vLog + ".err"))) { if (Test-Path $f) { Get-Content $f | ForEach-Object { if ($_.Trim()) { Log ("  helptexts: " + $_) } }; Remove-Item $f -Force } }
+  # Неполный перевод не должен ломать сборку: это предупреждение в логе, а строгая проверка - в синхронизации.
+  if ($vRun.ExitCode -ne 0) { Log "  ВНИМАНИЕ: словари подсказок неполные (см. строки выше), сборка продолжается" }
+}
+
 $ng = Join-Path $repo "desktop\angular"
 $env:NODE_ENV = "production"
 

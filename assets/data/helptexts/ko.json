@@ -1,0 +1,193 @@
+{
+  "myKey": {
+    "title": "팁업 예시",
+    "content": "이것은 Markdown 형식의 콘텐츠입니다.\n\n이것은 꼭 마음에 드실 아주 멋진 새 기능입니다!\n심지어 다음과 같은 Markdown 기능도 지원합니다.\n- 번호가 있는 목록\n- 여러 항목이 있는 목록\n\n그리고 :rocket: 같은 이모지도 됩니다\n\n### :tada: :facepalm:\n",
+    "url": "https://docs.safing.io/?source=Portmaster",
+    "urlText": "보여 주세요!",
+    "nextKey": "navMonitor"
+  },
+  "introTipup": {
+    "title": "안녕하세요!",
+    "content": "Portmaster를 설치해 주셔서 감사합니다.\n"
+  },
+  "intro": {
+    "title": "Portmaster 팁",
+    "content": "팁을 열어 Portmaster가 어떻게 작동하는지 알아보세요.\n\n이와 같은 팁은 Portmaster 곳곳에 있습니다. 일부 팁에서는 다음과 같이 요소나 기능을 차례로 둘러볼 수 있습니다.\n",
+    "nextKey": "navShield"
+  },
+  "navShield": {
+    "title": "상태 보호막과 대시보드",
+    "content": "보호막은 Portmaster의 상태를 한눈에 보여 줍니다. 초록색이 아닌 다른 색으로 바뀌면 무슨 일이 벌어지는지 알려 주는 알림을 확인하세요.\n\n__보호막을 클릭하면 대시보드가 열립니다.__\n",
+    "nextKey": "navMonitor"
+  },
+  "navMonitor": {
+    "title": "네트워크 모니터",
+    "content": "기기에서 일어나는 모든 일을 살펴보고 조사하세요.\n",
+    "nextKey": "navApps",
+    "buttons": [
+      {
+        "name": "둘러보기 시작",
+        "action": {
+          "Type": "open-page",
+          "Payload": "monitor"
+        },
+        "nextKey": "networkMonitor"
+      }
+    ]
+  },
+  "navApps": {
+    "title": "앱별 설정",
+    "content": "전역 기본값보다 우선하는 앱별 설정을 구성하세요.\n",
+    "nextKey": "navMap",
+    "buttons": [
+      {
+        "name": "둘러보기 시작",
+        "action": {
+          "Type": "open-page",
+          "Payload": "apps"
+        },
+        "nextKey": "appsTitle"
+      }
+    ]
+  },
+  "navMap": {
+    "title": "SPN 지도",
+    "content": "SPN 지도를 확인하고 연결이 어떤 경로로 흐르는지 살펴보세요.\n",
+    "nextKey": "navSettings"
+  },
+  "navSettings": {
+    "title": "전역 설정",
+    "content": "Portmaster의 전역 설정을 구성하세요.\n",
+    "nextKey": "navSupport",
+    "buttons": [
+      {
+        "name": "둘러보기 시작",
+        "action": {
+          "Type": "open-page",
+          "Payload": "settings"
+        },
+        "nextKey": "globalSettings"
+      }
+    ]
+  },
+  "navSupport": {
+    "title": "도움말",
+    "content": "버그를 신고하고, 지원팀에 문의하고, Portmaster의 상세 문서를 확인하세요.\n",
+    "nextKey": "navTools",
+    "buttons": [
+      {
+        "name": "페이지 열기",
+        "action": {
+          "Type": "open-page",
+          "Payload": "support"
+        }
+      }
+    ]
+  },
+  "navTools": {
+    "title": "버전 및 도구",
+    "content": "Portmaster의 버전을 확인하고 특수 작업과 도구를 사용하세요.\n",
+    "nextKey": "navPause"
+  },
+  "navPause": {
+    "title": "일시 중지 및 재개",
+    "content": "Portmaster의 보호와 네트워크 모니터링을 일시적으로 끕니다.\n\nSPN만 일시 중지할지, 아니면 모든 보호를 완전히 끌지 선택하세요.\n",
+    "nextKey": "navPower"
+  },
+  "navPower": {
+    "title": "종료 및 재시작",
+    "content": "Portmaster를 종료하거나 다시 시작합니다.\n",
+    "nextKey": "uiMode"
+  },
+  "uiMode": {
+    "title": "UI 모드",
+    "content": "표시되는 설정과 정보의 양을 빠르게 변경합니다.\n\n숨긴 설정도 여전히 적용됩니다. 사용자 인터페이스를 닫으면 기본값으로 돌아갑니다.\n",
+    "buttons": [
+      {
+        "name": "기본 UI 모드 변경",
+        "action": {
+          "Type": "open-setting",
+          "Payload": {
+            "Key": "core/expertiseLevel"
+          }
+        }
+      }
+    ]
+  },
+  "pilot-widget": {
+    "title": "Portmaster 상태",
+    "content": "이 보호막은 Portmaster의 현재 상태를 보여 줍니다.\n\n- 🟢 모두 정상\n- 🟡 문제가 있습니다. 확인해 주세요\n- 🔴 위험한 상태입니다. 즉시 대응하세요\n\n이 색상 표시는 시스템 트레이 아이콘의 일부로도 나타납니다.\n"
+  },
+  "pilot-widget-NetworkRating": {
+    "title": "네트워크 등급",
+    "content": "새 네트워크에 연결할 때도 개인정보를 관리하세요.\n\nPortmaster에서는 한 환경에서는 활성이고 다른 환경에서는 비활성인 설정을 구성할 수 있습니다. 예를 들어 집에서는 민감한 연결을 허용하지만 공공 도서관에서는 허용하지 않는 식입니다.\n\n다른 네트워크에 연결할 때마다 네트워크 등급을 바꾸기만 하면 됩니다.\n",
+    "nextKey": "pilot-widget-NetworkRating-Trusted"
+  },
+  "pilot-widget-NetworkRating-Trusted": {
+    "title": "네트워크 등급: 신뢰",
+    "content": "현재 네트워크가 안전하고 나를 지켜 준다고 신뢰합니다.\n\n예:\n - 우리 집 네트워크\n - 신뢰하는 친구의 네트워크\n",
+    "nextKey": "pilot-widget-NetworkRating-Untrusted"
+  },
+  "pilot-widget-NetworkRating-Untrusted": {
+    "title": "네트워크 등급: 신뢰 안 함",
+    "content": "현재 네트워크를 신뢰하지 않으며, 안전과 개인정보를 지켜 줄지 의문을 품고 있습니다.\n\n예:\n - 카페, 도서관, 기차, 호텔 등의 공용 WiFi\n - IT에 밝지 않은 친척의 네트워크\n",
+    "nextKey": "pilot-widget-NetworkRating-Danger"
+  },
+  "pilot-widget-NetworkRating-Danger": {
+    "title": "네트워크 등급: 위험",
+    "content": "현재 네트워크가 해킹당했거나 나에게 적대적이라고 생각합니다.\n\n예:\n - 우리 집 네트워크에서 의심스러운 일이 벌어지고 있음\n\n<small>_참고: “위험” 등급에서는 Portmaster가 매우 강하게 보호합니다. 이 때문에 앱의 기능이 망가지거나 쓸모없어질 수 있습니다._</small>\n"
+  },
+  "broadcast-info": {
+    "title": "브로드캐스트 알림",
+    "content": "브로드캐스트 알림은 Portmaster가 업데이트를 확인할 때 내려받는 공개 메시지입니다.\n\n그다음 어떤 메시지를 표시할지는 Portmaster가 로컬에서 결정합니다.\n",
+    "url": "https://github.com/safing/portmaster/issues/703",
+    "urlText": "자세히 알아보기"
+  },
+  "dashboardIntro": {
+    "title": "대시보드",
+    "content": "대시보드는 Portmaster의 활성 기능과 기기에서 일어나는 일을 먼저 한눈에 보여 줍니다.\n\n별도로 언급하지 않는 한, 표시되는 모든 그래프와 통계는 Portmaster가 지난 10분 동안 관찰한 내용을 바탕으로 하며 10초마다 새로 고쳐집니다.\n"
+  },
+  "networkMonitor": {
+    "title": "네트워크 활동",
+    "content": "기기에서 일어나는 모든 일을 살펴보세요.\n\n지난 10분 동안 활성 상태였던 모든 애플리케이션과 프로세스의 네트워크 연결을 확인하세요. 자세히 조사하려면 앱이나 프로세스를 클릭하세요.\n"
+  },
+  "networkMonitor-App-Focus-connection-history": {
+    "title": "네트워크 활동",
+    "content": "연결이 일어나는 대로 지켜보세요. 세부 정보를 보고 조치하려면 연결을 클릭하세요.\n<br /><br />\n<span class=\"inline-block\">\n  <span class=\"pill-container\">\n    <span class=\"counter\">2k+</span>\n    <span class=\"pill\">\n      <span class=\"percentage\"></span>\n    </span>\n  </span>\n</span> <b>상태 요약</b>\n<br /><br />\n그룹으로 묶인 연결에는 전체 연결 수와\n허용된 연결(녹색)과 차단되거나 실패한 연결(회색) 사이의 비율을 보여 주는 색 막대가 있습니다.\n<br /><br />\n개별 연결에는 세 가지 상태가 있습니다:<br />\n<span class=\"verdict accept\"></span><span class=\"verdict accept outdated\"></span> <b>허용</b> <br />\n<span class=\"block verdict\"></span><span class=\"block verdict outdated\"></span> <b>차단</b> <br />\n<span class=\"verdict failed\"></span><span class=\"verdict failed outdated\"></span> <b>실패</b> <br />\n\n원이 채워져 있으면 _현재_ 설정이 그 연결을 허용하거나 차단한 것입니다.<br />\n원이 비어 있으면 _이전_ 설정이 그 연결을 허용하거나 차단한 것입니다.\n현재 설정에서는 다르게 판단할 수 있습니다.\n"
+  },
+  "globalSettings": {
+    "title": "전역 설정",
+    "content": "여기에서 시스템 전체 환경 설정을 지정하고, 모든 앱과 연결에 적용되는 기본 규칙을 구성할 수 있습니다.\n\n더 엄격한 전역 규칙 집합을 만들고, 앱 설정에서 예외를 만들어 전역 기본값을 덮어쓰는 방식이 간편합니다.\n"
+  },
+  "appsTitle": {
+    "title": "애플리케이션 개요",
+    "content": "Portmaster가 네트워크에서 활성 상태로 확인한 모든 애플리케이션과 프로세스가 여기에 표시되며 구성할 수 있습니다.\n\n앱은 분류되어 한 곳에만 나타납니다:\n\n- **활성:** 현재 활성 상태이며 네트워크 모니터에 표시되는 앱\n- **최근 사용:** 지난주 중 언제가 활성 상태였던 앱\n- **최근 편집:** 지난주 안에 설정이 편집된 앱\n- **기타:** 그 밖의 모든 앱\n"
+  },
+  "appSettings": {
+    "title": "앱 설정",
+    "content": "여기에서 전역 설정보다 우선하는 앱별 설정을 구성할 수 있습니다.\n\n더 엄격한 전역 규칙 집합을 만들고, 앱 설정에서 예외를 만들어 전역 기본값을 덮어쓰는 방식이 간편합니다.\n",
+    "nextKey": "appSettings-Filter"
+  },
+  "appSettings-Filter": {
+    "title": "표시 모드",
+    "content": "어떤 설정을 표시할지 빠르게 바꿉니다:\n\n**활성 보기:**<br>\n전역 기본값을 덮어쓰는 앱별 설정만 표시합니다.\n\n**전체 보기:**<br>\n모든 설정을 표시합니다. 전역 기본값을 덮어쓰는 앱별 설정은 강조 표시됩니다.\n"
+  },
+  "appSettings-QuickSettings": {
+    "title": "가장 중요한 설정 빠르게 변경",
+    "content": "__연결 차단__\n\n다른 어떤 설정도 나가는 연결을 허용하거나 차단하지 않을 때 적용할 기본 동작을 정합니다.\n\n다른 설정이 이를 덮어쓸 수 있으면 토글 옆의 노란 점이 가능한 예외를 알려 줍니다.\n\n__SPN__\n\n이 앱의 SPN을 빠르게 켜거나 끕니다.\n\n다른 설정이 이를 덮어쓸 수 있으면 토글 옆의 노란 점이 가능한 예외를 알려 줍니다.\n\n__기록 보관__\n\n나중에 확인하고 검색할 수 있도록 연결을 데이터베이스(디스크)에 저장합니다.\n\n변경 사항이 모든 연결에 적용되기까지 몇 분 걸릴 수 있습니다.\n"
+  },
+  "support-page-related-issues": {
+    "title": "로컬 문제 검색",
+    "content": "공개된 문제는 로컬에서만 검색되므로, 직접 결정하기 전까지 어떤 데이터도 기기 밖으로 나가지 않습니다.\n\n공개된 GitHub 문제는 GitHub에 직접 노출되지 않도록 자체 지원 시스템을 통해 내려받습니다.\n"
+  },
+  "spn": {
+    "title": "Safing 프라이버시 네트워크",
+    "content": "Safing 프라이버시 네트워크(SPN)는 Portmaster의 애드온으로, 여러분의 신원과\n인터넷 트래픽을 엿보는 시선으로부터 보호합니다. 연결을 여러 서버에 분산시켜\n한 번에 여러 위치에서 인터넷에 접속할 수 있게 함으로써\n흔적을 효과적으로 감춥니다.\n",
+    "url": "https://safing.io/spn/?source=Portmaster",
+    "urlText": "자세히 알아보기"
+  },
+  "process-tags": {
+    "title": "프로세스 태그",
+    "content": "태그는 프로세스의 특별한 메타데이터를 담고 있으며 Portmaster가 수집합니다. 이 태그를 지문에서 활용하면 프로세스를 더 정확하게 대조할 수 있습니다. 태그가 없다면 올바른 대조가 훨씬 어렵거나 불가능할 수 있습니다."
+  }
+}

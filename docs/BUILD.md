@@ -80,6 +80,17 @@ node node_modules/@angular/cli/bin/ng.js build --configuration production --base
 
 Почему не `npm run build`: скрипт содержит `NODE_ENV=production ng build ...`, а такой синтаксис понимает только bash. В cmd/PowerShell строка упадёт — вызывайте `ng.js` напрямую (или `npx cross-env NODE_ENV=production ng build ...`).
 
+### Шаг 0b: подсказки интерфейса (`helptexts`)
+
+`build-all.ps1` перед сборкой UI прогоняет три скрипта из `scripts/` (молча пропускает, если файла нет):
+
+| Скрипт | Что делает |
+|---|---|
+| `helptexts-to-json.mjs` | YAML `desktop/angular/src/i18n/helptexts.yaml` и `helptexts.ru.yaml` → `assets/data/helptexts/en.json`, `ru.json`. `--check` показывает расхождение, ничего не записывая |
+| `build-helptexts-ts.mjs` | все `assets/data/helptexts/*.json` → `desktop/angular/src/i18n/helptexts.generated.ts`; отсутствующие у перевода ключи дозаполняет английским и печатает их список. `--check` сверяет, что модуль актуален |
+| `verify-helptexts.mjs` | структура против `en.json`, пустые значения, изменённые `url`/`nextKey`, доля значений «как в en», письменность для нелатинских языков. `--allow-missing` — пропуски как предупреждения |
+
+`verify-helptexts.mjs` в сборке **не валит** её (неполный перевод — предупреждение в логе), а в `sync-upstream.ps1` вызывается как проверка с `--allow-missing`.
 ## 6. Упаковка `portmaster.zip`
 
 ```powershell

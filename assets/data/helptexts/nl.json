@@ -1,0 +1,193 @@
+{
+  "myKey": {
+    "title": "Tipvoorbeeld",
+    "content": "Dit is de inhoud met Markdown-opmaak.\n\nDit is een supergave nieuwe functie waar je van gaat houden!\nHij ondersteunt zelfs markdown-functies zoals:\n- genummerde lijsten\n- met meerdere items\n\nEn :rocket: emoji's\n\n### :tada: :facepalm:\n",
+    "url": "https://docs.safing.io/?source=Portmaster",
+    "urlText": "Laat me zien!",
+    "nextKey": "navMonitor"
+  },
+  "introTipup": {
+    "title": "Hallo daar!",
+    "content": "Bedankt voor het installeren van de Portmaster.\n"
+  },
+  "intro": {
+    "title": "Portmaster-tips",
+    "content": "Open tips om te leren hoe de Portmaster werkt.\n\nTips zoals deze vind je door de hele Portmaster. Bij sommige tips kun je een element of een functie verkennen, zoals deze:\n",
+    "nextKey": "navShield"
+  },
+  "navShield": {
+    "title": "Statusschild & dashboard",
+    "content": "Het schild geeft je een overzicht op hoog niveau van de status van de Portmaster. Wordt het een andere kleur dan groen, zoek dan een melding die vertelt wat er aan de hand is.\n\n__Klik op het schild om het dashboard te openen.__\n",
+    "nextKey": "navMonitor"
+  },
+  "navMonitor": {
+    "title": "Netwerkmonitor",
+    "content": "Overzie en onderzoek alles wat op je apparaat gebeurt.\n",
+    "nextKey": "navApps",
+    "buttons": [
+      {
+        "name": "Take the tour",
+        "action": {
+          "Type": "open-page",
+          "Payload": "monitor"
+        },
+        "nextKey": "networkMonitor"
+      }
+    ]
+  },
+  "navApps": {
+    "title": "Instellingen per app",
+    "content": "Configureer instellingen per app die de globale standaard overschrijven.\n",
+    "nextKey": "navMap",
+    "buttons": [
+      {
+        "name": "Take the tour",
+        "action": {
+          "Type": "open-page",
+          "Payload": "apps"
+        },
+        "nextKey": "appsTitle"
+      }
+    ]
+  },
+  "navMap": {
+    "title": "SPN-kaart",
+    "content": "Bekijk de SPN-kaart en zie hoe je verbindingen worden gerouteerd.\n",
+    "nextKey": "navSettings"
+  },
+  "navSettings": {
+    "title": "Globale instellingen",
+    "content": "Configureer de globale Portmaster-instellingen.\n",
+    "nextKey": "navSupport",
+    "buttons": [
+      {
+        "name": "Take the tour",
+        "action": {
+          "Type": "open-page",
+          "Payload": "settings"
+        },
+        "nextKey": "globalSettings"
+      }
+    ]
+  },
+  "navSupport": {
+    "title": "Hulp krijgen",
+    "content": "Meld een bug, neem contact op met support of bekijk de uitgebreide Portmaster-documentatie.\n",
+    "nextKey": "navTools",
+    "buttons": [
+      {
+        "name": "Open Page",
+        "action": {
+          "Type": "open-page",
+          "Payload": "support"
+        }
+      }
+    ]
+  },
+  "navTools": {
+    "title": "Versie en hulpmiddelen",
+    "content": "Bekijk de versie van de Portmaster en gebruik speciale acties en hulpmiddelen.\n",
+    "nextKey": "navPause"
+  },
+  "navPause": {
+    "title": "Pauzeren en hervatten",
+    "content": "Schakel de bescherming en netwerkmonitoring van de Portmaster tijdelijk uit.\n\nKies ervoor om alleen SPN te pauzeren of alle bescherming volledig uit te schakelen.\n",
+    "nextKey": "navPower"
+  },
+  "navPower": {
+    "title": "Afsluiten en herstarten",
+    "content": "Sluit de Portmaster af of start hem opnieuw.\n",
+    "nextKey": "uiMode"
+  },
+  "uiMode": {
+    "title": "UI-modus",
+    "content": "Wijzig snel de hoeveelheid getoonde instellingen en informatie.\n\nVerborgen instellingen blijven actief. Na het sluiten van de gebruikersinterface wordt het weer de standaard.\n",
+    "buttons": [
+      {
+        "name": "Change Default UI Mode",
+        "action": {
+          "Type": "open-setting",
+          "Payload": {
+            "Key": "core/expertiseLevel"
+          }
+        }
+      }
+    ]
+  },
+  "pilot-widget": {
+    "title": "Portmaster-status",
+    "content": "Dit schild toont de huidige status van de Portmaster:\n\n- 🟢 alles is in orde\n- 🟡 er is iets mis, onderzoek het alsjeblieft\n- 🔴 gevaarlijke situatie, reageer onmiddellijk\n\nDeze kleurcode wordt ook getoond als onderdeel van het pictogram in het systeemvak.\n"
+  },
+  "pilot-widget-NetworkRating": {
+    "title": "Netwerkbeoordeling",
+    "content": "Beheer je privacy, ook wanneer je verbinding maakt met nieuwe netwerken.\n\nIn de Portmaster stel je instellingen in die in de ene omgeving actief zijn en in de andere niet, bijvoorbeeld gevoelige verbindingen thuis toestaan, maar niet in de openbare bibliotheek.\n\nHet enige wat je hoeft te doen is de netwerkbeoordeling wijzigen wanneer je verbinding maakt met een ander netwerk.\n",
+    "nextKey": "pilot-widget-NetworkRating-Trusted"
+  },
+  "pilot-widget-NetworkRating-Trusted": {
+    "title": "Netwerkbeoordeling: Vertrouwd",
+    "content": "Je vertrouwt erop dat het huidige netwerk veilig is en je beschermt.\n\nVoorbeelden:\n - je thuisnetwerk\n - het netwerk van een vertrouwde vriend\n",
+    "nextKey": "pilot-widget-NetworkRating-Untrusted"
+  },
+  "pilot-widget-NetworkRating-Untrusted": {
+    "title": "Netwerkbeoordeling: Onvertrouwd",
+    "content": "Je vertrouwt het huidige netwerk niet en vraagt je af of het je veilig en privé houdt.\n\nVoorbeelden:\n - openbare wifi van een koffiebar, een bibliotheek, een trein, een hotel, ...\n - het netwerk van een niet-technische kennis\n",
+    "nextKey": "pilot-widget-NetworkRating-Danger"
+  },
+  "pilot-widget-NetworkRating-Danger": {
+    "title": "Netwerkbeoordeling: Gevaar",
+    "content": "Je denkt dat het huidige netwerk gehackt is of anderszins vijandig tegenover je staat.\n\nVoorbeelden:\n - er gebeurt iets verdachts in je thuisnetwerk\n\n<small>_Let op: bij de beoordeling \"Gevaar\" wordt de Portmaster erg beschermend. Dit kan de functionaliteit van apps breken of ze onbruikbaar maken._</small>\n"
+  },
+  "broadcast-info": {
+    "title": "Uitzendmeldingen",
+    "content": "Uitzendmeldingen zijn openbare berichten die de Portmaster downloadt bij het controleren op updates.\n\nDe Portmaster beslist vervolgens lokaal welke berichten worden getoond.\n",
+    "url": "https://github.com/safing/portmaster/issues/703",
+    "urlText": "Meer informatie"
+  },
+  "dashboardIntro": {
+    "title": "Dashboard",
+    "content": "Het dashboard geeft je een eerste overzicht van de actieve functies van de Portmaster en van wat er op je apparaat gebeurt.\n\nTenzij anders vermeld zijn alle getoonde grafieken en statistieken gebaseerd op wat de Portmaster in de laatste 10 minuten heeft gezien en worden ze elke 10 seconden vernieuwd.\n"
+  },
+  "networkMonitor": {
+    "title": "Netwerkactiviteit",
+    "content": "Overzie alles wat op je apparaat gebeurt.\n\nBekijk alle netwerkverbindingen van alle applicaties en processen die in de laatste 10 minuten actief waren. Klik op een app of proces om verder te onderzoeken.\n"
+  },
+  "networkMonitor-App-Focus-connection-history": {
+    "title": "Netwerkactiviteit",
+    "content": "Volg verbindingen terwijl ze gebeuren. Klik op een verbinding om details te bekijken en actie te ondernemen.\n<br /><br />\n<span class=\"inline-block\">\n  <span class=\"pill-container\">\n    <span class=\"counter\">2k+</span>\n    <span class=\"pill\">\n      <span class=\"percentage\"></span>\n    </span>\n  </span>\n</span> <b>Statusoverzicht</b>\n<br /><br />\nGegroepeerde verbindingen hebben een gekleurde balk die het totale aantal verbindingen toont,\nevenals het percentage tussen toegestane (groen) en geblokkeerde/mislukte verbindingen (grijs).\n<br /><br />\nEen afzonderlijke verbinding heeft drie toestanden:<br />\n<span class=\"verdict accept\"></span><span class=\"verdict accept outdated\"></span> <b>Toegestaan</b> <br />\n<span class=\"block verdict\"></span><span class=\"block verdict outdated\"></span> <b>Geblokkeerd</b> <br />\n<span class=\"verdict failed\"></span><span class=\"verdict failed outdated\"></span> <b>Mislukt</b> <br />\n\nAls de cirkel vol is, hebben je _huidige_ instellingen de verbinding toegestaan of geblokkeerd.<br />\nAls de cirkel leeg is, hebben _eerdere_ instellingen de verbinding toegestaan of geblokkeerd.\nJe huidige instellingen kunnen anders beslissen.\n"
+  },
+  "globalSettings": {
+    "title": "Globale instellingen",
+    "content": "Hier kun je systeembrede voorkeuren instellen en standaardregels configureren voor al je apps en verbindingen.\n\nHet is eenvoudig om een strengere globale regelset te maken en daarna uitzonderingen in de app-instellingen te maken, die de globale standaard overschrijven.\n"
+  },
+  "appsTitle": {
+    "title": "Applicatieoverzicht",
+    "content": "Alle applicaties of processen die de Portmaster actief op het netwerk heeft gezien, worden hier vermeld en kunnen hier worden geconfigureerd.\n\nApps zijn ingedeeld in categorieën en verschijnen slechts één keer:\n\n- **Actief:** apps die momenteel actief zijn en zichtbaar zijn in de netwerkmonitor\n- **Onlangs gebruikt:** apps die in de afgelopen week enige tijd actief waren\n- **Onlangs bewerkt:** apps waarvan de instellingen in de afgelopen week zijn bewerkt\n- **Overig:** alle andere apps\n"
+  },
+  "appSettings": {
+    "title": "App-instellingen",
+    "content": "Hier kun je app-specifieke instellingen configureren die de globale instellingen overschrijven.\n\nHet is eenvoudig om een strengere globale regelset te maken en daarna uitzonderingen in de app-instellingen te maken, die de globale standaard overschrijven.\n",
+    "nextKey": "appSettings-Filter"
+  },
+  "appSettings-Filter": {
+    "title": "Weergavemodus",
+    "content": "Wijzig snel welke instellingen worden getoond:\n\n**Actief tonen:**<br>\nToon alleen app-specifieke instellingen die de globale standaard overschrijven.\n\n**Alles tonen:**<br>\nToon alle instellingen. App-specifieke instellingen die de globale standaard overschrijven, zijn gemarkeerd.\n"
+  },
+  "appSettings-QuickSettings": {
+    "title": "Wijzig snel de belangrijkste instellingen",
+    "content": "__Verbindingen blokkeren__\n\nStel de standaardactie in voor wanneer niets anders een uitgaande verbinding toestaat of blokkeert.\n\nWanneer andere instellingen dit kunnen overschrijven, informeert een gele stip naast de schakelaar je over mogelijke uitzonderingen.\n\n__SPN__\n\nSchakel SPN voor deze app snel in of uit.\n\nWanneer andere instellingen dit kunnen overschrijven, informeert een gele stip naast de schakelaar je over mogelijke uitzonderingen.\n\n__Geschiedenis bewaren__\n\nBewaar verbindingen in een database (op schijf), zodat je ze later kunt bekijken en doorzoeken.\n\nHet kan een paar minuten duren voordat wijzigingen op alle verbindingen zijn toegepast.\n"
+  },
+  "support-page-related-issues": {
+    "title": "Lokaal zoeken naar problemen",
+    "content": "Openbare problemen worden alleen lokaal doorzocht, zodat er geen gegevens je apparaat verlaten totdat je daar zelf voor kiest.\n\nDe openbare GitHub-problemen worden via ons supportsysteem gedownload om blootstelling aan GitHub te voorkomen.\n"
+  },
+  "spn": {
+    "title": "Safing Privacy Network",
+    "content": "Het Safing Privacy Network (SPN) is een Portmaster-add-on die je identiteit\nen je internetverkeer beschermt tegen nieuwsgierige blikken. Het verdeelt je verbindingen over meerdere servers,\nwaardoor je vanaf veel plaatsen tegelijk toegang hebt tot het internet om je sporen\neffectief te verbergen.\n",
+    "url": "https://safing.io/spn/?source=Portmaster",
+    "urlText": "Meer informatie"
+  },
+  "process-tags": {
+    "title": "Procestags",
+    "content": "Tags bevatten speciale metadata van processen en worden door de Portmaster verzameld. Je kunt deze tags in fingerprints gebruiken om processen beter te matchen, wat anders veel moeilijker of zelfs onmogelijk correct te matchen zou zijn."
+  }
+}

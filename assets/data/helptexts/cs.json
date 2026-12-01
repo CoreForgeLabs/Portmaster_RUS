@@ -1,0 +1,193 @@
+{
+  "myKey": {
+    "title": "Ukázka nápovědy",
+    "content": "Toto je obsah formátovaný v Markdownu.\n\nToto je skvělá nová funkce, kterou si zamilujete!\nPodporuje dokonce funkce markdownu, jako jsou:\n- číslované seznamy\n- s více položkami\n\nA emoji :rocket:\n\n### :tada: :facepalm:\n",
+    "url": "https://docs.safing.io/?source=Portmaster",
+    "urlText": "Ukaž mi to!",
+    "nextKey": "navMonitor"
+  },
+  "introTipup": {
+    "title": "Ahoj!",
+    "content": "Děkujeme, že jste si nainstalovali Portmaster.\n"
+  },
+  "intro": {
+    "title": "Tipy Portmasteru",
+    "content": "Otevřete tipy a zjistěte, jak Portmaster funguje.\n\nTipy, jako je tento, najdete po celém Portmasteru. U některých tipů si můžete projít prvek nebo funkci, jako je tato:\n",
+    "nextKey": "navShield"
+  },
+  "navShield": {
+    "title": "Štít stavu a panel",
+    "content": "Štít vám dává přehled o stavu Portmasteru. Pokud změní barvu na jinou než zelenou, hledejte oznámení, které říká, co se děje.\n\n__Kliknutím na štít otevřete panel.__\n",
+    "nextKey": "navMonitor"
+  },
+  "navMonitor": {
+    "title": "Monitor sítě",
+    "content": "Dohlížejte na vše, co se ve vašem zařízení děje, a zkoumejte to.\n",
+    "nextKey": "navApps",
+    "buttons": [
+      {
+        "name": "Take the tour",
+        "action": {
+          "Type": "open-page",
+          "Payload": "monitor"
+        },
+        "nextKey": "networkMonitor"
+      }
+    ]
+  },
+  "navApps": {
+    "title": "Nastavení pro aplikace",
+    "content": "Nakonfigurujte nastavení jednotlivých aplikací, která přepíší globální výchozí hodnoty.\n",
+    "nextKey": "navMap",
+    "buttons": [
+      {
+        "name": "Take the tour",
+        "action": {
+          "Type": "open-page",
+          "Payload": "apps"
+        },
+        "nextKey": "appsTitle"
+      }
+    ]
+  },
+  "navMap": {
+    "title": "Mapa SPN",
+    "content": "Zobrazte mapu SPN a podívejte se, jak jsou vaše připojení směrována.\n",
+    "nextKey": "navSettings"
+  },
+  "navSettings": {
+    "title": "Globální nastavení",
+    "content": "Nakonfigurujte globální nastavení Portmasteru.\n",
+    "nextKey": "navSupport",
+    "buttons": [
+      {
+        "name": "Take the tour",
+        "action": {
+          "Type": "open-page",
+          "Payload": "settings"
+        },
+        "nextKey": "globalSettings"
+      }
+    ]
+  },
+  "navSupport": {
+    "title": "Získat pomoc",
+    "content": "Nahlaste chybu, kontaktujte podporu nebo si prohlédněte rozšířenou dokumentaci Portmasteru.\n",
+    "nextKey": "navTools",
+    "buttons": [
+      {
+        "name": "Open Page",
+        "action": {
+          "Type": "open-page",
+          "Payload": "support"
+        }
+      }
+    ]
+  },
+  "navTools": {
+    "title": "Verze a nástroje",
+    "content": "Zobrazte verzi Portmasteru a používejte speciální akce a nástroje.\n",
+    "nextKey": "navPause"
+  },
+  "navPause": {
+    "title": "Pozastavit a obnovit",
+    "content": "Dočasně vypněte ochranu a monitorování sítě Portmasteru.\n\nZvolte, zda pozastavit pouze SPN, nebo zcela vypnout veškerou ochranu.\n",
+    "nextKey": "navPower"
+  },
+  "navPower": {
+    "title": "Vypnout a restartovat",
+    "content": "Vypněte nebo restartujte Portmaster.\n",
+    "nextKey": "uiMode"
+  },
+  "uiMode": {
+    "title": "Režim rozhraní",
+    "content": "Rychle změňte množství zobrazených nastavení a informací.\n\nSkrytá nastavení jsou stále aktivní. Po zavření uživatelského rozhraní se vrátí na výchozí hodnoty.\n",
+    "buttons": [
+      {
+        "name": "Change Default UI Mode",
+        "action": {
+          "Type": "open-setting",
+          "Payload": {
+            "Key": "core/expertiseLevel"
+          }
+        }
+      }
+    ]
+  },
+  "pilot-widget": {
+    "title": "Stav Portmasteru",
+    "content": "Tento štít vám ukazuje aktuální stav Portmasteru:\n\n- 🟢 vše je v pořádku\n- 🟡 něco není v pořádku, prosím prošetřete to\n- 🔴 nebezpečný stav, reagujte okamžitě\n\nTento barevný kód se zobrazuje také jako součást ikony v systémové liště.\n"
+  },
+  "pilot-widget-NetworkRating": {
+    "title": "Hodnocení sítě",
+    "content": "Kontrolujte své soukromí i při připojování k novým sítím.\n\nV Portmasteru nastavíte, aby byla nastavení aktivní v jednom prostředí a ne v jiném, například povolíte citlivá připojení doma, ale ne ve veřejné knihovně.\n\nJediné, co musíte udělat, je změnit hodnocení sítě vždy, když se připojíte k jiné síti.\n",
+    "nextKey": "pilot-widget-NetworkRating-Trusted"
+  },
+  "pilot-widget-NetworkRating-Trusted": {
+    "title": "Hodnocení sítě: Důvěryhodná",
+    "content": "Věříte, že aktuální síť je zabezpečená a chrání vás.\n\nPříklady:\n - vaše domácí síť\n - síť důvěryhodného přítele\n",
+    "nextKey": "pilot-widget-NetworkRating-Untrusted"
+  },
+  "pilot-widget-NetworkRating-Untrusted": {
+    "title": "Hodnocení sítě: Nedůvěryhodná",
+    "content": "Nedůvěřujete aktuální síti a pochybujete, zda vás udrží v bezpečí a soukromí.\n\nPříklady:\n - veřejná Wi-Fi v kavárně, knihovně, vlaku, hotelu, ...\n - síť technicky nezdatného příbuzného\n",
+    "nextKey": "pilot-widget-NetworkRating-Danger"
+  },
+  "pilot-widget-NetworkRating-Danger": {
+    "title": "Hodnocení sítě: Nebezpečí",
+    "content": "Myslíte si, že aktuální síť je napadená nebo je vůči vám jinak nepřátelská.\n\nPříklady:\n - ve vaší domácí síti se děje něco podezřelého\n\n<small>_Poznámka: při hodnocení \"Nebezpečí\" bude Portmaster velmi ochranářský. Může to narušit funkčnost aplikací nebo je učinit nepoužitelnými._</small>\n"
+  },
+  "broadcast-info": {
+    "title": "Vysílaná oznámení",
+    "content": "Vysílaná oznámení jsou veřejné zprávy, které Portmaster stahuje při kontrole aktualizací.\n\nPortmaster pak lokálně rozhodne, které zprávy se mají zobrazit.\n",
+    "url": "https://github.com/safing/portmaster/issues/703",
+    "urlText": "Zjistit více"
+  },
+  "dashboardIntro": {
+    "title": "Panel",
+    "content": "Panel vám poskytne první přehled o aktivních funkcích Portmasteru a o tom, co se ve vašem zařízení děje.\n\nPokud není uvedeno jinak, všechny zobrazené grafy a statistiky vycházejí z toho, co Portmaster za posledních 10 minut zaznamenal, a obnovují se každých 10 sekund.\n"
+  },
+  "networkMonitor": {
+    "title": "Síťová aktivita",
+    "content": "Dohlížejte na vše, co se ve vašem zařízení děje.\n\nProhlédněte si všechna síťová připojení všech aplikací a procesů, které byly aktivní za posledních 10 minut. Kliknutím na libovolnou aplikaci nebo proces zjistíte další podrobnosti.\n"
+  },
+  "networkMonitor-App-Focus-connection-history": {
+    "title": "Síťová aktivita",
+    "content": "Sledujte připojení v reálném čase. Kliknutím na libovolné připojení zobrazíte podrobnosti a můžete zasáhnout.\n<br /><br />\n<span class=\"inline-block\">\n  <span class=\"pill-container\">\n    <span class=\"counter\">2k+</span>\n    <span class=\"pill\">\n      <span class=\"percentage\"></span>\n    </span>\n  </span>\n</span> <b>Souhrn stavu</b>\n<br /><br />\nSeskupená připojení mají barevný pruh zobrazující celkový počet připojení,\nstejně jako procento mezi povolenými (zelená) a zablokovanými/neúspěšnými připojeními (šedá).\n<br /><br />\nJednotlivé připojení má tři stavy:<br />\n<span class=\"verdict accept\"></span><span class=\"verdict accept outdated\"></span> <b>Povoleno</b> <br />\n<span class=\"block verdict\"></span><span class=\"block verdict outdated\"></span> <b>Zablokováno</b> <br />\n<span class=\"verdict failed\"></span><span class=\"verdict failed outdated\"></span> <b>Neúspěšné</b> <br />\n\nPokud je kruh plný, vaše _aktuální_ nastavení připojení povolila nebo zablokovala.<br />\nPokud je kruh prázdný, _předchozí_ nastavení připojení povolila nebo zablokovala.\nVaše aktuální nastavení se mohou rozhodnout jinak.\n"
+  },
+  "globalSettings": {
+    "title": "Globální nastavení",
+    "content": "Zde můžete nastavit celosystémové předvolby a nakonfigurovat výchozí pravidla pro všechny své aplikace a připojení.\n\nJe snadné vytvořit přísnější globální sadu pravidel a poté v nastavení aplikací vytvořit výjimky, které přepíší globální výchozí hodnoty.\n"
+  },
+  "appsTitle": {
+    "title": "Přehled aplikací",
+    "content": "Všechny aplikace nebo procesy, které Portmaster viděl aktivní v síti, jsou zde uvedeny a lze je zde konfigurovat.\n\nAplikace jsou rozděleny do kategorií a objevují se pouze jednou:\n\n- **Aktivní:** aplikace, které jsou právě aktivní a viditelné v monitoru sítě\n- **Nedávno použité:** aplikace, které byly aktivní někdy během posledního týdne\n- **Nedávno upravené:** aplikace, jejichž nastavení byla upravena během posledního týdne\n- **Ostatní:** všechny ostatní aplikace\n"
+  },
+  "appSettings": {
+    "title": "Nastavení aplikace",
+    "content": "Zde můžete nakonfigurovat nastavení specifická pro aplikaci, která přepíší globální nastavení.\n\nJe snadné vytvořit přísnější globální sadu pravidel a poté v nastavení aplikací vytvořit výjimky, které přepíší globální výchozí hodnoty.\n",
+    "nextKey": "appSettings-Filter"
+  },
+  "appSettings-Filter": {
+    "title": "Režim zobrazení",
+    "content": "Rychle změňte, která nastavení se zobrazují:\n\n**Zobrazit aktivní:**<br>\nZobrazujte pouze nastavení specifická pro aplikaci, která přepisují globální výchozí hodnoty.\n\n**Zobrazit vše:**<br>\nZobrazit všechna nastavení. Nastavení specifická pro aplikaci, která přepisují globální výchozí hodnoty, jsou zvýrazněna.\n"
+  },
+  "appSettings-QuickSettings": {
+    "title": "Rychlá změna nejdůležitějších nastavení",
+    "content": "__Blokovat připojení__\n\nNastavte výchozí akci pro případ, kdy nic jiného odchozí připojení nepovolí ani nezablokuje.\n\nPokud to mohou přepsat jiná nastavení, žlutá tečka vedle přepínače vás informuje o možných výjimkách.\n\n__SPN__\n\nRychle zapněte nebo vypněte SPN pro tuto aplikaci.\n\nPokud to mohou přepsat jiná nastavení, žlutá tečka vedle přepínače vás informuje o možných výjimkách.\n\n__Zachovat historii__\n\nUkládejte připojení do databáze (na disk), abyste si je mohli později prohlížet a prohledávat.\n\nPoužití změn na všechna připojení může trvat několik minut.\n"
+  },
+  "support-page-related-issues": {
+    "title": "Lokální hledání problémů",
+    "content": "Veřejné problémy se prohledávají pouze lokálně, takže z vašeho zařízení neodcházejí žádná data, dokud se tak sami nerozhodnete.\n\nVeřejné problémy z GitHubu se stahují prostřednictvím našeho systému podpory, aby se zabránilo vystavení GitHubu.\n"
+  },
+  "spn": {
+    "title": "Safing Privacy Network",
+    "content": "Safing Privacy Network (SPN) je doplněk Portmasteru, který chrání vaši identitu\na internetový provoz před zvědavými pohledy. Rozkládá vaše připojení na více serverů,\ntakže máte přístup k internetu z mnoha míst najednou a můžete účinně skrýt\nsvé stopy.\n",
+    "url": "https://safing.io/spn/?source=Portmaster",
+    "urlText": "Zjistit více"
+  },
+  "process-tags": {
+    "title": "Štítky procesů",
+    "content": "Štítky obsahují speciální metadata procesů a shromažďuje je Portmaster. Tyto štítky můžete použít v otiscích (fingerprint) k lepšímu párování procesů, což by jinak bylo mnohem obtížnější nebo nemožné správně spárovat."
+  }
+}

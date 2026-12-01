@@ -1,0 +1,193 @@
+{
+  "myKey": {
+    "title": "Ví dụ Tipup",
+    "content": "Đây là nội dung được định dạng bằng Markdown.\n\nĐây là một tính năng mới cực kỳ thú vị mà bạn sẽ rất thích!\nNó còn hỗ trợ các tính năng Markdown như:\n- danh sách có thứ tự\n- với nhiều mục\n\nVà emoji :rocket:\n\n### :tada: :facepalm:\n",
+    "url": "https://docs.safing.io/?source=Portmaster",
+    "urlText": "Cho tôi xem!",
+    "nextKey": "navMonitor"
+  },
+  "introTipup": {
+    "title": "Xin chào!",
+    "content": "Cảm ơn bạn đã cài đặt Portmaster.\n"
+  },
+  "intro": {
+    "title": "Mẹo dùng Portmaster",
+    "content": "Mở phần mẹo để tìm hiểu cách Portmaster hoạt động.\n\nNhững mẹo như thế này có ở khắp nơi trong Portmaster. Với một số mẹo, bạn có thể đi theo một chuyến tham quan về một phần tử hoặc tính năng, như thế này:\n",
+    "nextKey": "navShield"
+  },
+  "navShield": {
+    "title": "Khiên trạng thái & Bảng điều khiển",
+    "content": "Khiên cho bạn cái nhìn tổng quan về trạng thái của Portmaster. Nếu khiên chuyển sang màu khác màu xanh lá, hãy tìm thông báo cho biết điều gì đang xảy ra.\n\n__Nhấp vào khiên để mở bảng điều khiển.__\n",
+    "nextKey": "navMonitor"
+  },
+  "navMonitor": {
+    "title": "Giám sát mạng",
+    "content": "Theo dõi và tìm hiểu mọi thứ đang diễn ra trên thiết bị của bạn.\n",
+    "nextKey": "navApps",
+    "buttons": [
+      {
+        "name": "Xem hướng dẫn",
+        "action": {
+          "Type": "open-page",
+          "Payload": "monitor"
+        },
+        "nextKey": "networkMonitor"
+      }
+    ]
+  },
+  "navApps": {
+    "title": "Cài đặt theo từng ứng dụng",
+    "content": "Thiết lập cài đặt riêng cho từng ứng dụng, ghi đè lên giá trị mặc định chung.\n",
+    "nextKey": "navMap",
+    "buttons": [
+      {
+        "name": "Xem hướng dẫn",
+        "action": {
+          "Type": "open-page",
+          "Payload": "apps"
+        },
+        "nextKey": "appsTitle"
+      }
+    ]
+  },
+  "navMap": {
+    "title": "Bản đồ SPN",
+    "content": "Xem bản đồ SPN để biết các kết nối của bạn được định tuyến như thế nào.\n",
+    "nextKey": "navSettings"
+  },
+  "navSettings": {
+    "title": "Cài đặt chung",
+    "content": "Thiết lập cài đặt chung của Portmaster.\n",
+    "nextKey": "navSupport",
+    "buttons": [
+      {
+        "name": "Xem hướng dẫn",
+        "action": {
+          "Type": "open-page",
+          "Payload": "settings"
+        },
+        "nextKey": "globalSettings"
+      }
+    ]
+  },
+  "navSupport": {
+    "title": "Nhận trợ giúp",
+    "content": "Báo lỗi, liên hệ bộ phận hỗ trợ hoặc xem tài liệu đầy đủ về Portmaster.\n",
+    "nextKey": "navTools",
+    "buttons": [
+      {
+        "name": "Mở trang",
+        "action": {
+          "Type": "open-page",
+          "Payload": "support"
+        }
+      }
+    ]
+  },
+  "navTools": {
+    "title": "Phiên bản và công cụ",
+    "content": "Xem phiên bản của Portmaster và dùng các thao tác cùng công cụ đặc biệt.\n",
+    "nextKey": "navPause"
+  },
+  "navPause": {
+    "title": "Tạm dừng và tiếp tục",
+    "content": "Tạm thời tắt tính năng bảo vệ và giám sát mạng của Portmaster.\n\nBạn có thể chọn chỉ tạm dừng SPN hoặc tắt hoàn toàn mọi tính năng bảo vệ.\n",
+    "nextKey": "navPower"
+  },
+  "navPower": {
+    "title": "Tắt và khởi động lại",
+    "content": "Tắt hoặc khởi động lại Portmaster.\n",
+    "nextKey": "uiMode"
+  },
+  "uiMode": {
+    "title": "Chế độ giao diện",
+    "content": "Thay đổi nhanh lượng cài đặt và thông tin được hiển thị.\n\nCác cài đặt bị ẩn vẫn có hiệu lực. Sau khi đóng giao diện người dùng, chế độ sẽ trở về mặc định.\n",
+    "buttons": [
+      {
+        "name": "Đổi chế độ giao diện mặc định",
+        "action": {
+          "Type": "open-setting",
+          "Payload": {
+            "Key": "core/expertiseLevel"
+          }
+        }
+      }
+    ]
+  },
+  "pilot-widget": {
+    "title": "Trạng thái Portmaster",
+    "content": "Khiên này cho bạn biết trạng thái hiện tại của Portmaster:\n\n- 🟢 mọi thứ đều ổn\n- 🟡 có điều gì đó không ổn, cần chú ý\n- 🔴 tình trạng nguy hiểm, cần xử lý ngay\n\nMã màu này cũng được hiển thị trên biểu tượng ở khay hệ thống.\n"
+  },
+  "pilot-widget-NetworkRating": {
+    "title": "Đánh giá mạng",
+    "content": "Kiểm soát quyền riêng tư của bạn ngay cả khi kết nối với mạng mới.\n\nTrong Portmaster, bạn thiết lập để một cài đặt có hiệu lực ở môi trường này nhưng không có hiệu lực ở môi trường khác, chẳng hạn cho phép các kết nối nhạy cảm ở nhà nhưng không cho phép ở thư viện công cộng.\n\nBạn chỉ cần thay đổi đánh giá mạng mỗi khi kết nối với một mạng khác.\n",
+    "nextKey": "pilot-widget-NetworkRating-Trusted"
+  },
+  "pilot-widget-NetworkRating-Trusted": {
+    "title": "Đánh giá mạng: Tin cậy",
+    "content": "Bạn tin rằng mạng hiện tại an toàn và bảo vệ bạn.\n\nVí dụ:\n - mạng tại nhà của bạn\n - mạng của một người bạn mà bạn tin tưởng\n",
+    "nextKey": "pilot-widget-NetworkRating-Untrusted"
+  },
+  "pilot-widget-NetworkRating-Untrusted": {
+    "title": "Đánh giá mạng: Không tin cậy",
+    "content": "Bạn không tin mạng hiện tại và nghi ngờ liệu nó có giữ cho bạn an toàn và riêng tư hay không.\n\nVí dụ:\n - WiFi công cộng của quán cà phê, thư viện, tàu hỏa, khách sạn, ...\n - mạng của một người thân không rành công nghệ\n",
+    "nextKey": "pilot-widget-NetworkRating-Danger"
+  },
+  "pilot-widget-NetworkRating-Danger": {
+    "title": "Đánh giá mạng: Nguy hiểm",
+    "content": "Bạn cho rằng mạng hiện tại đã bị xâm nhập hoặc đang chống lại bạn.\n\nVí dụ:\n - có điều gì đó đáng ngờ đang diễn ra trong mạng tại nhà của bạn\n\n<small>_Lưu ý: Ở mức đánh giá \"Nguy hiểm\", Portmaster sẽ bảo vệ rất nghiêm ngặt. Điều này có thể làm hỏng chức năng của ứng dụng hoặc khiến chúng không dùng được._</small>\n"
+  },
+  "broadcast-info": {
+    "title": "Thông báo phát sóng",
+    "content": "Thông báo phát sóng là những thông điệp công khai được Portmaster tải về khi kiểm tra bản cập nhật.\n\nSau đó Portmaster tự quyết định ngay trên máy những thông điệp nào sẽ được hiển thị.\n",
+    "url": "https://github.com/safing/portmaster/issues/703",
+    "urlText": "Tìm hiểu thêm"
+  },
+  "dashboardIntro": {
+    "title": "Bảng điều khiển",
+    "content": "Bảng điều khiển cho bạn cái nhìn đầu tiên về các tính năng đang hoạt động của Portmaster và những gì đang diễn ra trên thiết bị của bạn.\n\nTrừ khi có ghi chú khác, mọi biểu đồ và số liệu hiển thị đều dựa trên những gì Portmaster ghi nhận trong 10 phút gần nhất và được làm mới 10 giây một lần.\n"
+  },
+  "networkMonitor": {
+    "title": "Hoạt động mạng",
+    "content": "Theo dõi mọi thứ đang diễn ra trên thiết bị của bạn.\n\nXem tất cả kết nối mạng của mọi ứng dụng và tiến trình đã hoạt động trong 10 phút gần nhất. Nhấp vào bất kỳ ứng dụng hoặc tiến trình nào để tìm hiểu sâu hơn.\n"
+  },
+  "networkMonitor-App-Focus-connection-history": {
+    "title": "Hoạt động mạng",
+    "content": "Theo dõi các kết nối ngay khi chúng diễn ra. Nhấp vào bất kỳ kết nối nào để xem chi tiết và xử lý.\n<br /><br />\n<span class=\"inline-block\">\n  <span class=\"pill-container\">\n    <span class=\"counter\">2k+</span>\n    <span class=\"pill\">\n      <span class=\"percentage\"></span>\n    </span>\n  </span>\n</span> <b>Tóm tắt trạng thái</b>\n<br /><br />\nCác kết nối được nhóm lại có một thanh màu cho biết tổng số kết nối,\ncùng tỷ lệ phần trăm giữa các kết nối được cho phép (màu xanh lá) và bị chặn/thất bại (màu xám).\n<br /><br />\nMỗi kết nối riêng lẻ có ba trạng thái:<br />\n<span class=\"verdict accept\"></span><span class=\"verdict accept outdated\"></span> <b>Được phép</b> <br />\n<span class=\"block verdict\"></span><span class=\"block verdict outdated\"></span> <b>Bị chặn</b> <br />\n<span class=\"verdict failed\"></span><span class=\"verdict failed outdated\"></span> <b>Thất bại</b> <br />\n\nNếu vòng tròn đầy, cài đặt _hiện tại_ của bạn đã cho phép hoặc chặn kết nối đó.<br />\nNếu vòng tròn rỗng, cài đặt _trước đây_ đã cho phép hoặc chặn kết nối đó.\nCài đặt hiện tại của bạn có thể sẽ quyết định khác.\n"
+  },
+  "globalSettings": {
+    "title": "Cài đặt chung",
+    "content": "Tại đây bạn có thể đặt tùy chọn cho toàn hệ thống và thiết lập các quy tắc mặc định cho mọi ứng dụng cùng kết nối của mình.\n\nBạn có thể dễ dàng tạo một bộ quy tắc chung chặt chẽ hơn, rồi tạo các ngoại lệ trong cài đặt ứng dụng để ghi đè lên giá trị mặc định chung.\n"
+  },
+  "appsTitle": {
+    "title": "Tổng quan ứng dụng",
+    "content": "Mọi ứng dụng hoặc tiến trình mà Portmaster thấy hoạt động trên mạng đều được liệt kê và có thể thiết lập tại đây.\n\nỨng dụng được phân loại và chỉ xuất hiện một lần:\n\n- **Đang hoạt động:** ứng dụng hiện đang hoạt động và hiển thị trong Giám sát mạng\n- **Dùng gần đây:** ứng dụng đã hoạt động trong khoảng một tuần trở lại đây\n- **Sửa gần đây:** ứng dụng có cài đặt được sửa trong một tuần trở lại đây\n- **Khác:** mọi ứng dụng còn lại\n"
+  },
+  "appSettings": {
+    "title": "Cài đặt ứng dụng",
+    "content": "Tại đây bạn có thể thiết lập các cài đặt riêng cho ứng dụng, ghi đè lên cài đặt chung.\n\nBạn có thể dễ dàng tạo một bộ quy tắc chung chặt chẽ hơn, rồi tạo các ngoại lệ trong cài đặt ứng dụng để ghi đè lên giá trị mặc định chung.\n",
+    "nextKey": "appSettings-Filter"
+  },
+  "appSettings-Filter": {
+    "title": "Chế độ hiển thị",
+    "content": "Thay đổi nhanh những cài đặt được hiển thị:\n\n**Xem mục đang hoạt động:**<br>\nChỉ hiển thị các cài đặt riêng của ứng dụng ghi đè lên giá trị mặc định chung.\n\n**Xem tất cả:**<br>\nHiển thị mọi cài đặt. Các cài đặt riêng của ứng dụng ghi đè lên giá trị mặc định chung sẽ được làm nổi bật.\n"
+  },
+  "appSettings-QuickSettings": {
+    "title": "Thay đổi nhanh những cài đặt quan trọng nhất",
+    "content": "__Chặn kết nối__\n\nĐặt thao tác mặc định cho trường hợp không có cài đặt nào khác cho phép hoặc chặn một kết nối đi ra.\n\nKhi các cài đặt khác có thể ghi đè lên cài đặt này, một chấm màu vàng bên cạnh nút gạt sẽ cho bạn biết về các ngoại lệ có thể có.\n\n__SPN__\n\nBật hoặc tắt nhanh SPN cho ứng dụng này.\n\nKhi các cài đặt khác có thể ghi đè lên cài đặt này, một chấm màu vàng bên cạnh nút gạt sẽ cho bạn biết về các ngoại lệ có thể có.\n\n__Lưu lịch sử__\n\nLưu các kết nối vào cơ sở dữ liệu (trên ổ đĩa) để sau này xem lại và tìm kiếm.\n\nCác thay đổi có thể mất vài phút mới áp dụng cho mọi kết nối.\n"
+  },
+  "support-page-related-issues": {
+    "title": "Tìm kiếm sự cố cục bộ",
+    "content": "Các sự cố công khai chỉ được tìm kiếm ngay trên máy, nên không có dữ liệu nào rời khỏi thiết bị của bạn cho đến khi bạn quyết định.\n\nCác sự cố công khai trên GitHub được tải về qua hệ thống hỗ trợ của chúng tôi để tránh việc phải truy cập trực tiếp GitHub.\n"
+  },
+  "spn": {
+    "title": "Mạng riêng tư Safing",
+    "content": "Mạng riêng tư Safing (SPN) là một tiện ích bổ sung của Portmaster giúp bảo vệ danh tính\nvà lưu lượng Internet của bạn khỏi những con mắt tò mò. Nó phân tán các kết nối của bạn qua nhiều máy chủ,\ncho phép bạn truy cập Internet từ nhiều nơi cùng lúc để che giấu\ndấu vết của mình một cách hiệu quả.\n",
+    "url": "https://safing.io/spn/?source=Portmaster",
+    "urlText": "Tìm hiểu thêm"
+  },
+  "process-tags": {
+    "title": "Thẻ tiến trình",
+    "content": "Thẻ lưu giữ siêu dữ liệu đặc biệt của tiến trình và được Portmaster thu thập. Bạn có thể dùng các thẻ này trong dấu vân tay để khớp tiến trình chính xác hơn, việc mà nếu không sẽ khó hơn rất nhiều hoặc thậm chí không thể khớp đúng."
+  }
+}

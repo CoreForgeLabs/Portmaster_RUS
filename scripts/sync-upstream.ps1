@@ -435,6 +435,22 @@ $gate = Join-Path $Repo "scripts\verify-i18n-gate.mjs"
 if (Test-Path $gate) {
   Write-Step "проверка словарей (verify-i18n-gate)"
   [void](Invoke-Tool $NodeExe @($gate, "--repo", $Repo, "--max-identical", ("" + $MaxIdentical)) "verify-i18n-gate" 12)
+
+# 5b. Подсказки интерфейса (helptexts). en/ru - из YAML-источников, остальные языки -
+#     готовыми файлами assets\data\helptexts\<lang>.json. Генератор дозаполняет
+#     пропущенные ключи английским текстом, поэтому новая тема апстрима не ломает
+#     сборку; --allow-missing делает такие пропуски предупреждением, а не провалом
+#     проверки - иначе недельная синхронизация встала бы на каждом новом ключе.
+$helptextsSteps = @("helptexts-to-json.mjs", "build-helptexts-ts.mjs")
+foreach ($htName in $helptextsSteps) {
+  $htPath = Join-Path $Repo ("scripts\" + $htName)
+  if (Test-Path $htPath) { [void](Invoke-Tool $NodeExe @($htPath, "--repo", $Repo) $htName 12) }
+}
+$helptextsVerify = Join-Path $Repo "scripts\verify-helptexts.mjs"
+if (Test-Path $helptextsVerify) {
+  Write-Step "проверка подсказок (verify-helptexts)"
+  [void](Invoke-Tool $NodeExe @($helptextsVerify, "--repo", $Repo, "--max-identical", ("30"), "--allow-missing") "verify-helptexts" 12)
+}
 } else {
   Write-Log ("ВНИМАНИЕ: нет " + $gate + " - словари не проверены")
 }

@@ -1,0 +1,193 @@
+{
+  "myKey": {
+    "title": "Exemple de suggestion",
+    "content": "Ceci est le contenu au format Markdown.\n\nVoici une fonctionnalité toute nouvelle et vraiment géniale que vous allez adorer !\nElle prend même en charge des fonctionnalités Markdown comme :\n- les listes ordonnées\n- avec plusieurs éléments\n\nEt les emojis :rocket:\n\n### :tada: :facepalm:\n",
+    "url": "https://docs.safing.io/?source=Portmaster",
+    "urlText": "Montrez-moi !",
+    "nextKey": "navMonitor"
+  },
+  "introTipup": {
+    "title": "Bonjour !",
+    "content": "Merci d'avoir installé Portmaster.\n"
+  },
+  "intro": {
+    "title": "Suggestions Portmaster",
+    "content": "Ouvrez les suggestions pour découvrir comment fonctionne Portmaster.\n\nDes suggestions comme celle-ci se trouvent partout dans Portmaster. Certaines vous permettent de parcourir un élément ou une fonctionnalité, comme ceci :\n",
+    "nextKey": "navShield"
+  },
+  "navShield": {
+    "title": "Bouclier d'état et tableau de bord",
+    "content": "Le bouclier vous donne un aperçu du statut de Portmaster. S'il prend une autre couleur que le vert, consultez la notification qui vous explique ce qui se passe.\n\n__Cliquez sur le bouclier pour ouvrir le tableau de bord.__\n",
+    "nextKey": "navMonitor"
+  },
+  "navMonitor": {
+    "title": "Moniteur réseau",
+    "content": "Surveillez et analysez tout ce qui se passe sur votre appareil.\n",
+    "nextKey": "navApps",
+    "buttons": [
+      {
+        "name": "Faire la visite guidée",
+        "action": {
+          "Type": "open-page",
+          "Payload": "monitor"
+        },
+        "nextKey": "networkMonitor"
+      }
+    ]
+  },
+  "navApps": {
+    "title": "Paramètres par application",
+    "content": "Configurez des paramètres par application qui remplacent les valeurs globales par défaut.\n",
+    "nextKey": "navMap",
+    "buttons": [
+      {
+        "name": "Faire la visite guidée",
+        "action": {
+          "Type": "open-page",
+          "Payload": "apps"
+        },
+        "nextKey": "appsTitle"
+      }
+    ]
+  },
+  "navMap": {
+    "title": "Carte du SPN",
+    "content": "Consultez la carte du SPN et voyez comment vos connexions sont acheminées.\n",
+    "nextKey": "navSettings"
+  },
+  "navSettings": {
+    "title": "Paramètres globaux",
+    "content": "Configurez les paramètres globaux de Portmaster.\n",
+    "nextKey": "navSupport",
+    "buttons": [
+      {
+        "name": "Faire la visite guidée",
+        "action": {
+          "Type": "open-page",
+          "Payload": "settings"
+        },
+        "nextKey": "globalSettings"
+      }
+    ]
+  },
+  "navSupport": {
+    "title": "Obtenir de l'aide",
+    "content": "Signalez un bug, contactez le support ou consultez la documentation détaillée de Portmaster.\n",
+    "nextKey": "navTools",
+    "buttons": [
+      {
+        "name": "Ouvrir la page",
+        "action": {
+          "Type": "open-page",
+          "Payload": "support"
+        }
+      }
+    ]
+  },
+  "navTools": {
+    "title": "Version et outils",
+    "content": "Consultez la version de Portmaster et utilisez des actions et des outils spéciaux.\n",
+    "nextKey": "navPause"
+  },
+  "navPause": {
+    "title": "Mettre en pause et reprendre",
+    "content": "Désactivez temporairement la protection et la surveillance du réseau de Portmaster.\n\nChoisissez de mettre en pause uniquement le SPN ou de désactiver complètement toute la protection.\n",
+    "nextKey": "navPower"
+  },
+  "navPower": {
+    "title": "Arrêter et redémarrer",
+    "content": "Arrêtez ou redémarrez Portmaster.\n",
+    "nextKey": "uiMode"
+  },
+  "uiMode": {
+    "title": "Mode de l'interface",
+    "content": "Modifiez rapidement la quantité de paramètres et d'informations affichés.\n\nLes paramètres masqués restent actifs. Après la fermeture de l'interface, le mode par défaut est rétabli.\n",
+    "buttons": [
+      {
+        "name": "Changer le mode d'interface par défaut",
+        "action": {
+          "Type": "open-setting",
+          "Payload": {
+            "Key": "core/expertiseLevel"
+          }
+        }
+      }
+    ]
+  },
+  "pilot-widget": {
+    "title": "État de Portmaster",
+    "content": "Ce bouclier vous montre l'état actuel de Portmaster :\n\n- 🟢 tout va bien\n- 🟡 quelque chose ne va pas, veuillez enquêter\n- 🔴 situation dangereuse, réagissez immédiatement\n\nCe code couleur est également affiché dans l'icône de la zone de notification.\n"
+  },
+  "pilot-widget-NetworkRating": {
+    "title": "Évaluation du réseau",
+    "content": "Gardez la maîtrise de votre vie privée même lorsque vous vous connectez à de nouveaux réseaux.\n\nDans Portmaster, vous définissez des paramètres actifs dans un environnement mais pas dans un autre, par exemple autoriser les connexions sensibles chez vous mais pas à la bibliothèque municipale.\n\nIl vous suffit de modifier l'évaluation du réseau chaque fois que vous vous connectez à un autre réseau.\n",
+    "nextKey": "pilot-widget-NetworkRating-Trusted"
+  },
+  "pilot-widget-NetworkRating-Trusted": {
+    "title": "Évaluation du réseau : de confiance",
+    "content": "Vous considérez que le réseau actuel est sûr et qu'il vous protège.\n\nExemples :\n - votre réseau domestique\n - le réseau d'un ami de confiance\n",
+    "nextKey": "pilot-widget-NetworkRating-Untrusted"
+  },
+  "pilot-widget-NetworkRating-Untrusted": {
+    "title": "Évaluation du réseau : non fiable",
+    "content": "Vous ne faites pas confiance au réseau actuel et doutez qu'il préserve votre sécurité et votre vie privée.\n\nExemples :\n - le Wi-Fi public d'un café, d'une bibliothèque, d'un train, d'un hôtel…\n - le réseau d'un proche peu à l'aise avec l'informatique\n",
+    "nextKey": "pilot-widget-NetworkRating-Danger"
+  },
+  "pilot-widget-NetworkRating-Danger": {
+    "title": "Évaluation du réseau : danger",
+    "content": "Vous pensez que le réseau actuel est piraté ou autrement hostile à votre égard.\n\nExemples :\n - quelque chose de suspect se passe sur votre réseau domestique\n\n<small>_Remarque : avec l'évaluation « danger », Portmaster devient très protecteur. Cela peut perturber le fonctionnement des applications, voire les rendre inutilisables._</small>\n"
+  },
+  "broadcast-info": {
+    "title": "Notifications de diffusion",
+    "content": "Les notifications de diffusion sont des messages publics téléchargés par Portmaster lors de la recherche de mises à jour.\n\nPortmaster décide ensuite localement quels messages doivent être affichés.\n",
+    "url": "https://github.com/safing/portmaster/issues/703",
+    "urlText": "En savoir plus"
+  },
+  "dashboardIntro": {
+    "title": "Tableau de bord",
+    "content": "Le tableau de bord vous donne un premier aperçu des fonctionnalités actives de Portmaster et de ce qui se passe sur votre appareil.\n\nSauf indication contraire, tous les graphiques et statistiques affichés reposent sur les 10 dernières minutes et sont rafraîchis toutes les 10 secondes.\n"
+  },
+  "networkMonitor": {
+    "title": "Activité réseau",
+    "content": "Surveillez tout ce qui se passe sur votre appareil.\n\nConsultez toutes les connexions réseau des applications et des processus actifs au cours des 10 dernières minutes. Cliquez sur une application ou un processus pour en savoir plus.\n"
+  },
+  "networkMonitor-App-Focus-connection-history": {
+    "title": "Activité réseau",
+    "content": "Suivez les connexions en temps réel. Cliquez sur une connexion pour afficher les détails et agir.\n<br /><br />\n<span class=\"inline-block\">\n  <span class=\"pill-container\">\n    <span class=\"counter\">2k+</span>\n    <span class=\"pill\">\n      <span class=\"percentage\"></span>\n    </span>\n  </span>\n</span> <b>Résumé de l'état</b>\n<br /><br />\nLes connexions groupées comportent une barre colorée indiquant le nombre total de connexions,\nainsi que le pourcentage entre les connexions autorisées (en vert) et bloquées ou en échec (en gris).\n<br /><br />\nUne connexion individuelle a trois états :<br />\n<span class=\"verdict accept\"></span><span class=\"verdict accept outdated\"></span> <b>Autorisée</b> <br />\n<span class=\"block verdict\"></span><span class=\"block verdict outdated\"></span> <b>Bloquée</b> <br />\n<span class=\"verdict failed\"></span><span class=\"verdict failed outdated\"></span> <b>En échec</b> <br />\n\nSi le cercle est plein, vos paramètres _actuels_ ont autorisé ou bloqué la connexion.<br />\nSi le cercle est vide, des paramètres _précédents_ ont autorisé ou bloqué la connexion.\nVos paramètres actuels pourraient décider autrement.\n"
+  },
+  "globalSettings": {
+    "title": "Paramètres globaux",
+    "content": "Vous pouvez ici définir des préférences à l'échelle du système et configurer des règles par défaut pour toutes vos applications et connexions.\n\nIl est facile de créer un ensemble de règles global plus strict, puis de créer des exceptions dans les paramètres des applications qui remplacent la valeur globale par défaut.\n"
+  },
+  "appsTitle": {
+    "title": "Vue d'ensemble des applications",
+    "content": "Toutes les applications ou processus que Portmaster a vus actifs sur le réseau sont listés ici et peuvent être configurés.\n\nLes applications sont classées par catégorie et n'apparaissent qu'une seule fois :\n\n- **Actives :** applications actuellement actives et visibles dans le moniteur réseau\n- **Récemment utilisées :** applications actives à un moment donné au cours de la semaine dernière\n- **Récemment modifiées :** applications dont les paramètres ont été modifiés au cours de la semaine dernière\n- **Autres :** toutes les autres applications\n"
+  },
+  "appSettings": {
+    "title": "Paramètres de l'application",
+    "content": "Vous pouvez ici configurer des paramètres propres à l'application qui remplacent les paramètres globaux.\n\nIl est facile de créer un ensemble de règles global plus strict, puis de créer des exceptions dans les paramètres de l'application qui remplacent la valeur globale par défaut.\n",
+    "nextKey": "appSettings-Filter"
+  },
+  "appSettings-Filter": {
+    "title": "Mode d'affichage",
+    "content": "Modifiez rapidement les paramètres affichés :\n\n**Afficher les actifs :**<br>\nN'afficher que les paramètres propres à l'application qui remplacent la valeur globale par défaut.\n\n**Tout afficher :**<br>\nAfficher tous les paramètres. Les paramètres propres à l'application qui remplacent la valeur globale par défaut sont mis en évidence.\n"
+  },
+  "appSettings-QuickSettings": {
+    "title": "Modifier rapidement les paramètres les plus importants",
+    "content": "__Bloquer les connexions__\n\nDéfinissez l'action par défaut lorsqu'aucun autre paramètre n'autorise ou ne bloque une connexion sortante.\n\nLorsque d'autres paramètres pourraient la remplacer, un point jaune à côté de l'interrupteur vous signale d'éventuelles exceptions.\n\n__SPN__\n\nActivez ou désactivez rapidement le SPN pour cette application.\n\nLorsque d'autres paramètres pourraient la remplacer, un point jaune à côté de l'interrupteur vous signale d'éventuelles exceptions.\n\n__Conserver l'historique__\n\nEnregistrez les connexions dans une base de données (sur le disque) pour les consulter et les rechercher plus tard.\n\nLes modifications peuvent prendre quelques minutes avant de s'appliquer à toutes les connexions.\n"
+  },
+  "support-page-related-issues": {
+    "title": "Recherche locale de problèmes",
+    "content": "Les problèmes publics sont uniquement recherchés localement, de sorte qu'aucune donnée ne quitte votre appareil tant que vous ne le décidez pas.\n\nLes problèmes publics GitHub sont téléchargés via notre système de support afin d'éviter toute exposition à GitHub.\n"
+  },
+  "spn": {
+    "title": "Safing Privacy Network",
+    "content": "Le Safing Privacy Network (SPN) est un module complémentaire de Portmaster qui protège votre identité\net votre trafic Internet des regards indiscrets. Il répartit vos connexions sur plusieurs serveurs,\nce qui vous permet d'accéder à Internet depuis de nombreux endroits à la fois afin de masquer\nefficacement vos traces.\n",
+    "url": "https://safing.io/spn/?source=Portmaster",
+    "urlText": "En savoir plus"
+  },
+  "process-tags": {
+    "title": "Étiquettes de processus",
+    "content": "Les étiquettes contiennent des métadonnées spéciales des processus et sont collectées par Portmaster. Vous pouvez utiliser ces étiquettes dans les empreintes pour mieux identifier les processus, ce qui serait sinon bien plus difficile, voire impossible à faire correctement."
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "myKey": {
+    "title": "Contoh Tipup",
+    "content": "Ini adalah konten yang diformat dengan Markdown.\n\nIni adalah fitur baru yang keren dan pasti Anda sukai!\nFitur ini bahkan mendukung kemampuan Markdown seperti:\n- daftar berurutan\n- dengan beberapa item\n\nDan emoji :rocket:\n\n### :tada: :facepalm:\n",
+    "url": "https://docs.safing.io/?source=Portmaster",
+    "urlText": "Tunjukkan!",
+    "nextKey": "navMonitor"
+  },
+  "introTipup": {
+    "title": "Halo!",
+    "content": "Terima kasih telah memasang Portmaster.\n"
+  },
+  "intro": {
+    "title": "Tips Portmaster",
+    "content": "Buka tips untuk mempelajari cara kerja Portmaster.\n\nTips seperti ini bisa Anda temukan di seluruh Portmaster. Dengan sebagian tips Anda dapat mengikuti tur sebuah elemen atau fitur, seperti ini:\n",
+    "nextKey": "navShield"
+  },
+  "navShield": {
+    "title": "Perisai Status & Dasbor",
+    "content": "Perisai memberi Anda gambaran umum tentang status Portmaster. Jika warnanya berubah menjadi selain hijau, carilah notifikasi yang menjelaskan apa yang sedang terjadi.\n\n__Klik perisai untuk membuka dasbor.__\n",
+    "nextKey": "navMonitor"
+  },
+  "navMonitor": {
+    "title": "Pemantau Jaringan",
+    "content": "Pantau dan selidiki semua yang terjadi di perangkat Anda.\n",
+    "nextKey": "navApps",
+    "buttons": [
+      {
+        "name": "Ikuti tur",
+        "action": {
+          "Type": "open-page",
+          "Payload": "monitor"
+        },
+        "nextKey": "networkMonitor"
+      }
+    ]
+  },
+  "navApps": {
+    "title": "Pengaturan per Aplikasi",
+    "content": "Atur pengaturan per aplikasi yang menimpa bawaan global.\n",
+    "nextKey": "navMap",
+    "buttons": [
+      {
+        "name": "Ikuti tur",
+        "action": {
+          "Type": "open-page",
+          "Payload": "apps"
+        },
+        "nextKey": "appsTitle"
+      }
+    ]
+  },
+  "navMap": {
+    "title": "Peta SPN",
+    "content": "Lihat peta SPN dan ketahui bagaimana koneksi Anda dirutekan.\n",
+    "nextKey": "navSettings"
+  },
+  "navSettings": {
+    "title": "Pengaturan Global",
+    "content": "Atur pengaturan global Portmaster.\n",
+    "nextKey": "navSupport",
+    "buttons": [
+      {
+        "name": "Ikuti tur",
+        "action": {
+          "Type": "open-page",
+          "Payload": "settings"
+        },
+        "nextKey": "globalSettings"
+      }
+    ]
+  },
+  "navSupport": {
+    "title": "Dapatkan Bantuan",
+    "content": "Laporkan bug, hubungi dukungan, atau baca dokumentasi Portmaster yang lengkap.\n",
+    "nextKey": "navTools",
+    "buttons": [
+      {
+        "name": "Buka Halaman",
+        "action": {
+          "Type": "open-page",
+          "Payload": "support"
+        }
+      }
+    ]
+  },
+  "navTools": {
+    "title": "Versi dan Alat",
+    "content": "Lihat versi Portmaster dan gunakan tindakan serta alat khusus.\n",
+    "nextKey": "navPause"
+  },
+  "navPause": {
+    "title": "Jeda dan Lanjutkan",
+    "content": "Nonaktifkan sementara perlindungan dan pemantauan jaringan Portmaster.\n\nPilih untuk menjeda SPN saja atau menonaktifkan seluruh perlindungan sepenuhnya.\n",
+    "nextKey": "navPower"
+  },
+  "navPower": {
+    "title": "Matikan dan Mulai Ulang",
+    "content": "Matikan atau mulai ulang Portmaster.\n",
+    "nextKey": "uiMode"
+  },
+  "uiMode": {
+    "title": "Mode Antarmuka",
+    "content": "Ubah dengan cepat banyaknya pengaturan dan informasi yang ditampilkan.\n\nPengaturan yang disembunyikan tetap berlaku. Setelah antarmuka pengguna ditutup, mode kembali ke bawaan.\n",
+    "buttons": [
+      {
+        "name": "Ubah Mode Antarmuka Bawaan",
+        "action": {
+          "Type": "open-setting",
+          "Payload": {
+            "Key": "core/expertiseLevel"
+          }
+        }
+      }
+    ]
+  },
+  "pilot-widget": {
+    "title": "Status Portmaster",
+    "content": "Perisai ini menunjukkan keadaan Portmaster saat ini:\n\n- 🟢 semuanya baik\n- 🟡 ada yang tidak beres, perlu perhatian\n- 🔴 kondisi berbahaya, segera bertindak\n\nKode warna ini juga ditampilkan sebagai bagian dari ikon di baki sistem.\n"
+  },
+  "pilot-widget-NetworkRating": {
+    "title": "Peringkat Jaringan",
+    "content": "Kendalikan privasi Anda bahkan saat terhubung ke jaringan baru.\n\nDi Portmaster Anda mengatur agar suatu pengaturan aktif di satu lingkungan tetapi tidak di lingkungan lain, misalnya mengizinkan koneksi sensitif di rumah tetapi tidak di perpustakaan umum.\n\nAnda hanya perlu mengubah peringkat jaringan setiap kali terhubung ke jaringan yang berbeda.\n",
+    "nextKey": "pilot-widget-NetworkRating-Trusted"
+  },
+  "pilot-widget-NetworkRating-Trusted": {
+    "title": "Peringkat Jaringan: Tepercaya",
+    "content": "Anda memercayai bahwa jaringan saat ini aman dan melindungi Anda.\n\nContoh:\n - jaringan rumah Anda\n - jaringan teman yang Anda percayai\n",
+    "nextKey": "pilot-widget-NetworkRating-Untrusted"
+  },
+  "pilot-widget-NetworkRating-Untrusted": {
+    "title": "Peringkat Jaringan: Tidak Tepercaya",
+    "content": "Anda tidak memercayai jaringan saat ini dan meragukan apakah jaringan itu akan menjaga keamanan serta privasi Anda.\n\nContoh:\n - WiFi publik di kedai kopi, perpustakaan, kereta, hotel, ...\n - jaringan kerabat yang kurang paham teknologi\n",
+    "nextKey": "pilot-widget-NetworkRating-Danger"
+  },
+  "pilot-widget-NetworkRating-Danger": {
+    "title": "Peringkat Jaringan: Bahaya",
+    "content": "Anda menganggap jaringan saat ini telah diretas atau bersikap bermusuhan terhadap Anda.\n\nContoh:\n - ada sesuatu yang mencurigakan di jaringan rumah Anda\n\n<small>_Catatan: Pada peringkat \"Bahaya\", Portmaster akan bersikap sangat protektif. Hal ini bisa merusak fungsionalitas aplikasi atau membuatnya tidak dapat digunakan._</small>\n"
+  },
+  "broadcast-info": {
+    "title": "Notifikasi Siaran",
+    "content": "Notifikasi Siaran adalah pesan publik yang diunduh Portmaster saat memeriksa pembaruan.\n\nPortmaster lalu memutuskan secara lokal pesan mana yang akan ditampilkan.\n",
+    "url": "https://github.com/safing/portmaster/issues/703",
+    "urlText": "Pelajari Lebih Lanjut"
+  },
+  "dashboardIntro": {
+    "title": "Dasbor",
+    "content": "Dasbor memberi Anda gambaran awal tentang fitur aktif Portmaster dan apa yang terjadi di perangkat Anda.\n\nKecuali dinyatakan lain, semua grafik dan statistik yang ditampilkan didasarkan pada apa yang dilihat Portmaster dalam 10 menit terakhir dan diperbarui setiap 10 detik.\n"
+  },
+  "networkMonitor": {
+    "title": "Aktivitas Jaringan",
+    "content": "Pantau semua yang terjadi di perangkat Anda.\n\nLihat semua koneksi jaringan dari semua aplikasi dan proses yang aktif dalam 10 menit terakhir. Klik aplikasi atau proses mana pun untuk menyelidiki lebih lanjut.\n"
+  },
+  "networkMonitor-App-Focus-connection-history": {
+    "title": "Aktivitas Jaringan",
+    "content": "Pantau koneksi saat koneksi itu terjadi. Klik koneksi mana pun untuk melihat detail dan mengambil tindakan.\n<br /><br />\n<span class=\"inline-block\">\n  <span class=\"pill-container\">\n    <span class=\"counter\">2k+</span>\n    <span class=\"pill\">\n      <span class=\"percentage\"></span>\n    </span>\n  </span>\n</span> <b>Ringkasan Status</b>\n<br /><br />\nKoneksi yang dikelompokkan memiliki bilah berwarna yang menunjukkan jumlah total koneksi,\nserta persentase antara koneksi yang diizinkan (hijau) dan yang diblokir/gagal (abu-abu).\n<br /><br />\nSatu koneksi memiliki tiga keadaan:<br />\n<span class=\"verdict accept\"></span><span class=\"verdict accept outdated\"></span> <b>Diizinkan</b> <br />\n<span class=\"block verdict\"></span><span class=\"block verdict outdated\"></span> <b>Diblokir</b> <br />\n<span class=\"verdict failed\"></span><span class=\"verdict failed outdated\"></span> <b>Gagal</b> <br />\n\nJika lingkarannya penuh, pengaturan Anda yang _saat ini_ mengizinkan atau memblokir koneksi tersebut.<br />\nJika lingkarannya kosong, pengaturan _sebelumnya_ yang mengizinkan atau memblokirnya.\nPengaturan Anda saat ini bisa saja memutuskan berbeda.\n"
+  },
+  "globalSettings": {
+    "title": "Pengaturan Global",
+    "content": "Di sini Anda dapat menetapkan preferensi seluruh sistem dan mengatur aturan bawaan untuk semua aplikasi serta koneksi Anda.\n\nMudah untuk membuat kumpulan aturan global yang lebih ketat, lalu membuat pengecualian di pengaturan aplikasi yang menimpa bawaan global.\n"
+  },
+  "appsTitle": {
+    "title": "Ikhtisar Aplikasi",
+    "content": "Semua aplikasi atau proses yang terlihat aktif di jaringan oleh Portmaster tercantum di sini dan dapat diatur.\n\nAplikasi dikategorikan dan hanya muncul sekali:\n\n- **Aktif:** aplikasi yang sedang aktif dan terlihat di Pemantau Jaringan\n- **Baru Digunakan:** aplikasi yang aktif dalam kurun waktu seminggu terakhir\n- **Baru Diedit:** aplikasi yang pengaturannya diedit dalam seminggu terakhir\n- **Lainnya:** semua aplikasi lain\n"
+  },
+  "appSettings": {
+    "title": "Pengaturan Aplikasi",
+    "content": "Di sini Anda dapat mengatur pengaturan khusus aplikasi yang menimpa pengaturan global.\n\nMudah untuk membuat kumpulan aturan global yang lebih ketat, lalu membuat pengecualian di pengaturan aplikasi yang menimpa bawaan global.\n",
+    "nextKey": "appSettings-Filter"
+  },
+  "appSettings-Filter": {
+    "title": "Mode Tampilan",
+    "content": "Ubah dengan cepat pengaturan yang ditampilkan:\n\n**Tampilkan yang Aktif:**<br>\nHanya tampilkan pengaturan khusus aplikasi yang menimpa bawaan global.\n\n**Tampilkan Semua:**<br>\nTampilkan semua pengaturan. Pengaturan khusus aplikasi yang menimpa bawaan global akan disorot.\n"
+  },
+  "appSettings-QuickSettings": {
+    "title": "Ubah Pengaturan Terpenting dengan Cepat",
+    "content": "__Blokir Koneksi__\n\nTetapkan tindakan bawaan untuk koneksi keluar yang tidak diizinkan atau diblokir oleh pengaturan lain.\n\nJika pengaturan lain dapat menimpanya, titik kuning di samping tuas akan memberi tahu Anda tentang kemungkinan pengecualian.\n\n__SPN__\n\nAktifkan atau nonaktifkan SPN untuk aplikasi ini dengan cepat.\n\nJika pengaturan lain dapat menimpanya, titik kuning di samping tuas akan memberi tahu Anda tentang kemungkinan pengecualian.\n\n__Simpan Riwayat__\n\nSimpan koneksi dalam basis data (di disk) agar nanti dapat dilihat dan ditelusuri.\n\nPerubahan mungkin butuh beberapa menit untuk berlaku pada semua koneksi.\n"
+  },
+  "support-page-related-issues": {
+    "title": "Pencarian Masalah Lokal",
+    "content": "Masalah publik hanya ditelusuri secara lokal, jadi tidak ada data yang keluar dari perangkat Anda sampai Anda memutuskan sebaliknya.\n\nMasalah publik di GitHub diunduh melalui sistem dukungan kami untuk mencegah paparan terhadap GitHub.\n"
+  },
+  "spn": {
+    "title": "Jaringan Privasi Safing",
+    "content": "Jaringan Privasi Safing (SPN) adalah pengaya Portmaster yang melindungi identitas\ndan lalu lintas Internet Anda dari mata yang mengintai. Jaringan ini menyebarkan koneksi Anda ke banyak server,\nsehingga Anda dapat mengakses Internet dari banyak tempat sekaligus untuk menyembunyikan\njejak Anda secara efektif.\n",
+    "url": "https://safing.io/spn/?source=Portmaster",
+    "urlText": "Pelajari Lebih Lanjut"
+  },
+  "process-tags": {
+    "title": "Tag Proses",
+    "content": "Tag menyimpan metadata khusus proses dan dikumpulkan oleh Portmaster. Anda dapat memakai tag ini dalam sidik jari untuk mencocokkan proses dengan lebih baik, yang kalau tidak akan jauh lebih sulit atau bahkan mustahil dicocokkan dengan benar."
+  }
+}

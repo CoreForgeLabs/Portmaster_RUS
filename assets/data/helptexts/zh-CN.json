@@ -1,0 +1,193 @@
+{
+  "myKey": {
+    "title": "提示浮层示例",
+    "content": "这是使用 Markdown 格式编写的正文。\n\n这是一个你一定会喜欢的超酷新功能！\n它甚至支持下面这些 Markdown 特性：\n- 有序列表\n- 包含多个条目\n\n还有 :rocket: 这样的表情符号\n\n### :tada: :facepalm:\n",
+    "url": "https://docs.safing.io/?source=Portmaster",
+    "urlText": "让我看看！",
+    "nextKey": "navMonitor"
+  },
+  "introTipup": {
+    "title": "你好！",
+    "content": "感谢安装 Portmaster。\n"
+  },
+  "intro": {
+    "title": "Portmaster 提示",
+    "content": "打开提示，了解 Portmaster 是怎么工作的。\n\n像这样的提示遍布 Portmaster 各处。有些提示还能带你逐个浏览某个界面元素或功能，就像这样：\n",
+    "nextKey": "navShield"
+  },
+  "navShield": {
+    "title": "状态盾牌与仪表盘",
+    "content": "盾牌让你一眼掌握 Portmaster 的整体状态。一旦它变成绿色以外的颜色，请查看通知，了解当前发生了什么。\n\n__点击盾牌即可打开仪表盘。__\n",
+    "nextKey": "navMonitor"
+  },
+  "navMonitor": {
+    "title": "网络监视器",
+    "content": "总览并调查设备上发生的一切。\n",
+    "nextKey": "navApps",
+    "buttons": [
+      {
+        "name": "开始导览",
+        "action": {
+          "Type": "open-page",
+          "Payload": "monitor"
+        },
+        "nextKey": "networkMonitor"
+      }
+    ]
+  },
+  "navApps": {
+    "title": "按应用的设置",
+    "content": "配置按应用生效、可覆盖全局默认值的设置。\n",
+    "nextKey": "navMap",
+    "buttons": [
+      {
+        "name": "开始导览",
+        "action": {
+          "Type": "open-page",
+          "Payload": "apps"
+        },
+        "nextKey": "appsTitle"
+      }
+    ]
+  },
+  "navMap": {
+    "title": "SPN 地图",
+    "content": "查看 SPN 地图，了解你的连接是如何被路由的。\n",
+    "nextKey": "navSettings"
+  },
+  "navSettings": {
+    "title": "全局设置",
+    "content": "配置 Portmaster 的全局设置。\n",
+    "nextKey": "navSupport",
+    "buttons": [
+      {
+        "name": "开始导览",
+        "action": {
+          "Type": "open-page",
+          "Payload": "settings"
+        },
+        "nextKey": "globalSettings"
+      }
+    ]
+  },
+  "navSupport": {
+    "title": "获取帮助",
+    "content": "报告错误、联系支持团队，或查看 Portmaster 的详细文档。\n",
+    "nextKey": "navTools",
+    "buttons": [
+      {
+        "name": "打开页面",
+        "action": {
+          "Type": "open-page",
+          "Payload": "support"
+        }
+      }
+    ]
+  },
+  "navTools": {
+    "title": "版本与工具",
+    "content": "查看 Portmaster 的版本，并使用特殊操作和工具。\n",
+    "nextKey": "navPause"
+  },
+  "navPause": {
+    "title": "暂停与恢复",
+    "content": "临时停用 Portmaster 的防护和网络监视。\n\n你可以选择只暂停 SPN，或完全停用所有防护。\n",
+    "nextKey": "navPower"
+  },
+  "navPower": {
+    "title": "关闭与重启",
+    "content": "关闭或重启 Portmaster。\n",
+    "nextKey": "uiMode"
+  },
+  "uiMode": {
+    "title": "界面模式",
+    "content": "快速调整显示的设置数量和信息量。\n\n被隐藏的设置仍然生效。关闭用户界面后会恢复为默认值。\n",
+    "buttons": [
+      {
+        "name": "更改默认界面模式",
+        "action": {
+          "Type": "open-setting",
+          "Payload": {
+            "Key": "core/expertiseLevel"
+          }
+        }
+      }
+    ]
+  },
+  "pilot-widget": {
+    "title": "Portmaster 状态",
+    "content": "这枚盾牌显示 Portmaster 的当前状态：\n\n- 🟢 一切正常\n- 🟡 有些不对劲，请检查\n- 🔴 危险状态，请立即处理\n\n这套颜色编码也会显示在系统托盘的图标中。\n"
+  },
+  "pilot-widget-NetworkRating": {
+    "title": "网络评级",
+    "content": "即使连接到新网络，也能掌控自己的隐私。\n\n在 Portmaster 中，你可以配置在某些环境下生效、而在另一些环境下不生效的设置，例如在家允许敏感连接，而在公共图书馆不允许。\n\n你只需在每次连接到不同网络时更改网络评级。\n",
+    "nextKey": "pilot-widget-NetworkRating-Trusted"
+  },
+  "pilot-widget-NetworkRating-Trusted": {
+    "title": "网络评级：可信",
+    "content": "你信任当前网络安全可靠，并且会保护你。\n\n示例：\n - 你的家庭网络\n - 值得信赖的朋友的网络\n",
+    "nextKey": "pilot-widget-NetworkRating-Untrusted"
+  },
+  "pilot-widget-NetworkRating-Untrusted": {
+    "title": "网络评级：不可信",
+    "content": "你不信任当前网络，怀疑它能否保障你的安全和隐私。\n\n示例：\n - 咖啡店、图书馆、火车、酒店等的公共 WiFi\n - 不太懂技术的亲戚家的网络\n",
+    "nextKey": "pilot-widget-NetworkRating-Danger"
+  },
+  "pilot-widget-NetworkRating-Danger": {
+    "title": "网络评级：危险",
+    "content": "你认为当前网络已被入侵，或以其他方式对你不利。\n\n示例：\n - 你的家庭网络中出现了可疑活动\n\n<small>_注意：在“危险”评级下，Portmaster 会变得非常保守。这可能会破坏应用的功能，或使其无法使用。_</small>\n"
+  },
+  "broadcast-info": {
+    "title": "广播通知",
+    "content": "广播通知是 Portmaster 在检查更新时下载的公开消息。\n\n之后由 Portmaster 在本地决定显示哪些消息。\n",
+    "url": "https://github.com/safing/portmaster/issues/703",
+    "urlText": "了解更多"
+  },
+  "dashboardIntro": {
+    "title": "仪表盘",
+    "content": "仪表盘让你先大致了解 Portmaster 的已启用功能，以及设备上正在发生的事情。\n\n除非另有说明，所示的所有图表和统计均基于 Portmaster 在过去 10 分钟内观察到的情况，并且每 10 秒刷新一次。\n"
+  },
+  "networkMonitor": {
+    "title": "网络活动",
+    "content": "总览设备上发生的一切。\n\n查看过去 10 分钟内所有曾处于活动状态的应用和进程的全部网络连接。点击任意应用或进程可进一步调查。\n"
+  },
+  "networkMonitor-App-Focus-connection-history": {
+    "title": "网络活动",
+    "content": "实时监视正在发生的连接。点击任意连接可查看详情并采取操作。\n<br /><br />\n<span class=\"inline-block\">\n  <span class=\"pill-container\">\n    <span class=\"counter\">2k+</span>\n    <span class=\"pill\">\n      <span class=\"percentage\"></span>\n    </span>\n  </span>\n</span> <b>状态摘要</b>\n<br /><br />\n分组显示的连接会有一条彩色条，显示连接总数，\n以及允许（绿色）与被阻止或失败（灰色）连接之间的百分比。\n<br /><br />\n单个连接有三种状态：<br />\n<span class=\"verdict accept\"></span><span class=\"verdict accept outdated\"></span> <b>允许</b> <br />\n<span class=\"block verdict\"></span><span class=\"block verdict outdated\"></span> <b>阻止</b> <br />\n<span class=\"verdict failed\"></span><span class=\"verdict failed outdated\"></span> <b>失败</b> <br />\n\n如果圆圈是实心的，说明是你的_当前_设置允许或阻止了该连接。<br />\n如果圆圈是空心的，说明是_先前_的设置允许或阻止了该连接。\n你当前的设置可能会作出不同的判断。\n"
+  },
+  "globalSettings": {
+    "title": "全局设置",
+    "content": "在这里你可以设置系统级偏好，并为所有应用和连接配置默认规则。\n\n你可以轻松建立一套更严格的全局规则，然后在应用设置中创建例外，覆盖全局默认值。\n"
+  },
+  "appsTitle": {
+    "title": "应用概览",
+    "content": "Portmaster 在网络中看到的、曾处于活动状态的所有应用或进程都会列在这里，并可在此配置。\n\n应用经过分类，并且只会出现一次：\n\n- **活动：** 当前处于活动状态并在网络监视器中可见的应用\n- **最近使用：** 在过去一周内曾活动过的应用\n- **最近编辑：** 在过去一周内设置被编辑过的应用\n- **其他：** 所有其他应用\n"
+  },
+  "appSettings": {
+    "title": "应用设置",
+    "content": "在这里你可以配置应用专属的设置，它们会覆盖全局设置。\n\n你可以轻松建立一套更严格的全局规则，然后在应用设置中创建例外，覆盖全局默认值。\n",
+    "nextKey": "appSettings-Filter"
+  },
+  "appSettings-Filter": {
+    "title": "显示模式",
+    "content": "快速切换显示哪些设置：\n\n**查看活动项：**<br>\n只显示覆盖全局默认值的应用专属设置。\n\n**查看全部：**<br>\n显示所有设置。覆盖全局默认值的应用专属设置会被高亮显示。\n"
+  },
+  "appSettings-QuickSettings": {
+    "title": "快速更改最重要的设置",
+    "content": "__阻止连接__\n\n设置当没有其他设置允许或阻止出站连接时的默认操作。\n\n当其他设置可能覆盖此项时，开关旁的黄点会提示你存在可能的例外。\n\n__SPN__\n\n快速为此应用启用或停用 SPN。\n\n当其他设置可能覆盖此项时，开关旁的黄点会提示你存在可能的例外。\n\n__保留历史记录__\n\n将连接保存到数据库（磁盘上），以便日后查看和搜索。\n\n更改可能需要几分钟才能应用到所有连接。\n"
+  },
+  "support-page-related-issues": {
+    "title": "本地问题搜索",
+    "content": "公开问题只在本地搜索，因此在你作出决定之前，任何数据都不会离开你的设备。\n\n公开的 GitHub 问题通过我们的支持系统下载，以避免直接暴露于 GitHub。\n"
+  },
+  "spn": {
+    "title": "Safing 隐私网络",
+    "content": "Safing 隐私网络（SPN）是 Portmaster 的附加组件，保护你的身份\n和互联网流量免受窥探。它把你的连接分散到多台服务器上，\n让你能同时从多个位置访问互联网，\n从而有效地隐藏行踪。\n",
+    "url": "https://safing.io/spn/?source=Portmaster",
+    "urlText": "了解更多"
+  },
+  "process-tags": {
+    "title": "进程标签",
+    "content": "标签保存进程的特殊元数据，由 Portmaster 收集。你可以在指纹中使用这些标签，以便更准确地匹配进程；否则要正确匹配会困难得多，甚至不可能。"
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "myKey": {
+    "title": "Przykład podpowiedzi",
+    "content": "To jest treść sformatowana w Markdown.\n\nTo superfajna, nowa funkcja, którą pokochasz!\nObsługuje nawet funkcje markdownu, takie jak:\n- listy uporządkowane\n- z wieloma elementami\n\nOraz emoji :rocket:\n\n### :tada: :facepalm:\n",
+    "url": "https://docs.safing.io/?source=Portmaster",
+    "urlText": "Pokaż mi!",
+    "nextKey": "navMonitor"
+  },
+  "introTipup": {
+    "title": "Cześć!",
+    "content": "Dziękujemy za zainstalowanie Portmastera.\n"
+  },
+  "intro": {
+    "title": "Wskazówki Portmastera",
+    "content": "Otwórz podpowiedzi, aby dowiedzieć się, jak działa Portmaster.\n\nPodpowiedzi takie jak ta można znaleźć w całym Portmasterze. Przy niektórych podpowiedziach możesz poznać dany element lub funkcję, tak jak tutaj:\n",
+    "nextKey": "navShield"
+  },
+  "navShield": {
+    "title": "Tarcza stanu i panel",
+    "content": "Tarcza daje ogólny przegląd stanu Portmastera. Jeśli zmieni kolor z zielonego na inny, poszukaj powiadomienia, które mówi, co się dzieje.\n\n__Kliknij tarczę, aby otworzyć panel.__\n",
+    "nextKey": "navMonitor"
+  },
+  "navMonitor": {
+    "title": "Monitor sieci",
+    "content": "Nadzoruj i badaj wszystko, co dzieje się na twoim urządzeniu.\n",
+    "nextKey": "navApps",
+    "buttons": [
+      {
+        "name": "Take the tour",
+        "action": {
+          "Type": "open-page",
+          "Payload": "monitor"
+        },
+        "nextKey": "networkMonitor"
+      }
+    ]
+  },
+  "navApps": {
+    "title": "Ustawienia dla aplikacji",
+    "content": "Konfiguruj ustawienia poszczególnych aplikacji, które nadpisują ustawienia globalne.\n",
+    "nextKey": "navMap",
+    "buttons": [
+      {
+        "name": "Take the tour",
+        "action": {
+          "Type": "open-page",
+          "Payload": "apps"
+        },
+        "nextKey": "appsTitle"
+      }
+    ]
+  },
+  "navMap": {
+    "title": "Mapa SPN",
+    "content": "Zobacz mapę SPN i sprawdź, jak kierowane są twoje połączenia.\n",
+    "nextKey": "navSettings"
+  },
+  "navSettings": {
+    "title": "Ustawienia globalne",
+    "content": "Konfiguruj globalne ustawienia Portmastera.\n",
+    "nextKey": "navSupport",
+    "buttons": [
+      {
+        "name": "Take the tour",
+        "action": {
+          "Type": "open-page",
+          "Payload": "settings"
+        },
+        "nextKey": "globalSettings"
+      }
+    ]
+  },
+  "navSupport": {
+    "title": "Uzyskaj pomoc",
+    "content": "Zgłoś błąd, skontaktuj się z pomocą techniczną lub przejrzyj rozszerzoną dokumentację Portmastera.\n",
+    "nextKey": "navTools",
+    "buttons": [
+      {
+        "name": "Open Page",
+        "action": {
+          "Type": "open-page",
+          "Payload": "support"
+        }
+      }
+    ]
+  },
+  "navTools": {
+    "title": "Wersja i narzędzia",
+    "content": "Sprawdź wersję Portmastera i korzystaj ze specjalnych działań oraz narzędzi.\n",
+    "nextKey": "navPause"
+  },
+  "navPause": {
+    "title": "Wstrzymaj i wznów",
+    "content": "Tymczasowo wyłącz ochronę i monitorowanie sieci w Portmasterze.\n\nWybierz wstrzymanie tylko SPN albo całkowite wyłączenie całej ochrony.\n",
+    "nextKey": "navPower"
+  },
+  "navPower": {
+    "title": "Zamknij i uruchom ponownie",
+    "content": "Zamknij lub uruchom ponownie Portmastera.\n",
+    "nextKey": "uiMode"
+  },
+  "uiMode": {
+    "title": "Tryb interfejsu",
+    "content": "Szybko zmień liczbę wyświetlanych ustawień i informacji.\n\nUkryte ustawienia nadal obowiązują. Po zamknięciu interfejsu użytkownika wraca on do ustawień domyślnych.\n",
+    "buttons": [
+      {
+        "name": "Change Default UI Mode",
+        "action": {
+          "Type": "open-setting",
+          "Payload": {
+            "Key": "core/expertiseLevel"
+          }
+        }
+      }
+    ]
+  },
+  "pilot-widget": {
+    "title": "Stan Portmastera",
+    "content": "Ta tarcza pokazuje bieżący stan Portmastera:\n\n- 🟢 wszystko jest w porządku\n- 🟡 coś jest nie tak, sprawdź to\n- 🔴 niebezpieczna sytuacja, reaguj natychmiast\n\nTen kod kolorów jest również wyświetlany jako część ikony w zasobniku systemowym.\n"
+  },
+  "pilot-widget-NetworkRating": {
+    "title": "Ocena sieci",
+    "content": "Kontroluj swoją prywatność nawet podczas łączenia się z nowymi sieciami.\n\nW Portmasterze konfigurujesz ustawienia tak, aby były aktywne w jednym środowisku, a nie w innym, na przykład zezwalasz na wrażliwe połączenia w domu, ale nie w bibliotece publicznej.\n\nJedyne, co musisz zrobić, to zmienić ocenę sieci za każdym razem, gdy łączysz się z inną siecią.\n",
+    "nextKey": "pilot-widget-NetworkRating-Trusted"
+  },
+  "pilot-widget-NetworkRating-Trusted": {
+    "title": "Ocena sieci: Zaufana",
+    "content": "Ufasz, że bieżąca sieć jest bezpieczna i cię chroni.\n\nPrzykłady:\n - twoja sieć domowa\n - sieć zaufanego znajomego\n",
+    "nextKey": "pilot-widget-NetworkRating-Untrusted"
+  },
+  "pilot-widget-NetworkRating-Untrusted": {
+    "title": "Ocena sieci: Niezaufana",
+    "content": "Nie ufasz bieżącej sieci i zastanawiasz się, czy zapewni ci bezpieczeństwo i prywatność.\n\nPrzykłady:\n - publiczne Wi-Fi w kawiarni, bibliotece, pociągu, hotelu, ...\n - sieć nietechnicznego krewnego\n",
+    "nextKey": "pilot-widget-NetworkRating-Danger"
+  },
+  "pilot-widget-NetworkRating-Danger": {
+    "title": "Ocena sieci: Niebezpieczeństwo",
+    "content": "Uważasz, że bieżąca sieć została zhakowana lub jest wobec ciebie w inny sposób wroga.\n\nPrzykłady:\n - w twojej sieci domowej dzieje się coś podejrzanego\n\n<small>_Uwaga: przy ocenie \"Niebezpieczeństwo\" Portmaster staje się bardzo ochronny. Może to zepsuć działanie aplikacji lub uczynić je bezużytecznymi._</small>\n"
+  },
+  "broadcast-info": {
+    "title": "Powiadomienia rozgłoszeniowe",
+    "content": "Powiadomienia rozgłoszeniowe to publiczne wiadomości pobierane przez Portmastera podczas sprawdzania aktualizacji.\n\nPortmaster decyduje następnie lokalnie, które wiadomości powinny zostać wyświetlone.\n",
+    "url": "https://github.com/safing/portmaster/issues/703",
+    "urlText": "Dowiedz się więcej"
+  },
+  "dashboardIntro": {
+    "title": "Panel",
+    "content": "Panel daje pierwszy przegląd aktywnych funkcji Portmastera oraz tego, co dzieje się na twoim urządzeniu.\n\nO ile nie zaznaczono inaczej, wszystkie pokazane wykresy i statystyki opierają się na tym, co Portmaster zaobserwował w ciągu ostatnich 10 minut, i są odświeżane co 10 sekund.\n"
+  },
+  "networkMonitor": {
+    "title": "Aktywność sieciowa",
+    "content": "Nadzoruj wszystko, co dzieje się na twoim urządzeniu.\n\nPrzejrzyj wszystkie połączenia sieciowe wszystkich aplikacji i procesów, które były aktywne w ciągu ostatnich 10 minut. Kliknij dowolną aplikację lub proces, aby zbadać sprawę dalej.\n"
+  },
+  "networkMonitor-App-Focus-connection-history": {
+    "title": "Aktywność sieciowa",
+    "content": "Monitoruj połączenia na bieżąco. Kliknij dowolne połączenie, aby zobaczyć szczegóły i podjąć działania.\n<br /><br />\n<span class=\"inline-block\">\n  <span class=\"pill-container\">\n    <span class=\"counter\">2k+</span>\n    <span class=\"pill\">\n      <span class=\"percentage\"></span>\n    </span>\n  </span>\n</span> <b>Podsumowanie stanu</b>\n<br /><br />\nPogrupowane połączenia mają kolorowy pasek pokazujący łączną liczbę połączeń,\na także udział procentowy połączeń dozwolonych (zielony) i zablokowanych/nieudanych (szary).\n<br /><br />\nPojedyncze połączenie ma trzy stany:<br />\n<span class=\"verdict accept\"></span><span class=\"verdict accept outdated\"></span> <b>Dozwolone</b> <br />\n<span class=\"block verdict\"></span><span class=\"block verdict outdated\"></span> <b>Zablokowane</b> <br />\n<span class=\"verdict failed\"></span><span class=\"verdict failed outdated\"></span> <b>Nieudane</b> <br />\n\nJeśli kółko jest pełne, twoje _bieżące_ ustawienia zezwoliły na połączenie lub je zablokowały.<br />\nJeśli kółko jest puste, _poprzednie_ ustawienia zezwoliły na połączenie lub je zablokowały.\nTwoje bieżące ustawienia mogą zdecydować inaczej.\n"
+  },
+  "globalSettings": {
+    "title": "Ustawienia globalne",
+    "content": "Tutaj możesz ustawić preferencje systemowe i skonfigurować domyślne reguły dla wszystkich swoich aplikacji i połączeń.\n\nŁatwo jest utworzyć bardziej rygorystyczny globalny zestaw reguł, a następnie utworzyć wyjątki w ustawieniach aplikacji, które nadpisują ustawienia globalne.\n"
+  },
+  "appsTitle": {
+    "title": "Przegląd aplikacji",
+    "content": "Wszystkie aplikacje lub procesy, które Portmaster zaobserwował jako aktywne w sieci, są tutaj wymienione i można je tutaj konfigurować.\n\nAplikacje są podzielone na kategorie i pojawiają się tylko raz:\n\n- **Aktywne:** aplikacje, które są obecnie aktywne i widoczne w monitorze sieci\n- **Ostatnio używane:** aplikacje, które były aktywne w ciągu ostatniego tygodnia\n- **Ostatnio edytowane:** aplikacje, których ustawienia zostały edytowane w ciągu ostatniego tygodnia\n- **Inne:** wszystkie pozostałe aplikacje\n"
+  },
+  "appSettings": {
+    "title": "Ustawienia aplikacji",
+    "content": "Tutaj możesz skonfigurować ustawienia specyficzne dla aplikacji, które nadpisują ustawienia globalne.\n\nŁatwo jest utworzyć bardziej rygorystyczny globalny zestaw reguł, a następnie utworzyć wyjątki w ustawieniach aplikacji, które nadpisują ustawienia globalne.\n",
+    "nextKey": "appSettings-Filter"
+  },
+  "appSettings-Filter": {
+    "title": "Tryb wyświetlania",
+    "content": "Szybko zmień, które ustawienia są wyświetlane:\n\n**Pokaż aktywne:**<br>\nPokazuj tylko ustawienia specyficzne dla aplikacji, które nadpisują ustawienia globalne.\n\n**Pokaż wszystkie:**<br>\nPokazuj wszystkie ustawienia. Ustawienia specyficzne dla aplikacji, które nadpisują ustawienia globalne, są wyróżnione.\n"
+  },
+  "appSettings-QuickSettings": {
+    "title": "Szybka zmiana najważniejszych ustawień",
+    "content": "__Blokuj połączenia__\n\nUstaw domyślne działanie, gdy nic innego nie zezwala na połączenie wychodzące ani go nie blokuje.\n\nJeśli inne ustawienia mogą to nadpisać, żółta kropka obok przełącznika poinformuje cię o możliwych wyjątkach.\n\n__SPN__\n\nSzybko włącz lub wyłącz SPN dla tej aplikacji.\n\nJeśli inne ustawienia mogą to nadpisać, żółta kropka obok przełącznika poinformuje cię o możliwych wyjątkach.\n\n__Zachowaj historię__\n\nZapisuj połączenia w bazie danych (na dysku), aby móc je później przeglądać i przeszukiwać.\n\nZastosowanie zmian do wszystkich połączeń może zająć kilka minut.\n"
+  },
+  "support-page-related-issues": {
+    "title": "Lokalne wyszukiwanie problemów",
+    "content": "Publiczne problemy są wyszukiwane tylko lokalnie, więc żadne dane nie opuszczają twojego urządzenia, dopóki sam tak nie zdecydujesz.\n\nPubliczne problemy z GitHuba są pobierane przez nasz system pomocy technicznej, aby uniknąć ujawnienia GitHuba.\n"
+  },
+  "spn": {
+    "title": "Safing Privacy Network",
+    "content": "Safing Privacy Network (SPN) to dodatek do Portmastera, który chroni twoją tożsamość\ni ruch internetowy przed wścibskimi oczami. Rozkłada twoje połączenia na wiele serwerów,\ndzięki czemu masz dostęp do internetu z wielu miejsc jednocześnie i możesz skutecznie\nukryć swoje ślady.\n",
+    "url": "https://safing.io/spn/?source=Portmaster",
+    "urlText": "Dowiedz się więcej"
+  },
+  "process-tags": {
+    "title": "Tagi procesów",
+    "content": "Tagi zawierają specjalne metadane procesów i są zbierane przez Portmastera. Możesz używać tych tagów we wzorcach (fingerprint), aby lepiej dopasowywać procesy, co w przeciwnym razie byłoby znacznie trudniejsze lub niemożliwe do poprawnego dopasowania."
+  }
+}

@@ -142,7 +142,49 @@ const helpDir = path.join(repo, 'desktop', 'angular', 'src', 'i18n');
 const helpFiles = fs.existsSync(helpDir)
   ? fs.readdirSync(helpDir).filter(f => /^helptexts(\.[a-zA-Z-]+)?\.yaml$/.test(f)).sort()
   : [];
-report.helptexts = { files: helpFiles };
+// подсказки: канонические JSON по языкам (источник правды) + YAML-источники en/ru.
+// Проверка структуры живёт в scripts/verify-helptexts.mjs, здесь - сводка по языкам:
+// сколько языков покрыто и насколько текст отличается от английского.
+const helpJsonDir = path.join(repo, 'assets', 'data', 'helptexts');
+const helpJsonLangs = fs.existsSync(helpJsonDir)
+  ? fs.readdirSync(helpJsonDir).filter(f => f.endsWith('.json')).map(f => f.replace(/\.json$/, '')).sort()
+  : [];
+const flattenHelp = (obj, prefix = '', acc = []) => {
+  for (const [k, v] of Object.entries(obj)) {
+    const key = prefix ? prefix + '.' + k : k;
+    if (v && typeof v === 'object' && !Array.isArray(v)) flattenHelp(v, key, acc);
+    else acc.push([key, String(v)]);
+  }
+  return acc;
+};
+const helpSummary = [];
+let helpEn = new Map();
+try {
+  if (helpJsonLangs.includes('en')) helpEn = new Map(flattenHelp(JSON.parse(fs.readFileSync(path.join(helpJsonDir, 'en.json'), 'utf8'))));
+} catch (err) {
+  helpEn = new Map();
+}
+for (const lang of helpJsonLangs) {
+  if (lang === 'en') continue;
+  try {
+    const map = new Map(flattenHelp(JSON.parse(fs.readFileSync(path.join(helpJsonDir, lang + '.json'), 'utf8'))));
+    const same = [...helpEn.keys()].filter(k => map.get(k) === helpEn.get(k)).length;
+    helpSummary.push({ code: lang, values: map.size, missing: [...helpEn.keys()].filter(k => !map.has(k)).length, translatedShare: helpEn.size ? Math.round(((helpEn.size - same) / helpEn.size) * 100) : 0 });
+  } catch (err) {
+    helpSummary.push({ code: lang, error: err.message });
+  }
+}
+const registryCodes = [];
+try {
+  const reg = JSON.parse(fs.readFileSync(path.join(repo, 'assets', 'data', 'i18n', 'languages.json'), 'utf8'));
+  for (const item of (reg.languages || [])) registryCodes.push(item.code);
+} catch (err) { /* реестра может не быть до первой сборки */ }
+report.helptexts = {
+  files: helpFiles,
+  jsonLanguages: helpJsonLangs,
+  summary: helpSummary,
+  withoutTranslation: registryCodes.filter(c => !helpJsonLangs.includes(c)),
+};
 
 report.deadKeyCount = deadKeys.length;
 report.deadKeys = deadKeys.slice(0, 25);
@@ -172,7 +214,16 @@ if (jsonOnly) {
   }
   if (referencedButMissing.length) console.log('\nссылки на отсутствующие ключи (' + referencedButMissing.length + '): ' + referencedButMissing.slice(0, 10).join(', '));
   if (report.deadKeyCount) console.log('мёртвых ключей: ' + report.deadKeyCount);
-  if (helpFiles.length) console.log('хелптексты: ' + helpFiles.join(', '));
+  if (helpFiles.length) console.log('хелптексты (YAML-источники): ' + helpFiles.join(', '));
+  if (helpJsonLangs.length) {
+    console.log('подсказки: ' + helpJsonLangs.length + ' языков (' + helpJsonLangs.join(', ') + ')');
+    const noHelp = (report.helptexts.withoutTranslation || []);
+    if (noHelp.length) console.log('  без перевода подсказок: ' + noHelp.join(', '));
+    const worst = helpSummary.filter(s => !s.error).sort((a, b) => a.translatedShare - b.translatedShare).slice(0, 3);
+    if (worst.length) console.log('  меньше всего переведено: ' + worst.map(s => s.code + ' ' + s.translatedShare + '%').join(', '));
+    const broken = helpSummary.filter(s => s.error || s.missing);
+    if (broken.length) console.log('  ПРОБЛЕМЫ: ' + broken.map(s => s.code + (s.error ? ' (json)' : ' (нет ' + s.missing + ')')).join(', '));
+  }
   if (problems.length) console.log('\nпроблемы:\n  ' + problems.join('\n  '));
   else console.log('\nпроблем нет');
 }
