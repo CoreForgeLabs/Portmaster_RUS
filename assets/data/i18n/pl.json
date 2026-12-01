@@ -1,0 +1,1434 @@
+{
+  "common": {
+    "save": "Zapisz",
+    "cancel": "Anuluj",
+    "close": "Zamknij",
+    "delete": "Usuń",
+    "edit": "Edytuj",
+    "add": "Dodaj",
+    "remove": "Usuń",
+    "confirm": "Potwierdź",
+    "yes": "Tak",
+    "no": "Nie",
+    "ok": "OK",
+    "loading": "Ładowanie...",
+    "search": "Szukaj",
+    "filter": "Filtr",
+    "clear": "Wyczyść",
+    "reset": "Resetuj",
+    "apply": "Zastosuj",
+    "back": "Wstecz",
+    "next": "Dalej",
+    "previous": "Poprzedni",
+    "enabled": "Włączone",
+    "enable": "Włącz",
+    "disabled": "Wyłączone",
+    "active": "Aktywne",
+    "inactive": "Nieaktywne",
+    "all": "Wszystkie",
+    "none": "Brak",
+    "other": "Inne",
+    "unknown": "Nieznane",
+    "never": "nigdy",
+    "now": "teraz",
+    "today": "dzisiaj",
+    "yesterday": "wczoraj",
+    "error": "Błąd",
+    "warning": "Ostrzeżenie",
+    "info": "Informacje",
+    "success": "Sukces",
+    "import": "Importuj",
+    "customize": "Dostosuj",
+    "custom": "Niestandardowe",
+    "tip": "Wskazówka",
+    "status": "Status",
+    "apps": "Aplikacje",
+    "copy": "Kopiuj",
+    "title": "Tytuł",
+    "faq": "FAQ",
+    "where": "gdzie",
+    "by": "przez",
+    "beta": "Beta",
+    "experimental": "Eksperymentalne",
+    "advanced": "Zaawansowane",
+    "developer": "Deweloper",
+    "home": "Strona główna",
+    "exit": "Zakończ",
+    "noLocation": "Brak lokalizacji",
+    "community": "Społeczność",
+    "prompting": "Pytanie o zgodę",
+    "destination": "Cel",
+    "interferingSettings": "Następujące włączone ustawienia mogą kolidować",
+    "groupBy": "Grupuj według",
+    "sort": "Sortuj",
+    "automatic": "Automatyczne",
+    "getPro": "Przejdź na Pro",
+    "yourDevice": "Twoje urządzenie",
+    "asOrgNotInDB": "Brak organizacji AS w bazie",
+    "logout": "Wyloguj się",
+    "refresh": "Odśwież",
+    "reload": "Przeładuj",
+    "clearAll": "Wyczyść wszystko",
+    "openAccountPage": "Otwórz stronę konta",
+    "saved": "Zapisano",
+    "restartRequired": "Wymagany restart",
+    "reloadRequired": "Wymagane przeładowanie",
+    "invalidValue": "Nieprawidłowa wartość",
+    "lastReload": "Ostatnie przeładowanie",
+    "showMore": "Pokaż więcej tożsamości",
+    "showLess": "Pokaż mniej tożsamości",
+    "more": "Więcej",
+    "comingSoon": "wkrótce",
+    "availableIn": "Dostępne w",
+    "upgrade": "Uaktualnij",
+    "in": "w",
+    "via": "przez",
+    "expand": "Rozwiń",
+    "collapse": "Zwiń",
+    "seeNotifications": "Zobacz powiadomienia",
+    "requiresSubscription": "Ta funkcja wymaga subskrypcji.",
+    "caution": "Uwaga",
+    "copiedToClipboard": "Skopiowano do schowka",
+    "copyFailed": "Nie udało się skopiować do schowka",
+    "urlCopiedToClipboard": "URL skopiowany do schowka",
+    "maybeLater": "Może później",
+    "restartPortmaster": "Uruchom ponownie Portmaster",
+    "reloadToApplyLanguage": "Przeładuj interfejs, aby zastosować język do dat i tekstów pomocy"
+  },
+  "search": {
+    "placeholder": "Szukaj połączeń, naciśnij ENTER, aby zastosować",
+    "fullTextSearch": "Wyszukiwanie pełnotekstowe",
+    "filterBy": "Filtruj według",
+    "searchFaqs": "Szukaj w FAQ",
+    "summarizeReport": "Podsumuj raport",
+    "loadingSuggestions": "Ładowanie podpowiedzi ...",
+    "noSuggestions": "Brak podpowiedzi dla tego zapytania. Naciśnij",
+    "toPerformFullTextSearch": "aby wykonać wyszukiwanie pełnotekstowe."
+  },
+  "nav": {
+    "dashboard": "",
+    "networkActivity": "",
+    "appsAndProfiles": "",
+    "spn": "",
+    "globalSettings": "",
+    "getHelp": "",
+    "versionAndTools": "",
+    "version": "",
+    "releaseChannel": "",
+    "shutdown": "",
+    "restart": "",
+    "pause": "",
+    "resume": "",
+    "pauseSpn": "",
+    "pauseAll": "",
+    "notifications": "",
+    "language": "",
+    "checkUpdates": "",
+    "viewChangelog": "",
+    "reloadUI": "",
+    "showIntro": "",
+    "reinitSPN": "",
+    "logoutCompletely": "",
+    "resetBroadcast": "",
+    "clearDNS": "",
+    "openDataDir": "",
+    "copyDebugInfo": "",
+    "cleanupHistory": "",
+    "pauseSpn5min": "",
+    "pauseSpn15min": "",
+    "pauseSpn1hour": "",
+    "pause5min": "",
+    "pause15min": "",
+    "pause1hour": "",
+    "resumeNow": "",
+    "pauseAndResume": "",
+    "shutdownAndRestart": "",
+    "tooltipCheckUpdates": "",
+    "tooltipViewChangelog": "",
+    "tooltipReloadUI": "",
+    "tooltipShowIntro": "",
+    "tooltipReinitSPN": "",
+    "tooltipLogoutCompletely": "",
+    "tooltipResetBroadcast": "",
+    "tooltipClearDNS": "",
+    "tooltipCleanupHistory": "",
+    "tooltipOpenDataDir": "",
+    "tooltipCopyDebugInfo": "",
+    "pausedBoth": "",
+    "pausedPortmaster": "",
+    "pausedSpn": "",
+    "reloadingUi": "",
+    "failedReloadUi": "",
+    "spnReinitialized": "",
+    "failedSpnReinit": "",
+    "logout": "",
+    "loggedOutSpn": "",
+    "dnsCacheCleared": "",
+    "failedDnsClear": "",
+    "historyCleaned": "",
+    "failedHistoryCleanup": "",
+    "downloadingUpdates": "",
+    "failedCheckUpdates": "",
+    "restarting": "",
+    "failedRestart": "",
+    "pausing": "",
+    "failedPause": "",
+    "pausingSpn": "",
+    "failedPauseSpn": "",
+    "resuming": "",
+    "resumingBoth": "",
+    "resumingPortmaster": "",
+    "resumingSpn": "",
+    "failedResume": "",
+    "failedOpenDataDir": "",
+    "notificationsCleared": "",
+    "failedResetNotifications": "",
+    "failedLoadingDebugData": "",
+    "connectingToPortmaster": "",
+    "shuttingDownPortmaster": "",
+    "restartingPortmaster": "",
+    "shutdownWarning": "",
+    "shutDownPortmaster": "",
+    "shuttingDown": "",
+    "failedShutDown": ""
+  },
+  "dashboard": {
+    "title": "",
+    "welcomeBack": "",
+    "welcomeBackUser": "",
+    "currentPlan": "",
+    "portmasterFree": "",
+    "endsIn": "",
+    "endsNever": "",
+    "autoRenewsIn": "",
+    "accountDetails": "",
+    "loginSubscribe": "",
+    "features": "",
+    "recentActivity": "",
+    "connectionsBlocked": "",
+    "activeConnections": "",
+    "activeApps": "",
+    "dataReceived": "",
+    "dataSent": "",
+    "spnIdentities": "",
+    "availableInPlus": "",
+    "availableInPro": "",
+    "activeBlockedConnections": "",
+    "connectionsTunneledSpn": "",
+    "recentConnectionsPerCountry": "",
+    "recentlyBlockedApps": "",
+    "noBlockedApps": "",
+    "recentConnectionCountries": "",
+    "recentTopConsumers": "",
+    "recentBandwidthUsage": "",
+    "news": "",
+    "newsUnavailable": "",
+    "newsLoading": ""
+  },
+  "monitor": {
+    "title": "",
+    "networkActivity": "",
+    "connections": "",
+    "historyAvailable": "",
+    "noHistoryData": "",
+    "searchHint": "",
+    "blocked": "",
+    "allowed": "",
+    "failed": "",
+    "tunneled": "",
+    "encrypted": "",
+    "internal": "",
+    "details": "",
+    "process": "",
+    "domain": "",
+    "ip": "",
+    "port": "",
+    "protocol": "",
+    "country": "",
+    "started": "",
+    "ended": "",
+    "duration": "",
+    "bytesIn": "",
+    "bytesOut": "",
+    "verdict": "",
+    "reason": "",
+    "profile": "",
+    "scope": "",
+    "exitNode": "",
+    "entryNode": "",
+    "route": "",
+    "dataUsage": "",
+    "copyJSON": "",
+    "internetPeerToPeer": "",
+    "internetMulticast": "",
+    "deviceLocal": "",
+    "lanPeerToPeer": "",
+    "lanMulticast": "",
+    "spnTunnel": "",
+    "results": "",
+    "ofTotalConnections": "",
+    "useAsFilter": "",
+    "copyQueryToClipboard": "",
+    "internalConnectionsDevMode": "",
+    "app": "",
+    "global": "",
+    "proTipShiftClick": "",
+    "proTipShiftHighlight": "",
+    "proTipCtrlCopy": "",
+    "splitTunnel": "",
+    "routedThroughInterface": "",
+    "profileRevision": "",
+    "connectionId": "",
+    "internalConnection": "",
+    "localAddress": "",
+    "direction": "",
+    "spnProtected": "",
+    "tlsVersion": "",
+    "tlsSni": "",
+    "tlsCertificate": "",
+    "trustChain": "",
+    "query": "",
+    "response": "",
+    "servedFromCache": "",
+    "expires": "",
+    "remotePeer": "",
+    "asOrg": "",
+    "binaryPath": "",
+    "appliedSetting": "",
+    "appSetting": "",
+    "globalSetting": "",
+    "fromAppSettings": "",
+    "fromGlobalSettings": "",
+    "notRoutedThroughSpn": "",
+    "tunnelInfoUnavailable": "",
+    "pathCosts": "",
+    "routingAlgorithm": "",
+    "incoming": "",
+    "outgoing": "",
+    "dnsRequest": "",
+    "endedLower": "",
+    "startedLower": "",
+    "startedAt": "",
+    "searchHistory": "",
+    "loadingChart": "",
+    "inSeconds": "",
+    "allConnectionsRemoved": "",
+    "loadingConnections": "",
+    "proTipPress": "",
+    "proTipQuickSearch": "",
+    "proTipKeyboardNav": "",
+    "proTipEnterSearch": "",
+    "proTipShiftEnterAdd": "",
+    "proTipInsideSearchUse": "",
+    "proTipForceLoad": "",
+    "internalError": "",
+    "failedLoadChart": "",
+    "failedLoadBandwidthChart": "",
+    "copiedValues": "",
+    "queryCopied": "",
+    "queryCopiedHint": "",
+    "invalidSearchQuery": "",
+    "columnNotAllowedGroupBy": "",
+    "columnNotAllowedOrderBy": "",
+    "columnNotAllowedFilter": "",
+    "notConditionsUnsupported": "",
+    "failedFetchCountryData": ""
+  },
+  "apps": {
+    "title": "",
+    "overview": "",
+    "settings": "",
+    "history": "",
+    "active": "",
+    "recentlyUsed": "",
+    "recentlyEdited": "",
+    "other": "",
+    "allApps": "",
+    "noApps": "",
+    "noAppsMatch": "",
+    "blockConnections": "",
+    "useSPN": "",
+    "keepHistory": "",
+    "viewActive": "",
+    "viewAll": "",
+    "quickSettings": "",
+    "appSettings": "",
+    "globalDefault": "",
+    "appSpecific": "",
+    "createProfile": "",
+    "importProfile": "",
+    "mergeOrDelete": "",
+    "manage": "",
+    "mergeProfiles": "",
+    "deleteProfiles": "",
+    "selected": "",
+    "settingsEdited": "",
+    "connections": "",
+    "dataUsage": "",
+    "countries": "",
+    "blocked": "",
+    "received": "",
+    "sent": "",
+    "availableInPlus": "",
+    "more": "",
+    "editAppProfile": "",
+    "exportAppProfile": "",
+    "deleteAppProfile": "",
+    "searchSettings": "",
+    "getHelp": "",
+    "sortBy": "",
+    "appSpecificSettings": "",
+    "usingGlobalSettings": "",
+    "startCreatingExceptions": "",
+    "editSettings": "",
+    "details": "",
+    "name": "",
+    "path": "",
+    "binary": "",
+    "activeConnections": "",
+    "networkHistory": "",
+    "asOf": "",
+    "removeConnections": "",
+    "none": "",
+    "networkHistoryTooltip": "",
+    "internal": "",
+    "source": "",
+    "revision": "",
+    "layers": "",
+    "description": "",
+    "fingerprints": "",
+    "fingerprintsDescription": "",
+    "deleteProfile": "",
+    "deleteProfileDescription": "",
+    "debugging": "",
+    "debuggingDescription": "",
+    "copyDebugInfo": "",
+    "insights": "",
+    "delete": "",
+    "updated": "",
+    "getPlus": "",
+    "enableSplitTunnelingToUse": "",
+    "splittunInterfering": "",
+    "splittunSpnFullOverride": "",
+    "splittunSpnPartialOverride": "",
+    "profileIdChanged": "",
+    "profileRekeyed": "",
+    "historyRemoved": "",
+    "failedRemoveHistory": "",
+    "failedGetProfile": "",
+    "deletingProfile": "",
+    "deleteProfileWarning": "",
+    "confirmDeleteProfile": "",
+    "confirmProfileDeletion": "",
+    "yesDelete": "",
+    "profileDeleted": "",
+    "profileDeletedDesc": "",
+    "deleteSelectedProfiles": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "selectedProfilesDeleted": "",
+    "selectedProfilesDeletedDesc": "",
+    "failedDeleteProfiles": "",
+    "failedDeleteProfilesDesc": "",
+    "profilesMerged": "",
+    "profilesMergedDesc": "",
+    "failedMergeProfiles": "",
+    "failedDeleteProfile": "",
+    "profileSaved": "",
+    "failedSaveProfile": "",
+    "failedGetImage": "",
+    "failedChangeAppSettings": ""
+  },
+  "settings": {
+    "title": "",
+    "general": "",
+    "privacy": "",
+    "security": "",
+    "network": "",
+    "dns": "",
+    "connections": "",
+    "filter": "",
+    "spn": "",
+    "advanced": "",
+    "resetToDefault": "",
+    "importSettings": "",
+    "exportSettings": "",
+    "searchSettings": "",
+    "openSettings": "",
+    "useGlobalSetting": "",
+    "cancelExport": "",
+    "quickSettings": "",
+    "globalSettings": "",
+    "stackedOnGlobal": "",
+    "globalSetting": "",
+    "inheritedFromGlobal": "",
+    "appSpecificConfig": "",
+    "interfaceSimple": "",
+    "interfaceAdvanced": "",
+    "interfaceDeveloper": "",
+    "subsystem": {
+      "core": {
+        "name": ""
+      },
+      "dns": {
+        "name": ""
+      },
+      "filter": {
+        "name": ""
+      },
+      "history": {
+        "name": ""
+      },
+      "spn": {
+        "name": ""
+      },
+      "splittun": {
+        "name": ""
+      }
+    },
+    "failedSaveSetting": "",
+    "confirmRestart": "",
+    "category": {
+      "general": "",
+      "advanced": "",
+      "development": "",
+      "user_interface": "",
+      "updates": "",
+      "metrics": "",
+      "network_service": "",
+      "rules": "",
+      "filter_lists": "",
+      "dns_filtering": "",
+      "network_scope": "",
+      "connection_types": "",
+      "routing": "",
+      "servers": "",
+      "resolving": "",
+      "privacy_filter": "",
+      "other": ""
+    }
+  },
+  "rules": {
+    "addRule": "",
+    "removeRules": "",
+    "noEntries": "",
+    "applied": "",
+    "fromGlobalSettings": "",
+    "fromAppSettings": "",
+    "selectedCount": "",
+    "deletion": "",
+    "confirmDeleteSelected": "",
+    "updated": "",
+    "ruleCreated": "",
+    "ruleRemoved": "",
+    "failedUpdate": ""
+  },
+  "spn": {
+    "title": "",
+    "status": "",
+    "connected": "",
+    "disconnected": "",
+    "connecting": "",
+    "disabled": "",
+    "enableToStart": "",
+    "exit": "",
+    "increaseProtection": "",
+    "youreProtected": "",
+    "connectingToSPN": "",
+    "map": "",
+    "nodes": "",
+    "routes": "",
+    "identities": "",
+    "home": "",
+    "exitNode": "",
+    "entryNode": "",
+    "transit": "",
+    "load": "",
+    "latency": "",
+    "countries": "",
+    "loadingData": "",
+    "login": "",
+    "enableSPN": "",
+    "pricing": "",
+    "proTip": "",
+    "statistics": "",
+    "totalNodes": "",
+    "bySafing": "",
+    "byCommunity": "",
+    "safingNodes": "",
+    "communityNodes": "",
+    "usedAsTransit": "",
+    "usedAsExit": "",
+    "clickCountryForDetails": "",
+    "exitNodes": "",
+    "nodesInUse": "",
+    "appsExitingInCountry": "",
+    "connections": "",
+    "name": "",
+    "operator": "",
+    "usedAs": "",
+    "capacity": "",
+    "homeNode": "",
+    "transitNode": "",
+    "showDetails": "",
+    "showExitConnections": "",
+    "copyNodeID": "",
+    "runBy": "",
+    "nodeRunBy": "",
+    "verifiedOperator": "",
+    "community": "",
+    "nodeOffline": "",
+    "nodeHasIssues": "",
+    "details": "",
+    "verifiedOwner": "",
+    "firstSeen": "",
+    "states": "",
+    "sessionActive": "",
+    "hopDistance": "",
+    "hops": "",
+    "exitConnections": "",
+    "showExitInMonitor": "",
+    "route": "",
+    "connectedNodes": "",
+    "homeNodeHelp": "",
+    "exitNodeHelp": "",
+    "transitNodeHelp": "",
+    "failsafeBlocking": "",
+    "failedToConnect": "",
+    "homeEntryNode": "",
+    "connectedTo": "",
+    "uplinkEncrypted": "",
+    "builtWithTransport": "",
+    "tips": {
+      "ctrlClick": "",
+      "shiftClick": "",
+      "moveOverlay": "",
+      "countryClick": ""
+    },
+    "carousel": {
+      "multipleIdentities": "",
+      "multipleIdentitiesDesc": "",
+      "accessRegional": "",
+      "accessRegionalDesc": "",
+      "adjustPrivacy": "",
+      "yourPrivacy": "",
+      "adjustPrivacyDesc": "",
+      "builtFromScratch": "",
+      "builtFromScratchDesc": "",
+      "byeByeVpns": "",
+      "byeByeVpnsDesc": "",
+      "mostVpns": "",
+      "readComparisonBlog": "",
+      "multipleIdentitiesSimultaneous": "",
+      "individualAppsSettings": "",
+      "easySetup": "",
+      "browserOnly": "",
+      "availability": "",
+      "openSource": "",
+      "builtForPrivacy": ""
+    },
+    "networkStatus": {
+      "title": "",
+      "loading": "",
+      "openOnGithub": "",
+      "opened": "",
+      "closed": "",
+      "by": ""
+    },
+    "loggingIn": "",
+    "loggingOut": ""
+  },
+  "support": {
+    "title": "",
+    "getHelp": "",
+    "reportBug": "",
+    "documentation": "",
+    "community": "",
+    "email": "",
+    "github": "",
+    "discord": "",
+    "includedDebugInfo": "",
+    "ticket": "",
+    "submitTicket": "",
+    "debugInfo": "",
+    "systemInfo": "",
+    "logs": "",
+    "copyToClipboard": "",
+    "downloadLogs": "",
+    "openOnGithub": "",
+    "createOnGithub": "",
+    "sendPrivateTicket": "",
+    "relatedIssues": "",
+    "publicIssuesRelated": "",
+    "noRelatedIssuesFound": "",
+    "opened": "",
+    "closed": "",
+    "debugInfoDescription": "",
+    "portmasterVersion": "",
+    "builtOn": "",
+    "page": {
+      "sections": {
+        "resources": "",
+        "communities": "",
+        "makeReport": ""
+      },
+      "wiki": {
+        "title": "",
+        "shortHelp": ""
+      },
+      "handbook": {
+        "title": "",
+        "shortHelp": ""
+      },
+      "blog": {
+        "title": "",
+        "shortHelp": ""
+      },
+      "discord": {
+        "title": "",
+        "shortHelp": ""
+      },
+      "mastodon": {
+        "title": "",
+        "shortHelp": ""
+      },
+      "twitter": {
+        "title": "",
+        "shortHelp": ""
+      },
+      "email": {
+        "title": "",
+        "shortHelp": ""
+      },
+      "reportBug": {
+        "title": "",
+        "shortHelp": "",
+        "repoHelp": ""
+      },
+      "feedback": {
+        "title": "",
+        "shortHelp": "",
+        "repoHelp": ""
+      },
+      "compatibility": {
+        "title": "",
+        "shortHelp": ""
+      }
+    },
+    "form": {
+      "reportBug": {
+        "whatHappened": {
+          "title": "",
+          "help": ""
+        },
+        "expected": {
+          "title": "",
+          "help": ""
+        },
+        "reproduce": {
+          "title": "",
+          "help": ""
+        },
+        "additionalInfo": {
+          "title": "",
+          "help": ""
+        }
+      },
+      "feedback": {
+        "addOrChange": {
+          "title": ""
+        },
+        "whyNeeded": {
+          "title": ""
+        }
+      },
+      "compatibility": {
+        "whatWorked": {
+          "title": "",
+          "help": ""
+        },
+        "whatDidntWork": {
+          "title": "",
+          "help": ""
+        },
+        "additionalInfo": {
+          "title": "",
+          "help": ""
+        }
+      },
+      "debugDataFailed": "",
+      "copiedToClipboard": "",
+      "copyFailed": "",
+      "dialog": {
+        "githubCaption": "",
+        "githubHeader": "",
+        "githubMessage": "",
+        "githubWithoutAccount": "",
+        "githubUseAccount": "",
+        "contactCaption": "",
+        "contactHeader": "",
+        "contactMessage": "",
+        "contactEmailPlaceholder": "",
+        "contactCreate": ""
+      }
+    }
+  },
+  "notifications": {
+    "title": "",
+    "notification": "",
+    "broadcastNotification": "",
+    "noNotifications": "",
+    "markAllRead": "",
+    "clearAll": "",
+    "new": "",
+    "read": "",
+    "failedPerformAction": "",
+    "cannotHandleActionType": ""
+  },
+  "prompts": {
+    "title": "",
+    "noPrompts": "",
+    "allow": "",
+    "block": "",
+    "allowOnce": "",
+    "blockOnce": "",
+    "allowAlways": "",
+    "blockAlways": "",
+    "remember": "",
+    "perConnection": "",
+    "allowAll": "",
+    "blockAll": "",
+    "defaultAction": "",
+    "allowApp": "",
+    "blockApp": "",
+    "changeDefault": "",
+    "more": "",
+    "showLess": "",
+    "allowDomain": "",
+    "allowIp": "",
+    "blockDomain": "",
+    "blockIp": "",
+    "someAppsWantToConnect": ""
+  },
+  "network": {
+    "rating": "",
+    "trusted": "",
+    "untrusted": "",
+    "danger": "",
+    "home": "",
+    "public": "",
+    "unknown": "",
+    "notRoutedThroughSpn": ""
+  },
+  "security": {
+    "status": "",
+    "secure": "",
+    "warning": "",
+    "critical": "",
+    "protection": "",
+    "enabled": "",
+    "disabled": "",
+    "paused": ""
+  },
+  "time": {
+    "created": "",
+    "lastEdited": "",
+    "seconds": "",
+    "minutes": "",
+    "hours": "",
+    "days": "",
+    "weeks": "",
+    "months": "",
+    "years": "",
+    "ago": "",
+    "in": ""
+  },
+  "account": {
+    "details": "",
+    "yourPackage": "",
+    "accessUntil": "",
+    "yourSubscription": "",
+    "nextPaymentDate": "",
+    "accessPaidUntil": "",
+    "username": "",
+    "password": "",
+    "deviceName": "",
+    "accountState": "",
+    "features": "",
+    "deviceID": "",
+    "loggedInSince": "",
+    "login": {
+      "title": "",
+      "unlockFeatures": "",
+      "forcedLogout": "",
+      "checkAccount": "",
+      "yourAccount": "",
+      "signIn": "",
+      "signUpSubscribe": ""
+    }
+  },
+  "errors": {
+    "connectionFailed": "",
+    "loadingFailed": "",
+    "saveFailed": "",
+    "unknownError": "",
+    "networkError": "",
+    "serverError": "",
+    "notFound": "",
+    "unauthorized": "",
+    "forbidden": ""
+  },
+  "service": {
+    "connecting": "",
+    "notRunning": "",
+    "startNow": "",
+    "notFound": "",
+    "reinstall": "",
+    "getHelp": "",
+    "unsupportedManager": "",
+    "unknownError": ""
+  },
+  "intro": {
+    "step1": {
+      "title": "",
+      "description": "",
+      "quickSetup": ""
+    },
+    "step2": {
+      "title": "",
+      "description": ""
+    },
+    "step3": {
+      "title": "",
+      "description": ""
+    },
+    "step4": {
+      "title": "",
+      "description": "",
+      "clickMe": ""
+    }
+  },
+  "dialogs": {
+    "mergeProfileDescription": "",
+    "primaryProfile": "",
+    "newProfileName": "",
+    "newProfileNamePlaceholder": "",
+    "merge": "",
+    "editAppProfile": "",
+    "createNewAppProfile": "",
+    "general": "",
+    "processMatching": "",
+    "configureBasicInfo": "",
+    "chooseIcon": "",
+    "resetIcon": "",
+    "iconRequirements": "",
+    "fingerprintDescription": "",
+    "noFingerprints": "",
+    "addNew": "",
+    "save": "",
+    "cancel": "",
+    "confirmDelete": "",
+    "import": "",
+    "export": "",
+    "importSettings": "",
+    "exportSettings": "",
+    "selectFile": "",
+    "downloadFile": "",
+    "closeUI": "",
+    "closeUIMessage": "",
+    "neverShowAgain": "",
+    "closeUIButton": "",
+    "progress": {
+      "status": "",
+      "uploadingDebug": "",
+      "creatingIssue": "",
+      "creatingTicket": "",
+      "ticketPrepared": "",
+      "ticketCreated": "",
+      "useButtonToOpen": "",
+      "createIssue": "",
+      "issueCreatedSuccess": "",
+      "useFollowingLink": "",
+      "willContactYou": "",
+      "failedToCreate": "",
+      "errorOccurred": "",
+      "openIssue": "",
+      "copyUrl": ""
+    },
+    "exportDialog": {
+      "settingsExport": "",
+      "profileExport": "",
+      "copyToClipboard": "",
+      "settingsExportHint": ""
+    },
+    "importDialog": {
+      "importSettings": "",
+      "importProfile": "",
+      "pasteContent": "",
+      "configuration": "",
+      "resetSettings": "",
+      "allowUnknown": "",
+      "allowReplace": "",
+      "autoRestart": "",
+      "warningUnknown": "",
+      "warningOverwriteSettings": "",
+      "warningOverwriteProfile": "",
+      "deleteMergedProfiles": "",
+      "warningRestart": "",
+      "chooseFile": ""
+    },
+    "processDetails": {
+      "title": "",
+      "general": "",
+      "name": "",
+      "user": "",
+      "processId": "",
+      "processGroupId": "",
+      "parentProcessId": "",
+      "path": "",
+      "createProfileForPath": "",
+      "executableName": "",
+      "commandLine": "",
+      "createProfileForCmdline": "",
+      "tags": "",
+      "noTags": "",
+      "environment": "",
+      "noEnvVars": "",
+      "createProfileForEnv": ""
+    },
+    "edit": {
+      "idPlaceholder": "",
+      "name": "",
+      "namePlaceholder": "",
+      "description": "",
+      "descriptionPlaceholder": "",
+      "icon": "",
+      "tag": "",
+      "commandLine": "",
+      "environment": "",
+      "path": "",
+      "key": "",
+      "equals": "",
+      "prefix": "",
+      "regex": "",
+      "value": "",
+      "copySettings": "",
+      "selectProfileToCopy": "",
+      "searchProfiles": "",
+      "add": "",
+      "copySettingsInfo": ""
+    }
+  },
+  "config": {
+    "core/apiKeys": {
+      "name": "",
+      "description": ""
+    },
+    "core/automaticIntelUpdates": {
+      "name": "",
+      "description": ""
+    },
+    "core/automaticUpdates": {
+      "name": "",
+      "description": ""
+    },
+    "core/devMode": {
+      "name": "",
+      "description": ""
+    },
+    "core/enableProcessDetection": {
+      "name": "",
+      "description": ""
+    },
+    "core/expertiseLevel": {
+      "name": "",
+      "description": ""
+    },
+    "core/listenAddress": {
+      "name": "",
+      "description": ""
+    },
+    "core/locale": {
+      "name": "",
+      "description": ""
+    },
+    "core/log/level": {
+      "name": "",
+      "description": ""
+    },
+    "core/metrics/comment": {
+      "name": "",
+      "description": ""
+    },
+    "core/metrics/instance": {
+      "name": "",
+      "description": ""
+    },
+    "core/metrics/push": {
+      "name": "",
+      "description": ""
+    },
+    "core/networkService": {
+      "name": "",
+      "description": ""
+    },
+    "core/releaseChannel": {
+      "name": "",
+      "description": ""
+    },
+    "core/releaseLevel": {
+      "name": "",
+      "description": ""
+    },
+    "core/useSystemNotifications": {
+      "name": "",
+      "description": ""
+    },
+    "dns/dontResolveSpecialDomains": {
+      "name": "",
+      "description": ""
+    },
+    "dns/listenAddress": {
+      "name": "",
+      "description": ""
+    },
+    "dns/nameserverRetryRate": {
+      "name": "",
+      "description": ""
+    },
+    "dns/nameservers": {
+      "name": "",
+      "description": ""
+    },
+    "dns/noAssignedNameservers": {
+      "name": "",
+      "description": ""
+    },
+    "dns/noInsecureProtocols": {
+      "name": "",
+      "description": ""
+    },
+    "dns/noMulticastDNS": {
+      "name": "",
+      "description": ""
+    },
+    "dns/useStaleCache": {
+      "name": "",
+      "description": ""
+    },
+    "filter/askTimeout": {
+      "name": "",
+      "description": ""
+    },
+    "filter/askWithSystemNotifications": {
+      "name": "",
+      "description": ""
+    },
+    "filter/blockInbound": {
+      "name": "",
+      "description": ""
+    },
+    "filter/blockInternet": {
+      "name": "",
+      "description": ""
+    },
+    "filter/blockLAN": {
+      "name": "",
+      "description": ""
+    },
+    "filter/blockLocal": {
+      "name": "",
+      "description": ""
+    },
+    "filter/blockP2P": {
+      "name": "",
+      "description": ""
+    },
+    "filter/customListFile": {
+      "name": "",
+      "description": ""
+    },
+    "filter/defaultAction": {
+      "name": "",
+      "description": ""
+    },
+    "filter/disableAutoPermit": {
+      "name": "",
+      "description": ""
+    },
+    "filter/dnsQueryInterception": {
+      "name": "",
+      "description": ""
+    },
+    "filter/domainHeuristics": {
+      "name": "",
+      "description": ""
+    },
+    "filter/enable": {
+      "name": "",
+      "description": ""
+    },
+    "filter/endpoints": {
+      "name": "",
+      "description": ""
+    },
+    "filter/includeCNAMEs": {
+      "name": "",
+      "description": ""
+    },
+    "filter/includeSubdomains": {
+      "name": "",
+      "description": ""
+    },
+    "filter/lists": {
+      "name": "",
+      "description": ""
+    },
+    "filter/permanentVerdicts": {
+      "name": "",
+      "description": ""
+    },
+    "filter/preventBypassing": {
+      "name": "",
+      "description": ""
+    },
+    "filter/removeBlockedDNS": {
+      "name": "",
+      "description": ""
+    },
+    "filter/removeOutOfScopeDNS": {
+      "name": "",
+      "description": ""
+    },
+    "filter/serviceEndpoints": {
+      "name": "",
+      "description": ""
+    },
+    "history/enable": {
+      "name": "",
+      "description": ""
+    },
+    "history/keep": {
+      "name": "",
+      "description": ""
+    },
+    "spn/dnsExitPolicy": {
+      "name": "",
+      "description": ""
+    },
+    "spn/enable": {
+      "name": "",
+      "description": ""
+    },
+    "spn/exitHubPolicy": {
+      "name": "",
+      "description": ""
+    },
+    "spn/homePolicy": {
+      "name": "",
+      "description": ""
+    },
+    "spn/routingAlgorithm": {
+      "name": "",
+      "description": ""
+    },
+    "spn/specialAccessCode": {
+      "name": "",
+      "description": ""
+    },
+    "spn/transitHubPolicy": {
+      "name": "",
+      "description": ""
+    },
+    "spn/trustNodes": {
+      "name": "",
+      "description": ""
+    },
+    "spn/usagePolicy": {
+      "name": "",
+      "description": ""
+    },
+    "spn/use": {
+      "name": "",
+      "description": ""
+    },
+    "spn/useCommunityNodes": {
+      "name": "",
+      "description": ""
+    },
+    "splittun/enable": {
+      "name": "",
+      "description": ""
+    },
+    "splittun/use": {
+      "name": "",
+      "description": ""
+    },
+    "splittun/networkInterface": {
+      "name": "",
+      "description": ""
+    },
+    "splittun/usagePolicy": {
+      "name": "",
+      "description": ""
+    },
+    "spn/publicHub/name": {
+      "name": "",
+      "description": ""
+    },
+    "spn/publicHub/group": {
+      "name": "",
+      "description": ""
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "",
+      "description": ""
+    },
+    "spn/publicHub/contactService": {
+      "name": "",
+      "description": ""
+    },
+    "spn/publicHub/hosters": {
+      "name": "",
+      "description": ""
+    },
+    "spn/publicHub/datacenter": {
+      "name": "",
+      "description": ""
+    },
+    "spn/publicHub/ip4": {
+      "name": "",
+      "description": ""
+    },
+    "spn/publicHub/ip6": {
+      "name": "",
+      "description": ""
+    },
+    "spn/publicHub/transports": {
+      "name": "",
+      "description": ""
+    },
+    "spn/publicHub/entry": {
+      "name": "",
+      "description": ""
+    },
+    "spn/publicHub/exit": {
+      "name": "",
+      "description": ""
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "",
+      "description": ""
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "",
+      "description": ""
+    },
+    "filter/excludePaths": {
+      "name": "",
+      "description": ""
+    },
+    "failedGenerateExport": ""
+  },
+  "folderExclusions": {
+    "title": "",
+    "select": "",
+    "up": "",
+    "refresh": "",
+    "manualPath": "",
+    "add": "",
+    "empty": "",
+    "loading": "",
+    "errorTitle": "",
+    "drives": "",
+    "browse": "",
+    "rootHint": "",
+    "truncated": ""
+  },
+  "ui": {
+    "tipup": {
+      "tip": "",
+      "next": "",
+      "readMore": ""
+    },
+    "pagination": {
+      "previous": "",
+      "next": ""
+    },
+    "select": {
+      "selectedCount": "",
+      "add": ""
+    }
+  },
+  "configValues": {
+    "allow": "",
+    "block": "",
+    "prompt": "",
+    "critical": "",
+    "error": "",
+    "warning": "",
+    "info": "",
+    "debug": "",
+    "trace": "",
+    "simple_interface": "",
+    "advanced_interface": "",
+    "developer_interface": "",
+    "stable": "",
+    "beta": "",
+    "experimental": "",
+    "support": "",
+    "staging": "",
+    "24h_dd_mm_yyyy": "",
+    "12h_mm_dd_yyyy": "",
+    "plain_vpn_mode": "",
+    "speed_focused": "",
+    "balanced": "",
+    "privacy_focused": ""
+  },
+  "configUnits": {
+    "seconds": "",
+    "days": "",
+    "minutes": "",
+    "hours": ""
+  },
+  "connectionFields": {
+    "domain": "",
+    "profile": "",
+    "path": "",
+    "scope": "",
+    "as_owner": "",
+    "country": "",
+    "direction": "",
+    "started": "",
+    "ended": "",
+    "remote_ip": "",
+    "verdict": "",
+    "encrypted": "",
+    "internal": "",
+    "asn": "",
+    "tunneled": "",
+    "active": "",
+    "allowed": "",
+    "from": "",
+    "to": "",
+    "remote_port": "",
+    "bytes_sent": "",
+    "bytes_received": ""
+  },
+  "features": {
+    "secure_dns": "",
+    "privacy_filter": "",
+    "network_history": "",
+    "bandwidth_visibility": "",
+    "split_tunneling": "",
+    "safing_privacy_network": "",
+    "packages": {
+      "free": "",
+      "plus": "",
+      "pro": ""
+    }
+  }
+}

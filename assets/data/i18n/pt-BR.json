@@ -1,0 +1,1434 @@
+{
+  "common": {
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "delete": "Excluir",
+    "edit": "Editar",
+    "add": "Adicionar",
+    "remove": "Remover",
+    "confirm": "Confirmar",
+    "yes": "Sim",
+    "no": "Não",
+    "ok": "OK",
+    "loading": "Carregando...",
+    "search": "Pesquisar",
+    "filter": "Filtrar",
+    "clear": "Limpar",
+    "reset": "Redefinir",
+    "apply": "Aplicar",
+    "back": "Voltar",
+    "next": "Avançar",
+    "previous": "Anterior",
+    "enabled": "Ativado",
+    "enable": "Ativar",
+    "disabled": "Desativado",
+    "active": "Ativo",
+    "inactive": "Inativo",
+    "all": "Todos",
+    "none": "Nenhum",
+    "other": "Outro",
+    "unknown": "Desconhecido",
+    "never": "nunca",
+    "now": "agora",
+    "today": "hoje",
+    "yesterday": "ontem",
+    "error": "Erro",
+    "warning": "Aviso",
+    "info": "Informação",
+    "success": "Sucesso",
+    "import": "Importar",
+    "customize": "Personalizar",
+    "custom": "Personalizado",
+    "tip": "Dica",
+    "status": "Situação",
+    "apps": "Aplicativos",
+    "copy": "Copiar",
+    "title": "Título",
+    "faq": "Perguntas frequentes",
+    "where": "onde",
+    "by": "por",
+    "beta": "Beta",
+    "experimental": "Experimental",
+    "advanced": "Avançado",
+    "developer": "Desenvolvedor",
+    "home": "Início",
+    "exit": "Sair",
+    "noLocation": "Sem localização",
+    "community": "Comunidade",
+    "prompting": "Solicitações",
+    "destination": "Destino",
+    "interferingSettings": "As seguintes configurações ativadas podem interferir",
+    "groupBy": "Agrupar por",
+    "sort": "Classificar",
+    "automatic": "Automático",
+    "getPro": "Obter Pro",
+    "yourDevice": "Seu dispositivo",
+    "asOrgNotInDB": "Organização AS ausente no DB",
+    "logout": "Sair da conta",
+    "refresh": "Atualizar",
+    "reload": "Recarregar",
+    "clearAll": "Limpar tudo",
+    "openAccountPage": "Abrir página da conta",
+    "saved": "Salvo",
+    "restartRequired": "Reinício necessário",
+    "reloadRequired": "É preciso recarregar",
+    "invalidValue": "Valor inválido",
+    "lastReload": "Última recarga",
+    "showMore": "Mostrar mais identidades",
+    "showLess": "Mostrar menos identidades",
+    "more": "Mais",
+    "comingSoon": "em breve",
+    "availableIn": "Disponível em",
+    "upgrade": "Fazer upgrade",
+    "in": "em",
+    "via": "via",
+    "expand": "Expandir",
+    "collapse": "Recolher",
+    "seeNotifications": "Ver notificações",
+    "requiresSubscription": "Este recurso requer uma assinatura.",
+    "caution": "Cuidado",
+    "copiedToClipboard": "Copiado para a área de transferência",
+    "copyFailed": "Falha ao copiar para a área de transferência",
+    "urlCopiedToClipboard": "URL copiada para a área de transferência",
+    "maybeLater": "Talvez depois",
+    "restartPortmaster": "Reiniciar o Portmaster",
+    "reloadToApplyLanguage": "Recarregue a interface para aplicar o idioma às datas e aos textos de ajuda"
+  },
+  "search": {
+    "placeholder": "Pesquisar conexões, pressione ENTER para aplicar",
+    "fullTextSearch": "Pesquisa de texto completo",
+    "filterBy": "Filtrar por",
+    "searchFaqs": "Pesquisar FAQs",
+    "summarizeReport": "Resumir seu relatório",
+    "loadingSuggestions": "Carregando sugestões ...",
+    "noSuggestions": "Não há sugestões para sua consulta. Pressione",
+    "toPerformFullTextSearch": "para realizar uma pesquisa de texto completo."
+  },
+  "nav": {
+    "dashboard": "Painel",
+    "networkActivity": "Atividade de rede",
+    "appsAndProfiles": "Apps e perfis",
+    "spn": "Safing Privacy Network",
+    "globalSettings": "Configurações globais",
+    "getHelp": "Obter ajuda",
+    "versionAndTools": "Versão e ferramentas",
+    "version": "Versão",
+    "releaseChannel": "Canal de versão",
+    "shutdown": "Desligar",
+    "restart": "Reiniciar",
+    "pause": "Pausar",
+    "resume": "Retomar",
+    "pauseSpn": "Pausar SPN",
+    "pauseAll": "Pausar toda a proteção",
+    "notifications": "Notificações",
+    "language": "Idioma",
+    "checkUpdates": "Verificar atualizações",
+    "viewChangelog": "Ver registro de alterações",
+    "reloadUI": "Recarregar interface",
+    "showIntro": "Mostrar tela de introdução",
+    "reinitSPN": "Reinicializar SPN",
+    "logoutCompletely": "Sair completamente",
+    "resetBroadcast": "Redefinir estado de notificações",
+    "clearDNS": "Limpar cache DNS",
+    "openDataDir": "Abrir diretório de dados",
+    "copyDebugInfo": "Copiar informações de diagnóstico",
+    "cleanupHistory": "Limpar histórico de rede",
+    "pauseSpn5min": "Pausar SPN por 5 minutos",
+    "pauseSpn15min": "Pausar SPN por 15 minutos",
+    "pauseSpn1hour": "Pausar SPN por 1 hora",
+    "pause5min": "Pausar por 5 minutos",
+    "pause15min": "Pausar por 15 minutos",
+    "pause1hour": "Pausar por 1 hora",
+    "resumeNow": "Retomar agora",
+    "pauseAndResume": "Pausar e retomar",
+    "shutdownAndRestart": "Desligar e reiniciar",
+    "tooltipCheckUpdates": "Iniciar uma verificação de atualizações do Portmaster e de inteligência",
+    "tooltipViewChangelog": "Ver todas as notas de versão do Portmaster no GitHub",
+    "tooltipReloadUI": "Recarregar a interface do Portmaster sem reiniciar o serviço",
+    "tooltipShowIntro": "Reproduzir as telas de boas-vindas novamente",
+    "tooltipReinitSPN": "Parar o SPN, limpar todos os caches e reiniciá-lo; a conta e as configurações não mudam",
+    "tooltipLogoutCompletely": "Sair da conta e apagar todos os dados locais da conta SPN deste dispositivo",
+    "tooltipResetBroadcast": "Limpar o estado dispensado para que todas as notificações apareçam novamente",
+    "tooltipClearDNS": "Limpar o cache do resolvedor DNS local",
+    "tooltipCleanupHistory": "Aplicar as configurações de retenção do histórico para remover registros de conexão antigos",
+    "tooltipOpenDataDir": "Abrir a pasta onde o Portmaster armazena seus dados",
+    "tooltipCopyDebugInfo": "Copiar informações de diagnóstico para a área de transferência para o suporte",
+    "pausedBoth": "Portmaster e SPN estão pausados",
+    "pausedPortmaster": "Portmaster está pausado",
+    "pausedSpn": "SPN está pausado",
+    "reloadingUi": "Recarregando interface ...",
+    "failedReloadUi": "Falha ao recarregar a interface",
+    "spnReinitialized": "SPN reinicializado",
+    "failedSpnReinit": "Falha ao reinicializar o SPN",
+    "logout": "Sair da conta",
+    "loggedOutSpn": "Você saiu completamente do SPN.",
+    "dnsCacheCleared": "Cache DNS limpo",
+    "failedDnsClear": "Falha ao limpar o cache DNS.",
+    "historyCleaned": "Histórico de rede limpo",
+    "failedHistoryCleanup": "Falha ao limpar o histórico de rede.",
+    "downloadingUpdates": "Baixando atualizações ...",
+    "failedCheckUpdates": "Falha ao verificar atualizações",
+    "restarting": "Reiniciando ...",
+    "failedRestart": "Falha ao reiniciar",
+    "pausing": "Pausando ...",
+    "failedPause": "Falha ao pausar",
+    "pausingSpn": "Pausando SPN...",
+    "failedPauseSpn": "Falha ao pausar o SPN",
+    "resuming": "Retomando ...",
+    "resumingBoth": "Retomando Portmaster e SPN ...",
+    "resumingPortmaster": "Retomando Portmaster ...",
+    "resumingSpn": "Retomando SPN ...",
+    "failedResume": "Falha ao retomar",
+    "failedOpenDataDir": "Falha ao abrir o diretório de dados",
+    "notificationsCleared": "Estado das notificações limpo",
+    "failedResetNotifications": "Falha ao redefinir o estado das notificações.",
+    "failedLoadingDebugData": "Falha ao carregar dados de diagnóstico",
+    "connectingToPortmaster": "Conectando ao Portmaster",
+    "shuttingDownPortmaster": "Desligando o Portmaster",
+    "restartingPortmaster": "Reiniciando o Portmaster",
+    "shutdownWarning": "Desligar o Portmaster interromperá todos os componentes do Portmaster e deixará seu sistema desprotegido!",
+    "shutDownPortmaster": "Desligar o Portmaster",
+    "shuttingDown": "Desligando ...",
+    "failedShutDown": "Falha ao desligar"
+  },
+  "dashboard": {
+    "title": "Painel",
+    "welcomeBack": "Bem-vindo de volta",
+    "welcomeBackUser": "Bem-vindo de volta, {{username}}!",
+    "currentPlan": "Seu plano atual é",
+    "portmasterFree": "Portmaster Free",
+    "endsIn": "e termina em",
+    "endsNever": "nunca",
+    "autoRenewsIn": "e renova automaticamente em",
+    "accountDetails": "Detalhes da conta",
+    "loginSubscribe": "Entrar / Assinar",
+    "features": "Recursos",
+    "recentActivity": "Atividade recente",
+    "connectionsBlocked": "Conexões bloqueadas",
+    "activeConnections": "Conexões ativas",
+    "activeApps": "Apps ativos",
+    "dataReceived": "Dados recebidos",
+    "dataSent": "Dados enviados",
+    "spnIdentities": "Identidades SPN",
+    "availableInPlus": "Disponível no Portmaster Plus",
+    "availableInPro": "Disponível no Portmaster Pro",
+    "activeBlockedConnections": "Conexões ativas/bloqueadas",
+    "connectionsTunneledSpn": "Conexões por túnel via SPN",
+    "recentConnectionsPerCountry": "Conexões recentes por país",
+    "recentlyBlockedApps": "Aplicativos bloqueados recentemente",
+    "noBlockedApps": "Nenhum aplicativo foi bloqueado nos últimos 10 minutos.",
+    "recentConnectionCountries": "Países de conexões recentes",
+    "recentTopConsumers": "Maiores consumidores recentes",
+    "recentBandwidthUsage": "Uso recente de banda",
+    "news": "Notícias",
+    "newsUnavailable": "As notícias só estão disponíveis se as atualizações de dados de inteligência estiverem ativadas",
+    "newsLoading": "Um instante, estamos carregando as últimas notícias..."
+  },
+  "monitor": {
+    "title": "Monitor de rede",
+    "networkActivity": "Atividade de rede",
+    "connections": "conexões",
+    "historyAvailable": "Dados do histórico de rede disponíveis a partir de",
+    "noHistoryData": "Nenhum dado de histórico de rede disponível.",
+    "searchHint": "Use a barra de pesquisa e os menus suspensos para pesquisar e filtrar os últimos 10 minutos de tráfego de rede. Opcionalmente, pesquise todo o histórico de rede se ativado.",
+    "blocked": "Bloqueado",
+    "allowed": "Permitido",
+    "failed": "Falhou",
+    "tunneled": "Via túnel",
+    "encrypted": "Criptografado",
+    "internal": "Interno",
+    "details": "Detalhes",
+    "process": "Processo",
+    "domain": "Domínio",
+    "ip": "Endereço IP",
+    "port": "Porta",
+    "protocol": "Protocolo",
+    "country": "País",
+    "started": "Iniciado",
+    "ended": "Encerrado",
+    "duration": "Duração",
+    "bytesIn": "Bytes recebidos",
+    "bytesOut": "Bytes enviados",
+    "verdict": "Veredicto",
+    "reason": "Motivo",
+    "profile": "Perfil",
+    "scope": "Escopo",
+    "exitNode": "Nó de saída",
+    "entryNode": "Nó de entrada",
+    "route": "Rota",
+    "dataUsage": "Uso de dados",
+    "copyJSON": "Copiar JSON",
+    "internetPeerToPeer": "Internet ponto a ponto",
+    "internetMulticast": "Multicast na internet",
+    "deviceLocal": "Local do dispositivo",
+    "lanPeerToPeer": "LAN ponto a ponto",
+    "lanMulticast": "Multicast LAN",
+    "spnTunnel": "Túnel SPN",
+    "results": "Resultados",
+    "ofTotalConnections": "de {{count}} conexões no total",
+    "useAsFilter": "Usar como filtro",
+    "copyQueryToClipboard": "Copiar consulta para a área de transferência",
+    "internalConnectionsDevMode": "Conexões internas só são exibidas no Modo Desenvolvedor",
+    "app": "App",
+    "global": "Global",
+    "proTipShiftClick": "Use <pre>Shift + Click</pre> para adicionar atributos de conexão ao filtro atual.",
+    "proTipShiftHighlight": "Mantenha <pre>Shift</pre> pressionado para destacar atributos que podem ser usados no filtro.",
+    "proTipCtrlCopy": "Mantenha <pre>CTRL</pre> pressionado e clique nos atributos para copiá-los para a área de transferência.",
+    "splitTunnel": "Túnel dividido",
+    "routedThroughInterface": "Esta conexão é roteada pela interface",
+    "profileRevision": "Revisão do perfil",
+    "connectionId": "ID da conexão",
+    "internalConnection": "Conexão interna",
+    "localAddress": "Endereço local",
+    "direction": "Direção",
+    "spnProtected": "Protegido pelo SPN",
+    "tlsVersion": "Versão TLS",
+    "tlsSni": "TLS SNI",
+    "tlsCertificate": "Certificado TLS",
+    "trustChain": "Cadeia de confiança",
+    "query": "Consulta",
+    "response": "Resposta",
+    "servedFromCache": "Servido do cache",
+    "expires": "Expira",
+    "remotePeer": "Par remoto",
+    "asOrg": "Org. AS",
+    "binaryPath": "Caminho do binário",
+    "appliedSetting": "Configuração aplicada",
+    "appSetting": "Configuração do app",
+    "globalSetting": "Configuração global",
+    "fromAppSettings": "das configurações do app",
+    "fromGlobalSettings": "das configurações globais",
+    "notRoutedThroughSpn": "Esta conexão não foi roteada pela Safing Privacy Network.",
+    "tunnelInfoUnavailable": "A conexão foi roteada pela Safing Privacy Network, mas as informações do túnel não estão disponíveis. Tente recarregar as conexões.",
+    "pathCosts": "Custos de caminho",
+    "routingAlgorithm": "Algoritmo de roteamento",
+    "incoming": "Entrada",
+    "outgoing": "Saída",
+    "dnsRequest": "Solicitação DNS",
+    "endedLower": "encerrada",
+    "startedLower": "iniciada",
+    "startedAt": "Iniciado {{time}}",
+    "searchHistory": "Pesquisar histórico",
+    "loadingChart": "Carregando gráfico",
+    "inSeconds": "(em {{interval}} s)",
+    "allConnectionsRemoved": "Todas as conexões encerradas há mais de 10 minutos foram removidas.",
+    "loadingConnections": "Carregando conexões ...",
+    "proTipPress": "Pressione",
+    "proTipQuickSearch": "em qualquer página para abrir a caixa de pesquisa rápida.",
+    "proTipKeyboardNav": "Use as setas do teclado para navegar pelas sugestões de pesquisa. Pressione",
+    "proTipEnterSearch": "para pesquisar a sugestão ou use",
+    "proTipShiftEnterAdd": "para adicioná-la ao texto da pesquisa.",
+    "proTipInsideSearchUse": "Dentro da caixa de pesquisa, use",
+    "proTipForceLoad": "para forçar o carregamento de sugestões.",
+    "internalError": "Erro interno",
+    "failedLoadChart": "Falha ao carregar o gráfico: ",
+    "failedLoadBandwidthChart": "Falha ao carregar o gráfico de banda: ",
+    "copiedValues": "{{value}} copiado para a área de transferência com sucesso",
+    "queryCopied": "Consulta copiada para a área de transferência",
+    "queryCopiedHint": "Pode compartilhar sua consulta!",
+    "invalidSearchQuery": "Consulta de pesquisa inválida",
+    "columnNotAllowedGroupBy": "A coluna {{column}} não é permitida para agrupamento",
+    "columnNotAllowedOrderBy": "A coluna {{column}} não é permitida para ordenação",
+    "columnNotAllowedFilter": "A coluna {{column}} não é permitida para filtragem",
+    "notConditionsUnsupported": "Condições NOT ainda não são suportadas",
+    "failedFetchCountryData": "Falha ao obter dados de países"
+  },
+  "apps": {
+    "title": "Aplicativos",
+    "overview": "Visão geral",
+    "settings": "Configurações",
+    "history": "Histórico",
+    "active": "Ativos",
+    "recentlyUsed": "Usados recentemente",
+    "recentlyEdited": "Editados recentemente",
+    "other": "Outros",
+    "allApps": "Todos os apps",
+    "noApps": "Nenhum aplicativo encontrado",
+    "noAppsMatch": "Nenhum aplicativo corresponde ao seu termo de pesquisa.",
+    "blockConnections": "Bloquear conexões",
+    "useSPN": "Usar SPN",
+    "keepHistory": "Manter histórico",
+    "viewActive": "Ver ativos",
+    "viewAll": "Ver todos",
+    "quickSettings": "Configurações rápidas",
+    "appSettings": "Configurações do app",
+    "globalDefault": "Padrão global",
+    "appSpecific": "Específico do app",
+    "createProfile": "Criar perfil",
+    "importProfile": "Importar perfil",
+    "mergeOrDelete": "Mesclar ou excluir perfis",
+    "manage": "Gerenciar",
+    "mergeProfiles": "Mesclar perfis",
+    "deleteProfiles": "Excluir perfis",
+    "selected": "selecionados",
+    "settingsEdited": "Configurações editadas",
+    "connections": "Conexões",
+    "dataUsage": "Uso de dados",
+    "countries": "Países",
+    "blocked": "Bloqueado",
+    "received": "Recebido",
+    "sent": "Enviado",
+    "availableInPlus": "Disponível no Plus",
+    "more": "Mais",
+    "editAppProfile": "Editar perfil do app",
+    "exportAppProfile": "Exportar perfil do app",
+    "deleteAppProfile": "Excluir perfil do app",
+    "searchSettings": "Pesquisar configurações",
+    "getHelp": "Obter ajuda",
+    "sortBy": "Classificar por",
+    "appSpecificSettings": "Configurações específicas do app",
+    "usingGlobalSettings": "está usando totalmente as configurações globais.",
+    "startCreatingExceptions": "Comece a criar exceções para ele agora.",
+    "editSettings": "Editar configurações",
+    "details": "Detalhes",
+    "name": "Nome",
+    "path": "Caminho",
+    "binary": "Binário",
+    "activeConnections": "Conexões ativas",
+    "networkHistory": "Histórico de rede",
+    "asOf": "A partir de",
+    "removeConnections": "Remover todas",
+    "none": "Nenhum",
+    "networkHistoryTooltip": "O recurso de histórico de rede está disponível no Portmaster Plus",
+    "internal": "Interno",
+    "source": "Origem",
+    "revision": "Revisão",
+    "layers": "Camadas",
+    "description": "Descrição",
+    "fingerprints": "Assinaturas",
+    "fingerprintsDescription": "Este perfil será aplicado a processos que correspondam a uma das seguintes assinaturas:",
+    "deleteProfile": "Excluir perfil",
+    "deleteProfileDescription": "Você pode excluir completamente este perfil para remover todas as configurações. O perfil será recriado automaticamente com as configurações padrão assim que o aplicativo começar a usar a rede.",
+    "debugging": "Depuração",
+    "debuggingDescription": "Ao relatar problemas com este app, inclua as seguintes informações de depuração:",
+    "copyDebugInfo": "Copiar informações de depuração",
+    "insights": "Análises",
+    "delete": "Excluir",
+    "updated": "atualizado",
+    "getPlus": "Obter Plus",
+    "enableSplitTunnelingToUse": "Ative o túnel dividido para usar.",
+    "splittunInterfering": "Configurações que podem interferir no túnel dividido:",
+    "splittunSpnFullOverride": "O SPN está roteando todo o tráfego, ignorando completamente o túnel dividido",
+    "splittunSpnPartialOverride": "O SPN está roteando conexões não excluídas, ignorando parcialmente o túnel dividido",
+    "profileIdChanged": "ID do perfil alterado",
+    "profileRekeyed": "A mudança de assinatura fez com que o perfil fosse rechaveado. Você pode encontrar o app na lista de apps para continuar editando.",
+    "historyRemoved": "Histórico removido com sucesso",
+    "failedRemoveHistory": "Falha ao remover o histórico",
+    "failedGetProfile": "Falha ao obter o perfil",
+    "deletingProfile": "Excluindo o perfil {{name}}",
+    "deleteProfileWarning": "Deseja realmente excluir este perfil? Todas as configurações serão perdidas.",
+    "confirmDeleteProfile": "Deseja excluir este perfil?",
+    "confirmProfileDeletion": "Confirmar exclusão do perfil",
+    "yesDelete": "Sim, excluir",
+    "profileDeleted": "Perfil excluído",
+    "profileDeletedDesc": "Perfil {{name}} excluído com sucesso",
+    "deleteSelectedProfiles": {
+      "one": "Tem certeza de que deseja excluir {{count}} perfil selecionado?",
+      "few": "Tem certeza de que deseja excluir {{count}} perfis selecionados?",
+      "many": "Tem certeza de que deseja excluir {{count}} perfis selecionados?",
+      "other": "Tem certeza de que deseja excluir {{count}} perfis selecionados?"
+    },
+    "selectedProfilesDeleted": "Perfis excluídos",
+    "selectedProfilesDeletedDesc": "Todos os perfis selecionados foram excluídos",
+    "failedDeleteProfiles": "Falha ao excluir perfis",
+    "failedDeleteProfilesDesc": "Ocorreu um erro ao excluir alguns perfis: {{error}}",
+    "profilesMerged": "Perfis mesclados com sucesso",
+    "profilesMergedDesc": "Todos os perfis selecionados foram mesclados",
+    "failedMergeProfiles": "Falha ao mesclar perfis",
+    "failedDeleteProfile": "Falha ao excluir o perfil",
+    "profileSaved": "Perfil salvo com sucesso",
+    "failedSaveProfile": "Falha ao salvar o perfil",
+    "failedGetImage": "Falha ao obter a imagem",
+    "failedChangeAppSettings": "Falha ao alterar as configurações do app"
+  },
+  "settings": {
+    "title": "Configurações globais",
+    "general": "Geral",
+    "privacy": "Privacidade",
+    "security": "Segurança",
+    "network": "Rede",
+    "dns": "DNS",
+    "connections": "Conexões",
+    "filter": "Filtro",
+    "spn": "SPN",
+    "advanced": "Avançado",
+    "resetToDefault": "Redefinir para o padrão",
+    "importSettings": "Importar configurações",
+    "exportSettings": "Exportar configurações",
+    "searchSettings": "Pesquisar configurações...",
+    "openSettings": "Abrir configurações",
+    "useGlobalSetting": "Usar configuração global",
+    "cancelExport": "Cancelar exportação",
+    "quickSettings": "Configurações rápidas",
+    "globalSettings": "Configurações globais",
+    "stackedOnGlobal": "Esta configuração se acumula sobre a seguinte",
+    "globalSetting": "configuração global",
+    "inheritedFromGlobal": "Herdada de",
+    "appSpecificConfig": "Configuração específica do app",
+    "interfaceSimple": "Interface simples",
+    "interfaceAdvanced": "Interface avançada",
+    "interfaceDeveloper": "Interface de desenvolvedor",
+    "subsystem": {
+      "core": {
+        "name": "Núcleo"
+      },
+      "dns": {
+        "name": "DNS seguro"
+      },
+      "filter": {
+        "name": "Filtro de privacidade"
+      },
+      "history": {
+        "name": "Histórico de rede"
+      },
+      "spn": {
+        "name": "SPN"
+      },
+      "splittun": {
+        "name": "Túnel dividido"
+      }
+    },
+    "failedSaveSetting": "Falha ao salvar a configuração",
+    "confirmRestart": "Deseja reiniciar o Portmaster agora?",
+    "category": {
+      "general": "Geral",
+      "advanced": "Avançado",
+      "development": "Desenvolvimento",
+      "user_interface": "Interface do usuário",
+      "updates": "Atualizações",
+      "metrics": "Métricas",
+      "network_service": "Serviço de rede",
+      "rules": "Regras",
+      "filter_lists": "Listas de filtros",
+      "dns_filtering": "Filtragem DNS",
+      "network_scope": "Escopo de rede",
+      "connection_types": "Tipos de conexão",
+      "routing": "Roteamento",
+      "servers": "Servidores",
+      "resolving": "Resolução",
+      "privacy_filter": "Filtro de privacidade",
+      "other": "outro"
+    }
+  },
+  "rules": {
+    "addRule": "Adicionar regra",
+    "removeRules": "Remover regras",
+    "noEntries": "Nenhuma entrada disponível",
+    "applied": "aplicado",
+    "fromGlobalSettings": "das configurações globais",
+    "fromAppSettings": "das configurações do aplicativo",
+    "selectedCount": "{{ count }} regra(s) selecionada(s)",
+    "deletion": "Exclusão de regra",
+    "confirmDeleteSelected": "Deseja excluir as regras selecionadas",
+    "updated": "Regras atualizadas",
+    "ruleCreated": "Nova regra criada com sucesso.",
+    "ruleRemoved": "Regra correspondente removida com sucesso.",
+    "failedUpdate": "Falha ao atualizar as regras"
+  },
+  "spn": {
+    "title": "Safing Privacy Network",
+    "status": "Situação",
+    "connected": "Conectado",
+    "disconnected": "Desconectado",
+    "connecting": "Conectando",
+    "disabled": "Desativado",
+    "enableToStart": "Ative o SPN para começar a usar.",
+    "exit": "Saída do SPN",
+    "increaseProtection": "Aumentar a proteção de privacidade",
+    "youreProtected": "Você está protegido",
+    "connectingToSPN": "Conectando ao SPN ...",
+    "map": "Mapa",
+    "nodes": "Nós",
+    "routes": "Rotas",
+    "identities": "Identidades",
+    "home": "Início",
+    "exitNode": "Nó de saída",
+    "entryNode": "Nó de entrada",
+    "transit": "Trânsito",
+    "load": "Carga",
+    "latency": "Latência",
+    "countries": "Países",
+    "loadingData": "Carregando dados, aguarde ...",
+    "login": "Entrar",
+    "enableSPN": "Ativar o SPN",
+    "pricing": "Preços",
+    "proTip": "Dica pro",
+    "statistics": "Estatísticas",
+    "totalNodes": "Total de nós",
+    "bySafing": "pela Safing",
+    "byCommunity": "pela Comunidade",
+    "safingNodes": "Nós da Safing",
+    "communityNodes": "Nós da comunidade",
+    "usedAsTransit": "usado como trânsito",
+    "usedAsExit": "usado como saída",
+    "clickCountryForDetails": "Clique no país para ver detalhes",
+    "exitNodes": "Nós de saída",
+    "nodesInUse": "Nós em uso",
+    "appsExitingInCountry": "Os seguintes apps têm conexões roteadas pelo SPN e usam um nó de saída em {{countryName}} ({{countryCode}}):",
+    "connections": "conexões",
+    "name": "Nome",
+    "operator": "Operador",
+    "usedAs": "Usado como",
+    "capacity": "Capacidade",
+    "homeNode": "Nó inicial",
+    "transitNode": "Nó de trânsito",
+    "showDetails": "Ver detalhes",
+    "showExitConnections": "Ver conexões de saída",
+    "copyNodeID": "Copiar ID do nó",
+    "runBy": "Operado por",
+    "nodeRunBy": "Este nó do SPN é operado por",
+    "verifiedOperator": "Operador verificado: {{owner}}",
+    "community": "Comunidade",
+    "nodeOffline": "O nó está offline",
+    "nodeHasIssues": "O nó tem problemas",
+    "details": "Detalhes",
+    "verifiedOwner": "Proprietário verificado",
+    "firstSeen": "Visto pela primeira vez",
+    "states": "Estados",
+    "sessionActive": "Sessão ativa",
+    "hopDistance": "Distância em saltos",
+    "hops": "SALTOS",
+    "exitConnections": "Conexões de saída",
+    "showExitInMonitor": "Mostrar conexões de saída no monitor.",
+    "route": "Rota",
+    "connectedNodes": "Nós conectados",
+    "homeNodeHelp": "Este nó não conhece os destinos das suas conexões, mas pode saber onde você está",
+    "exitNodeHelp": "Este nó não sabe quem você é, mas conhece o destino das conexões para as quais é usado como nó de saída",
+    "transitNodeHelp": "Este nó não sabe quem você é nem para onde está se conectando",
+    "failsafeBlocking": "Bloqueio de segurança ativado",
+    "failedToConnect": "Falha do SPN ao conectar",
+    "homeEntryNode": "Nó inicial (entrada) do SPN",
+    "connectedTo": "Conectado a",
+    "uplinkEncrypted": "O uplink é sempre criptografado",
+    "builtWithTransport": "Construído com transporte/isca",
+    "tips": {
+      "ctrlClick": "Mantenha a tecla <b><pre>CTRL</pre></b> pressionada e clique em um nó no mapa para abrir imediatamente o diálogo de detalhes do nó.",
+      "shiftClick": "Mantenha a tecla <b><pre>SHIFT</pre></b> pressionada para abrir mais de uma sobreposição de nó ao clicar no ícone do nó.",
+      "moveOverlay": "Para manter as sobreposições de nós abertas, mova-as usando o ícone de mover. Clique duas vezes para restaurar a posição da sobreposição no mapa.",
+      "countryClick": "Clique em um país para obter mais informações sobre todos os nós daquele país e uma lista de apps que usam nós do país como identidade."
+    },
+    "carousel": {
+      "multipleIdentities": "Obtenha múltiplas identidades para cada app",
+      "multipleIdentitiesDesc": "Obtenha automaticamente uma vasta quantidade de identidades (endereços IP). O SPN calcula um caminho individual para cada conexão através da rede de privacidade. Distribua suas conexões pelo mundo, sem esforço.",
+      "accessRegional": "Acesse facilmente conteúdo regional",
+      "accessRegionalDesc": "Um site está bloqueado ou restrito no seu país? Como o SPN faz essa conexão sair perto do servidor de destino, o conteúdo é desbloqueado automaticamente. O SPN tem melhor cobertura na Europa e na América do Norte.",
+      "adjustPrivacy": "Ajuste facilmente",
+      "yourPrivacy": "sua privacidade",
+      "adjustPrivacyDesc": "O SPN simplesmente funciona e faz o trabalho pesado por você. Mas, é claro, você pode configurar facilmente as opções para atender às suas necessidades: exclua certos apps e domínios do SPN. Ou nunca saia em países específicos. E muito mais...",
+      "builtFromScratch": "Construído do zero, para",
+      "builtFromScratchDesc": "O SPN foi construído do zero. A privacidade está integrada nele. Inspirado pelo Tor, ele vem com roteamento em cebola e criptografia de última geração. Totalmente aberto, para que todas as nossas afirmações possam ser validadas.",
+      "byeByeVpns": "Adeus, VPNs",
+      "byeByeVpnsDesc": "A tecnologia VPN NÃO foi criada para a privacidade do usuário, mas para a segurança das empresas. Por isso, você só pode confiar na política de um provedor de VPN — e muitos já foram pegos abusando dos dados dos usuários. Sinceramente, o melhor caminho: simplesmente pare de pagar por tecnologia ultrapassada.",
+      "mostVpns": "A maioria das VPNs",
+      "readComparisonBlog": "Ler o blog de comparação",
+      "multipleIdentitiesSimultaneous": "Múltiplas identidades (simultâneas)",
+      "individualAppsSettings": "Configurações individuais por app",
+      "easySetup": "Configuração fácil",
+      "browserOnly": "Somente navegador",
+      "availability": "Disponibilidade",
+      "openSource": "Código aberto",
+      "builtForPrivacy": "Feito para privacidade"
+    },
+    "networkStatus": {
+      "title": "Status da rede",
+      "loading": "Carregando o status da rede ...",
+      "openOnGithub": "Abrir no Github",
+      "opened": "aberto",
+      "closed": "fechado",
+      "by": "por"
+    },
+    "loggingIn": "Login no SPN",
+    "loggingOut": "Logout do SPN"
+  },
+  "support": {
+    "title": "Suporte",
+    "getHelp": "Obter ajuda",
+    "reportBug": "Relatar um bug",
+    "documentation": "Documentação",
+    "community": "Comunidade",
+    "email": "Suporte por e-mail",
+    "github": "Issues no GitHub",
+    "discord": "Discord",
+    "includedDebugInfo": "Informações de depuração incluídas",
+    "ticket": "Ticket de suporte",
+    "submitTicket": "Enviar ticket",
+    "debugInfo": "Informações de depuração",
+    "systemInfo": "Informações do sistema",
+    "logs": "Registros",
+    "copyToClipboard": "Copiar para a área de transferência",
+    "downloadLogs": "Baixar registros",
+    "openOnGithub": "Abrir no GitHub",
+    "createOnGithub": "Criar no GitHub",
+    "sendPrivateTicket": "Enviar ticket privado",
+    "relatedIssues": "Issues relacionadas",
+    "publicIssuesRelated": "Issues públicas relacionadas ao seu título:",
+    "noRelatedIssuesFound": "Nenhuma issue relacionada encontrada.",
+    "opened": "aberta",
+    "closed": "fechada",
+    "debugInfoDescription": "As informações de depuração a seguir serão enviadas junto com seu relatório. Verifique-as e remova informações potencialmente sensíveis. As informações de depuração enviadas com seus relatórios serão salvas no servidor de paste privado da Safing e poderão ser vistas pela URL gerada. Os dados são destruídos automaticamente após um mês.",
+    "portmasterVersion": "Versão do Portmaster",
+    "builtOn": "compilado em",
+    "page": {
+      "sections": {
+        "resources": "Recursos",
+        "communities": "Comunidades e suporte",
+        "makeReport": "Fazer um relatório"
+      },
+      "wiki": {
+        "title": "📘 Wiki e FAQ do Portmaster",
+        "shortHelp": "Pesquise a base de conhecimento e as FAQ do Portmaster."
+      },
+      "handbook": {
+        "title": "🔖 Manual de configurações",
+        "shortHelp": "Documento de referência com todas as configurações do Portmaster."
+      },
+      "blog": {
+        "title": "📑 Blog da Safing",
+        "shortHelp": "Leia nossas publicações no blog e anúncios."
+      },
+      "discord": {
+        "title": "Venha para o Discord",
+        "shortHelp": "Obtenha ajuda da comunidade e do nosso bot de IA no Discord."
+      },
+      "mastodon": {
+        "title": "Siga-nos no Mastodon",
+        "shortHelp": "Receba atualizações e piadas sobre privacidade no Mastodon."
+      },
+      "twitter": {
+        "title": "Siga-nos no Twitter",
+        "shortHelp": "Receba atualizações e piadas sobre privacidade no Twitter."
+      },
+      "email": {
+        "title": "Suporte da Safing por e-mail",
+        "shortHelp": "Como assinante, fale diretamente com a equipe da Safing."
+      },
+      "reportBug": {
+        "title": "🐞 Relatar um bug",
+        "shortHelp": "Encontrou um bug? Relate sua descoberta e deixe o Portmaster melhor para todos.",
+        "repoHelp": "Onde o bug aconteceu?"
+      },
+      "feedback": {
+        "title": "💡 Sugerir uma melhoria",
+        "shortHelp": "Sugira um aprimoramento ou um novo recurso para o Portmaster.",
+        "repoHelp": "O que você gostaria de melhorar?"
+      },
+      "compatibility": {
+        "title": "📝 Fazer um relatório de compatibilidade",
+        "shortHelp": "Relate a compatibilidade (ou a falta dela) do Portmaster com distribuições Linux, clientes VPN ou softwares em geral."
+      }
+    },
+    "form": {
+      "reportBug": {
+        "whatHappened": {
+          "title": "O que aconteceu?",
+          "help": "Descreva em detalhes o que aconteceu"
+        },
+        "expected": {
+          "title": "O que você esperava que acontecesse?",
+          "help": "Descreva o que esperava que acontecesse em vez disso"
+        },
+        "reproduce": {
+          "title": "Como você reproduziu o problema?",
+          "help": "Descreva como reproduzir o problema"
+        },
+        "additionalInfo": {
+          "title": "Informações adicionais",
+          "help": "Forneça detalhes extras, se necessário"
+        }
+      },
+      "feedback": {
+        "addOrChange": {
+          "title": "O que você gostaria de adicionar ou alterar?"
+        },
+        "whyNeeded": {
+          "title": "Por que você e outras pessoas precisam disso?"
+        }
+      },
+      "compatibility": {
+        "whatWorked": {
+          "title": "O que funcionou?",
+          "help": "Descreva o que funcionou"
+        },
+        "whatDidntWork": {
+          "title": "O que não funcionou?",
+          "help": "Descreva em detalhes o que não funcionou"
+        },
+        "additionalInfo": {
+          "title": "Informações adicionais",
+          "help": "Forneça detalhes extras, se necessário"
+        }
+      },
+      "debugDataFailed": "Falha ao obter os dados de depuração",
+      "copiedToClipboard": "Copiado para a área de transferência",
+      "copyFailed": "Falha ao copiar para a área de transferência",
+      "dialog": {
+        "githubCaption": "Cuidado",
+        "githubHeader": "Criar issue no GitHub",
+        "githubMessage": "Você pode criar a issue facilmente com sua própria conta do GitHub. Ou criar a issue do GitHub de forma privada, mas aí não teremos como conversar com você para obter mais informações.",
+        "githubWithoutAccount": "Criar sem conta",
+        "githubUseAccount": "Usar minha conta",
+        "contactCaption": "Informação",
+        "contactHeader": "Como devemos manter contato?",
+        "contactMessage": "Informe seu endereço de e-mail para que possamos conversar até o problema ser resolvido.",
+        "contactEmailPlaceholder": "E-mail opcional",
+        "contactCreate": "Criar ticket"
+      }
+    }
+  },
+  "notifications": {
+    "title": "Notificações",
+    "notification": "Notificação",
+    "broadcastNotification": "Notificação de broadcast",
+    "noNotifications": "Nenhuma notificação",
+    "markAllRead": "Marcar todas como lidas",
+    "clearAll": "Limpar tudo",
+    "new": "Nova",
+    "read": "Lida",
+    "failedPerformAction": "Falha ao executar a ação: {{error}}",
+    "cannotHandleActionType": "Não é possível tratar o tipo de ação {{type}}"
+  },
+  "prompts": {
+    "title": "Solicitações de conexão",
+    "noPrompts": "Sem solicitações",
+    "allow": "Permitir",
+    "block": "Bloquear",
+    "allowOnce": "Permitir uma vez",
+    "blockOnce": "Bloquear uma vez",
+    "allowAlways": "Permitir sempre",
+    "blockAlways": "Bloquear sempre",
+    "remember": "Lembrar esta escolha",
+    "perConnection": "Por conexão",
+    "allowAll": "Permitir tudo",
+    "blockAll": "Bloquear tudo",
+    "defaultAction": "Ação padrão",
+    "allowApp": "Permitir app",
+    "blockApp": "Bloquear app",
+    "changeDefault": "Alterar padrão",
+    "more": "mais",
+    "showLess": "Mostrar menos",
+    "allowDomain": "Permitir domínio",
+    "allowIp": "Permitir IP",
+    "blockDomain": "Bloquear domínio",
+    "blockIp": "Bloquear IP",
+    "someAppsWantToConnect": "Alguns aplicativos querem estabelecer conexões:"
+  },
+  "network": {
+    "rating": "Classificação da rede",
+    "trusted": "Confiável",
+    "untrusted": "Não confiável",
+    "danger": "Perigo",
+    "home": "Residencial",
+    "public": "Pública",
+    "unknown": "Desconhecida",
+    "notRoutedThroughSpn": "As conexões de {{ app }} não foram roteadas pelo SPN."
+  },
+  "security": {
+    "status": "Status de segurança",
+    "secure": "Seguro",
+    "warning": "Aviso",
+    "critical": "Crítico",
+    "protection": "Proteção",
+    "enabled": "Ativada",
+    "disabled": "Desativada",
+    "paused": "Pausada"
+  },
+  "time": {
+    "created": "Criado",
+    "lastEdited": "Última edição",
+    "seconds": "{{count}} segundos",
+    "minutes": "{{count}} minutos",
+    "hours": "{{count}} horas",
+    "days": "{{count}} dias",
+    "weeks": "{{count}} semanas",
+    "months": "{{count}} meses",
+    "years": "{{count}} anos",
+    "ago": "atrás",
+    "in": "em"
+  },
+  "account": {
+    "details": "Detalhes da conta",
+    "yourPackage": "Seu pacote",
+    "accessUntil": "Acesso até",
+    "yourSubscription": "Sua assinatura",
+    "nextPaymentDate": "Data do próximo pagamento",
+    "accessPaidUntil": "Acesso pago até",
+    "username": "Nome de usuário",
+    "password": "Senha",
+    "deviceName": "Nome do dispositivo",
+    "accountState": "Estado da conta",
+    "features": "Recursos",
+    "deviceID": "ID do dispositivo",
+    "loggedInSince": "Conectado desde",
+    "login": {
+      "title": "Login da conta Safing",
+      "unlockFeatures": "Desbloqueie recursos poderosos.",
+      "forcedLogout": "Você foi desconectado pelo servidor de contas.",
+      "checkAccount": "Verifique sua conta.",
+      "yourAccount": "sua conta",
+      "signIn": "ENTRAR",
+      "signUpSubscribe": "Cadastrar e assinar"
+    }
+  },
+  "errors": {
+    "connectionFailed": "Falha na conexão",
+    "loadingFailed": "Falha ao carregar os dados",
+    "saveFailed": "Falha ao salvar",
+    "unknownError": "Ocorreu um erro desconhecido",
+    "networkError": "Erro de rede",
+    "serverError": "Erro do servidor",
+    "notFound": "Não encontrado",
+    "unauthorized": "Não autorizado",
+    "forbidden": "Proibido"
+  },
+  "service": {
+    "connecting": "Conectando ao serviço do sistema ...",
+    "notRunning": "O serviço do sistema do Portmaster não está em execução:",
+    "startNow": "Iniciar agora",
+    "notFound": "Falha ao encontrar o serviço do sistema do Portmaster.",
+    "reinstall": "Reinstale o aplicativo.",
+    "getHelp": "Obter ajuda",
+    "unsupportedManager": "Seu gerenciador de serviços do sistema não é suportado. Certifique-se de que o Portmaster esteja em execução.",
+    "unknownError": "Erro desconhecido:"
+  },
+  "intro": {
+    "step1": {
+      "title": "O Portmaster protege sua privacidade",
+      "description": "O Portmaster aprimora sua privacidade com padrões poderosos — sem necessidade de configuração! É claro que você pode personalizar tudo conforme suas necessidades.",
+      "quickSetup": "Configuração rápida"
+    },
+    "step2": {
+      "title": "Rastreadores são bloqueados em todo o sistema",
+      "description": "O Portmaster bloqueia automaticamente anúncios, rastreadores e hosts de malware em todo o dispositivo. O Portmaster sabe o que bloquear por meio de listas de domínios confiáveis, que também são usadas por bloqueadores de anúncios nos navegadores etc. Você sempre pode personalizar isso nas configurações."
+    },
+    "step3": {
+      "title": "DNS seguro para todas as conexões",
+      "description": "O Portmaster criptografa automaticamente todas as suas consultas DNS para protegê-las de olhares curiosos. O Portmaster define um provedor padrão, mas você pode sempre mudar para um provedor DNS-over-TLS personalizado nas configurações globais."
+    },
+    "step4": {
+      "title": "Aprenda mais enquanto explora",
+      "description": "O Portmaster tem muito mais a oferecer. Quando decidir se aprofundar, você pode sempre clicar em um ícone de informação para saber mais sobre um recurso. Fique de olho neles!",
+      "clickMe": "Clique em mim!"
+    }
+  },
+  "dialogs": {
+    "mergeProfileDescription": "Selecione o perfil principal. Todos os outros perfis selecionados serão mesclados no perfil principal, copiando metadados, assinaturas e ícones para um novo perfil. Apenas as configurações do perfil principal serão mantidas.",
+    "primaryProfile": "Perfil principal",
+    "newProfileName": "Nome do novo perfil",
+    "newProfileNamePlaceholder": "Nome do novo perfil",
+    "merge": "Mesclar",
+    "editAppProfile": "Editar perfil do app",
+    "createNewAppProfile": "Criar novo perfil de app",
+    "general": "Geral",
+    "processMatching": "Correspondência de processos",
+    "configureBasicInfo": "Configure as informações básicas do perfil, como o nome, a descrição e, opcionalmente, o ícone do perfil.",
+    "chooseIcon": "Escolher ícone",
+    "resetIcon": "Redefinir ícone",
+    "iconRequirements": "O ícone deve ter menos de 10kB e suas dimensões não podem exceder 512x512 px. Apenas arquivos JPG e PNG são suportados.",
+    "fingerprintDescription": "Este perfil será aplicado a processos que correspondam a uma das seguintes assinaturas:",
+    "noFingerprints": "Nenhuma assinatura configurada. Pressione 'Adicionar novo' para começar.",
+    "addNew": "Adicionar novo",
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "confirmDelete": "Tem certeza de que deseja excluir isto?",
+    "import": "Importar",
+    "export": "Exportar",
+    "importSettings": "Importar configurações",
+    "exportSettings": "Exportar configurações",
+    "selectFile": "Selecionar arquivo",
+    "downloadFile": "Baixar arquivo",
+    "closeUI": "Fechar a interface do usuário",
+    "closeUIMessage": "Fechar a interface do usuário não desliga o Portmaster. Você pode desligar o Portmaster nas Configurações ou no ícone da bandeja.",
+    "neverShowAgain": "Nunca mostrar novamente",
+    "closeUIButton": "Fechar interface",
+    "progress": {
+      "status": "Situação",
+      "uploadingDebug": "Enviando dados de depuração ...",
+      "creatingIssue": "Criando issue no GitHub ...",
+      "creatingTicket": "Criando ticket de suporte privado ...",
+      "ticketPrepared": "Ticket preparado com sucesso",
+      "ticketCreated": "Ticket criado com sucesso!",
+      "useButtonToOpen": "Use o botão a seguir para abrir o formulário de issue do GitHub já preenchido:",
+      "createIssue": "Criar issue",
+      "issueCreatedSuccess": "Criamos a issue no GitHub para você com sucesso.",
+      "useFollowingLink": "Use o link a seguir para verificar atualizações:",
+      "willContactYou": "Entraremos em contato o mais breve possível.",
+      "failedToCreate": "Falha ao criar o ticket de suporte",
+      "errorOccurred": "Ocorreu um erro ao criar seu ticket de suporte:",
+      "openIssue": "Abrir issue",
+      "copyUrl": "Copiar URL"
+    },
+    "exportDialog": {
+      "settingsExport": "Exportação de configurações",
+      "profileExport": "Exportação de perfil",
+      "copyToClipboard": "Copiar para a área de transferência",
+      "settingsExportHint": "Selecione todas as configurações que deseja exportar e pressione \"Salvar\" para gerar a exportação. Observe que configurações com padrões do sistema não podem ser exportadas e ficam ocultas."
+    },
+    "importDialog": {
+      "importSettings": "Importar configurações",
+      "importProfile": "Importar perfil",
+      "pasteContent": "Cole o \"Conteúdo da exportação\" ou use \"Escolher arquivo\" para selecionar um do seu disco.",
+      "configuration": "Configuração",
+      "resetSettings": "Redefinir todas as configurações para o padrão antes de importar",
+      "allowUnknown": "Permitir configurações desconhecidas",
+      "allowReplace": "Permitir substituir um perfil existente",
+      "autoRestart": "Reiniciar o Portmaster automaticamente após uma importação bem-sucedida",
+      "warningUnknown": "Esta exportação contém configurações desconhecidas. Para importá-la, você deve ativar \"Permitir configurações desconhecidas\".",
+      "warningOverwriteSettings": "Esta exportação substituirá configurações que foram alteradas por você.",
+      "warningOverwriteProfile": "Esta exportação substituirá um perfil existente.",
+      "deleteMergedProfiles": "E exclui {{count}} perfil(is) mesclado(s) anteriormente",
+      "warningRestart": "Esta exportação exigirá a reinicialização do Portmaster para ter efeito.",
+      "chooseFile": "Escolher arquivo"
+    },
+    "processDetails": {
+      "title": "Detalhes do processo",
+      "general": "Geral",
+      "name": "Nome",
+      "user": "Usuário",
+      "processId": "ID do processo",
+      "processGroupId": "ID do grupo de processos",
+      "parentProcessId": "ID do processo pai",
+      "path": "Caminho",
+      "createProfileForPath": "Criar um novo perfil para todos os processos com este caminho",
+      "executableName": "Nome do executável",
+      "commandLine": "Linha de comando",
+      "createProfileForCmdline": "Criar um novo perfil para todos os processos com esta linha de comando",
+      "tags": "Marcadores",
+      "noTags": "Este processo não tem nenhuma tag.",
+      "environment": "Ambiente",
+      "noEnvVars": "Este processo não tem nenhuma variável de ambiente.",
+      "createProfileForEnv": "Criar um novo perfil para todos os processos com esta variável de ambiente"
+    },
+    "edit": {
+      "idPlaceholder": "Um identificador exclusivo do perfil. Deixe vazio para gerar um aleatório.",
+      "name": "Nome",
+      "namePlaceholder": "Um nome para o perfil",
+      "description": "Descrição",
+      "descriptionPlaceholder": "Uma descrição opcional do perfil",
+      "icon": "Ícone",
+      "tag": "Marcador",
+      "commandLine": "Linha de comando",
+      "environment": "Ambiente",
+      "path": "Caminho",
+      "key": "Chave",
+      "equals": "Igual a",
+      "prefix": "Prefixo",
+      "regex": "Expressão regular",
+      "value": "Valor",
+      "copySettings": "Copiar configurações",
+      "selectProfileToCopy": "Selecione um perfil do qual copiar as configurações:",
+      "searchProfiles": "Pesquisar perfis",
+      "add": "Adicionar",
+      "copySettingsInfo": "As configurações serão copiadas de todos os perfis especificados, em ordem, com as configurações dos perfis superiores tendo precedência. Configurações existentes podem ser substituídas."
+    }
+  },
+  "config": {
+    "core/apiKeys": {
+      "name": "Chaves de API",
+      "description": "Definir chaves de API para acesso privilegiado"
+    },
+    "core/automaticIntelUpdates": {
+      "name": "Atualizações de inteligência automáticas",
+      "description": "Baixar dados de inteligência automaticamente"
+    },
+    "core/automaticUpdates": {
+      "name": "Atualizações de software automáticas",
+      "description": "Baixar atualizações de software automaticamente"
+    },
+    "core/devMode": {
+      "name": "Modo de desenvolvimento",
+      "description": "Remover restrições de segurança para depuração"
+    },
+    "core/enableProcessDetection": {
+      "name": "Detecção de processos",
+      "description": "Atribuir o tráfego de rede aos processos"
+    },
+    "core/expertiseLevel": {
+      "name": "Modo da interface",
+      "description": "Quantidade de configurações exibidas"
+    },
+    "core/listenAddress": {
+      "name": "Endereço da API",
+      "description": "IP e porta para a API interna"
+    },
+    "core/locale": {
+      "name": "Formato de hora",
+      "description": "Formato de hora e data"
+    },
+    "core/log/level": {
+      "name": "Nível de log",
+      "description": "Nível de detalhe do log"
+    },
+    "core/metrics/comment": {
+      "name": "Comentário das métricas",
+      "description": "Rótulo de comentário das métricas"
+    },
+    "core/metrics/instance": {
+      "name": "Instância das métricas",
+      "description": "Nome da instância Prometheus"
+    },
+    "core/metrics/push": {
+      "name": "Enviar métricas",
+      "description": "URL para envio de métricas"
+    },
+    "core/networkService": {
+      "name": "Serviço de rede",
+      "description": "Usar como serviço de rede"
+    },
+    "core/releaseChannel": {
+      "name": "Canal de versão",
+      "description": "Estável para estabilidade, Beta para novos recursos"
+    },
+    "core/releaseLevel": {
+      "name": "Estabilidade dos recursos",
+      "description": "Experimentar recursos instáveis"
+    },
+    "core/useSystemNotifications": {
+      "name": "Notificações",
+      "description": "Enviar notificações na área de trabalho"
+    },
+    "dns/dontResolveSpecialDomains": {
+      "name": "Bloquear TLDs especiais",
+      "description": "Bloquear .onion, .i2p etc."
+    },
+    "dns/listenAddress": {
+      "name": "Endereço do servidor DNS",
+      "description": "IP e porta para o DNS interno"
+    },
+    "dns/nameserverRetryRate": {
+      "name": "Nova tentativa do DNS",
+      "description": "Intervalo de nova tentativa para DNS com falha"
+    },
+    "dns/nameservers": {
+      "name": "Servidores DNS",
+      "description": "Servidores para resolução DNS"
+    },
+    "dns/noAssignedNameservers": {
+      "name": "Ignorar DNS do sistema",
+      "description": "Ignorar servidores DNS do sistema"
+    },
+    "dns/noInsecureProtocols": {
+      "name": "Somente DNS seguro",
+      "description": "Não usar DNS simples"
+    },
+    "dns/noMulticastDNS": {
+      "name": "Ignorar DNS multicast",
+      "description": "Não usar mDNS"
+    },
+    "dns/useStaleCache": {
+      "name": "Usar cache DNS",
+      "description": "Usar o cache mesmo expirado"
+    },
+    "filter/askTimeout": {
+      "name": "Tempo limite da solicitação",
+      "description": "Tempo de espera pela resposta da solicitação"
+    },
+    "filter/askWithSystemNotifications": {
+      "name": "Solicitações na área de trabalho",
+      "description": "Enviar solicitações para a área de trabalho"
+    },
+    "filter/blockInbound": {
+      "name": "Bloquear entradas",
+      "description": "Bloquear conexões de entrada"
+    },
+    "filter/blockInternet": {
+      "name": "Bloquear internet",
+      "description": "Bloquear acesso à internet"
+    },
+    "filter/blockLAN": {
+      "name": "Bloquear LAN",
+      "description": "Bloquear rede local"
+    },
+    "filter/blockLocal": {
+      "name": "Bloquear localhost",
+      "description": "Bloquear conexões internas"
+    },
+    "filter/blockP2P": {
+      "name": "Bloquear P2P",
+      "description": "Bloquear conexões diretas"
+    },
+    "filter/customListFile": {
+      "name": "Lista de filtros personalizada",
+      "description": "Caminho para o arquivo de filtros"
+    },
+    "filter/defaultAction": {
+      "name": "Ação padrão",
+      "description": "Ação quando nenhuma regra corresponde"
+    },
+    "filter/disableAutoPermit": {
+      "name": "Desativar permissão automática",
+      "description": "Desativar a permissão automática"
+    },
+    "filter/dnsQueryInterception": {
+      "name": "DNS transparente",
+      "description": "Interceptar consultas DNS"
+    },
+    "filter/domainHeuristics": {
+      "name": "Heurística de domínios",
+      "description": "Bloquear domínios suspeitos"
+    },
+    "filter/enable": {
+      "name": "Filtro de privacidade",
+      "description": "Ativar o filtro de privacidade"
+    },
+    "filter/endpoints": {
+      "name": "Regras de saída",
+      "description": "Regras para conexões de saída"
+    },
+    "filter/includeCNAMEs": {
+      "name": "Bloquear aliases de domínio",
+      "description": "Bloquear aliases CNAME"
+    },
+    "filter/includeSubdomains": {
+      "name": "Bloquear subdomínios",
+      "description": "Bloquear subdomínios das listas"
+    },
+    "filter/lists": {
+      "name": "Listas de filtros",
+      "description": "Ativar listas de filtros"
+    },
+    "filter/permanentVerdicts": {
+      "name": "Veredictos permanentes",
+      "description": "Melhorar o desempenho"
+    },
+    "filter/preventBypassing": {
+      "name": "Impedir desvio de DNS",
+      "description": "Impedir o desvio de DNS"
+    },
+    "filter/removeBlockedDNS": {
+      "name": "Rejeitar IPs bloqueados",
+      "description": "Rejeitar endereços IP bloqueados"
+    },
+    "filter/removeOutOfScopeDNS": {
+      "name": "DNS split-view",
+      "description": "Dividir DNS global/privado"
+    },
+    "filter/serviceEndpoints": {
+      "name": "Regras de entrada",
+      "description": "Regras para conexões de entrada"
+    },
+    "history/enable": {
+      "name": "Histórico de rede",
+      "description": "Salvar o histórico de conexões"
+    },
+    "history/keep": {
+      "name": "Manter histórico",
+      "description": "Dias de retenção do histórico"
+    },
+    "spn/dnsExitPolicy": {
+      "name": "Regras de saída DNS",
+      "description": "Países para nós de saída DNS"
+    },
+    "spn/enable": {
+      "name": "Módulo SPN",
+      "description": "Ativar o módulo SPN"
+    },
+    "spn/exitHubPolicy": {
+      "name": "Regras de saída",
+      "description": "Países para nós de saída"
+    },
+    "spn/homePolicy": {
+      "name": "Regras do nó inicial",
+      "description": "Países para o nó inicial"
+    },
+    "spn/routingAlgorithm": {
+      "name": "Algoritmo do SPN",
+      "description": "Equilibrar velocidade e privacidade"
+    },
+    "spn/specialAccessCode": {
+      "name": "Código de acesso SPN",
+      "description": "Código para acesso de teste"
+    },
+    "spn/transitHubPolicy": {
+      "name": "Nós de trânsito",
+      "description": "Países para nós de trânsito"
+    },
+    "spn/trustNodes": {
+      "name": "Nós confiáveis",
+      "description": "Nós da comunidade em que confiar"
+    },
+    "spn/usagePolicy": {
+      "name": "Regras do SPN",
+      "description": "Sites para rotear pelo SPN"
+    },
+    "spn/use": {
+      "name": "Usar SPN",
+      "description": "Proteger o tráfego pelo SPN"
+    },
+    "spn/useCommunityNodes": {
+      "name": "Nós da comunidade",
+      "description": "Usar nós que não são da Safing"
+    },
+    "splittun/enable": {
+      "name": "Módulo de túnel dividido",
+      "description": "Iniciar o módulo de túnel dividido. Se desativado, a funcionalidade de túnel dividido fica totalmente desabilitada neste dispositivo."
+    },
+    "splittun/use": {
+      "name": "Usar túnel dividido",
+      "description": "Rotear tráfego específico por uma interface de rede diferente, ignorando o roteamento padrão do sistema (útil para evitar VPNs em determinados apps).\n\nAo ativar esta opção e deixar a opção Interface de rede vazia, o Portmaster tentará rotear seu tráfego pela interface de rede física padrão.\n\nImportante: o SPN tem precedência sobre o túnel dividido. Para usar o túnel dividido com o SPN, configure o SPN por app ou defina exceções que permitam que o túnel dividido tenha efeito."
+    },
+    "splittun/networkInterface": {
+      "name": "Interface de rede",
+      "description": "Especifique a interface de rede pela qual o tráfego do túnel dividido será roteado. Você pode defini-la por:\n- Nome da interface: \"Ethernet\", \"Wi-Fi\", \"wlan0\" etc.\n- Endereço IP da interface: \"192.168.1.1\", \"10.0.0.1\" etc.\n- Endereço MAC da interface: \"00:1A:2B:3C:4D:5E\", \"01:23:45:67:89:AB\" etc.\n\nDeixe vazio para que o Portmaster detecte a interface de rede física e ignore interfaces VPN virtuais. Isso ajuda a evitar túneis VPN. Para maior confiabilidade, você pode especificar a interface manualmente caso o valor vazio não funcione como esperado.\n\nImportante: a conexão será encerrada se a interface de rede não puder ser detectada ou ficar indisponível.\n\nImportante: o SPN tem precedência sobre o túnel dividido. Para usar o túnel dividido com o SPN, configure o SPN por app ou defina exceções que permitam que o túnel dividido tenha efeito."
+    },
+    "splittun/usagePolicy": {
+      "name": "Regras do túnel dividido",
+      "description": "Personalize as regras de quais conexões devem ou não ser roteadas pelo túnel dividido. Ativo somente se \"Usar túnel dividido\" estiver ativado.\n\nImportante: o SPN tem precedência sobre o túnel dividido. Para usar o túnel dividido com o SPN, configure o SPN por app ou defina exceções que permitam que o túnel dividido tenha efeito."
+    },
+    "spn/publicHub/name": {
+      "name": "Nome",
+      "description": "Nome legível do Hub."
+    },
+    "spn/publicHub/group": {
+      "name": "Grupo",
+      "description": "Nome do grupo de hubs ao qual este Hub pertence."
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "Endereço de contato",
+      "description": "Endereço de contato pelo qual o operador do Hub pode ser alcançado."
+    },
+    "spn/publicHub/contactService": {
+      "name": "Serviço de contato",
+      "description": "Nome do serviço ao qual o endereço de contato corresponde, se não for e-mail."
+    },
+    "spn/publicHub/hosters": {
+      "name": "Provedores de hospedagem",
+      "description": "Lista de todas as entidades e organizações envolvidas na hospedagem deste Hub."
+    },
+    "spn/publicHub/datacenter": {
+      "name": "Centro de dados",
+      "description": "Identificador do datacenter onde este Hub está hospedado."
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "Endereço IPv4 deste Hub. Deve ser acessível globalmente."
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "Endereço IPv6 deste Hub. Deve ser acessível globalmente."
+    },
+    "spn/publicHub/transports": {
+      "name": "Transportes",
+      "description": "Lista de transportes suportados por este Hub."
+    },
+    "spn/publicHub/entry": {
+      "name": "Entrada",
+      "description": "Definir uma política de entrada. O formato é o mesmo usado nas listas de endpoints. O padrão é permitir."
+    },
+    "spn/publicHub/exit": {
+      "name": "Saída",
+      "description": "Definir uma política de saída. O formato é o mesmo usado nas listas de endpoints. O padrão é permitir."
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "Permitir conexões não criptografadas",
+      "description": "Anunciar que este Hub está disponível para tratar conexões não criptografadas, conforme detectado pelos clientes."
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "Conectar somente por IPs anunciados",
+      "description": "Conectar apenas a partir dos endereços IP anunciados (vincular a eles)."
+    },
+    "filter/excludePaths": {
+      "name": "Pastas excluídas",
+      "description": "Programas iniciados a partir destas pastas ou de suas subpastas ignoram completamente o filtro de privacidade: sem solicitações, sem bloqueios e sem filtragem de DNS."
+    },
+    "failedGenerateExport": "Falha ao gerar a exportação"
+  },
+  "folderExclusions": {
+    "title": "Escolher uma pasta",
+    "select": "Selecionar esta pasta",
+    "up": "Acima",
+    "refresh": "Atualizar",
+    "manualPath": "Ou informe o caminho manualmente",
+    "add": "Adicionar",
+    "empty": "Nenhuma subpasta",
+    "loading": "Carregando…",
+    "errorTitle": "Não é possível abrir a pasta",
+    "drives": "Unidades",
+    "browse": "Procurar…",
+    "rootHint": "Uma unidade inteira não pode ser excluída — abra uma pasta dentro dela.",
+    "truncated": "Mostrando apenas as primeiras 500 pastas — digite o caminho completo para abrir outra."
+  },
+  "ui": {
+    "tipup": {
+      "tip": "Dica",
+      "next": "Avançar",
+      "readMore": "Leia mais"
+    },
+    "pagination": {
+      "previous": "Anterior",
+      "next": "Avançar"
+    },
+    "select": {
+      "selectedCount": "{{count}} selecionados",
+      "add": "Adicionar"
+    }
+  },
+  "configValues": {
+    "allow": "Permitir",
+    "block": "Bloquear",
+    "prompt": "Perguntar",
+    "critical": "Crítico",
+    "error": "Erro",
+    "warning": "Aviso",
+    "info": "Informação",
+    "debug": "Depuração",
+    "trace": "Rastreamento",
+    "simple_interface": "Interface simples",
+    "advanced_interface": "Interface avançada",
+    "developer_interface": "Interface de desenvolvedor",
+    "stable": "Estável",
+    "beta": "Beta",
+    "experimental": "Experimental",
+    "support": "Suporte",
+    "staging": "Homologação",
+    "24h_dd_mm_yyyy": "24h DD-MM-AAAA",
+    "12h_mm_dd_yyyy": "12h MM/DD/AAAA",
+    "plain_vpn_mode": "Modo VPN simples",
+    "speed_focused": "Focado em velocidade",
+    "balanced": "Equilibrado",
+    "privacy_focused": "Focado em privacidade"
+  },
+  "configUnits": {
+    "seconds": "segundos",
+    "days": "dias",
+    "minutes": "minutos",
+    "hours": "horas"
+  },
+  "connectionFields": {
+    "domain": "Domínio",
+    "profile": "App",
+    "path": "Caminho do binário",
+    "scope": "Escopo",
+    "as_owner": "Provedor",
+    "country": "País",
+    "direction": "Direção",
+    "started": "Iniciado",
+    "ended": "Encerrado",
+    "remote_ip": "IP remoto",
+    "verdict": "Veredicto",
+    "encrypted": "Criptografado",
+    "internal": "Interno",
+    "asn": "ASN",
+    "tunneled": "SPN ativo",
+    "active": "Ativo",
+    "allowed": "Permitido",
+    "from": "De",
+    "to": "Para",
+    "remote_port": "Porta",
+    "bytes_sent": "Bytes enviados",
+    "bytes_received": "Bytes recebidos"
+  },
+  "features": {
+    "secure_dns": "DNS seguro",
+    "privacy_filter": "Filtro de privacidade",
+    "network_history": "Histórico de rede",
+    "bandwidth_visibility": "Visibilidade de banda",
+    "split_tunneling": "Túnel dividido",
+    "safing_privacy_network": "Safing Privacy Network",
+    "packages": {
+      "free": "Free",
+      "plus": "Plus",
+      "pro": "Pro"
+    }
+  }
+}

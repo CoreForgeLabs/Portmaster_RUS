@@ -95,14 +95,18 @@ Log ("go=" + $go)
 $canon = Join-Path $repo "assets\data\i18n"
 $dst   = Join-Path $repo "desktop\angular\src\assets\i18n"
 
-$node = "C:\Program Files\nodejs\node.exe"
-if (-not (Test-Path $node)) {
-  $nodeCmd = Get-Command node -ErrorAction SilentlyContinue
-  if ($nodeCmd) { $node = $nodeCmd.Source }
-}
+if (-not $node -or -not (Test-Path $node)) { throw "node.exe не найден: без него не сгенерировать реестр языков" }
 
-& $node (Join-Path $repo "scripts\gen-language-index.mjs") --quiet
-if ($LASTEXITCODE -ne 0) { throw ("генерация реестра языков не удалась (exit " + $LASTEXITCODE + ")") }
+# Start-Process, а не "&": в части оболочек $LASTEXITCODE после "&" остаётся пустым
+# и ошибка генерации проходит незамеченной.
+$genLog = Join-Path $env:TEMP ("gen-lang-" + [guid]::NewGuid().ToString("N") + ".log")
+$genErr = $genLog + ".err"
+$genArgs = @((Join-Path $repo "scripts\gen-language-index.mjs"), "--quiet")
+$gen = Start-Process -FilePath $node -ArgumentList $genArgs -Wait -PassThru -NoNewWindow -RedirectStandardOutput $genLog -RedirectStandardError $genErr
+foreach ($f in @($genLog, $genErr)) {
+  if (Test-Path $f) { Get-Content $f | ForEach-Object { if ($_.Trim()) { Log ("  node: " + $_) } }; Remove-Item $f -Force }
+}
+if ($gen.ExitCode -ne 0) { throw ("генерация реестра языков не удалась (exit " + $gen.ExitCode + ")") }
 
 New-Item -ItemType Directory -Force -Path $dst | Out-Null
 $dicts = @(Get-ChildItem -Path $canon -Filter *.json -File)

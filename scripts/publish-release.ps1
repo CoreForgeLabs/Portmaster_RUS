@@ -1,0 +1,364 @@
+﻿#Requires -Version 5.1
+<#
+  publish-release.ps1 - публикация сборки форка как GitHub Release через REST API.
+
+  Что делает:
+    1. Берёт артефакты из -ArtifactsDir, считает SHA-256 и размеры.
+    2. Создаёт (или обновляет) релиз с тегом -Tag в нашем репозитории.
+    3. Загружает артефакты как assets.
+    4. Формирует манифест JSON (наш формат + совместимый с индексом обновлений Portmaster)
+       и загружает его как asset manifest-<version>.json.
+    5. Печатает в stdout URL релиза (его разбирает sync-upstream.ps1).
+
+  Токен ищется по порядку:
+    -Token  ->  $env:PORTMASTER_RU_GH_TOKEN  ->  $env:GITHUB_TOKEN  ->
+    файл DPAPI (-TokenFile)  ->  gh auth token (если установлен gh)
+
+  Как положить токен в DPAPI-файл (один раз, от своего пользователя):
+    powershell -NoProfile -File scripts\publish-release.ps1 -StoreToken -TokenFile work\state\gh-token.dpapi
+  Файл шифруется DPAPI под текущего пользователя: другой пользователь и другая машина его не прочитают.
+  Нужен classic PAT со scope "repo" (fine-grained: Contents=Read+Write на репозиторий форка).
+
+  ПРИМЕЧАНИЕ ПРО ПРАВА: публикация релиза не требует администратора и UAC - это обычный HTTPS-запрос.
+#>
+param(
+  [string]$Repo          = "",
+  [string]$Owner         = "",
+  [string]$RepoName      = "",
+  [string]$Tag           = "",
+  [string]$Version       = "",
+  [string]$UpstreamTag   = "",
+  [string]$UpstreamVersion = "",
+  [string]$Revision      = "1",
+  [string]$ArtifactsDir  = "",
+  [string]$WorkRoot      = "",
+  [string]$TokenFile     = "",
+  [string]$Token         = "",
+  [string]$LogFile       = "",
+  [string]$NotesFile     = "",
+  [string]$Channel       = "stable-ru",
+  [switch]$Draft,
+  [switch]$Prerelease,
+  [switch]$StoreToken,
+  [switch]$WhatIf
+)
+
+$ErrorActionPreference = "Stop"
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+if (-not $env:USERPROFILE) { $env:USERPROFILE = "C:\Users\" + [Environment]::UserName }
+if (-not $env:HOME)        { $env:HOME = $env:USERPROFILE }
+if (-not $env:LOCALAPPDATA){ $env:LOCALAPPDATA = Join-Path $env:USERPROFILE "AppData\Local" }
+if (-not $env:TEMP)        { $env:TEMP = Join-Path $env:LOCALAPPDATA "Temp" }
+if (-not $env:SystemRoot)  { $env:SystemRoot = "C:\Windows" }
+if (-not $env:PATH)        { $env:PATH = (Join-Path $env:SystemRoot "system32") + ";" + $env:SystemRoot }
+
+function Write-Log([string]$Message) {
+  $line = "[" + (Get-Date -Format "yyyy-MM-dd HH:mm:ss") + "] " + $Message
+  Write-Host $line
+  if ($script:LogFile) { Add-Content -LiteralPath $script:LogFile -Value $line -Encoding UTF8 }
+}
+$script:LogFile = $LogFile
+
+# --------------------------------------------------------------- DPAPI-токен ---
+function Protect-TokenFile([string]$Path) {
+  $secure = Read-Host -AsSecureString ("Вставьте GitHub token для " + $Owner + "/" + $RepoName)
+  $dir = Split-Path $Path -Parent
+  if ($dir -and -not (Test-Path $dir)) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }
+  (New-Object System.Management.Automation.PSCredential("gh", $secure)) | Export-Clixml -LiteralPath $Path
+  Write-Log ("токен сохранён (DPAPI, только для " + [Environment]::UserName + "): " + $Path)
+}
+
+function Unprotect-TokenFile([string]$Path) {
+  if (-not (Test-Path $Path)) { return "" }
+  try {
+    $cred = Import-Clixml -LiteralPath $Path
+    return $cred.GetNetworkCredential().Password
+  } catch {
+    Write-Log ("не удалось расшифровать " + $Path + ": " + $_.Exception.Message)
+    return ""
+  }
+}
+
+# ------------------------------------------------------------ репозиторий ---
+if (-not $Repo) {
+  if (Test-Path (Join-Path $PSScriptRoot "..\go.mod")) { $Repo = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path }
+  else { $Repo = (Get-Location).Path }
+}
+$Repo = (Resolve-Path $Repo).Path
+if (-not $WorkRoot) { $WorkRoot = Join-Path (Split-Path $Repo -Parent) "work" }
+
+if (-not $Owner -or -not $RepoName) {
+  $remote = (& git -C $Repo remote get-url origin 2>$null)
+  if ($remote -match "github\.com[:/]([^/]+)/([^/\s]+?)(\.git)?$") {
+    if (-not $Owner)    { $Owner = $Matches[1] }
+    if (-not $RepoName) { $RepoName = $Matches[2] }
+  }
+}
+if (-not $Owner -or -not $RepoName) {
+  Write-Log "не удалось определить owner/repo из git remote origin"
+  exit 2
+}
+if (-not $Tag) { $Tag = (& git -C $Repo describe --tags --abbrev=0 2>$null) }
+if (-not $Version) { $Version = ($Tag -replace "^v", "") }
+if (-not $UpstreamVersion) { $UpstreamVersion = (($Version -split "-r")[0]) }
+if (-not $UpstreamTag) { $UpstreamTag = "v" + $UpstreamVersion }
+if (-not $ArtifactsDir) { $ArtifactsDir = Join-Path (Join-Path $WorkRoot "build") $UpstreamTag }
+if (-not (Test-Path $ArtifactsDir)) { Write-Log ("нет каталога артефактов: " + $ArtifactsDir); exit 2 }
+if (-not $TokenFile) { $TokenFile = Join-Path $WorkRoot "state\gh-token.dpapi" }
+
+if ($StoreToken) { Protect-TokenFile $TokenFile; exit 0 }
+
+# ------------------------------------------------------------------ токен -----
+$resolved = ""
+if ($Token)            { $resolved = $Token }
+elseif ($env:PORTMASTER_RU_GH_TOKEN) { $resolved = $env:PORTMASTER_RU_GH_TOKEN }
+elseif ($env:GITHUB_TOKEN) { $resolved = $env:GITHUB_TOKEN }
+elseif (Test-Path $TokenFile) { $resolved = Unprotect-TokenFile $TokenFile }
+
+if (-not $resolved) {
+  $gh = Get-Command gh -ErrorAction SilentlyContinue
+  if ($gh) {
+    Write-Log "токен не найден в файле/env, пробую gh auth token"
+    $t = (& $gh.Source auth token 2>$null)
+    if ($t) { $resolved = ("" + $t).Trim() }
+  }
+}
+if (-not $resolved) {
+  # Последний источник — учётные данные git (Git Credential Manager). Тогда токен
+  # вообще не нужно хранить: он берётся из хранилища Windows в момент запуска.
+  try {
+    $in = "protocol=https" + [Environment]::NewLine + "host=github.com" + [Environment]::NewLine + [Environment]::NewLine
+    $fill = ($in | & git credential fill 2>$null)
+    foreach ($line in $fill) {
+      if ($line -match "^password=(.+)$") { $resolved = $Matches[1].Trim(); break }
+    }
+    if ($resolved) { Write-Log "токен взят из git credential manager (в файле не хранится)" }
+  } catch { }
+}
+if (-not $resolved) {
+  Write-Log "НЕТ ТОКЕНА. Сохраните его: powershell -File publish-release.ps1 -StoreToken -TokenFile " + $TokenFile
+  exit 2
+}
+Write-Log ("публикация " + $Tag + " в " + $Owner + "/" + $RepoName + " (версия " + $Version + ")")
+
+$headers = @{
+  "Authorization"        = "token " + $resolved
+  "Accept"               = "application/vnd.github+json"
+  "User-Agent"           = "portmaster-rus-release-script"
+  "X-GitHub-Api-Version" = "2022-11-28"
+}
+$apiBase = "https://api.github.com/repos/" + $Owner + "/" + $RepoName
+
+# ---------------------------------------------------------------- артефакты ---
+$assets = @()
+foreach ($f in (Get-ChildItem -LiteralPath $ArtifactsDir -File | Sort-Object Name)) {
+  if ($f.Name -like "manifest-*") { continue }
+  if ($f.Name -like "*.log") { continue }
+  $sha = (Get-FileHash -LiteralPath $f.FullName -Algorithm SHA256).Hash
+  $platform = "any"
+  $installPath = ""
+  $unpack = ""
+  if ($f.Extension -eq ".zip") { $platform = "windows_amd64"; $installPath = "portmaster.zip"; $unpack = "zip" }
+  elseif ($f.Extension -eq ".exe") { $platform = "windows_amd64"; $installPath = "portmaster-core.exe" }
+  $assets += [pscustomobject]@{
+    Name        = $f.Name
+    Path        = $f.FullName
+    Size        = $f.Length
+    Sha256      = $sha
+    Platform    = $platform
+    InstallPath = $installPath
+    Unpack      = $unpack
+  }
+  Write-Log ("  " + $f.Name + " " + $f.Length + " б sha256=" + $sha)
+}
+if ($assets.Count -eq 0) { Write-Log ("в " + $ArtifactsDir + " нет артефактов"); exit 2 }
+
+# ------------------------------------------------------------- changelog -------
+$body = ""
+if ($NotesFile -and (Test-Path $NotesFile)) {
+  $body = Get-Content -LiteralPath $NotesFile -Raw -Encoding UTF8
+} else {
+  $upCommit = ""
+  try { $upCommit = (& git -C $Repo rev-parse --short $UpstreamTag 2>$null) } catch { $upCommit = "" }
+  $lines = @()
+  $lines += "## Portmaster RUS " + $Version
+  $lines += ""
+  $lines += "Русская сборка на базе апстрима **" + $UpstreamTag + "** (" + $upCommit + "), ревизия **r" + $Revision + "**."
+  $lines += ""
+  $lines += "### Что внутри"
+  $lines += ""
+  $lines += "| Файл | Куда ставится | Размер | SHA-256 |"
+  $lines += "|---|---|---|---|"
+  foreach ($a in $assets) {
+    $target = $a.InstallPath
+    if (-not $target) { $target = "-" }
+    $lines += "| ``" + $a.Name + "`` | " + $target + " | " + $a.Size + " б | ``" + $a.Sha256.Substring(0,16) + "...`` |"
+  }
+  $lines += ""
+  $lines += "### Установка"
+  $lines += ""
+  $lines += "1. Закрыть Portmaster, остановить службы: ``sc stop PortmasterCore`` и ``sc stop PortmasterKext``."
+  $lines += "2. Заменить ``portmaster.zip`` и ``portmaster-core.exe`` в ``C:\Program Files\Portmaster``."
+  $lines += "3. Запустить Portmaster, в навигации выбрать язык «Русский»."
+  $lines += ""
+  $lines += "Драйвер **не входит** в эту сборку и не заменяется: используется kext 2.1.2.0 из состава апстрима."
+  $lines += ""
+  $lines += "### Обновление с предыдущей версии"
+  $lines += ""
+  $lines += "Манифест канала: ``manifest-" + $Version + ".json`` (в этом же релизе). SHA-256 артефактов сверять по нему."
+  $body = $lines -join ([string][char]10)
+}
+
+if (-not $UpstreamVersion) { $UpstreamVersion = (($Version -split "-r")[0]) }
+
+# ------------------------------------------------------- создание/обновление --
+$existing = $null
+try {
+  $existing = Invoke-RestMethod -Uri ($apiBase + "/releases/tags/" + $Tag) -Headers $headers -Method Get -TimeoutSec 40
+} catch {
+  $existing = $null
+}
+
+if ($WhatIf) {
+  Write-Log "WHATIF: релиз не создаётся, манифест не загружается"
+  Write-Log ($body)
+  exit 0
+}
+
+$rel = $null
+if ($existing) {
+  Write-Log ("релиз " + $Tag + " уже есть: " + $existing.html_url + " (обновляю описание)")
+  $patch = @{ body = $body; name = "Portmaster RUS " + $Version } | ConvertTo-Json -Depth 4
+  $rel = Invoke-RestMethod -Uri ($apiBase + "/releases/" + $existing.id) -Headers $headers -Method Patch -Body $patch -ContentType "application/json; charset=utf-8" -TimeoutSec 40
+} else {
+  $payload = @{
+    tag_name   = $Tag
+    name       = "Portmaster RUS " + $Version
+    body       = $body
+    draft      = [bool]$Draft
+    prerelease = [bool]$Prerelease
+  } | ConvertTo-Json -Depth 4
+  $rel = Invoke-RestMethod -Uri ($apiBase + "/releases") -Headers $headers -Method Post -Body $payload -ContentType "application/json; charset=utf-8" -TimeoutSec 60
+  Write-Log ("релиз создан: " + $rel.html_url)
+}
+
+# ------------------------------------------------------------------- загрузка --
+function Publish-Asset([string]$FilePath, [string]$Name) {
+  $enc = [uri]::EscapeDataString($Name)
+  $uploadUrl = ($rel.upload_url -replace "\{.*$", "") + "?name=" + $enc
+  $bytes = [IO.File]::ReadAllBytes($FilePath)
+  try {
+    $res = Invoke-RestMethod -Uri $uploadUrl -Headers $headers -Method Post -Body $bytes -ContentType "application/octet-stream" -TimeoutSec 600
+    Write-Log ("  загружено: " + $Name + " (" + $bytes.Length + " б)")
+    return $res.browser_download_url
+  } catch {
+    Write-Log ("  ОШИБКА загрузки " + $Name + ": " + $_.Exception.Message)
+    throw
+  }
+}
+
+# перед повторной загрузкой убираем одноимённые assets из прошлой попытки
+$existingAssets = @()
+try { $existingAssets = (Invoke-RestMethod -Uri ($apiBase + "/releases/" + $rel.id + "/assets") -Headers $headers -Method Get -TimeoutSec 40) } catch { $existingAssets = @() }
+foreach ($a in $assets) {
+  $old = @($existingAssets | Where-Object { $_.name -eq $a.Name })
+  foreach ($o in $old) {
+    try { Invoke-RestMethod -Uri ($apiBase + "/releases/assets/" + $o.id) -Headers $headers -Method Delete -TimeoutSec 40 | Out-Null; Write-Log ("  удалён старый asset " + $a.Name) } catch { Write-Log ("  не удалось удалить старый asset " + $a.Name) }
+  }
+}
+
+$urls = @{}
+foreach ($a in $assets) { $urls[$a.Name] = Publish-Asset $a.Path $a.Name }
+
+# ------------------------------------------------------------------ манифест --
+$published = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
+$manifestArtifacts = @()
+foreach ($a in $assets) {
+  $u = $urls[$a.Name]
+  if (-not $u) { $u = "" }
+  $manifestArtifacts += [pscustomobject]@{
+    filename    = $a.Name
+    sha256      = $a.Sha256
+    size        = $a.Size
+    platform    = $a.Platform
+    unpack      = $a.Unpack
+    installPath = $a.InstallPath
+    urls        = @($u)
+  }
+}
+
+# Манифест: два набора полей в одном JSON.
+#  1) наш формат (manifestVersion/channel/artifacts/...) для собственного установщика;
+#  2) поля Name/Version/Published/Artifacts[{Filename,SHA256,URLs,Platform,Unpack,Version}] -
+#     ровно схема service/updates/index.go из самого Portmaster, чтобы ядро могло читать
+#     этот манифест как индекс обновлений, когда у канала появится свой URL и ключ подписи.
+# У ordered-словаря PowerShell ключи регистронезависимы, поэтому "version" и "Version"
+# в одном литерале запрещены - собираем JSON склейкой двух объектов.
+# Манифест ОДНОЙ схемы, чтобы ни один парсер не спотыкался о ключи, различающиеся
+# только регистром (ConvertFrom-Json в PowerShell 5.1 и encoding/json в Go сопоставляют
+# поля без учёта регистра, поэтому "version" и "Version" рядом - плохая идея).
+#   Name/Version/Published/Artifacts[{Filename,SHA256,URLs,Platform,Unpack,Version}] -
+#     ровно схема service/updates/index.go из самого Portmaster (ядро сможет читать
+#     этот файл как индекс обновлений, когда у канала появится свой URL и ключ);
+#   RusManifest - наш блок: канал, тег, ревизия, апстрим, пути установки, размеры.
+$indexArtifacts = @()
+foreach ($a in $manifestArtifacts) {
+  $indexArtifacts += [ordered]@{
+    Filename = $a.filename
+    SHA256   = $a.sha256
+    URLs     = @($a.urls)
+    Platform = $a.platform
+    Unpack   = $a.unpack
+    Version  = $Version
+  }
+}
+$manifest = [ordered]@{
+  Name      = "Portmaster RUS"
+  Version   = $Version
+  Published = $published
+  Artifacts = $indexArtifacts
+  RusManifest = [ordered]@{
+    manifestVersion = 1
+    channel         = $Channel
+    tag             = $Tag
+    revision        = [int]$Revision
+    upstream        = [ordered]@{ tag = $UpstreamTag; version = $UpstreamVersion }
+    releaseUrl      = $rel.html_url
+    requires        = [ordered]@{ portmaster = $UpstreamVersion; kext = "2.1.2.0" }
+    artifacts       = $manifestArtifacts
+  }
+}
+$manifestJson = ($manifest | ConvertTo-Json -Depth 8)
+# PowerShell 5.1 экранирует <, >, & как \u003c, \u003e, \u0026 - валидный JSON, но нечитаемый.
+$manifestJson = $manifestJson.Replace("\u003e", ">").Replace("\u003c", "<").Replace("\u0026", "&")
+# самопроверка: манифест обязан разбираться обратно
+try { $null = $manifestJson | ConvertFrom-Json } catch { Write-Log ("ОШИБКА: манифест не является валидным JSON: " + $_.Exception.Message); exit 2 }
+$manifestPath = Join-Path $ArtifactsDir ("manifest-" + $Version + ".json")
+$manifestJson | Set-Content -LiteralPath $manifestPath -Encoding UTF8
+$manifestUrl = Publish-Asset $manifestPath ("manifest-" + $Version + ".json")
+
+# Постоянные адреса канала (одно и то же имя файла в каждом релизе):
+#   https://github.com/<owner>/<repo>/releases/latest/download/manifest.json
+#   https://github.com/<owner>/<repo>/releases/latest/download/channel-stable-ru.json
+# Ими пользуется наш установщик/сайт, чтобы не знать номер версии заранее.
+try {
+  [void](Publish-Asset $manifestPath "manifest.json")
+  [void](Publish-Asset $manifestPath ("channel-" + $Channel + ".json"))
+} catch {
+  Write-Log ("ВНИМАНИЕ: не удалось загрузить копии манифеста под постоянными именами: " + $_.Exception.Message)
+}
+Write-Log ("манифест: " + $manifestPath)
+
+# Ветка канала: последний манифест всегда доступен по одному и тому же адресу.
+if ($Channel) {
+  try {
+    $branchName = "channel/" + $Channel
+    [void](& git -C $Repo rev-parse -q --verify ("refs/heads/" + $branchName) 2>$null)
+    Write-Log ("ветка канала " + $branchName + ": манифест складывается туда же (см. README, шаг про channel.json)")
+  } catch { }
+}
+
+Write-Log ("готово. релиз: " + $rel.html_url)
+Write-Output $rel.html_url
+exit 0

@@ -1,0 +1,487 @@
+﻿#Requires -Version 5.1
+<#
+  sync-upstream.ps1 - еженедельная локальная синхронизация форка Portmaster_RUS с апстримом.
+
+  ЧТО ДЕЛАЕТ (одним прогоном, идемпотентно):
+    1. Узнаёт последний релизный тег safing/portmaster (git ls-remote --tags).
+    2. Сравнивает с состоянием в work\state\sync-state.json. Нет нового тега - выходит с кодом 2.
+    3. Создаёт ветку sync/<tag> от нашей ветки, делает git merge тега.
+       Конфликт - откат (merge --abort), отчёт в work\logs\conflict-<tag>.md, код 10, уведомление.
+    4. Досоздаёт отсутствующие ключи словарей: scripts\i18n-discover.mjs -> scripts\merge-i18n-frags.mjs.
+    5. Проверки: verify-i18n-gate, gofmt, go build, go test (base/i18n, service/firewall), ngc через ng build.
+    6. Собирает артефакты: scripts\build-all.ps1 (UI zip + ядро).
+    7. Коммит, тег нашей сборки (например v2.2.9-r1), push в origin, вызов publish-release.ps1.
+    8. Пишет состояние и лог, уведомляет тостом.
+
+  ЗАПУСК ВРУЧНУЮ:
+    powershell -NoProfile -ExecutionPolicy Bypass -File scripts\sync-upstream.ps1 -DryRun
+    powershell -NoProfile -ExecutionPolicy Bypass -File scripts\sync-upstream.ps1
+    powershell -NoProfile -ExecutionPolicy Bypass -File scripts\sync-upstream.ps1 -Tag v2.3.0
+    powershell -NoProfile -ExecutionPolicy Bypass -File scripts\sync-upstream.ps1 -NoRelease -NoBuild
+
+  КОДЫ ВОЗВРАТА:
+    0  успех (сборка собрана, релиз опубликован или -NoRelease)
+    2  нового тега нет / уже синхронизировано / рабочее дерево грязное
+    10 конфликт слияния (нужно ручное разрешение)
+    11 сбой git (fetch/commit/push)
+    12 сбой проверок i18n
+    13 сбой сборки
+    14 не удалось взять блокировку (уже идёт другой прогон)
+    15 сбой публикации релиза
+
+  ВАЖНО: скрипт не трогает службы, драйверы и Program Files. Он только работает с git
+  и складывает артефакты в work\build\<tag>.
+#>
+param(
+  [string]$Repo            = "",
+  [string]$Branch          = "ru-i18n-v2.2.9",
+  [string]$UpstreamUrl     = "https://github.com/safing/portmaster.git",
+  [string]$Tag             = "",
+  [string]$FragmentDir     = "",
+  [string]$WorkRoot        = "",
+  [string]$LogDir          = "",
+  [string]$StateFile       = "",
+  [string]$TokenFile       = "",
+  [string]$GoExe           = "",
+  [string]$NodeExe         = "",
+  [int]$MaxIdentical       = 40,
+  [switch]$DryRun,
+  [switch]$NoBuild,
+  [switch]$NoRelease,
+  [switch]$NoPush,
+  [switch]$Force,
+  [switch]$SkipTests
+)
+
+$ErrorActionPreference = "Stop"
+$ProgressPreference    = "SilentlyContinue"
+
+# ---------------------------------------------------------------- окружение --
+# Планировщик может запустить процесс с пустым или урезанным окружением, поэтому
+# обязательные переменные выставляем явно (та же логика, что в build-all.ps1).
+if (-not $env:USERPROFILE) { $env:USERPROFILE = "C:\Users\" + [Environment]::UserName }
+if (-not $env:HOME)        { $env:HOME = $env:USERPROFILE }
+if (-not $env:LOCALAPPDATA){ $env:LOCALAPPDATA = Join-Path $env:USERPROFILE "AppData\Local" }
+if (-not $env:TEMP)        { $env:TEMP = Join-Path $env:LOCALAPPDATA "Temp" }
+if (-not $env:SystemRoot)  { $env:SystemRoot = "C:\Windows" }
+if (-not $env:PATHEXT)     { $env:PATHEXT = ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC" }
+if (-not $env:ComSpec)     { $env:ComSpec = Join-Path $env:SystemRoot "System32\cmd.exe" }
+if (-not $env:GOPATH)      { $env:GOPATH = Join-Path $env:USERPROFILE "go" }
+if (-not $env:GOMODCACHE)  { $env:GOMODCACHE = Join-Path $env:GOPATH "pkg\mod" }
+if (-not $env:GOCACHE)     { $env:GOCACHE = Join-Path $env:LOCALAPPDATA "go-build" }
+if (-not $env:PATH)        { $env:PATH = (Join-Path $env:SystemRoot "system32") + ";" + $env:SystemRoot }
+foreach ($p in @("C:\Program Files\Git\cmd", "C:\Program Files\nodejs", "C:\Program Files\Go\bin", "C:\Program Files\OpenSSH", (Join-Path $env:USERPROFILE "go\bin"))) {
+  if ((Test-Path (Join-Path $p "git.exe")) -or (Test-Path (Join-Path $p "node.exe")) -or (Test-Path (Join-Path $p "go.exe")) -or (Test-Path (Join-Path $p "ssh.exe"))) {
+    if ($env:PATH -notlike ("*" + $p + "*")) { $env:PATH = $p + ";" + $env:PATH }
+  }
+}
+
+if (-not $Repo) {
+  if (Test-Path (Join-Path $PSScriptRoot "..\go.mod")) { $Repo = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path }
+  else { $Repo = (Get-Location).Path }
+}
+$Repo = (Resolve-Path $Repo).Path
+if (-not $WorkRoot) { $WorkRoot = Join-Path (Split-Path $Repo -Parent) "work" }
+if (-not $LogDir)   { $LogDir   = Join-Path $WorkRoot "logs" }
+if (-not $StateFile){ $StateFile= Join-Path $WorkRoot "state\sync-state.json" }
+New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
+New-Item -ItemType Directory -Force -Path (Split-Path $StateFile -Parent) | Out-Null
+
+$stamp      = Get-Date -Format "yyyyMMdd-HHmmss"
+$script:Log = Join-Path $LogDir ("sync-" + $stamp + ".log")
+$LockFile   = Join-Path (Split-Path $StateFile -Parent) "sync.lock"
+$NL         = [string][char]10
+
+function Write-Log([string]$Message) {
+  $line = "[" + (Get-Date -Format "yyyy-MM-dd HH:mm:ss") + "] " + $Message
+  Write-Host $line
+  Add-Content -LiteralPath $script:Log -Value $line -Encoding UTF8
+}
+function Write-Step([string]$Message) { Write-Log ("---- " + $Message) }
+
+function Send-Notice([string]$Title, [string]$Text) {
+  # Тост без внешних модулей (BurntToast может быть не установлен).
+  try {
+    Add-Type -AssemblyName System.Windows.Forms | Out-Null
+    Add-Type -AssemblyName System.Drawing | Out-Null
+    $ni = New-Object System.Windows.Forms.NotifyIcon
+    $ni.Icon = [System.Drawing.SystemIcons]::Information
+    $ni.Visible = $true
+    $ni.ShowBalloonTip(15000, $Title, $Text, [System.Windows.Forms.ToolTipIcon]::Info)
+    Start-Sleep -Seconds 6
+    $ni.Dispose()
+  } catch {
+    Write-Log ("уведомление не показано: " + $_.Exception.Message)
+  }
+}
+
+function Fail([int]$Code, [string]$Message) {
+  Write-Log ("ОШИБКА: " + $Message)
+  Write-Log ("код выхода " + $Code + ", лог: " + $script:Log)
+  Send-Notice "Portmaster RUS: синхронизация не удалась" ($Message + " | лог: " + (Split-Path $script:Log -Leaf))
+  exit $Code
+}
+
+function Invoke-Git {
+  param([string[]]$GitArgs, [switch]$AllowFail, [switch]$Quiet)
+  $out  = & git -C $Repo @GitArgs 2>&1
+  $code = $LASTEXITCODE
+  if (-not $Quiet) {
+    foreach ($line in @($out)) { if ($null -ne $line) { Write-Log ("  git " + ($GitArgs -join " ") + " -> " + $line) } }
+  }
+  if ($code -ne 0 -and -not $AllowFail) {
+    Fail 11 ("git " + ($GitArgs -join " ") + " завершился с кодом " + $code)
+  }
+  return [pscustomobject]@{ Code = $code; Output = (@($out) -join $NL) }
+}
+
+function Resolve-Exe([string]$Configured, [string]$Command, [string[]]$Fallbacks) {
+  if ($Configured -and (Test-Path $Configured)) { return $Configured }
+  $c = Get-Command $Command -ErrorAction SilentlyContinue
+  if ($c) { return $c.Source }
+  foreach ($f in $Fallbacks) { if ($f -and (Test-Path $f)) { return $f } }
+  return ""
+}
+
+function Invoke-Tool([string]$Exe, [string[]]$ToolArgs, [string]$Where, [int]$FailCode) {
+  Write-Log ("  > " + (Split-Path $Exe -Leaf) + " " + ($ToolArgs -join " "))
+  $out  = & $Exe @ToolArgs 2>&1
+  $code = $LASTEXITCODE
+  foreach ($line in @($out)) { if ($null -ne $line) { Write-Log ("    " + $line) } }
+  if ($code -ne 0) { Fail $FailCode ($Where + " завершился с кодом " + $code) }
+  return (@($out) -join $NL)
+}
+
+# ------------------------------------------------------------------ блокировка -
+if (Test-Path $LockFile) {
+  $info = Get-Content -LiteralPath $LockFile -ErrorAction SilentlyContinue
+  $pidOld = 0
+  if ($info) { [void][int]::TryParse(("" + $info[0]).Trim(), [ref]$pidOld) }
+  $alive = $false
+  if ($pidOld -gt 0) { $alive = [bool](Get-Process -Id $pidOld -ErrorAction SilentlyContinue) }
+  if ($alive) { Write-Log ("уже выполняется прогон pid=" + $pidOld); exit 14 }
+  Write-Log "найден устаревший lock-файл, перезаписываю"
+}
+("" + $PID) | Set-Content -LiteralPath $LockFile -Encoding ASCII
+try {
+
+# -------------------------------------------------------------------- состояние
+$state = $null
+if (Test-Path $StateFile) {
+  try { $state = Get-Content -LiteralPath $StateFile -Raw -Encoding UTF8 | ConvertFrom-Json } catch { Write-Log "state-файл повреждён, начинаю с чистого" }
+}
+if (-not $state) {
+  $state = New-Object psobject
+  Add-Member -InputObject $state -MemberType NoteProperty -Name lastUpstreamTag -Value ""
+  Add-Member -InputObject $state -MemberType NoteProperty -Name history -Value @()
+}
+if (-not ($state.PSObject.Properties.Name -contains "history")) {
+  Add-Member -InputObject $state -MemberType NoteProperty -Name history -Value @()
+}
+Write-Step "старт: repo=$Repo branch=$Branch log=$script:Log"
+
+# ------------------------------------------------------- 1. последний тег апстрима
+if (-not (Test-Path (Join-Path $Repo ".git"))) { Fail 11 ("не найден git-репозиторий: " + $Repo) }
+
+$gitOk = (Invoke-Git @("rev-parse", "--is-inside-work-tree") -AllowFail -Quiet).Code
+if ($gitOk -ne 0) { Fail 11 "репозиторий не является git worktree" }
+
+$remoteTags = (Invoke-Git @("ls-remote", "--tags", "--refs", $UpstreamUrl, "v*") -AllowFail).Output
+if (-not $remoteTags) { Fail 11 ("не получены теги апстрима с " + $UpstreamUrl) }
+$candidates = @()
+foreach ($line in ($remoteTags -split "\r?\n")) {
+  if (-not $line) { continue }
+  $parts = $line -split "\s+"
+  if ($parts.Count -lt 2) { continue }
+  $refName = $parts[1]
+  if ($refName -notmatch "^refs/tags/v[0-9]+\.[0-9]+\.[0-9]+$") { continue }
+  $ver = ($refName -replace "^refs/tags/v", "")
+  $candidates += [pscustomobject]@{ Tag = ($refName -replace "^refs/tags/", ""); Sha = $parts[0]; Version = [version]$ver; Raw = $ver }
+}
+if ($candidates.Count -eq 0) { Fail 11 "в апстриме не найдено релизных тегов вида vX.Y.Z" }
+$latest = ($candidates | Sort-Object -Property Version -Descending | Select-Object -First 1)
+Write-Log ("последний тег апстрима: " + $latest.Tag + " (" + $latest.Sha.Substring(0,12) + ")")
+if ($Tag) {
+  $explicit = $candidates | Where-Object { $_.Tag -eq $Tag } | Select-Object -First 1
+  if (-not $explicit) { Fail 11 ("тег " + $Tag + " не найден в апстриме") }
+  $target = $explicit
+} else {
+  $target = $latest
+}
+$upVersion = $target.Raw
+
+# ---------------------------------------------------------- 2. идемпотентность
+$already = @($state.history | Where-Object { $_.upstreamTag -eq $target.Tag -and $_.releaseTag })
+if ($already.Count -gt 0 -and -not $Force) {
+  $rel = $already[$already.Count - 1].releaseTag
+  $tagExists = (Invoke-Git @("rev-parse", "-q", "--verify", ("refs/tags/" + $rel)) -AllowFail -Quiet).Code -eq 0
+  if ($tagExists) {
+    Write-Log ("для " + $target.Tag + " уже есть наша сборка " + $rel + " - синхронизация не нужна")
+    exit 2
+  }
+}
+
+$dirty = (Invoke-Git @("status", "--porcelain") -Quiet).Output
+if ($dirty -and -not $Force) {
+  Fail 2 ("рабочее дерево не пустое, сначала закоммитьте или уберите изменения")
+}
+
+$curBranch = (Invoke-Git @("rev-parse", "--abbrev-ref", "HEAD") -Quiet).Output.Trim()
+if ($curBranch -ne $Branch) {
+  Write-Log ("переключаюсь с " + $curBranch + " на " + $Branch)
+  [void](Invoke-Git @("switch", $Branch))
+}
+
+# ---------------------------------------------------------------- 3. инструменты
+$NodeExe = Resolve-Exe $NodeExe "node" @("C:\Program Files\nodejs\node.exe")
+$GoExe   = Resolve-Exe $GoExe   "go"   @("C:\Program Files\Go\bin\go.exe")
+if (-not $NodeExe) { Fail 13 "не найден node.exe" }
+if (-not $GoExe -and -not $NoBuild) { Fail 13 "не найден go.exe" }
+Write-Log ("node=" + $NodeExe)
+Write-Log ("go=" + $GoExe)
+
+# ssh-agent может быть пуст после перезагрузки (ключ добавляет VS Code).
+$sshList = ""
+try { $sshList = (& ssh-add -l 2>&1 | Out-String) } catch { $sshList = "" }
+if ($sshList -notmatch "ED25519|RSA") {
+  $key = Join-Path $env:USERPROFILE ".ssh\id_ed25519"
+  if (Test-Path $key) {
+    $env:GIT_SSH_COMMAND = "ssh -i " + [char]34 + $key + [char]34 + " -o IdentitiesOnly=yes"
+    Write-Log "ssh-agent пуст, использую ключ id_ed25519 напрямую"
+  } else {
+    Write-Log "ВНИМАНИЕ: ssh-agent пуст и нет id_ed25519, push может не сработать"
+  }
+}
+
+$syncBranch = "sync/" + $target.Tag
+$stage      = Join-Path (Join-Path $WorkRoot "build") $target.Tag
+New-Item -ItemType Directory -Force -Path $stage | Out-Null
+Write-Step ("ветка синхронизации: " + $syncBranch + ", каталог: " + $stage)
+
+if ($DryRun) {
+  Write-Log ("DRY-RUN: дальше были бы fetch " + $target.Tag + ", merge в " + $syncBranch + ", сборка, тег и релиз. Останов.")
+  exit 0
+}
+
+# ------------------------------------------------------------ 4. fetch и merge
+$localSha = (Invoke-Git @("rev-parse", "-q", "--verify", ("refs/tags/" + $target.Tag + "^{commit}")) -AllowFail -Quiet).Output.Trim()
+if ($localSha -ne $target.Sha) {
+  Write-Log ("тег " + $target.Tag + " отсутствует или устарел локально, делаю fetch")
+  [void](Invoke-Git @("fetch", "--no-tags", $UpstreamUrl, ("+refs/tags/" + $target.Tag + ":refs/tags/" + $target.Tag)))
+}
+
+[void](Invoke-Git @("branch", "-D", $syncBranch) -AllowFail -Quiet)
+[void](Invoke-Git @("switch", "-c", $syncBranch))
+
+Write-Step ("merge " + $target.Tag)
+$merge = Invoke-Git @("merge", "--no-ff", "--no-edit", ("refs/tags/" + $target.Tag)) -AllowFail
+if ($merge.Code -ne 0) {
+  $conflicts = (Invoke-Git @("diff", "--name-only", "--diff-filter=U") -AllowFail -Quiet).Output
+  $list = @(($conflicts -split "\r?\n") | Where-Object { $_ })
+  $report = Join-Path $LogDir ("conflict-" + $target.Tag + "-" + $stamp + ".md")
+  $body = @()
+  $body += "# Конфликт слияния " + $target.Tag
+  $body += ""
+  $body += "Дата: " + (Get-Date -Format "yyyy-MM-dd HH:mm:ss")
+  $body += "Ветка: " + $Branch + ", база слияния: " + $target.Tag + " (" + $target.Sha + ")"
+  $body += "Лог: " + $script:Log
+  $body += ""
+  $body += "## Конфликтные файлы (" + $list.Count + ")"
+  $body += ""
+  foreach ($f in $list) { $body += "* " + $f }
+  $body += ""
+  $body += "## Как разрешать"
+  $body += ""
+  $body += "1. git switch " + $syncBranch + " (merge уже откачен, ветки нет - создайте заново от " + $Branch + ")"
+  $body += "2. git merge --no-ff " + $target.Tag
+  $body += "3. Правила для наших файлов: в словарях assets/data/i18n/*.json и base/i18n/translations/*.json"
+  $body += "   состав ключей берём из апстрима, наши значения добавляем скриптом merge-i18n-frags.mjs, не руками;"
+  $body += "   в шаблонах .html сохраняем структуру апстрима и переносим наши пайпы translate;"
+  $body += "   в app.module.ts и locale.service.ts объединяем импорты, а не выбираем сторону."
+  $body += "4. node scripts\merge-i18n-frags.mjs <каталог фрагментов>, затем node scripts\verify-i18n-gate.mjs"
+  $body += "5. После разрешения и коммита: scripts\sync-upstream.ps1 -Force (сборка и релиз пойдут заново)"
+  $body += ""
+  $body += "## Автоматический откат уже выполнен"
+  $body += ""
+  $body += "git merge --abort выполнен, рабочее дерево на ветке " + $Branch + " чистое."
+  Set-Content -LiteralPath $report -Value ($body -join $NL) -Encoding UTF8
+  [void](Invoke-Git @("merge", "--abort") -AllowFail -Quiet)
+  [void](Invoke-Git @("switch", $Branch) -AllowFail -Quiet)
+  [void](Invoke-Git @("branch", "-D", $syncBranch) -AllowFail -Quiet)
+  Write-Log ("конфликт слияния, отчёт: " + $report)
+  Fail 10 ("конфликт слияния в " + $list.Count + " файлах: " + (($list | Select-Object -First 5) -join ", ") + " (отчёт: " + $report + ")")
+}
+if ($merge.Output -match "Already up to date") {
+  Write-Log "апстрим уже влит, изменений нет"
+  [void](Invoke-Git @("switch", $Branch) -AllowFail -Quiet)
+  [void](Invoke-Git @("branch", "-D", $syncBranch) -AllowFail -Quiet)
+  exit 2
+}
+
+# ------------------------------------- 5. новые ключи словарей (обнаружение + мерж)
+$fragRoot = Join-Path $stage "i18n-frags"
+New-Item -ItemType Directory -Force -Path $fragRoot | Out-Null
+$prevTag = "" + $state.lastUpstreamTag
+$discover = Join-Path $Repo "scripts\i18n-discover.mjs"
+if (Test-Path $discover) {
+  if (-not $prevTag) {
+    Write-Log "в состоянии нет предыдущего тега апстрима: обнаружение новых строк пропущено"
+  } else {
+    Write-Step ("обнаружение новых строк апстрима: " + $prevTag + " -> " + $target.Tag)
+    [void](Invoke-Tool $NodeExe @($discover, "--repo", $Repo, "--base", $prevTag, "--head", $target.Tag, "--out", $fragRoot) "i18n-discover" 12)
+  }
+} else {
+  Write-Log ("ВНИМАНИЕ: нет " + $discover + " - новые строки апстрима не обнаруживаются")
+}
+
+if ($FragmentDir) {
+  if (-not (Test-Path $FragmentDir)) { Fail 12 ("нет каталога ручных фрагментов: " + $FragmentDir) }
+  $manual = Get-ChildItem -LiteralPath $FragmentDir -Filter "i18n-frag-*.json" -File -ErrorAction SilentlyContinue
+  foreach ($m in $manual) { Copy-Item -LiteralPath $m.FullName -Destination $fragRoot -Force }
+  Write-Log ("ручных фрагментов добавлено: " + @($manual).Count + " из " + $FragmentDir)
+}
+
+$fragCount = @(Get-ChildItem -LiteralPath $fragRoot -Filter "i18n-frag-*.json" -File -ErrorAction SilentlyContinue).Count
+$mergeScript = Join-Path $Repo "scripts\merge-i18n-frags.mjs"
+if ($fragCount -gt 0) {
+  Write-Step ("слияние фрагментов в словари: " + $fragCount + " файл(ов)")
+  # merge-i18n-frags.mjs: английский текст существующих ключей не перетирается,
+  # а ru для новых ключей берётся из фрагмента (для авто-фрагментов это en-заглушка).
+  [void](Invoke-Tool $NodeExe @($mergeScript, $fragRoot) "merge-i18n-frags" 12)
+} else {
+  Write-Log "фрагментов нет: словари не меняются"
+}
+
+$gate = Join-Path $Repo "scripts\verify-i18n-gate.mjs"
+if (Test-Path $gate) {
+  Write-Step "проверка словарей (verify-i18n-gate)"
+  [void](Invoke-Tool $NodeExe @($gate, "--repo", $Repo, "--max-identical", ("" + $MaxIdentical)) "verify-i18n-gate" 12)
+} else {
+  Write-Log ("ВНИМАНИЕ: нет " + $gate + " - словари не проверены")
+}
+
+# ------------------------------------------------------------- 6. тесты и сборка
+if (-not $SkipTests) {
+  Write-Step "go test (base/i18n, service/firewall)"
+  [void](Invoke-Tool $GoExe @("test", "./base/i18n/...", "./service/firewall/...") "go test" 13)
+
+  Write-Step "gofmt по изменённым .go файлам"
+  $changedGo = (Invoke-Git @("diff", "--name-only", ("refs/tags/" + $target.Tag), "--", "*.go") -AllowFail -Quiet).Output
+  $bad = @()
+  foreach ($f in (($changedGo -split "\r?\n") | Where-Object { $_ })) {
+    $full = Join-Path $Repo ($f -replace "/", "\")
+    if (-not (Test-Path $full)) { continue }
+    $fmt = & $GoExe fmt -l $full 2>&1
+    if ($LASTEXITCODE -ne 0) { $bad += ($f + " (go fmt не смог проверить)") }
+    elseif (("" + $fmt).Trim()) { $bad += $f }
+  }
+  if ($bad.Count -gt 0) { Fail 13 ("не отформатированы gofmt: " + ($bad -join ", ")) }
+  Write-Log "  gofmt: чисто"
+}
+
+$rev = 1
+$existing = (Invoke-Git @("tag", "-l", ("v" + $upVersion + "-r*")) -AllowFail -Quiet).Output
+foreach ($t in (($existing -split "\r?\n") | Where-Object { $_ })) {
+  if ($t -match ("^v" + [regex]::Escape($upVersion) + "-r([0-9]+)$")) {
+    $n = [int]$Matches[1]
+    if ($n -ge $rev) { $rev = $n + 1 }
+  }
+}
+$ourVersion = $upVersion + "-r" + $rev
+$ourTag     = "v" + $ourVersion
+Write-Step ("наша версия сборки: " + $ourVersion + " (тег " + $ourTag + ")")
+
+$artifacts = Join-Path $stage "artifacts"
+New-Item -ItemType Directory -Force -Path $artifacts | Out-Null
+
+if (-not $NoBuild) {
+  $buildScript = Join-Path $Repo "scripts\build-all.ps1"
+  if (-not (Test-Path $buildScript)) { Fail 13 ("нет " + $buildScript) }
+  Write-Step "сборка UI и ядра (scripts\build-all.ps1)"
+  $ps51 = Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\powershell.exe"
+  [void](Invoke-Tool $ps51 @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $buildScript, "-OutDir", $artifacts) "build-all.ps1" 13)
+
+  # build-all.ps1 зашивает версию 2.2.9 в имена файлов - переименовываем в нашу версию.
+  $uiSrc   = Join-Path $artifacts ("portmaster-ru-" + $upVersion + ".zip")
+  $coreSrc = Join-Path $artifacts ("portmaster-core-" + $upVersion + "-ru.exe")
+  $uiDst   = Join-Path $artifacts ("portmaster-ui-" + $ourVersion + ".zip")
+  $coreDst = Join-Path $artifacts ("portmaster-core-" + $ourVersion + ".exe")
+  if (Test-Path $uiSrc)   { Move-Item -LiteralPath $uiSrc -Destination $uiDst -Force }     else { Fail 13 ("не найден артефакт UI: " + $uiSrc) }
+  if (Test-Path $coreSrc) { Move-Item -LiteralPath $coreSrc -Destination $coreDst -Force } else { Fail 13 ("не найден артефакт ядра: " + $coreSrc) }
+  foreach ($f in @($uiDst, $coreDst)) {
+    $h = (Get-FileHash -LiteralPath $f -Algorithm SHA256).Hash
+    Write-Log ("  артефакт " + (Split-Path $f -Leaf) + " " + (Get-Item $f).Length + " б, sha256 " + $h)
+  }
+} else {
+  Write-Log "сборка пропущена (-NoBuild)"
+}
+
+# ------------------------------------------------------- 7. коммит, тег, push
+$changeList = (Invoke-Git @("status", "--porcelain") -Quiet).Output
+if ($changeList) {
+  Write-Step "коммит изменений после слияния и словарей"
+  [void](Invoke-Git @("add", "-A"))
+  $msg = "Синхронизация с апстримом " + $target.Tag + " (сборка " + $ourVersion + ")"
+  [void](Invoke-Git @("commit", "-m", $msg))
+} else {
+  Write-Log "изменений для коммита нет"
+}
+
+[void](Invoke-Git @("tag", "-a", $ourTag, "-m", ("Сборка RUS " + $ourVersion + " на базе апстрима " + $target.Tag)))
+
+# основную ветку переводим на sync-ветку (быстрое вперёд)
+[void](Invoke-Git @("switch", $Branch))
+[void](Invoke-Git @("merge", "--ff-only", $syncBranch))
+
+if (-not $NoPush) {
+  Write-Step "push в origin"
+  [void](Invoke-Git @("push", "origin", $Branch))
+  [void](Invoke-Git @("push", "origin", $ourTag))
+} else {
+  Write-Log "push пропущен (-NoPush)"
+}
+
+# ------------------------------------------------------------ 8. публикация релиза
+$releaseUrl = ""
+if (-not $NoRelease) {
+  $publish = Join-Path $PSScriptRoot "publish-release.ps1"
+  if (-not (Test-Path $publish)) { Fail 15 ("нет " + $publish) }
+  Write-Step ("публикация GitHub Release " + $ourTag)
+  $pubArgs = @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $publish,
+               "-Repo", $Repo, "-Tag", $ourTag, "-Version", $ourVersion,
+               "-UpstreamTag", $target.Tag, "-UpstreamVersion", $upVersion,
+               "-Revision", ("" + $rev), "-ArtifactsDir", $artifacts,
+               "-LogFile", $script:Log)
+  if ($TokenFile) { $pubArgs += @("-TokenFile", $TokenFile) }
+  $ps51b = Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\powershell.exe"
+  $relOut = Invoke-Tool $ps51b $pubArgs "publish-release.ps1" 15
+  if ($relOut -match "(https://[^\s]+)") { $releaseUrl = $Matches[1] }
+} else {
+  Write-Log "публикация пропущена (-NoRelease)"
+}
+
+# ---------------------------------------------------------------- 9. состояние
+$entry = New-Object psobject
+Add-Member -InputObject $entry -MemberType NoteProperty -Name upstreamTag     -Value $target.Tag
+Add-Member -InputObject $entry -MemberType NoteProperty -Name upstreamSha     -Value $target.Sha
+Add-Member -InputObject $entry -MemberType NoteProperty -Name upstreamVersion -Value $upVersion
+Add-Member -InputObject $entry -MemberType NoteProperty -Name releaseTag      -Value $ourTag
+Add-Member -InputObject $entry -MemberType NoteProperty -Name releaseUrl      -Value $releaseUrl
+Add-Member -InputObject $entry -MemberType NoteProperty -Name builtAt         -Value (Get-Date -Format "yyyy-MM-ddTHH:mm:ssK")
+Add-Member -InputObject $entry -MemberType NoteProperty -Name artifactsDir    -Value $artifacts
+Add-Member -InputObject $entry -MemberType NoteProperty -Name log             -Value $script:Log
+$hist = @($state.history)
+$hist += $entry
+$state.lastUpstreamTag = $target.Tag
+$state.history = $hist
+($state | ConvertTo-Json -Depth 6) | Set-Content -LiteralPath $StateFile -Encoding UTF8
+
+Write-Step "готово"
+Write-Log ("наша сборка: " + $ourTag + ", релиз: " + $releaseUrl)
+Write-Log ("артефакты: " + $artifacts)
+Send-Notice "Portmaster RUS: собрана версия " ($ourVersion + ", апстрим " + $target.Tag + ". Артефакты: " + $artifacts)
+exit 0
+
+} finally {
+  Remove-Item -LiteralPath $LockFile -Force -ErrorAction SilentlyContinue
+}
