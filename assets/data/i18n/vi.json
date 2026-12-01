@@ -1481,6 +1481,7 @@
     "installed": "Đã cài đặt cập nhật",
     "failedCheck": "Kiểm tra cập nhật thất bại",
     "failedInstall": "Cài đặt cập nhật thất bại",
-    "unknownError": "Lỗi không xác định"
+    "unknownError": "Lỗi không xác định",
+    "staleData": "Đang hiển thị bản phát hành đã biết gần nhất: không thể xác nhận lần kiểm tra này."
   }
 }

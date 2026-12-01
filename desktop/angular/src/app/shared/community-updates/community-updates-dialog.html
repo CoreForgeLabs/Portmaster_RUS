@@ -53,11 +53,25 @@
   </div>
 </div>
 
+<!--
+  The data above could not be confirmed by a fresh check (GitHub rate limit,
+  no network, or no check yet). This is not an error: the last known release
+  is shown, together with the time of the last successful check when known.
+-->
+<div *ngIf="isCommunityChannel && isStale && (!!status?.availableVersion || !!checkedAt)"
+  class="flex flex-col gap-1 p-4 mb-2 text-sm font-medium rounded-lg bg-yellow-100 text-primary" role="alert">
+  <span>
+    {{ 'updates.staleData' | translate }}
+    <ng-container *ngIf="checkedAt">· {{ checkedAt | date: 'medium' }}</ng-container>
+  </span>
+  <span *ngIf="staleReason" class="text-xs break-normal opacity-80">{{ staleReason }}</span>
+</div>
+
 <!-- State of the last check. -->
 <div *ngIf="isCommunityChannel" class="text-xs">
   <span *ngIf="loading" class="text-secondary">{{ 'updates.loading' | translate }}</span>
   <span *ngIf="!loading && status?.isNewer" class="text-green-300">{{ 'updates.newerAvailable' | translate }}</span>
-  <span *ngIf="!loading && !!status && !status?.isNewer" class="text-secondary">{{ 'updates.upToDate' | translate }}</span>
+  <span *ngIf="!loading && !!status && !status?.isNewer && !isStale && !!status?.availableVersion" class="text-secondary">{{ 'updates.upToDate' | translate }}</span>
 </div>
 
 <div *ngIf="errorMsg" class="text-xs break-normal text-red-300">{{ errorMsg }}</div>

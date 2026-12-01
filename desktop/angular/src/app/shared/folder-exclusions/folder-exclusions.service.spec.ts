@@ -1,0 +1,396 @@
+import { TestBed, fakeAsync, flushMicrotasks, tick } from '@angular/core/testing';
+import { ConfigService } from '@safing/portmaster-api';
+import { BehaviorSubject, EMPTY, Observable, Subject, of, throwError } from 'rxjs';
+import {
+  FolderExclusionsService,
+  dedupePaths,
+  directoryOfPath,
+  errorMessage,
+  isAbsolutePath,
+  isRootPath,
+  normalizeExclusionPath,
+  toExclusionPath,
+} from './folder-exclusions.service';
+import { FOLDER_EXCLUSIONS_SETTING_KEY, FolderExclusionError } from './folder-exclusions.types';
+
+/**
+ * Replaces ConfigService: it emulates the "filter/excludePaths" option of the
+ * core, including the echo the watcher sends after a successful save.
+ * No HTTP or websocket traffic happens here.
+ */
+class FakeConfigService {
+  /** The value the "core" currently reports. */
+  readonly paths$ = new BehaviorSubject<string[]>([]);
+
+  /** Used instead of {@link paths$} to emulate a core that never answers. */
+  readonly silent$ = new Subject<string[]>();
+
+  /** If true the option watcher reports nothing at all. */
+  silent = false;
+
+  /** If set, every save fails with this error. */
+  saveError: unknown = null;
+
+  /** All values that were written through the options API. */
+  readonly saved: Array<{ key: string; value: string[] }> = [];
+
+  readonly watchedKeys: string[] = [];
+
+  readonly watch = jasmine.createSpy('watch').and.callFake((key: string): Observable<string[]> => {
+    this.watchedKeys.push(key);
+
+    if (key !== FOLDER_EXCLUSIONS_SETTING_KEY) {
+      return EMPTY;
+    }
+
+    return this.silent ? this.silent$.asObservable() : this.paths$.asObservable();
+  });
+
+  readonly save = jasmine.createSpy('save').and.callFake((key: string, value: string[]) => {
+    this.saved.push({ key, value: [...value] });
+
+    if (this.saveError !== null) {
+      return throwError(() => this.saveError);
+    }
+
+    // the core reports the new value back through the watcher
+    this.paths$.next([...value]);
+
+    return of(undefined);
+  });
+}
+
+/** Awaits the promise and returns the error it rejected with. */
+async function captureError(promise: Promise<unknown>): Promise<FolderExclusionError> {
+  try {
+    await promise;
+  } catch (err) {
+    return err as FolderExclusionError;
+  }
+
+  throw new Error('expected the promise to reject');
+}
+
+describe('folder exclusions helpers', () => {
+  describe('isRootPath', () => {
+    it('detects windows drive roots', () => {
+      expect(isRootPath('C:')).toBeTrue();
+      expect(isRootPath('c:')).toBeTrue();
+      expect(isRootPath('  C:  ')).toBeTrue();
+      expect(isRootPath('\\\\?\\C:')).toBeTrue();
+    });
+
+    it('detects unix and unc roots', () => {
+      expect(isRootPath('/')).toBeTrue();
+      expect(isRootPath('\\\\')).toBeTrue();
+      expect(isRootPath('\\\\server\\share')).toBeTrue();
+      expect(isRootPath('\\\\?\\UNC\\server\\share')).toBeTrue();
+    });
+
+    it('does not treat a folder below a root as root', () => {
+      expect(isRootPath('C:\\Users')).toBeFalse();
+      expect(isRootPath('/home/user')).toBeFalse();
+      expect(isRootPath('\\\\server\\share\\folder')).toBeFalse();
+      expect(isRootPath('')).toBeFalse();
+    });
+  });
+
+  describe('isAbsolutePath', () => {
+    it('accepts the forms the core understands', () => {
+      expect(isAbsolutePath('C:\\Users')).toBeTrue();
+      expect(isAbsolutePath('D:/Games')).toBeTrue();
+      expect(isAbsolutePath('/home/user')).toBeTrue();
+      expect(isAbsolutePath('/')).toBeTrue();
+      expect(isAbsolutePath('\\\\server\\share\\folder')).toBeTrue();
+      expect(isAbsolutePath('\\\\?\\C:\\Users')).toBeTrue();
+      expect(isAbsolutePath('\\\\?\\UNC\\server\\share\\folder')).toBeTrue();
+    });
+
+    it('rejects relative and empty paths', () => {
+      expect(isAbsolutePath('')).toBeFalse();
+      expect(isAbsolutePath('   ')).toBeFalse();
+      expect(isAbsolutePath(null)).toBeFalse();
+      expect(isAbsolutePath(undefined)).toBeFalse();
+      expect(isAbsolutePath('Games')).toBeFalse();
+      expect(isAbsolutePath('.\\Games')).toBeFalse();
+      expect(isAbsolutePath('C:Games')).toBeFalse();
+    });
+  });
+
+  describe('normalizeExclusionPath', () => {
+    it('trims whitespace and trailing separators', () => {
+      expect(normalizeExclusionPath('  C:\\Games  ')).toBe('C:\\Games');
+      expect(normalizeExclusionPath('C:\\Games\\\\')).toBe('C:\\Games');
+      expect(normalizeExclusionPath('C:\\Games/')).toBe('C:\\Games');
+      expect(normalizeExclusionPath('/home/user///')).toBe('/home/user');
+    });
+
+    it('keeps the roots intact', () => {
+      expect(normalizeExclusionPath('/')).toBe('/');
+      // a bare double separator is not a root for the core, it is reduced to one
+      expect(normalizeExclusionPath('\\\\')).toBe('\\');
+      expect(normalizeExclusionPath('C:')).toBe('C:');
+    });
+
+    it('returns an empty string for empty input', () => {
+      expect(normalizeExclusionPath('')).toBe('');
+      expect(normalizeExclusionPath('   ')).toBe('');
+      expect(normalizeExclusionPath(null)).toBe('');
+      expect(normalizeExclusionPath(undefined)).toBe('');
+    });
+  });
+
+  describe('dedupePaths', () => {
+    it('normalizes, drops empty entries and removes duplicates case-insensitively', () => {
+      expect(dedupePaths([
+        '  C:\\Games  ',
+        'c:\\games',
+        'C:\\Games\\\\',
+        '',
+        '   ',
+        'D:\\Work',
+      ])).toEqual(['C:\\Games', 'D:\\Work']);
+    });
+
+    it('keeps the first occurrence of a duplicate', () => {
+      expect(dedupePaths(['/HOME/user', '/home/user'])).toEqual(['/HOME/user']);
+    });
+
+    it('handles empty and nullish input', () => {
+      expect(dedupePaths([])).toEqual([]);
+      expect(dedupePaths(null)).toEqual([]);
+      expect(dedupePaths(undefined)).toEqual([]);
+    });
+  });
+
+  describe('toExclusionPath', () => {
+    it('returns the normalized path for regular folders', () => {
+      expect(toExclusionPath('  C:\\Games  ')).toBe('C:\\Games');
+    });
+
+    it('returns an empty string for roots and empty input', () => {
+      expect(toExclusionPath('C:')).toBe('');
+      expect(toExclusionPath('C:\\')).toBe('');
+      expect(toExclusionPath('/')).toBe('');
+      expect(toExclusionPath('')).toBe('');
+      expect(toExclusionPath(null)).toBe('');
+    });
+  });
+
+  describe('directoryOfPath', () => {
+    it('returns the folder of a binary', () => {
+      expect(directoryOfPath('C:/Program Files/App/app.exe')).toBe('C:/Program Files/App');
+      expect(directoryOfPath('C:\\Program Files\\App\\app.exe')).toBe('C:\\Program Files\\App');
+      expect(directoryOfPath('/usr/bin/app')).toBe('/usr/bin');
+    });
+
+    it('returns an empty string if there is no usable folder', () => {
+      expect(directoryOfPath('')).toBe('');
+      expect(directoryOfPath(null)).toBe('');
+      expect(directoryOfPath('app.exe')).toBe('');
+      expect(directoryOfPath('/app')).toBe('');
+    });
+  });
+
+  describe('errorMessage', () => {
+    it('prints errors, strings and unknown values', () => {
+      expect(errorMessage(new Error('boom'))).toBe('boom');
+      expect(errorMessage('boom')).toBe('boom');
+      expect(errorMessage(42)).toBe('42');
+    });
+  });
+});
+
+describe('FolderExclusionsService', () => {
+  let fake: FakeConfigService;
+  let service: FolderExclusionsService;
+
+  /** Emulates the core reporting a new value of the option. */
+  function setPaths(paths: string[]): void {
+    fake.paths$.next([...paths]);
+  }
+
+  beforeEach(() => {
+    fake = new FakeConfigService();
+
+    TestBed.configureTestingModule({
+      providers: [{ provide: ConfigService, useValue: fake }],
+    });
+
+    service = TestBed.inject(FolderExclusionsService);
+  });
+
+  it('watches the "filter/excludePaths" option', () => {
+    expect(fake.watchedKeys).toContain(FOLDER_EXCLUSIONS_SETTING_KEY);
+  });
+
+  it('emits the current value of the option without duplicates', () => {
+    setPaths(['C:\\Games\\\\', '  C:\\Games  ', 'D:\\Work']);
+
+    let emitted: string[] | undefined;
+    const subscription = service.paths$.subscribe(paths => (emitted = paths));
+
+    expect(emitted!).toEqual(['C:\\Games', 'D:\\Work']);
+    subscription.unsubscribe();
+  });
+
+  describe('add', () => {
+    it('appends the folder and saves it through the options API', async () => {
+      setPaths(['D:\\Games']);
+
+      await service.add('C:\\Program Files\\App');
+
+      expect(fake.saved.length).toBe(1);
+      expect(fake.saved[0].key).toBe(FOLDER_EXCLUSIONS_SETTING_KEY);
+      expect(fake.saved[0].value).toEqual(['D:\\Games', 'C:\\Program Files\\App']);
+    });
+
+    it('normalizes the path before saving it', async () => {
+      await service.add('  C:\\Games\\\\  ');
+
+      expect(fake.saved[0].value).toEqual(['C:\\Games']);
+    });
+
+    it('accepts unix and unc paths', async () => {
+      await service.add('/home/user');
+      await service.add('\\\\server\\share\\folder');
+
+      expect(fake.saved[fake.saved.length - 1].value).toEqual([
+        '/home/user',
+        '\\\\server\\share\\folder',
+      ]);
+    });
+
+    it('rejects an empty path without saving', async () => {
+      const error = await captureError(service.add('   '));
+
+      expect(FolderExclusionError.is(error)).toBeTrue();
+      expect(error.code).toBe('emptyPath');
+      expect(fake.saved.length).toBe(0);
+    });
+
+    it('rejects a relative path without saving', async () => {
+      const error = await captureError(service.add('Games'));
+
+      expect(error.code).toBe('notAbsolute');
+      expect(fake.saved.length).toBe(0);
+    });
+
+    it('rejects a drive root without saving', async () => {
+      const error = await captureError(service.add('C:\\'));
+
+      expect(error.code).toBe('rootPath');
+      expect(fake.saved.length).toBe(0);
+    });
+
+    it('rejects the unix root without saving', async () => {
+      const error = await captureError(service.add('/'));
+
+      expect(error.code).toBe('rootPath');
+      expect(fake.saved.length).toBe(0);
+    });
+
+    it('rejects a duplicate case-insensitively', async () => {
+      setPaths(['C:\\Games']);
+
+      const error = await captureError(service.add('c:\\games\\'));
+
+      expect(error.code).toBe('duplicate');
+      expect(fake.saved.length).toBe(0);
+    });
+
+    it('serializes parallel writes so that no path is lost', async () => {
+      await Promise.all([service.add('C:\\A'), service.add('C:\\B')]);
+
+      expect(fake.saved.length).toBe(2);
+      expect(fake.saved[0].value).toEqual(['C:\\A']);
+      expect(fake.saved[1].value).toEqual(['C:\\A', 'C:\\B']);
+    });
+
+    it('reports a failed save as "saveFailed"', async () => {
+      fake.saveError = new Error('core is not reachable');
+
+      const error = await captureError(service.add('C:\\Games'));
+
+      expect(error.code).toBe('saveFailed');
+      expect(error.message).toContain('core is not reachable');
+    });
+
+    it('keeps working after a failed save', async () => {
+      fake.saveError = new Error('core is not reachable');
+      await captureError(service.add('C:\\A'));
+
+      fake.saveError = null;
+      await service.add('C:\\B');
+
+      // the value of the failed write is not part of the current list
+      expect(fake.saved[fake.saved.length - 1].value).toEqual(['C:\\B']);
+    });
+  });
+
+  describe('remove', () => {
+    it('removes an existing folder and saves the rest', async () => {
+      setPaths(['C:\\A', 'C:\\B']);
+
+      await service.remove('C:\\A');
+
+      expect(fake.saved.length).toBe(1);
+      expect(fake.saved[0].key).toBe(FOLDER_EXCLUSIONS_SETTING_KEY);
+      expect(fake.saved[0].value).toEqual(['C:\\B']);
+    });
+
+    it('compares case-insensitively and ignores separators', async () => {
+      setPaths(['C:\\Games']);
+
+      await service.remove('c:\\games\\');
+
+      expect(fake.saved[0].value).toEqual([]);
+    });
+
+    it('does not save when the folder is not excluded', async () => {
+      setPaths(['C:\\A']);
+
+      await service.remove('C:\\Unknown');
+
+      expect(fake.saved.length).toBe(0);
+    });
+  });
+
+  describe('read failures', () => {
+    it('reports a timeout of the core as "readFailed"', fakeAsync(() => {
+      // the service remembers the value it sees while it is created, so a core
+      // that never answers needs a service that never saw a value
+      fake.silent = true;
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({
+        providers: [{ provide: ConfigService, useValue: fake }],
+      });
+      service = TestBed.inject(FolderExclusionsService);
+
+      let error: FolderExclusionError | null = null;
+      service.add('C:\\Games').catch(err => (error = err as FolderExclusionError));
+
+      flushMicrotasks();
+      // READ_TIMEOUT_MS is 10s, see folder-exclusions.service.ts
+      tick(10001);
+      flushMicrotasks();
+
+      expect(error!).not.toBeNull();
+      expect(error!.code).toBe('readFailed');
+      expect(fake.saved.length).toBe(0);
+    }));
+  });
+
+  describe('FolderExclusionError', () => {
+    it('keeps the code, the path and instanceof', () => {
+      const error = new FolderExclusionError('duplicate', 'already there', 'C:\\A');
+
+      expect(error.code).toBe('duplicate');
+      expect(error.path).toBe('C:\\A');
+      expect(error instanceof FolderExclusionError).toBeTrue();
+      expect(error instanceof Error).toBeTrue();
+      expect(FolderExclusionError.is(error)).toBeTrue();
+      expect(FolderExclusionError.is(new Error('nope'))).toBeFalse();
+    });
+  });
+});

@@ -1481,6 +1481,7 @@
     "installed": "Aggiornamento installato",
     "failedCheck": "Verifica degli aggiornamenti non riuscita",
     "failedInstall": "Installazione dell'aggiornamento non riuscita",
-    "unknownError": "Errore sconosciuto"
+    "unknownError": "Errore sconosciuto",
+    "staleData": "Mostrata l'ultima versione nota: non è stato possibile confermare questa verifica."
   }
 }

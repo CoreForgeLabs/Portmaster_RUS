@@ -27,6 +27,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -38,17 +39,72 @@ type releaseCacheFile struct {
 	Body      json.RawMessage `json:"body"`
 }
 
+var (
+	// ErrRateLimited means that the GitHub API refused the check because the
+	// anonymous quota of this address is exhausted and there is nothing cached
+	// to report instead. The API layer maps it to HTTP 503.
+	ErrRateLimited = errors.New("community updates: github api rate limit exceeded")
+	// ErrNetwork marks a check that got no answer from GitHub at all: no DNS, no
+	// route, a TLS failure or a timeout. The cached release is used instead.
+	ErrNetwork = errors.New("community updates: github request failed")
+)
+
 // apiStatusError is an unexpected answer of the release API. rateLimited marks the
 // answers that only mean "too many requests", where the cached document is still
 // good: 429 always, and 403 when GitHub says so in the body or in the headers.
+// resetAt is the moment the quota is refilled, when GitHub announced it.
 type apiStatusError struct {
 	statusCode  int
 	body        string
 	rateLimited bool
+	resetAt     time.Time
 }
 
 func (e *apiStatusError) Error() string {
 	return fmt.Sprintf("unexpected status code %d: %s", e.statusCode, e.body)
+}
+
+// rateLimitMessage is the human readable reason of a rate limited answer. It is
+// used as Status.LastError, so it must not be a developer message.
+func (e *apiStatusError) rateLimitMessage() string {
+	msg := fmt.Sprintf(
+		"GitHub API rate limit exceeded (HTTP %d), the anonymous quota of this address is exhausted",
+		e.statusCode,
+	)
+	if e.resetAt.IsZero() {
+		return msg
+	}
+	return fmt.Sprintf("%s, the quota refills at %s", msg, e.resetAt.UTC().Format(time.RFC3339))
+}
+
+// retryHint tells the user when the check may be repeated.
+func (e *apiStatusError) retryHint() string {
+	if e.resetAt.IsZero() {
+		return "retry in an hour, the anonymous quota allows 60 requests per hour"
+	}
+	if !e.resetAt.After(time.Now()) {
+		return "retry now, the quota should be refilled"
+	}
+	wait := time.Until(e.resetAt).Round(time.Second)
+	return fmt.Sprintf("retry after %s (in %s)", e.resetAt.UTC().Format(time.RFC3339), wait)
+}
+
+// rateLimitError is the error of a check that hit the GitHub rate limit while
+// nothing was cached to report instead.
+func rateLimitError(statusErr *apiStatusError) error {
+	return fmt.Errorf("%w: %s; %s", ErrRateLimited, statusErr.rateLimitMessage(), statusErr.retryHint())
+}
+
+// parseRateLimitReset reads the unix timestamp of the X-RateLimit-Reset header.
+func parseRateLimitReset(header string) time.Time {
+	if header == "" {
+		return time.Time{}
+	}
+	seconds, err := strconv.ParseInt(strings.TrimSpace(header), 10, 64)
+	if err != nil || seconds <= 0 {
+		return time.Time{}
+	}
+	return time.Unix(seconds, 0).UTC()
 }
 
 // loadReleaseCache reads the cached release document. A missing or broken cache is
@@ -126,7 +182,9 @@ func requestReleaseDocument(
 
 	resp, err := cfg.client().Do(req)
 	if err != nil {
-		return nil, "", false, fmt.Errorf("request failed: %w", err)
+		// Both causes are kept: ErrNetwork lets the caller fall back to the
+		// cached release, the inner error names the actual transport problem.
+		return nil, "", false, fmt.Errorf("%w: %w", ErrNetwork, err)
 	}
 	defer func() { _ = resp.Body.Close() }()
 
@@ -154,6 +212,7 @@ func requestReleaseDocument(
 			statusCode:  resp.StatusCode,
 			body:        body,
 			rateLimited: isRateLimitAnswer(resp.StatusCode, resp.Header.Get("X-RateLimit-Remaining"), body),
+			resetAt:     parseRateLimitReset(resp.Header.Get("X-RateLimit-Reset")),
 		}
 	}
 }
@@ -173,19 +232,21 @@ func isRateLimitAnswer(statusCode int, rateLimitRemaining, body string) bool {
 	return strings.Contains(strings.ToLower(body), "rate limit")
 }
 
-// cachedRelease parses the cached release document.
-func cachedRelease(cache *releaseCacheFile) (*Release, error) {
+// cachedRelease parses the cached release document. fetchedAt is the time of the
+// last successful check that wrote the cache, which is what a stale answer has to
+// report as its CheckedAt.
+func cachedRelease(cache *releaseCacheFile) (release *Release, fetchedAt time.Time, err error) {
 	if cache == nil || len(cache.Body) == 0 {
-		return nil, errors.New("no cached release, nothing to fall back to")
+		return nil, time.Time{}, errors.New("no cached release, nothing to fall back to")
 	}
 
-	release := new(Release)
+	release = new(Release)
 	if err := json.Unmarshal(cache.Body, release); err != nil {
-		return nil, fmt.Errorf("failed to parse the cached release: %w", err)
+		return nil, time.Time{}, fmt.Errorf("failed to parse the cached release: %w", err)
 	}
 	if release.TagName == "" {
-		return nil, errors.New("cached release has no tag")
+		return nil, time.Time{}, errors.New("cached release has no tag")
 	}
 
-	return release, nil
+	return release, cache.FetchedAt, nil
 }

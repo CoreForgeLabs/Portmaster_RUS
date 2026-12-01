@@ -47,8 +47,26 @@ export interface CommunityUpdateStatus {
   manifestUrl?: string;
   /** The assets of the release. */
   assets?: CommunityUpdateAsset[];
-  /** When the channel was last checked. */
+  /**
+   * Whether this answer reports the last known release instead of a freshly
+   * checked one, because GitHub rate limited the check (the anonymous quota of
+   * 60 requests per hour is shared per address) or could not be reached.
+   *
+   * A stale answer is not an error: the shown release is the last one that was
+   * confirmed, and `lastError` says why it could not be confirmed again.
+   */
+  stale?: boolean;
+  /**
+   * The time of the last successful check that produced this data. For a stale
+   * answer this is the time the cached release was fetched, so it also tells how
+   * old the shown version is.
+   */
   checkedAt?: string;
+  /**
+   * Human readable reason why this answer is stale. Empty or absent for a fresh
+   * answer.
+   */
+  lastError?: string;
 }
 
 /**

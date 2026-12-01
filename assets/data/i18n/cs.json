@@ -1481,6 +1481,7 @@
     "installed": "Aktualizace nainstalována",
     "failedCheck": "Kontrola aktualizací se nezdařila",
     "failedInstall": "Instalace aktualizace se nezdařila",
-    "unknownError": "Neznámá chyba"
+    "unknownError": "Neznámá chyba",
+    "staleData": "Zobrazeno poslední známé vydání: toto ověření se nepodařilo potvrdit."
   }
 }

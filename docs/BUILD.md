@@ -178,9 +178,9 @@ node scripts\verify-i18n-gate.mjs --repo .   # гейт для автомати�
 node scripts\verify-core-i18n.mjs           # настройки ядра: ключи, пустые значения, письменность
 ```
 
-Ожидаемо (снимок на 01.12.2026): **22 языка, по 1166 ключей**, у всех совпадает набор ключей,
+Ожидаемо (снимок на 01.12.2026): **22 языка, по 1167 ключей**, у всех совпадает набор ключей,
 0 пустых значений, 0 расхождений плейсхолдеров, `проблем нет`, гейт печатает
-`en=1166 ru=1166 identical=14/40` и код 0. Значения, совпавшие с английскими, — это бренды и
+`en=1167 ru=1167 identical=14/40` и код 0. Значения, совпавшие с английскими, — это бренды и
 термины (DNS, SPN, Portmaster, Free/Plus/Pro, GitHub Issues, IPv4/IPv6, названия каналов), они
 так и должны совпадать; порог `identical=40` для русского учитывает ровно такие строки.
 
@@ -377,7 +377,7 @@ SYSTEM с `Highest`; служба и драйвер `Running`. Журнал си
 После копирования артефактов в `C:\Program Files\Portmaster` сборка проверяется без ручных curl-ов:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts\verify-install.ps1 -ExpectVersion 2.2.9-r10 -Manifest ..\work\build\r10-final\manifest-2.2.9.json
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\verify-install.ps1 -ExpectVersion 2.2.9-r11 -Manifest ..\work\build\r11-final\manifest-2.2.9.json
 ```
 
 Скрипт ничего не меняет и проверяет то, что видно только через API: ревизию сборки в `portmaster-core.exe version`, службы и порт 817, `/api/v1/updates/community` (версия и `isNewer`), ключи `core/updateChannel` и `filter/excludePaths`, перевод подписей ядра на `?lang=ru`/`zh-CN`, реестр 22 языков и словари в установленном UI, перечисление каталогов `/api/v1/fs/dirs`. Коды выхода: 0 — сходится, 2 — API не отвечает, 3 — расхождения. Старая сборка на этой машине (2.2.9 без ревизии) даёт ровно четыре расхождения: нет ревизии в версии, версия в API, `isNewer=true` для установленной сборки и непереведённая подпись `core/updateChannel` на zh-CN.

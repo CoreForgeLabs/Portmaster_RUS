@@ -1481,6 +1481,7 @@
     "installed": "Pembaruan terpasang",
     "failedCheck": "Gagal memeriksa pembaruan",
     "failedInstall": "Gagal memasang pembaruan",
-    "unknownError": "Kesalahan tidak diketahui"
+    "unknownError": "Kesalahan tidak diketahui",
+    "staleData": "Menampilkan rilis terakhir yang diketahui: pemeriksaan ini tidak dapat dikonfirmasi."
   }
 }

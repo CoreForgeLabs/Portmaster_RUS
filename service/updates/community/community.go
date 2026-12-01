@@ -228,10 +228,18 @@ type Status struct {
 	PublishedAt      time.Time   `json:"publishedAt,omitempty"`
 	ManifestURL      string      `json:"manifestUrl,omitempty"`
 	Assets           []AssetInfo `json:"assets,omitempty"`
-	// Stale marks an answer that was served from the cache because GitHub rate
-	// limited the check. It is not an error: the release is the last known one.
-	Stale     bool      `json:"stale,omitempty"`
+	// Stale marks an answer that reports the last known release instead of a
+	// freshly checked one, because GitHub rate limited the check (or was not
+	// reachable at all). It is not an error: the release is simply the last one
+	// we know of, and LastError says why it could not be confirmed.
+	Stale bool `json:"stale"`
+	// CheckedAt is the time of the last successful check that produced this
+	// data. For a stale answer it is the time the cached release was fetched,
+	// so the UI can show how old the shown version is.
 	CheckedAt time.Time `json:"checkedAt,omitempty"`
+	// LastError is the human readable reason why this answer is stale. It is
+	// empty for a fresh answer.
+	LastError string `json:"lastError,omitempty"`
 }
 
 // CurrentStatus returns the last known state of the community channel without
@@ -246,9 +254,14 @@ func CurrentStatus(channel string) (*Status, error) {
 
 	cfg := CurrentConfig()
 	if lastStatus == nil {
+		// Nothing has been checked yet: there is no release information at all,
+		// so the answer is marked stale and the release fields stay empty. The
+		// UI still gets channel and current version and does not have to treat
+		// the missing data as an error.
 		return &Status{
 			Channel:        channel,
 			CurrentVersion: cfg.CurrentVersion,
+			Stale:          true,
 		}, nil
 	}
 
@@ -279,10 +292,11 @@ func checkWithConfig(ctx context.Context, channel string, cfg Config) (*Status, 
 	checkCtx, cancel := context.WithTimeout(ctx, cfg.Timeout)
 	defer cancel()
 
-	release, stale, err := fetchRelease(checkCtx, cfg)
+	fetched, err := fetchRelease(checkCtx, cfg)
 	if err != nil {
 		return nil, err
 	}
+	release := fetched.release
 
 	remote, err := ParseVersion(release.TagName)
 	if err != nil {
@@ -297,8 +311,9 @@ func checkWithConfig(ctx context.Context, channel string, cfg Config) (*Status, 
 		ReleaseURL:       release.HTMLURL,
 		Notes:            release.Body,
 		PublishedAt:      release.PublishedAt,
-		Stale:            stale,
-		CheckedAt:        time.Now().UTC(),
+		Stale:            fetched.stale,
+		CheckedAt:        fetched.checkedAt,
+		LastError:        fetched.lastError,
 	}
 
 	// Compare with the running version. A build without a parseable version
@@ -351,61 +366,92 @@ func findManifestAsset(release *Release) string {
 	return fallback
 }
 
+// fetchResult is the outcome of a release query: the release document plus the
+// metadata that tells the caller whether it is fresh.
+type fetchResult struct {
+	// release is the release document, either fetched now or cached.
+	release *Release
+	// stale reports that the release comes from the cache or from the fallback
+	// manifest, because the request to the GitHub API failed.
+	stale bool
+	// checkedAt is the time of the last successful check: now for a fresh
+	// answer, the fetch time of the cache file for a stale one.
+	checkedAt time.Time
+	// lastError is the human readable reason of a stale answer.
+	lastError string
+}
+
 // fetchRelease returns the latest release document.
 //
 // The request is conditional: the previous document and its ETag are sent back as
 // If-None-Match, so a repeated check usually costs nothing (GitHub does not count
 // 304 answers against the rate limit). When GitHub still rate limits the request
-// (403/429, which happens quickly behind a shared address), the last cached
-// document is used and stale is reported, instead of turning the check into an
+// (403/429, which happens quickly behind a shared address) or is not reachable at
+// all, the last cached document is used instead of turning the check into an
 // error: the user asked for the newest release we know of, not for a network
-// diagnosis.
-func fetchRelease(ctx context.Context, cfg Config) (release *Release, stale bool, err error) {
+// diagnosis. Such an answer is marked stale and carries the reason in lastError.
+func fetchRelease(ctx context.Context, cfg Config) (*fetchResult, error) {
 	cache := loadReleaseCache(cfg.CacheFile)
 
 	body, etag, notModified, err := requestReleaseDocument(ctx, cfg, cache)
 	if notModified {
-		cached, cachedErr := cachedRelease(cache)
+		cached, _, cachedErr := cachedRelease(cache)
 		if cachedErr != nil {
-			return nil, false, fmt.Errorf("community updates: %w", cachedErr)
+			return nil, fmt.Errorf("community updates: %w", cachedErr)
 		}
-		return cached, false, nil
+		return &fetchResult{release: cached, checkedAt: time.Now().UTC()}, nil
 	}
 	if err != nil {
 		var statusErr *apiStatusError
-		if errors.As(err, &statusErr) && statusErr.rateLimited {
-			if cached, cachedErr := cachedRelease(cache); cachedErr == nil {
-				log.Warningf(
-					"community updates: GitHub rate limit (%d), using the cached release %s",
-					statusErr.statusCode, cached.TagName,
-				)
-				return cached, true, nil
-			}
-			// Совсем нет кэша (первый запуск, свежая установка), а адрес уже
-			// упёрся в лимит: берём манифест последнего релиза. Он лежит по
-			// обычному адресу ассета и квоту API не расходует. Заметок к релизу в
-			// манифесте нет, зато версия, ссылка и файлы установки известны.
-			if cfg.FallbackManifestURL != "" {
-				if fallback, fallbackErr := fetchReleaseFromManifest(ctx, cfg); fallbackErr == nil {
-					log.Warningf(
-						"community updates: GitHub rate limit (%d), using the release manifest %s",
-						statusErr.statusCode, fallback.TagName,
-					)
-					return fallback, true, nil
-				} else {
-					log.Infof("community updates: fallback manifest failed too: %s", fallbackErr)
-				}
+		rateLimited := errors.As(err, &statusErr) && statusErr.rateLimited
+		networkFailure := errors.Is(err, ErrNetwork)
+
+		// The cached document is the best answer available: it carries the tag,
+		// the notes, the assets and the manifest link of the last successful
+		// check. Its fetch time is the last known good check time.
+		if rateLimited || networkFailure {
+			if answer := cachedReleaseAnswer(cache, err); answer != nil {
+				return answer, nil
 			}
 		}
-		return nil, false, fmt.Errorf("community updates: failed to fetch release: %w", err)
+
+		// Совсем нет кэша (первый запуск, свежая установка), а адрес уже
+		// упёрся в лимит: берём манифест последнего релиза. Он лежит по
+		// обычному адресу ассета и квоту API не расходует. Заметок к релизу в
+		// манифесте нет, зато версия, ссылка и файлы установки известны.
+		if rateLimited && cfg.FallbackManifestURL != "" {
+			if fallback, fallbackErr := fetchReleaseFromManifest(ctx, cfg); fallbackErr == nil {
+				log.Warningf(
+					"community updates: GitHub rate limit (%d), using the release manifest %s",
+					statusErr.statusCode, fallback.TagName,
+				)
+				return &fetchResult{
+					release:   fallback,
+					stale:     true,
+					checkedAt: time.Now().UTC(),
+					lastError: staleReason(err),
+				}, nil
+			} else {
+				log.Infof("community updates: fallback manifest failed too: %s", fallbackErr)
+			}
+		}
+
+		// Nothing to fall back to. A rate limit is reported as its own error, so
+		// that the API can answer with 503 and a hint when to retry instead of a
+		// generic failure.
+		if rateLimited {
+			return nil, rateLimitError(statusErr)
+		}
+
+		return nil, fmt.Errorf("community updates: failed to fetch release: %w", err)
 	}
 
-	release = new(Release)
+	release := new(Release)
 	if err := json.Unmarshal(body, release); err != nil {
-		return nil, false, fmt.Errorf("community updates: failed to parse release: %w", err)
+		return nil, fmt.Errorf("community updates: failed to parse release: %w", err)
 	}
 	if release.TagName == "" {
-		return nil, false, errors.New("community updates: release has no tag")
+		return nil, errors.New("community updates: release has no tag")
 	}
 
 	if cfg.CacheFile != "" {
@@ -416,7 +462,44 @@ func fetchRelease(ctx context.Context, cfg Config) (release *Release, stale bool
 		}).save(cfg.CacheFile)
 	}
 
-	return release, false, nil
+	return &fetchResult{release: release, checkedAt: time.Now().UTC()}, nil
+}
+
+// cachedReleaseAnswer builds a stale answer from the cached release document, or
+// returns nil when there is no usable cache.
+func cachedReleaseAnswer(cache *releaseCacheFile, fetchErr error) *fetchResult {
+	cached, fetchedAt, err := cachedRelease(cache)
+	if err != nil {
+		return nil
+	}
+	if fetchedAt.IsZero() {
+		// A cache written by an older build has no fetch time; the answer is
+		// still usable, only the age of the data is unknown.
+		fetchedAt = time.Now().UTC()
+	}
+
+	reason := staleReason(fetchErr)
+	log.Warningf(
+		"community updates: check failed (%s), using the cached release %s fetched at %s",
+		reason, cached.TagName, fetchedAt.Format(time.RFC3339),
+	)
+
+	return &fetchResult{
+		release:   cached,
+		stale:     true,
+		checkedAt: fetchedAt,
+		lastError: reason,
+	}
+}
+
+// staleReason turns the error of a failed check into one human readable line for
+// Status.LastError.
+func staleReason(err error) string {
+	var statusErr *apiStatusError
+	if errors.As(err, &statusErr) && statusErr.rateLimited {
+		return statusErr.rateLimitMessage()
+	}
+	return fmt.Sprintf("the community update check failed: %s", err)
 }
 
 // fetchReleaseFromManifest describes the latest release from its manifest instead of

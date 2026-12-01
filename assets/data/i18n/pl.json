@@ -1481,6 +1481,7 @@
     "installed": "Aktualizacja zainstalowana",
     "failedCheck": "Nie udało się sprawdzić aktualizacji",
     "failedInstall": "Nie udało się zainstalować aktualizacji",
-    "unknownError": "Nieznany błąd"
+    "unknownError": "Nieznany błąd",
+    "staleData": "Pokazano ostatnie znane wydanie: nie udało się potwierdzić tego sprawdzenia."
   }
 }

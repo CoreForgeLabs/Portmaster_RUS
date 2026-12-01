@@ -1481,6 +1481,7 @@
     "installed": "Uppdateringen är installerad",
     "failedCheck": "Kunde inte söka efter uppdateringar",
     "failedInstall": "Kunde inte installera uppdateringen",
-    "unknownError": "Okänt fel"
+    "unknownError": "Okänt fel",
+    "staleData": "Visar den senast kända utgåvan: kontrollen kunde inte bekräftas."
   }
 }

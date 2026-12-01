@@ -1481,6 +1481,7 @@
     "installed": "Güncelleme yüklendi",
     "failedCheck": "Güncellemeler denetlenemedi",
     "failedInstall": "Güncelleme yüklenemedi",
-    "unknownError": "Bilinmeyen hata"
+    "unknownError": "Bilinmeyen hata",
+    "staleData": "Son bilinen sürüm gösteriliyor: bu denetim doğrulanamadı."
   }
 }

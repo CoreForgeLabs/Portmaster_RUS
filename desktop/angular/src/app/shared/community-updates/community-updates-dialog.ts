@@ -163,6 +163,40 @@ export class CommunityUpdatesDialog implements OnInit, OnDestroy {
     return date;
   }
 
+  /**
+   * The time of the last successful update check, if the core knows one.
+   *
+   * For a stale answer this is the time the cached release was fetched, so it
+   * also tells how old the shown version is.
+   */
+  get checkedAt(): Date | null {
+    const raw = this.status?.checkedAt;
+    if (!raw) {
+      return null;
+    }
+
+    const date = new Date(raw);
+    // Go encodes a zero time as year 1, which is not a real check time.
+    if (isNaN(date.getTime()) || date.getFullYear() <= 1) {
+      return null;
+    }
+
+    return date;
+  }
+
+  /**
+   * Why the shown state is not freshly confirmed (GitHub rate limit, network
+   * failure). Empty for a fresh answer.
+   */
+  get staleReason(): string {
+    return this.status?.stale ? (this.status?.lastError ?? '').trim() : '';
+  }
+
+  /** Whether the shown state comes from the cache instead of a fresh check. */
+  get isStale(): boolean {
+    return this.status?.stale === true;
+  }
+
   /** Closes the dialog. */
   close() {
     this.dialogRef.close();

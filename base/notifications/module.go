@@ -24,6 +24,18 @@ func (n *Notifications) States() *mgr.StateMgr {
 	return n.states
 }
 
+// RemoveState removes the module state with the given id, if present.
+//
+// It is a no-op when the notifications module has not been created yet, so
+// callers may use it from other modules without checking the state of this
+// module first.
+func RemoveState(id string) {
+	if module == nil || module.states == nil {
+		return
+	}
+	module.states.Remove(id)
+}
+
 func (n *Notifications) Start() error {
 	return start()
 }

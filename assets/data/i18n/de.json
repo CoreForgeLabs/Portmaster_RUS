@@ -1481,6 +1481,7 @@
     "installed": "Update installiert",
     "failedCheck": "Update-Suche fehlgeschlagen",
     "failedInstall": "Update-Installation fehlgeschlagen",
-    "unknownError": "Unbekannter Fehler"
+    "unknownError": "Unbekannter Fehler",
+    "staleData": "Angezeigt wird das zuletzt bekannte Release: Diese Prüfung konnte nicht bestätigt werden."
   }
 }

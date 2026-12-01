@@ -21,13 +21,17 @@ import { LocaleService, Language } from '../../services';
   template: `
     <div class="language-selector flex items-center gap-1">
       <select
-        [value]="currentLang"
         (change)="onLanguageChange($event)"
         [attr.aria-label]="'nav.language' | translate"
         [title]="currentTitle"
         class="px-2 py-1 text-xs bg-gray-300 border-none rounded-md cursor-pointer text-secondary hover:bg-gray-400 focus:outline-none focus:ring-1 focus:ring-blue"
       >
-        <option *ngFor="let lang of languages" [value]="lang.code" [title]="lang.englishName">
+        <option
+          *ngFor="let lang of languages"
+          [value]="lang.code"
+          [title]="lang.englishName"
+          [selected]="lang.code === currentLang"
+        >
           {{ optionLabel(lang) }}
         </option>
       </select>

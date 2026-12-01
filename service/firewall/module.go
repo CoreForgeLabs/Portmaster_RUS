@@ -49,6 +49,10 @@ func (f *Firewall) Manager() *mgr.Manager {
 }
 
 func (f *Firewall) Start() error {
+	// Drop excluded folders that vanished from disk, before the filter starts.
+	// Errors are only logged, they must not prevent the module from starting.
+	repairExcludePathsOnStartup()
+
 	if err := prep(); err != nil {
 		log.Errorf("Failed to prepare firewall module %q", err)
 		return err

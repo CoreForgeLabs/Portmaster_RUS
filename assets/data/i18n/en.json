@@ -1481,6 +1481,7 @@
     "installed": "Update installed",
     "failedCheck": "Failed to check for updates",
     "failedInstall": "Failed to install the update",
-    "unknownError": "Unknown error"
+    "unknownError": "Unknown error",
+    "staleData": "Showing the last known release: this check could not be confirmed."
   }
 }

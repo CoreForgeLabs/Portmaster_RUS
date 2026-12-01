@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/safing/portmaster/base/api"
@@ -98,6 +99,12 @@ func triggerCommunityUpdateCheck(ar *api.Request) (msg string, err error) {
 		return "", communityAPIError(err)
 	}
 
+	// A stale answer is not a failure: the last known release is shown and the
+	// message says why it could not be confirmed right now.
+	if status.Stale {
+		return staleCheckMessage(status), nil
+	}
+
 	if status.IsNewer {
 		return fmt.Sprintf(
 			"newer community release available: %s (installed: %s)",
@@ -157,6 +164,36 @@ func installCommunityUpdate(ar *api.Request) (msg string, err error) {
 	), nil
 }
 
+// staleCheckMessage describes a check that could only report the last known
+// release, so that the UI does not show it as a failed check.
+func staleCheckMessage(status *community.Status) string {
+	checked := "unknown"
+	if !status.CheckedAt.IsZero() {
+		checked = status.CheckedAt.UTC().Format(time.RFC3339)
+	}
+
+	reason := "check failed"
+	if strings.Contains(strings.ToLower(status.LastError), "rate limit") {
+		reason = "github rate limit"
+	}
+
+	msg := fmt.Sprintf(
+		"%s, showing the last known release %s (checked %s)",
+		reason, status.Tag, checked,
+	)
+	if status.IsNewer {
+		msg += fmt.Sprintf(
+			"; a newer release is available: %s (installed: %s)",
+			status.AvailableVersion, status.CurrentVersion,
+		)
+	}
+	if status.LastError != "" {
+		msg += ": " + status.LastError
+	}
+
+	return msg
+}
+
 // communityAPIError maps community errors to useful HTTP status codes.
 func communityAPIError(err error) error {
 	switch {
@@ -167,6 +204,10 @@ func communityAPIError(err error) error {
 		return api.ErrorWithStatus(err, http.StatusBadRequest)
 	case errors.Is(err, community.ErrNothingToInstall):
 		return api.ErrorWithStatus(err, http.StatusConflict)
+	case errors.Is(err, community.ErrRateLimited):
+		// The GitHub quota of this address is exhausted and nothing is cached to
+		// show instead. Retrying later can work, so this is 503, not 500.
+		return api.ErrorWithStatus(err, http.StatusServiceUnavailable)
 	default:
 		return err
 	}

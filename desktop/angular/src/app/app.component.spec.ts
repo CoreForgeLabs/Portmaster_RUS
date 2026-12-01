@@ -1,18 +1,48 @@
-import { TestBed, waitForAsync } from '@angular/core/testing';
+import { Overlay } from '@angular/cdk/overlay';
+import { TestBed } from '@angular/core/testing';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterTestingModule } from '@angular/router/testing';
+import { PortapiService } from '@safing/portmaster-api';
+import { OverlayStepper, SfngDialogService } from '@safing/ui';
+import { EMPTY } from 'rxjs';
+
 import { AppComponent } from './app.component';
+import { INTEGRATION_SERVICE } from './integration';
+import { UIStateService } from './services';
+import { ExitService } from './shared/exit-screen';
 
 describe('AppComponent', () => {
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [
-        RouterTestingModule
+        RouterTestingModule,
+        NoopAnimationsModule,
       ],
       declarations: [
         AppComponent
       ],
-    }).compileComponents();
-  }));
+      providers: [
+        // the component only reads connected$ while it is created
+        { provide: PortapiService, useValue: { connected$: EMPTY } },
+        { provide: INTEGRATION_SERVICE, useValue: {} },
+        { provide: ExitService, useValue: { showOverlay$: EMPTY } },
+        { provide: OverlayStepper, useValue: {} },
+        { provide: SfngDialogService, useValue: { create: () => ({}) } },
+        { provide: Overlay, useValue: {} },
+        { provide: UIStateService, useValue: {} },
+      ],
+    })
+      // The real template is the whole application shell (side dash, intro,
+      // netquery overlay, ...). These two tests only cover the component class,
+      // so the view is replaced by the minimum it needs: the static ViewChild.
+      .overrideComponent(AppComponent, {
+        set: {
+          template: '<div #mainContent></div>',
+          styleUrls: [],
+        },
+      })
+      .compileComponents();
+  });
 
   it('should create the app', () => {
     const fixture = TestBed.createComponent(AppComponent);

@@ -70,7 +70,7 @@ func isAllowedPossibleValue(opt *Option, value interface{}) error {
 func migrateValue(option *Option, value any) any {
 	for _, migration := range option.Migrations {
 		newValue := migration(option, value)
-		if newValue != value {
+		if !reflect.DeepEqual(newValue, value) {
 			log.Debugf("config: migrated %s value from %v to %v", option.Key, value, newValue)
 		}
 		value = newValue

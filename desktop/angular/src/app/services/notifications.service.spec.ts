@@ -1,354 +1,263 @@
+import { HttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
-import { WebsocketService } from '@safing/portmaster-api';
-import { MockWebSocketSubject } from '@safing/portmaster-api/testing';
-import { PartialObserver } from 'rxjs';
+import { Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import { PortapiService } from '@safing/portmaster-api';
+
+import { MockPortapiService } from '../../testing/mock-portapi';
+import { INTEGRATION_SERVICE } from '../integration';
+import { ActionIndicatorService } from '../shared/action-indicator';
 import { NotificationsService } from './notifications.service';
-import { Notification, NotificationType } from './notifications.types';
+import { Action, Notification, NotificationState, NotificationType } from './notifications.types';
 
 describe('NotificationsService', () => {
-  let service: NotificationsService;
-  let mock: MockWebSocketSubject;
+  const prefix = 'notifications:all/';
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      providers: [
-        {
-          provide: WebsocketService,
-          useValue: MockWebSocketSubject,
-        }
-      ]
-    });
-    service = TestBed.inject(NotificationsService);
-    mock = MockWebSocketSubject.lastMock!;
+  let portapi: MockPortapiService;
+  let service: NotificationsService;
+  let actionIndicator: { error: jasmine.Spy; getErrorMessgae: jasmine.Spy };
+
+  /** A plain action without a type - it has no side effect besides resolving the notification. */
+  const genericAction = (id: string): Action => ({
+    ID: id,
+    Text: id,
+    Type: '',
+    Visibility: '',
   });
 
-  afterEach(() => {
-    mock.close();
-  })
+  beforeEach(() => {
+    portapi = new MockPortapiService();
+    actionIndicator = {
+      error: jasmine.createSpy('error'),
+      getErrorMessgae: jasmine.createSpy('getErrorMessgae').and.returnValue('some error'),
+    };
+
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: PortapiService, useValue: portapi },
+        { provide: Router, useValue: { navigate: jasmine.createSpy('navigate') } },
+        { provide: HttpClient, useValue: {} },
+        { provide: ActionIndicatorService, useValue: actionIndicator },
+        { provide: TranslateService, useValue: { instant: (key: string) => key } },
+        { provide: INTEGRATION_SERVICE, useValue: {} },
+      ],
+    });
+
+    service = TestBed.inject(NotificationsService);
+  });
 
   it('should be created', () => {
     expect(service).toBeTruthy();
   });
 
-  it('should allow to query for notifications', () => {
-    const observer = createSpyObserver();
-    service.query("updates:").subscribe(observer);
+  describe('reading notifications', () => {
+    it('should query all notifications with the notification prefix', () => {
+      portapi.results.set(prefix + 'updates:', [{ EventID: 'a' }, { EventID: 'b' }]);
 
-    mock.expectLastMessage()
-    mock.expectLastMessage('type').toBe('query')
-    mock.expectLastMessage('query').toBe('notifications:all/updates:')
+      let result: Notification<any>[] | undefined;
+      service.query('updates:').subscribe(value => (result = value));
 
-    mock.lastMultiplex!.next({
-      id: mock.lastRequestId!,
-      type: 'ok',
-      data: {
-        ID: 'updates:core-update-available',
-        Message: 'Update available',
-      },
-      key: 'notifications:all/updates:core-update-available'
-    })
-
-    mock.lastMultiplex!.next({
-      id: mock.lastRequestId!,
-      type: 'ok',
-      data: {
-        ID: 'updates:ui-reload-required',
-        Message: 'UI reload required',
-      },
-      key: 'notifications:all/updates:ui-reload-required'
-    })
-
-    // query collects all notifications using toArray
-    // so nothing should be nexted yet.
-    expect(observer.next).not.toHaveBeenCalled()
-    expect(observer.error).not.toHaveBeenCalled()
-    expect(observer.complete).not.toHaveBeenCalled()
-
-    // finish the strea
-    mock.lastMultiplex!.next({
-      id: mock.lastRequestId!,
-      type: 'done'
-    })
-
-    expect(observer.next).toHaveBeenCalledWith([
-      {
-        ID: 'updates:core-update-available',
-        Message: 'Update available',
-      },
-      {
-        ID: 'updates:ui-reload-required',
-        Message: 'UI reload required',
-      }
-    ])
-    expect(observer.error).not.toHaveBeenCalled()
-    expect(observer.complete).toHaveBeenCalled()
-  });
-
-  describe('execute notification actions', () => {
-    it('should work using a notif object', () => {
-      let observer = createSpyObserver();
-      let notif: any = {
-        ID: 'updates:core-update-available',
-        Message: 'An update is available',
-        Type: NotificationType.Info,
-        AvailableActions: [{ ID: "restart", Text: "Restart" }],
-      }
-
-      service.execute(notif, "restart").subscribe(observer);
-
-      expect(observer.error).not.toHaveBeenCalled()
-
-      mock.expectLastMessage('type').toBe('update');
-      mock.expectLastMessage('key').toBe('notifications:all/updates:core-update-available');
-      mock.expectLastMessage('data').toEqual({
-        ID: 'updates:core-update-available',
-        SelectedActionID: 'restart',
-      });
-
-      mock.lastMultiplex!.next({
-        id: mock.lastRequestId!,
-        type: 'success'
-      })
-
-      expect(observer.next).toHaveBeenCalledWith(undefined);
-      expect(observer.error).not.toHaveBeenCalled();
-      expect(observer.complete).toHaveBeenCalled();
+      expect(portapi.keysOf('query')).toEqual([prefix + 'updates:']);
+      expect(result as any).toEqual([{ EventID: 'a' }, { EventID: 'b' }]);
     });
 
-    it('should throw when executing an unknown action using a notif object', () => {
-      let observer = createSpyObserver();
-      let notif: any = {
-        ID: 'updates:core-update-available',
-        Message: 'An update is available',
-        Type: NotificationType.Info,
-        AvailableActions: [{ ID: "restart", Text: "Restart" }],
-      }
+    it('should return an empty array when the query has no results', () => {
+      let result: Notification<any>[] | undefined;
+      service.query('updates:').subscribe(value => (result = value));
 
-      service.execute(notif, "restart-with-typo").subscribe(observer);
-
-      expect(observer.error).toHaveBeenCalled()
-      expect(mock.lastMessageSent).toBeUndefined();
+      expect(result).toEqual([]);
     });
 
-    it('should work using a key', () => {
-      let observer = createSpyObserver();
-      service.execute("updates:core-update-available", "restart").subscribe(observer);
+    it('should get a single notification by its id using the notification prefix', () => {
+      portapi.results.set(prefix + 'my-notif', [{ EventID: 'my-notif' }]);
 
-      expect(observer.error).not.toHaveBeenCalled()
+      let result: Notification<any> | undefined;
+      service.get('my-notif').subscribe(value => (result = value));
 
-      mock.expectLastMessage('type').toBe('update');
-      mock.expectLastMessage('key').toBe('notifications:all/updates:core-update-available');
-      mock.expectLastMessage('data').toEqual({
-        ID: 'updates:core-update-available',
-        SelectedActionID: 'restart',
-      });
-
-      mock.lastMultiplex!.next({
-        id: mock.lastRequestId!,
-        type: 'success'
-      })
-
-      expect(observer.next).toHaveBeenCalledWith(undefined);
-      expect(observer.error).not.toHaveBeenCalled();
-      expect(observer.complete).toHaveBeenCalled();
-    });
-  })
-
-  describe('resolving pending actions', () => {
-    it('should work using a notif object', () => {
-      let observer = createSpyObserver();
-      let notif: any = {
-        ID: 'updates:core-update-available',
-        Message: 'An update is available',
-        Type: NotificationType.Info,
-        Responded: Math.round(Date.now() / 1000),
-        SelectedActionID: "restart",
-      }
-
-      service.resolvePending(notif, 100).subscribe(observer)
-
-      expect(observer.error).not.toHaveBeenCalled()
-
-      mock.expectLastMessage('type').toBe('update');
-      mock.expectLastMessage('key').toBe('notifications:all/updates:core-update-available');
-      mock.expectLastMessage('data').toEqual({
-        ID: 'updates:core-update-available',
-        Executed: 100,
-      });
-
-      mock.lastMultiplex!.next({
-        id: mock.lastRequestId!,
-        type: 'success'
-      })
-
-      expect(observer.next).toHaveBeenCalledWith(undefined);
-      expect(observer.error).not.toHaveBeenCalled();
-      expect(observer.complete).toHaveBeenCalled();
+      expect(portapi.keysOf('get')).toEqual([prefix + 'my-notif']);
+      expect(result as any).toEqual({ EventID: 'my-notif' });
     });
 
-    it('should throw on an executed notification using a notif object', () => {
-      let observer = createSpyObserver();
-      let notif: any = {
-        ID: 'updates:core-update-available',
-        Message: 'An update is available',
-        Type: NotificationType.Info,
-        SelectedActionID: 'restart',
-        Responded: Math.round(Date.now() / 1000),
-        Executed: Math.round(Date.now() / 1000),
-      }
+    it('should watch all notifications using the notification prefix', () => {
+      service.watchAll('updates:').subscribe();
 
-      service.resolvePending(notif).subscribe(observer);
-
-      expect(observer.error).toHaveBeenCalled()
-      expect(mock.lastMessageSent).toBeUndefined();
+      // the first call comes from "new$", which is set up in the constructor
+      expect(portapi.keysOf('watchAll')).toEqual([prefix, prefix + 'updates:']);
     });
 
-    it('should work using a key', () => {
-      let observer = createSpyObserver();
-      service.resolvePending("updates:core-update-available", 100).subscribe(observer);
+    it('should only emit active notifications on new$', () => {
+      const emitted: Notification<any>[][] = [];
+      service.new$.subscribe(value => emitted.push(value));
 
-      expect(observer.error).not.toHaveBeenCalled()
+      const stream = portapi.watchStreams.get(prefix)!;
+      expect(stream).toBeDefined();
 
-      mock.expectLastMessage('type').toBe('update');
-      mock.expectLastMessage('key').toBe('notifications:all/updates:core-update-available');
-      mock.expectLastMessage('data').toEqual({
-        ID: 'updates:core-update-available',
-        Executed: 100,
-      });
+      stream.next([{ EventID: 'active', State: NotificationState.Active } as Notification]);
+      expect(emitted[emitted.length - 1]).toEqual([{ EventID: 'active', State: NotificationState.Active } as Notification]);
 
-      mock.lastMultiplex!.next({
-        id: mock.lastRequestId!,
-        type: 'success'
-      })
+      stream.next([{ EventID: 'no-state' } as Notification]);
+      expect(emitted[emitted.length - 1]).toEqual([{ EventID: 'no-state' } as Notification]);
 
-      expect(observer.next).toHaveBeenCalledWith(undefined);
-      expect(observer.error).not.toHaveBeenCalled();
-      expect(observer.complete).toHaveBeenCalled();
+      stream.next([{ EventID: 'responded', State: NotificationState.Responded } as Notification]);
+      expect(emitted[emitted.length - 1]).toEqual([]);
+
+      stream.next([{ EventID: 'executed', State: NotificationState.Executed } as Notification]);
+      expect(emitted[emitted.length - 1]).toEqual([]);
     });
   });
-
-  describe('watching notifications', () => {
-    it('should be possible to watch for new and action-required notifs only', () => {
-      const observer = createSpyObserver();
-      service.new$.subscribe(observer);
-
-      let send = (msg: any) => {
-        mock.lastMultiplex!.next({
-          id: mock.lastRequestId!,
-          data: msg,
-          type: 'ok',
-          key: "notifications:all/" + msg.ID,
-        })
-      }
-
-      let n1 = {
-        ID: "new-notif-1",
-        Message: "a new notification",
-        Responded: 0,
-        Executed: 0,
-        Expires: Math.round(Date.now() / 1000) + 60 * 60,
-      }
-      let n2 = {
-        ID: "new-notif-2",
-        Message: "a new notification",
-        Responded: 0,
-        Executed: 0,
-        Expires: 0,
-        AvailableActions: [{ ID: "action-id", Text: "some action" }],
-      }
-      let expired = {
-        ID: "new-notif-3",
-        Message: "a new notification",
-        Responded: 0,
-        Executed: 0,
-        Expires: 100,
-      }
-      let pending = {
-        ID: "new-notif-4",
-        Message: "a new notification",
-        Responded: Math.round(Date.now() / 1000),
-        Executed: 0,
-        SelectedActionID: "test",
-      }
-
-      send(n1)
-      send(expired)
-      send(n2)
-      send(pending)
-
-      expect(observer.complete).not.toHaveBeenCalled()
-      expect(observer.error).not.toHaveBeenCalled()
-      expect(observer.next).toHaveBeenCalledTimes(2)
-      expect(observer.next).toHaveBeenCalledWith(n1)
-      expect(observer.next).toHaveBeenCalledWith(n2)
-    })
-  })
 
   describe('creating notifications', () => {
-    it('should be possible using an object', () => {
-      let notification: Partial<Notification<any>> = {
-        ID: 'my-awesome-notification',
+    it('should create a notification from an object', () => {
+      const notification: Partial<Notification<any>> = {
+        EventID: 'my-awesome-notification',
+        Message: 'a message',
+        Type: NotificationType.Info,
         AvailableActions: [
-          { ID: 'action-no', Text: 'No' },
-          { ID: 'force-no', Text: 'Hell No' }
+          { ID: 'action-no', Text: 'No', Type: '', Visibility: '' },
         ],
-        Message: 'Update complete, do you want to reboot?',
-        Persistent: true,
-        Type: NotificationType.Warning,
-      }
+      };
 
-      let observer = createSpyObserver();
-      service.create(notification).subscribe(observer);
+      service.create(notification).subscribe();
 
-      expect(observer.error).not.toHaveBeenCalled();
+      expect(portapi.keysOf('create')).toEqual([prefix + 'my-awesome-notification']);
+      expect(portapi.callsTo('create')[0].args[1]).toBe(notification);
+    });
 
-      mock.expectLastMessage('type').toBe('create')
-      mock.expectLastMessage('key').toBe('notifications:all/my-awesome-notification')
-      mock.expectLastMessage('data').toEqual(notification);
-      expect(notification.Created).toBeTruthy();
+    it('should create a notification from parameters', () => {
+      service.create('my-param-notification', 'message', NotificationType.Prompt, { Category: 'testing' }).subscribe();
 
-      mock.lastMultiplex!.next({
-        type: 'success',
-        id: mock.lastRequestId!,
-      })
-
-      expect(observer.complete).toHaveBeenCalled()
-      expect(observer.error).not.toHaveBeenCalled()
-      expect(observer.next).toHaveBeenCalledWith(undefined)
-    })
-
-    it('should be possible using parameters', () => {
-      let observer = createSpyObserver();
-      service.create('my-param-notification', 'message', NotificationType.Prompt, {
-        Persistent: true,
-        Created: 100,
-      }).subscribe(observer);
-
-      expect(observer.error).not.toHaveBeenCalled();
-
-      mock.expectLastMessage('type').toBe('create')
-      mock.expectLastMessage('key').toBe('notifications:all/my-param-notification')
-      mock.expectLastMessage('data').toEqual({
-        Type: NotificationType.Prompt,
-        ID: 'my-param-notification',
+      expect(portapi.keysOf('create')).toEqual([prefix + 'my-param-notification']);
+      expect(portapi.callsTo('create')[0].args[1]).toEqual({
+        Category: 'testing',
+        EventID: 'my-param-notification',
+        State: NotificationState.Active,
         Message: 'message',
-        Created: 100,
-        Persistent: true,
+        Type: NotificationType.Prompt,
       });
+    });
 
-      mock.lastMultiplex!.next({
-        type: 'success',
-        id: mock.lastRequestId!,
-      })
+    it('should fail without a notification id', () => {
+      let error: any;
+      service.create({ Message: 'message', Type: NotificationType.Info }).subscribe({ error: err => (error = err) });
 
-      expect(observer.complete).toHaveBeenCalled()
-      expect(observer.error).not.toHaveBeenCalled()
-      expect(observer.next).toHaveBeenCalledWith(undefined)
+      expect(error).toBe('Notification ID is required');
+      expect(portapi.callsTo('create').length).toBe(0);
+    });
 
-    })
-  })
+    it('should fail without a notification message', () => {
+      let error: any;
+      service.create({ EventID: 'no-message', Type: NotificationType.Info }).subscribe({ error: err => (error = err) });
+
+      expect(error).toBe('Notification message is required');
+      expect(portapi.callsTo('create').length).toBe(0);
+    });
+
+    it('should fail without a notification type', () => {
+      let error: any;
+      service.create({ EventID: 'no-type', Message: 'message' } as any).subscribe({ error: err => (error = err) });
+
+      expect(error).toBe('Notification type is required');
+      expect(portapi.callsTo('create').length).toBe(0);
+    });
+  });
+
+  describe('executing notification actions', () => {
+    it('should mark the notification as responded using a notif object', async () => {
+      const notif = { EventID: 'updates:core-update-available' } as Notification;
+
+      await service.execute(notif, genericAction('restart')).toPromise();
+
+      const updates = portapi.callsTo('update');
+      expect(updates.length).toBe(1);
+      expect(updates[0].args[0]).toBe(prefix + 'updates:core-update-available');
+      expect(updates[0].args[1]).toEqual({
+        EventID: 'updates:core-update-available',
+        SelectedActionID: 'restart',
+      });
+      expect(actionIndicator.error).not.toHaveBeenCalled();
+    });
+
+    it('should mark the notification as responded using a notif id', async () => {
+      await service.execute('updates:core-update-available', genericAction('restart')).toPromise();
+
+      const updates = portapi.callsTo('update');
+      expect(updates.length).toBe(1);
+      expect(updates[0].args[0]).toBe(prefix + 'updates:core-update-available');
+      expect(updates[0].args[1]).toEqual({
+        EventID: 'updates:core-update-available',
+        SelectedActionID: 'restart',
+      });
+    });
+
+    it('should report an error for an unknown action type but still resolve the notification', async () => {
+      const action = { ID: 'do-it', Text: 'Do it', Type: 'unknown-action-type', Visibility: '', Payload: {} } as unknown as Action;
+
+      await service.execute('some-notification', action).toPromise();
+
+      expect(actionIndicator.error).toHaveBeenCalled();
+      expect(portapi.keysOf('update')).toEqual([prefix + 'some-notification']);
+    });
+
+    it('should report an error when updating the notification fails', async () => {
+      portapi.failUpdate = 'connection lost';
+
+      await service.execute('some-notification', genericAction('do-it')).toPromise();
+
+      expect(actionIndicator.error).toHaveBeenCalled();
+      expect(actionIndicator.getErrorMessgae).toHaveBeenCalledWith('connection lost');
+    });
+  });
+
+  describe('resolving pending actions', () => {
+    it('should resolve a pending notification using a notif object', () => {
+      const notif = { EventID: 'updates:core-update-available' } as Notification;
+
+      service.resolvePending(notif, 100).subscribe();
+
+      expect(portapi.keysOf('update')).toEqual([prefix + 'updates:core-update-available']);
+      expect(portapi.callsTo('update')[0].args[1]).toEqual({
+        EventID: 'updates:core-update-available',
+        State: NotificationState.Responded,
+      });
+    });
+
+    it('should resolve a pending notification using a notif id', () => {
+      service.resolvePending('updates:core-update-available').subscribe();
+
+      expect(portapi.keysOf('update')).toEqual([prefix + 'updates:core-update-available']);
+      expect(portapi.callsTo('update')[0].args[1]).toEqual({
+        EventID: 'updates:core-update-available',
+        State: NotificationState.Responded,
+      });
+    });
+
+    it('should refuse to resolve an already executed notification', () => {
+      const notif = {
+        EventID: 'updates:core-update-available',
+        State: NotificationState.Executed,
+      } as Notification;
+
+      let error: any;
+      service.resolvePending(notif).subscribe({ error: err => (error = err) });
+
+      expect(error).toBe('Notification updates:core-update-available already executed');
+      expect(portapi.callsTo('update').length).toBe(0);
+    });
+  });
+
+  describe('deleting notifications', () => {
+    // The delete call must use the same "notifications:all/" prefix as get/update/create,
+    // otherwise it targets a different (non-existent) key.
+    it('should delete a notification using a notif object', () => {
+      service.delete({ EventID: 'my-notif' } as Notification).subscribe();
+
+      expect(portapi.keysOf('delete')).toEqual([prefix + 'my-notif']);
+    });
+
+    it('should delete a notification using a notif id', () => {
+      service.delete('my-notif').subscribe();
+
+      expect(portapi.keysOf('delete')).toEqual([prefix + 'my-notif']);
+    });
+  });
 });
-
-function createSpyObserver(): PartialObserver<any> {
-  return jasmine.createSpyObj("observer", ["next", "error", "complete"])
-}

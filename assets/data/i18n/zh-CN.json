@@ -1481,6 +1481,7 @@
     "installed": "更新已安装",
     "failedCheck": "检查更新失败",
     "failedInstall": "安装更新失败",
-    "unknownError": "未知错误"
+    "unknownError": "未知错误",
+    "staleData": "正在显示最后已知的版本：本次检查未能确认。"
   }
 }

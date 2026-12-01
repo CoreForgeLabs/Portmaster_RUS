@@ -2,13 +2,13 @@
 
 Русский интерфейс [Portmaster](https://github.com/safing/portmaster) (приватный фаервол / privacy suite для Windows и Linux), собранный из официальных исходников. Это не отдельное приложение: репозиторий содержит форк апстрима с наложенной локализацией UI и ядра.
 
-Актуальное состояние: 22 языка в реестре, у каждого есть словарь, многоязычный UI перенесён на **upstream v2.2.9**. Текущая опубликованная сборка — **v2.2.9-r10** ([Releases](https://github.com/CoreForgeLabs/Portmaster_RUS/releases/latest), коммит `65bcec77`), исходный коммит локализации `5393d7e` был сделан на **v2.1.7** и перенесён на новую версию (см. [docs/UPDATE-2.2.9.md](docs/UPDATE-2.2.9.md)).
+Актуальное состояние: 22 языка в реестре, у каждого есть словарь, многоязычный UI перенесён на **upstream v2.2.9**. Текущая опубликованная сборка — **v2.2.9-r11** ([Releases](https://github.com/CoreForgeLabs/Portmaster_RUS/releases/latest); тег стоит на том коммите, из которого собраны артефакты), исходный коммит локализации `5393d7e` был сделан на **v2.1.7** и перенесён на новую версию (см. [docs/UPDATE-2.2.9.md](docs/UPDATE-2.2.9.md)).
 
 ## Что переведено
 
 | Слой | Файлы | Состояние |
 |---|---|---|
-| UI (Angular) | [assets/data/i18n/ru.json](assets/data/i18n/ru.json) | 1166 ключей, 28 групп; русский — 99%. Словари остальных 21 языка лежат рядом, см. [«Языки интерфейса»](#языки-интерфейса) |
+| UI (Angular) | [assets/data/i18n/ru.json](assets/data/i18n/ru.json) | 1167 ключей, 28 групп; русский — 99%. Словари остальных 21 языка лежат рядом, см. [«Языки интерфейса»](#языки-интерфейса) |
 | Контекстные подсказки (help texts) | [desktop/angular/src/i18n/helptexts.ru.yaml](desktop/angular/src/i18n/helptexts.ru.yaml) | отдельный YAML, подключается импортом |
 | Имена/описания настроек ядра | [base/i18n/translations/ru.json](base/i18n/translations/ru.json) | 79 опций: имена и описания переведены для всех 79 (включая `core/updateChannel`), категории — 65 записей (15 категорий) |
 | Настройки фильтра | [service/firewall/config.go](service/firewall/config.go) | русский текст жёстко вписан в код (см. «Ограничения») |
@@ -17,7 +17,7 @@
 
 Интерфейс переключается между языками без пересборки и без правок кода: список языков — это сгенерированный реестр [assets/data/i18n/languages.json](assets/data/i18n/languages.json), а словари — обычные JSON в [assets/data/i18n/](assets/data/i18n/). Селектор языка — в шапке страницы настроек (и в навигации).
 
-В реестре **22 языка**, у каждого есть словарь. Покрытие ниже посчитано [scripts/verify-i18n.mjs](scripts/verify-i18n.mjs) от **1166 ключей** `en.json` (снимок на 01.12.2026):
+В реестре **22 языка**, у каждого есть словарь. Покрытие ниже посчитано [scripts/verify-i18n.mjs](scripts/verify-i18n.mjs) от **1167 ключей** `en.json` (снимок на 01.12.2026):
 
 | Код | Язык | Направление | Покрытие |
 |---|---|---|---|
@@ -114,6 +114,7 @@
 * Диалог показывает не больше 500 подпапок за раз (у `C:\Windows\WinSxS` их тысячи) — тогда он подсказывает, что путь можно вписать руками.
 * Причина обхода видна в мониторе соединений: `process path is excluded from filtering`.
 * Изменения применяются на лету: список перечитывается при каждой проверке соединения, перезапуск службы не нужен.
+* Если папка из списка исчезла с диска (удалили, отключили диск, переустановили программу), при старте службы такая запись **выбрасывается по одной**, остальные остаются; в лог пишется предупреждение, а висящее уведомление «некорректные настройки» снимается. Раньше в такой ситуации терялся весь список целиком.
 
 Реализация: `service/firewall/filter-exclusions.go` (ядро), `base/api/endpoints_fs.go` (листинг каталогов для диалога), `desktop/angular/src/app/shared/config/dir-browser/` (сам диалог). Подробности и протокол проверки — в [docs/UPDATE-2.2.9.md](docs/UPDATE-2.2.9.md#8-исключённые-папки-доработка-сверх-апстрима).
 
@@ -121,7 +122,7 @@
 
 ### UI (Angular 16 + ngx-translate)
 
-* Словари: [assets/data/i18n/](assets/data/i18n/) — по файлу на язык (`en.json` — эталон, 1166 ключей, 28 групп; вложенные ключи вида `common.save`, `monitor.splitTunnel`).
+* Словари: [assets/data/i18n/](assets/data/i18n/) — по файлу на язык (`en.json` — эталон, 1167 ключей, 28 групп; вложенные ключи вида `common.save`, `monitor.splitTunnel`).
 * Загрузчик — `TranslateHttpLoader` в [app.module.ts](desktop/angular/src/app/app.module.ts), префикс `./assets/i18n/`, суффикс `.json`. В собранном UI это пути `assets/i18n/<код>.json` внутри `portmaster.zip` плюс `assets/i18n/languages.json` — реестр языков, который генерирует `scripts/gen-language-index.mjs` при сборке.
 * Выбор языка — [locale.service.ts](desktop/angular/src/app/services/locale.service.ts): читает реестр, сохраняет выбор в `localStorage` под ключом `portmaster-language`, иначе берёт язык браузера, иначе `en`; выставляет `document.documentElement.lang` и `dir` для языков справа налево.
 * Локали Angular (даты, числа) — [angular-locales.ts](desktop/angular/src/app/shared/i18n/angular-locales.ts): 23 статических импорта, выбор по коду языка.
@@ -170,6 +171,8 @@ go build ./cmds/portmaster-core        # из корня репозитория
 | `scripts/sync-upstream.ps1` | недельная синхронизация с апстримом: узнаёт новый релизный тег `safing/portmaster`, мержит его в ветку `sync/<tag>`, досоздаёт отсутствующие ключи (`i18n-discover.mjs` → `merge-i18n-frags.mjs`), прогоняет гейт i18n, `gofmt`, `go build`, `go test` и `ng build`, собирает артефакты, ставит тег нашей сборки `v<версия апстрима>-rN` и публикует релиз. Коды возврата: 0 — успех, 2 — нового тега нет, 10 — конфликт слияния (отчёт в `work\logs\conflict-<tag>.md`), 11–15 — сбои git/проверок/сборки/блокировки/публикации. Службы, драйверы и `Program Files` не трогает |
 | `scripts/publish-release.ps1` | публикация сборки как GitHub Release через REST API: считает SHA-256 и размеры артефактов, создаёт (или обновляет) релиз с тегом, загружает ассеты и манифест `manifest-<версия>.json`. Токен берётся из `-Token`, `PORTMASTER_RU_GH_TOKEN`, `GITHUB_TOKEN`, DPAPI-файла или `gh auth token`. Администратор и UAC не нужны  В конце сам проверяет опубликованное через `scripts/verify-release.mjs` и падает с кодом 15, если проверка не прошла. |
 | `scripts/verify-release.mjs` | проверка уже опубликованного релиза по факту: тег и `draft`, состав и размеры ассетов, разбор манифеста и отсутствие метки BOM в нём (с BOM ядро не прочитает манифест), совпадение `Version`/`tag`/`revision`, SHA-256 и размеры против дайджестов GitHub и (с `--dir`) против локальных файлов. Коды: 0 — сошлось, 1 — расхождения, 2 — проверить не удалось; `--json` для CI |
+| `scripts/run-all-checks.ps1` | все проверки одной командой: `gofmt`, `go vet`, `go test` (ядро и словари), четыре i18n-гейта, хелптексты и `ng test` в headless-Chrome. Пишет таблицу-сводку и лог `work\logs\checks-<время>.log`; код 0 — всё зелёное. Понимает пустое окружение: PATHEXT, PATH, домашний каталог и кэши Go восстанавливаются из известных путей |
+| `scripts/verify-i18n-quality.mjs` | качество словарей: паритет ключей по 22 языкам, несовпадение `{{placeholder}}` и HTML-тегов, пустые значения, «не переведено» (значение совпало с английским), дубли ключей; флаги `--json`, `--report <путь>`, `--strict`, `--lang`. Код 0 — ошибок нет |
 | `scripts/install-task.ps1` (+ `scripts/task-scheduler.xml`) | регистрирует еженедельную задачу `\PortmasterRUS\SyncUpstream` в Планировщике Windows (в пространстве пользователя, без UAC), а по умолчанию ещё и сторож `\PortmasterRUS\PortmasterCoreWatchdog` от SYSTEM (для сторожа нужен запуск от администратора; `-SkipWatchdog` пропускает, `-Unregister` снимает обе задачи): пропущенный запуск догоняется, прогон при входе с задержкой 10 минут, второй экземпляр не запускается, лимит 2 часа, один повтор через 15 минут, на батарее не откладывается. Флаги: `-Time`, `-Day`, `-RunNow`, `-Unregister`, `-WhatIf` |
 | `scripts/core-watchdog.ps1` | сторож службы: если `PortmasterCore` не в состоянии Running — `Start-Service` и строка в `C:\ProgramData\Portmaster\watchdog.log`. Ничего не останавливает и не перезапускает. Запускается задачей `\PortmasterRUS\PortmasterCoreWatchdog` раз в минуту от SYSTEM |
 | `scripts/gen-language-index.mjs` | собирает реестр [assets/data/i18n/languages.json](assets/data/i18n/languages.json) по факту наличия словаря: код, самоназвание, английское название, направление, покрытие. Вызывается из `build-all.ps1` |
@@ -222,7 +225,7 @@ go build ./cmds/portmaster-core        # из корня репозитория
 6. Проверить установленное одной командой:
 
    ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\verify-install.ps1 -ExpectVersion 2.2.9-r10
+   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\verify-install.ps1 -ExpectVersion 2.2.9-r11
    ```
 
    Скрипт только читает: сверяет SHA-256 файлов (если задан `-Manifest`), печатает версию ядра из `portmaster-core.exe version`, состояние служб и порта 817, ответ `/api/v1/updates/community` (версия и `isNewer`), наличие ключей `core/updateChannel` и `filter/excludePaths`, перевод подписей ядра на `?lang=ru`/`zh-CN`, реестр из 22 языков и словари в установленном UI, перечисление каталогов для выбора папок. Коды выхода: 0 — всё сходится, 2 — API не отвечает, 3 — расхождения. Ручная проверка по одному адресу, если нужно: `curl http://127.0.0.1:817/ui/modules/portmaster/assets/i18n/ru.json` — API слушает **HTTP** (не HTTPS) и должен вернуть JSON с 1166 ключами; `.../assets/i18n/languages.json` — реестр языков (если вместо JSON пришёл `index.html`, значит zip собран с обратными слэшами).
@@ -263,6 +266,7 @@ go build ./cmds/portmaster-core        # из корня репозитория
 | `v2.2.9-r8` | манифест-фолбэк при исчерпанной квоте GitHub, отчёт о причине отказа |
 | `v2.2.9-r9` | тег на собранном коммите, снятие ложного «есть обновление», черновики релизов |
 | `v2.2.9-r10` | единая терминология zh-CN (分流隧道), сверка с переводами сообщества, `verify-install.ps1` |
+| `v2.2.9-r11` | починка паники при проверке настроек (`[]string` в `migrateValue`), авторемонт списка исключённых папок, честная плашка об устаревших данных обновлений, 109 UI-тестов (было 3 падающих), `run-all-checks.ps1`, `verify-i18n-quality.mjs` |
 
 ## Лицензия
 

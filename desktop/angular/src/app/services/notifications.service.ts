@@ -348,7 +348,9 @@ export class NotificationsService {
 
   // overloaded implementation of delete.
   delete(notifOrId: Notification<any> | string): Observable<void> {
-    return this.portapi.delete(typeof notifOrId === 'string' ? notifOrId : notifOrId.EventID);
+    const id = typeof notifOrId === 'string' ? notifOrId : notifOrId.EventID;
+
+    return this.portapi.delete(this.notificationPrefix + id);
   }
 
   /**

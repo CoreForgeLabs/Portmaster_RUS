@@ -1481,6 +1481,7 @@
     "installed": "Actualización instalada",
     "failedCheck": "No se pudieron buscar actualizaciones",
     "failedInstall": "No se pudo instalar la actualización",
-    "unknownError": "Error desconocido"
+    "unknownError": "Error desconocido",
+    "staleData": "Se muestra la última versión conocida: no se pudo confirmar esta comprobación."
   }
 }

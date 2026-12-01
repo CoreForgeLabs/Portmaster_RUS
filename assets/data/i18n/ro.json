@@ -1481,6 +1481,7 @@
     "installed": "Actualizare instalată",
     "failedCheck": "Verificarea actualizărilor a eșuat",
     "failedInstall": "Instalarea actualizării a eșuat",
-    "unknownError": "Eroare necunoscută"
+    "unknownError": "Eroare necunoscută",
+    "staleData": "Se afișează ultima versiune cunoscută: această verificare nu a putut fi confirmată."
   }
 }

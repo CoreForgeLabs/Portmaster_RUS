@@ -1481,6 +1481,7 @@
     "installed": "Update geïnstalleerd",
     "failedCheck": "Controleren op updates mislukt",
     "failedInstall": "Update installeren mislukt",
-    "unknownError": "Onbekende fout"
+    "unknownError": "Onbekende fout",
+    "staleData": "Laatst bekende release wordt getoond: deze controle kon niet worden bevestigd."
   }
 }
