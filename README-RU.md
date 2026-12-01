@@ -2,7 +2,7 @@
 
 Русский интерфейс [Portmaster](https://github.com/safing/portmaster) (приватный фаервол / privacy suite для Windows и Linux), собранный из официальных исходников. Это не отдельное приложение: репозиторий содержит форк апстрима с наложенной локализацией UI и ядра.
 
-Актуальное состояние: 22 языка в реестре, у каждого есть словарь, многоязычный UI перенесён на **upstream v2.2.9**. Текущая опубликованная сборка — **v2.2.9-r9** ([Releases](https://github.com/CoreForgeLabs/Portmaster_RUS/releases/latest), коммит `3428ddab`), исходный коммит локализации `5393d7e` был сделан на **v2.1.7** и перенесён на новую версию (см. [docs/UPDATE-2.2.9.md](docs/UPDATE-2.2.9.md)).
+Актуальное состояние: 22 языка в реестре, у каждого есть словарь, многоязычный UI перенесён на **upstream v2.2.9**. Текущая опубликованная сборка — **v2.2.9-r10** ([Releases](https://github.com/CoreForgeLabs/Portmaster_RUS/releases/latest), коммит `65bcec77`), исходный коммит локализации `5393d7e` был сделан на **v2.1.7** и перенесён на новую версию (см. [docs/UPDATE-2.2.9.md](docs/UPDATE-2.2.9.md)).
 
 ## Что переведено
 
@@ -222,7 +222,7 @@ go build ./cmds/portmaster-core        # из корня репозитория
 6. Проверить установленное одной командой:
 
    ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\verify-install.ps1 -ExpectVersion 2.2.9-r9
+   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\verify-install.ps1 -ExpectVersion 2.2.9-r10
    ```
 
    Скрипт только читает: сверяет SHA-256 файлов (если задан `-Manifest`), печатает версию ядра из `portmaster-core.exe version`, состояние служб и порта 817, ответ `/api/v1/updates/community` (версия и `isNewer`), наличие ключей `core/updateChannel` и `filter/excludePaths`, перевод подписей ядра на `?lang=ru`/`zh-CN`, реестр из 22 языков и словари в установленном UI, перечисление каталогов для выбора папок. Коды выхода: 0 — всё сходится, 2 — API не отвечает, 3 — расхождения. Ручная проверка по одному адресу, если нужно: `curl http://127.0.0.1:817/ui/modules/portmaster/assets/i18n/ru.json` — API слушает **HTTP** (не HTTPS) и должен вернуть JSON с 1166 ключами; `.../assets/i18n/languages.json` — реестр языков (если вместо JSON пришёл `index.html`, значит zip собран с обратными слэшами).
@@ -262,6 +262,7 @@ go build ./cmds/portmaster-core        # из корня репозитория
 | `v2.2.9-r7` | установка больше не доверяет кэшу, сверка версии по направлению |
 | `v2.2.9-r8` | манифест-фолбэк при исчерпанной квоте GitHub, отчёт о причине отказа |
 | `v2.2.9-r9` | тег на собранном коммите, снятие ложного «есть обновление», черновики релизов |
+| `v2.2.9-r10` | единая терминология zh-CN (分流隧道), сверка с переводами сообщества, `verify-install.ps1` |
 
 ## Лицензия
 

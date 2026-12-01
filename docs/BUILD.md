@@ -374,7 +374,7 @@ SYSTEM с `Highest`; служба и драйвер `Running`. Журнал си
 После копирования артефактов в `C:\Program Files\Portmaster` сборка проверяется без ручных curl-ов:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts\verify-install.ps1 -ExpectVersion 2.2.9-r9 -Manifest ..\work\build\r9-final\manifest-2.2.9.json
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\verify-install.ps1 -ExpectVersion 2.2.9-r10 -Manifest ..\work\build\r10-final\manifest-2.2.9.json
 ```
 
 Скрипт ничего не меняет и проверяет то, что видно только через API: ревизию сборки в `portmaster-core.exe version`, службы и порт 817, `/api/v1/updates/community` (версия и `isNewer`), ключи `core/updateChannel` и `filter/excludePaths`, перевод подписей ядра на `?lang=ru`/`zh-CN`, реестр 22 языков и словари в установленном UI, перечисление каталогов `/api/v1/fs/dirs`. Коды выхода: 0 — сходится, 2 — API не отвечает, 3 — расхождения. Старая сборка на этой машине (2.2.9 без ревизии) даёт ровно четыре расхождения: нет ревизии в версии, версия в API, `isNewer=true` для установленной сборки и непереведённая подпись `core/updateChannel` на zh-CN.
