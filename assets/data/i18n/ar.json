@@ -1,0 +1,1434 @@
+{
+  "common": {
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "close": "إغلاق",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "add": "إضافة",
+    "remove": "إزالة",
+    "confirm": "تأكيد",
+    "yes": "نعم",
+    "no": "لا",
+    "ok": "موافق",
+    "loading": "جارٍ التحميل...",
+    "search": "بحث",
+    "filter": "تصفية",
+    "clear": "مسح",
+    "reset": "إعادة تعيين",
+    "apply": "تطبيق",
+    "back": "رجوع",
+    "next": "التالي",
+    "previous": "السابق",
+    "enabled": "مُفعَّل",
+    "enable": "تفعيل",
+    "disabled": "مُعطَّل",
+    "active": "نشط",
+    "inactive": "غير نشط",
+    "all": "الكل",
+    "none": "لا شيء",
+    "other": "أخرى",
+    "unknown": "غير معروف",
+    "never": "أبدًا",
+    "now": "الآن",
+    "today": "اليوم",
+    "yesterday": "أمس",
+    "error": "خطأ",
+    "warning": "تحذير",
+    "info": "معلومات",
+    "success": "نجاح",
+    "import": "استيراد",
+    "customize": "تخصيص",
+    "custom": "مخصص",
+    "tip": "نصيحة",
+    "status": "الحالة",
+    "apps": "التطبيقات",
+    "copy": "نسخ",
+    "title": "العنوان",
+    "faq": "الأسئلة الشائعة",
+    "where": "حيث",
+    "by": "بواسطة",
+    "beta": "Beta",
+    "experimental": "تجريبي",
+    "advanced": "متقدم",
+    "developer": "المطوّر",
+    "home": "الرئيسية",
+    "exit": "خروج",
+    "noLocation": "بدون موقع",
+    "community": "المجتمع",
+    "prompting": "طلب الإذن",
+    "destination": "الوجهة",
+    "interferingSettings": "قد تتعارض الإعدادات المفعّلة التالية",
+    "groupBy": "تجميع حسب",
+    "sort": "فرز",
+    "automatic": "تلقائي",
+    "getPro": "الحصول على Pro",
+    "yourDevice": "جهازك",
+    "asOrgNotInDB": "منظمة AS غير موجودة في قاعدة البيانات",
+    "logout": "تسجيل الخروج",
+    "refresh": "تحديث",
+    "reload": "إعادة تحميل",
+    "clearAll": "مسح الكل",
+    "openAccountPage": "فتح صفحة الحساب",
+    "saved": "تم الحفظ",
+    "restartRequired": "يلزم إعادة التشغيل",
+    "reloadRequired": "يلزم إعادة التحميل",
+    "invalidValue": "قيمة غير صالحة",
+    "lastReload": "آخر إعادة تحميل",
+    "showMore": "عرض المزيد من الهويات",
+    "showLess": "عرض هويات أقل",
+    "more": "المزيد",
+    "comingSoon": "قريبًا",
+    "availableIn": "متاح في",
+    "upgrade": "ترقية",
+    "in": "في",
+    "via": "عبر",
+    "expand": "توسيع",
+    "collapse": "طي",
+    "seeNotifications": "عرض الإشعارات",
+    "requiresSubscription": "تتطلب هذه الميزة اشتراكًا.",
+    "caution": "تنبيه",
+    "copiedToClipboard": "تم النسخ إلى الحافظة",
+    "copyFailed": "تعذر النسخ إلى الحافظة",
+    "urlCopiedToClipboard": "تم نسخ URL إلى الحافظة",
+    "maybeLater": "ربما لاحقًا",
+    "restartPortmaster": "إعادة تشغيل Portmaster",
+    "reloadToApplyLanguage": "أعد تحميل الواجهة لتطبيق اللغة على التواريخ ونصوص المساعدة"
+  },
+  "search": {
+    "placeholder": "ابحث عن الاتصالات، واضغط ENTER للتطبيق",
+    "fullTextSearch": "بحث نصي كامل",
+    "filterBy": "تصفية حسب",
+    "searchFaqs": "البحث في الأسئلة الشائعة",
+    "summarizeReport": "لخّص تقريرك",
+    "loadingSuggestions": "جارٍ تحميل الاقتراحات ...",
+    "noSuggestions": "لا توجد اقتراحات لاستعلامك. اضغط",
+    "toPerformFullTextSearch": "لتنفيذ بحث نصي كامل."
+  },
+  "nav": {
+    "dashboard": "لوحة التحكم",
+    "networkActivity": "نشاط الشبكة",
+    "appsAndProfiles": "التطبيقات والملفات الشخصية",
+    "spn": "Safing Privacy Network",
+    "globalSettings": "الإعدادات العامة",
+    "getHelp": "الحصول على المساعدة",
+    "versionAndTools": "الإصدار والأدوات",
+    "version": "الإصدار",
+    "releaseChannel": "قناة الإصدار",
+    "shutdown": "إيقاف التشغيل",
+    "restart": "إعادة التشغيل",
+    "pause": "إيقاف مؤقت",
+    "resume": "استئناف",
+    "pauseSpn": "إيقاف SPN مؤقتًا",
+    "pauseAll": "إيقاف كل الحماية مؤقتًا",
+    "notifications": "الإشعارات",
+    "language": "اللغة",
+    "checkUpdates": "التحقق من التحديثات",
+    "viewChangelog": "عرض سجل التغييرات",
+    "reloadUI": "إعادة تحميل الواجهة",
+    "showIntro": "عرض شاشة المقدمة",
+    "reinitSPN": "إعادة تهيئة SPN",
+    "logoutCompletely": "تسجيل الخروج بالكامل",
+    "resetBroadcast": "إعادة تعيين حالة البث",
+    "clearDNS": "مسح ذاكرة DNS المؤقتة",
+    "openDataDir": "فتح مجلد البيانات",
+    "copyDebugInfo": "نسخ معلومات التصحيح",
+    "cleanupHistory": "تنظيف سجل الشبكة",
+    "pauseSpn5min": "إيقاف SPN مؤقتًا لمدة 5 دقائق",
+    "pauseSpn15min": "إيقاف SPN مؤقتًا لمدة 15 دقيقة",
+    "pauseSpn1hour": "إيقاف SPN مؤقتًا لمدة ساعة",
+    "pause5min": "إيقاف مؤقت لمدة 5 دقائق",
+    "pause15min": "إيقاف مؤقت لمدة 15 دقيقة",
+    "pause1hour": "إيقاف مؤقت لمدة ساعة",
+    "resumeNow": "الاستئناف الآن",
+    "pauseAndResume": "الإيقاف المؤقت والاستئناف",
+    "shutdownAndRestart": "إيقاف التشغيل وإعادة التشغيل",
+    "tooltipCheckUpdates": "بدء التحقق من تحديثات Portmaster وتحديثات بيانات الاستخبارات المتاحة",
+    "tooltipViewChangelog": "تصفح جميع ملاحظات إصدارات Portmaster على GitHub",
+    "tooltipReloadUI": "إعادة تحميل واجهة Portmaster دون إعادة تشغيل الخدمة",
+    "tooltipShowIntro": "إعادة تشغيل شاشات الترحيب",
+    "tooltipReinitSPN": "إيقاف SPN ومسح كل الذاكرات المؤقتة ثم إعادة تشغيله؛ لا يتغير الحساب ولا الإعدادات",
+    "tooltipLogoutCompletely": "تسجيل الخروج وحذف جميع بيانات حساب SPN المحلية من هذا الجهاز",
+    "tooltipResetBroadcast": "مسح حالة التجاهل بحيث تظهر جميع الإشعارات مرة أخرى",
+    "tooltipClearDNS": "تفريغ الذاكرة المؤقتة لمحلل DNS المحلي",
+    "tooltipCleanupHistory": "تطبيق إعدادات حفظ السجل لإزالة سجلات الاتصال القديمة",
+    "tooltipOpenDataDir": "فتح المجلد الذي يخزّن فيه Portmaster بياناته",
+    "tooltipCopyDebugInfo": "نسخ معلومات التشخيص إلى الحافظة لاستخدامها في الدعم",
+    "pausedBoth": "Portmaster وSPN متوقفان مؤقتًا",
+    "pausedPortmaster": "Portmaster متوقف مؤقتًا",
+    "pausedSpn": "SPN متوقف مؤقتًا",
+    "reloadingUi": "جارٍ إعادة تحميل الواجهة ...",
+    "failedReloadUi": "تعذر إعادة تحميل الواجهة",
+    "spnReinitialized": "تمت إعادة تهيئة SPN",
+    "failedSpnReinit": "تعذرت إعادة تهيئة SPN",
+    "logout": "تسجيل الخروج",
+    "loggedOutSpn": "تم تسجيل خروجك من SPN بالكامل.",
+    "dnsCacheCleared": "تم مسح ذاكرة DNS المؤقتة",
+    "failedDnsClear": "تعذر مسح ذاكرة DNS المؤقتة.",
+    "historyCleaned": "تم تنظيف سجل الشبكة",
+    "failedHistoryCleanup": "تعذر تنظيف سجل الشبكة.",
+    "downloadingUpdates": "جارٍ تنزيل التحديثات ...",
+    "failedCheckUpdates": "تعذر التحقق من التحديثات",
+    "restarting": "جارٍ إعادة التشغيل ...",
+    "failedRestart": "تعذر إعادة التشغيل",
+    "pausing": "جارٍ الإيقاف المؤقت ...",
+    "failedPause": "تعذر الإيقاف المؤقت",
+    "pausingSpn": "جارٍ إيقاف SPN مؤقتًا...",
+    "failedPauseSpn": "تعذر إيقاف SPN مؤقتًا",
+    "resuming": "جارٍ الاستئناف ...",
+    "resumingBoth": "جارٍ استئناف Portmaster وSPN ...",
+    "resumingPortmaster": "جارٍ استئناف Portmaster ...",
+    "resumingSpn": "جارٍ استئناف SPN ...",
+    "failedResume": "تعذر الاستئناف",
+    "failedOpenDataDir": "تعذر فتح مجلد البيانات",
+    "notificationsCleared": "تم مسح حالة الإشعارات",
+    "failedResetNotifications": "تعذر إعادة تعيين حالة الإشعارات.",
+    "failedLoadingDebugData": "تعذر تحميل بيانات التصحيح",
+    "connectingToPortmaster": "جارٍ الاتصال بـ Portmaster",
+    "shuttingDownPortmaster": "جارٍ إيقاف تشغيل Portmaster",
+    "restartingPortmaster": "جارٍ إعادة تشغيل Portmaster",
+    "shutdownWarning": "سيؤدي إيقاف تشغيل Portmaster إلى إيقاف جميع مكوناته وترك نظامك دون حماية!",
+    "shutDownPortmaster": "إيقاف تشغيل Portmaster",
+    "shuttingDown": "جارٍ إيقاف التشغيل ...",
+    "failedShutDown": "تعذر إيقاف التشغيل"
+  },
+  "dashboard": {
+    "title": "لوحة التحكم",
+    "welcomeBack": "مرحبًا بعودتك",
+    "welcomeBackUser": "مرحبًا بعودتك، {{username}}!",
+    "currentPlan": "خطتك الحالية هي",
+    "portmasterFree": "Portmaster Free",
+    "endsIn": "وتنتهي خلال",
+    "endsNever": "أبدًا",
+    "autoRenewsIn": "وتتجدد تلقائيًا خلال",
+    "accountDetails": "تفاصيل الحساب",
+    "loginSubscribe": "تسجيل الدخول / الاشتراك",
+    "features": "الميزات",
+    "recentActivity": "النشاط الأخير",
+    "connectionsBlocked": "الاتصالات المحظورة",
+    "activeConnections": "الاتصالات النشطة",
+    "activeApps": "التطبيقات النشطة",
+    "dataReceived": "البيانات المستلمة",
+    "dataSent": "البيانات المرسلة",
+    "spnIdentities": "هويات SPN",
+    "availableInPlus": "متاح في Portmaster Plus",
+    "availableInPro": "متاح في Portmaster Pro",
+    "activeBlockedConnections": "الاتصالات النشطة/المحظورة",
+    "connectionsTunneledSpn": "الاتصالات المنقولة عبر نفق SPN",
+    "recentConnectionsPerCountry": "الاتصالات الأخيرة حسب البلد",
+    "recentlyBlockedApps": "التطبيقات المحظورة حديثًا",
+    "noBlockedApps": "لم يتم حظر أي تطبيق خلال آخر 10 دقائق.",
+    "recentConnectionCountries": "بلدان الاتصال الأخيرة",
+    "recentTopConsumers": "أكبر المستهلكين مؤخرًا",
+    "recentBandwidthUsage": "استخدام النطاق الترددي مؤخرًا",
+    "news": "الأخبار",
+    "newsUnavailable": "الأخبار متاحة فقط عند تفعيل تحديثات بيانات الاستخبارات",
+    "newsLoading": "لحظة واحدة، نحمّل آخر الأخبار..."
+  },
+  "monitor": {
+    "title": "مراقب الشبكة",
+    "networkActivity": "نشاط الشبكة",
+    "connections": "اتصالات",
+    "historyAvailable": "بيانات سجل الشبكة متاحة اعتبارًا من",
+    "noHistoryData": "لا تتوفر بيانات سجل الشبكة.",
+    "searchHint": "استخدم شريط البحث والقوائم المنسدلة للبحث في آخر 10 دقائق من حركة الشبكة وتصفيتها. ويمكنك أيضًا البحث في كامل سجل الشبكة إن كان مفعّلًا.",
+    "blocked": "محظور",
+    "allowed": "مسموح",
+    "failed": "فشل",
+    "tunneled": "عبر نفق",
+    "encrypted": "مشفّر",
+    "internal": "داخلي",
+    "details": "التفاصيل",
+    "process": "العملية",
+    "domain": "النطاق",
+    "ip": "عنوان IP",
+    "port": "المنفذ",
+    "protocol": "البروتوكول",
+    "country": "البلد",
+    "started": "بدأ",
+    "ended": "انتهى",
+    "duration": "المدة",
+    "bytesIn": "بايتات واردة",
+    "bytesOut": "بايتات صادرة",
+    "verdict": "القرار",
+    "reason": "السبب",
+    "profile": "الملف الشخصي",
+    "scope": "المجال",
+    "exitNode": "عقدة الخروج",
+    "entryNode": "عقدة الدخول",
+    "route": "المسار",
+    "dataUsage": "استخدام البيانات",
+    "copyJSON": "نسخ JSON",
+    "internetPeerToPeer": "ند للند عبر الإنترنت",
+    "internetMulticast": "بث متعدد عبر الإنترنت",
+    "deviceLocal": "محلي على الجهاز",
+    "lanPeerToPeer": "ند للند في الشبكة المحلية",
+    "lanMulticast": "بث متعدد في الشبكة المحلية",
+    "spnTunnel": "نفق SPN",
+    "results": "النتائج",
+    "ofTotalConnections": "من إجمالي {{count}} اتصال",
+    "useAsFilter": "استخدام كعامل تصفية",
+    "copyQueryToClipboard": "نسخ الاستعلام إلى الحافظة",
+    "internalConnectionsDevMode": "تُعرض الاتصالات الداخلية في وضع المطوّر فقط",
+    "app": "التطبيق",
+    "global": "عام",
+    "proTipShiftClick": "استخدم <pre>Shift + Click</pre> لإضافة خصائص الاتصال إلى عامل التصفية الحالي.",
+    "proTipShiftHighlight": "اضغط باستمرار على <pre>Shift</pre> لإبراز الخصائص التي يمكن استخدامها في عامل التصفية.",
+    "proTipCtrlCopy": "اضغط باستمرار على <pre>CTRL</pre> وانقر على الخصائص لنسخها إلى الحافظة.",
+    "splitTunnel": "نفق منفصل",
+    "routedThroughInterface": "يُوجَّه هذا الاتصال عبر الواجهة",
+    "profileRevision": "مراجعة الملف الشخصي",
+    "connectionId": "معرّف الاتصال",
+    "internalConnection": "اتصال داخلي",
+    "localAddress": "العنوان المحلي",
+    "direction": "الاتجاه",
+    "spnProtected": "محمي بواسطة SPN",
+    "tlsVersion": "إصدار TLS",
+    "tlsSni": "TLS SNI",
+    "tlsCertificate": "شهادة TLS",
+    "trustChain": "سلسلة الثقة",
+    "query": "الاستعلام",
+    "response": "الاستجابة",
+    "servedFromCache": "مُقدَّمة من الذاكرة المؤقتة",
+    "expires": "تنتهي في",
+    "remotePeer": "النظير البعيد",
+    "asOrg": "منظمة AS",
+    "binaryPath": "مسار الملف التنفيذي",
+    "appliedSetting": "الإعداد المطبَّق",
+    "appSetting": "إعداد التطبيق",
+    "globalSetting": "الإعداد العام",
+    "fromAppSettings": "من إعدادات التطبيق",
+    "fromGlobalSettings": "من الإعدادات العامة",
+    "notRoutedThroughSpn": "لم يُوجَّه هذا الاتصال عبر Safing Privacy Network.",
+    "tunnelInfoUnavailable": "تم توجيه الاتصال عبر Safing Privacy Network، لكن معلومات النفق غير متاحة. جرّب إعادة تحميل الاتصالات.",
+    "pathCosts": "تكاليف المسار",
+    "routingAlgorithm": "خوارزمية التوجيه",
+    "incoming": "وارد",
+    "outgoing": "صادر",
+    "dnsRequest": "طلب DNS",
+    "endedLower": "انتهى",
+    "startedLower": "بدأ",
+    "startedAt": "بدأ {{time}}",
+    "searchHistory": "سجل البحث",
+    "loadingChart": "جارٍ تحميل المخطط",
+    "inSeconds": "(خلال {{interval}} ثانية)",
+    "allConnectionsRemoved": "انتهت جميع الاتصالات منذ أكثر من 10 دقائق وتمت إزالتها.",
+    "loadingConnections": "جارٍ تحميل الاتصالات ...",
+    "proTipPress": "اضغط",
+    "proTipQuickSearch": "في أي صفحة لإظهار مربع البحث السريع.",
+    "proTipKeyboardNav": "استخدم أسهم لوحة المفاتيح للتنقل بين اقتراحات البحث. اضغط",
+    "proTipEnterSearch": "للبحث عن الاقتراح أو استخدم",
+    "proTipShiftEnterAdd": "لإضافته إلى نص البحث.",
+    "proTipInsideSearchUse": "داخل مربع البحث، استخدم",
+    "proTipForceLoad": "لفرض تحميل الاقتراحات.",
+    "internalError": "خطأ داخلي",
+    "failedLoadChart": "تعذر تحميل المخطط: ",
+    "failedLoadBandwidthChart": "تعذر تحميل مخطط النطاق الترددي: ",
+    "copiedValues": "تم نسخ {{value}} إلى الحافظة بنجاح",
+    "queryCopied": "تم نسخ الاستعلام إلى الحافظة",
+    "queryCopiedHint": "يمكنك الآن مشاركة استعلامك!",
+    "invalidSearchQuery": "استعلام بحث غير صالح",
+    "columnNotAllowedGroupBy": "العمود {{column}} غير مسموح به للتجميع",
+    "columnNotAllowedOrderBy": "العمود {{column}} غير مسموح به للفرز",
+    "columnNotAllowedFilter": "العمود {{column}} غير مسموح به للتصفية",
+    "notConditionsUnsupported": "شروط NOT غير مدعومة بعد",
+    "failedFetchCountryData": "تعذر جلب بيانات البلد"
+  },
+  "apps": {
+    "title": "التطبيقات",
+    "overview": "نظرة عامة",
+    "settings": "الإعدادات",
+    "history": "السجل",
+    "active": "نشط",
+    "recentlyUsed": "استُخدمت مؤخرًا",
+    "recentlyEdited": "عُدِّلت مؤخرًا",
+    "other": "أخرى",
+    "allApps": "كل التطبيقات",
+    "noApps": "لم يتم العثور على تطبيقات",
+    "noAppsMatch": "لا توجد تطبيقات تطابق بحثك.",
+    "blockConnections": "حظر الاتصالات",
+    "useSPN": "استخدام SPN",
+    "keepHistory": "الاحتفاظ بالسجل",
+    "viewActive": "عرض النشطة",
+    "viewAll": "عرض الكل",
+    "quickSettings": "إعدادات سريعة",
+    "appSettings": "إعدادات التطبيق",
+    "globalDefault": "الافتراضي العام",
+    "appSpecific": "خاص بالتطبيق",
+    "createProfile": "إنشاء ملف شخصي",
+    "importProfile": "استيراد ملف شخصي",
+    "mergeOrDelete": "دمج الملفات الشخصية أو حذفها",
+    "manage": "إدارة",
+    "mergeProfiles": "دمج الملفات الشخصية",
+    "deleteProfiles": "حذف الملفات الشخصية",
+    "selected": "محدَّد",
+    "settingsEdited": "الإعدادات المعدَّلة",
+    "connections": "الاتصالات",
+    "dataUsage": "استخدام البيانات",
+    "countries": "البلدان",
+    "blocked": "محظور",
+    "received": "مستلمة",
+    "sent": "مرسلة",
+    "availableInPlus": "متاح في Plus",
+    "more": "المزيد",
+    "editAppProfile": "تعديل ملف التطبيق الشخصي",
+    "exportAppProfile": "تصدير ملف التطبيق الشخصي",
+    "deleteAppProfile": "حذف ملف التطبيق الشخصي",
+    "searchSettings": "البحث في الإعدادات",
+    "getHelp": "الحصول على المساعدة",
+    "sortBy": "الفرز حسب",
+    "appSpecificSettings": "إعدادات خاصة بالتطبيق",
+    "usingGlobalSettings": "يستخدم الإعدادات العامة بالكامل.",
+    "startCreatingExceptions": "ابدأ بإنشاء استثناءات له الآن.",
+    "editSettings": "تعديل الإعدادات",
+    "details": "التفاصيل",
+    "name": "الاسم",
+    "path": "المسار",
+    "binary": "الملف التنفيذي",
+    "activeConnections": "الاتصالات النشطة",
+    "networkHistory": "سجل الشبكة",
+    "asOf": "اعتبارًا من",
+    "removeConnections": "إزالة الكل",
+    "none": "لا شيء",
+    "networkHistoryTooltip": "ميزة سجل الشبكة متاحة في Portmaster Plus",
+    "internal": "داخلي",
+    "source": "المصدر",
+    "revision": "المراجعة",
+    "layers": "الطبقات",
+    "description": "الوصف",
+    "fingerprints": "البصمات",
+    "fingerprintsDescription": "سيُطبَّق هذا الملف الشخصي على العمليات التي تطابق إحدى البصمات التالية:",
+    "deleteProfile": "حذف الملف الشخصي",
+    "deleteProfileDescription": "يمكنك حذف هذا الملف الشخصي بالكامل للتخلص من كل إعداداته. ستُعاد إنشاؤه تلقائيًا بالإعدادات الافتراضية بمجرد أن يبدأ التطبيق استخدام الشبكة.",
+    "debugging": "تصحيح الأخطاء",
+    "debuggingDescription": "عند الإبلاغ عن مشكلات هذا التطبيق، احرص على تضمين معلومات التصحيح التالية:",
+    "copyDebugInfo": "نسخ معلومات التصحيح",
+    "insights": "الرؤى",
+    "delete": "حذف",
+    "updated": "محدَّث",
+    "getPlus": "الحصول على Plus",
+    "enableSplitTunnelingToUse": "فعّل النفق المنفصل للاستخدام.",
+    "splittunInterfering": "إعدادات قد تتعارض مع النفق المنفصل:",
+    "splittunSpnFullOverride": "يوجّه SPN كل حركة المرور متجاوزًا النفق المنفصل بالكامل",
+    "splittunSpnPartialOverride": "يوجّه SPN الاتصالات غير المستثناة متجاوزًا النفق المنفصل جزئيًا",
+    "profileIdChanged": "تغيّر معرّف الملف الشخصي",
+    "profileRekeyed": "أدى تغيّر البصمة إلى إعادة مفتاح الملف الشخصي. يمكنك العثور على التطبيق في قائمة التطبيقات لمتابعة التعديل.",
+    "historyRemoved": "تمت إزالة السجل بنجاح",
+    "failedRemoveHistory": "تعذرت إزالة السجل",
+    "failedGetProfile": "تعذر الحصول على الملف الشخصي",
+    "deletingProfile": "جارٍ حذف الملف الشخصي {{name}}",
+    "deleteProfileWarning": "هل تريد فعلاً حذف هذا الملف الشخصي؟ ستفقد كل الإعدادات.",
+    "confirmDeleteProfile": "هل تريد حذف هذا الملف الشخصي؟",
+    "confirmProfileDeletion": "تأكيد حذف الملف الشخصي",
+    "yesDelete": "نعم، احذفه",
+    "profileDeleted": "تم حذف الملف الشخصي",
+    "profileDeletedDesc": "تم حذف الملف الشخصي {{name}} بنجاح",
+    "deleteSelectedProfiles": {
+      "one": "هل أنت متأكد من حذف {{count}} ملف شخصي محدَّد؟",
+      "few": "هل أنت متأكد من حذف {{count}} ملفات شخصية محدَّدة؟",
+      "many": "هل أنت متأكد من حذف {{count}} ملفًا شخصيًا محدَّدًا؟",
+      "other": "هل أنت متأكد من حذف {{count}} ملف شخصي محدَّد؟"
+    },
+    "selectedProfilesDeleted": "تم حذف الملفات الشخصية",
+    "selectedProfilesDeletedDesc": "تم حذف جميع الملفات الشخصية المحدَّدة",
+    "failedDeleteProfiles": "تعذر حذف الملفات الشخصية",
+    "failedDeleteProfilesDesc": "حدث خطأ أثناء حذف بعض الملفات الشخصية: {{error}}",
+    "profilesMerged": "تم دمج الملفات الشخصية بنجاح",
+    "profilesMergedDesc": "تم دمج جميع الملفات الشخصية المحدَّدة",
+    "failedMergeProfiles": "تعذر دمج الملفات الشخصية",
+    "failedDeleteProfile": "تعذر حذف الملف الشخصي",
+    "profileSaved": "تم حفظ الملف الشخصي بنجاح",
+    "failedSaveProfile": "تعذر حفظ الملف الشخصي",
+    "failedGetImage": "تعذر الحصول على الصورة",
+    "failedChangeAppSettings": "تعذر تغيير إعدادات التطبيق"
+  },
+  "settings": {
+    "title": "الإعدادات العامة",
+    "general": "عام",
+    "privacy": "الخصوصية",
+    "security": "الأمان",
+    "network": "الشبكة",
+    "dns": "DNS",
+    "connections": "الاتصالات",
+    "filter": "التصفية",
+    "spn": "SPN",
+    "advanced": "متقدم",
+    "resetToDefault": "إعادة التعيين إلى الافتراضي",
+    "importSettings": "استيراد الإعدادات",
+    "exportSettings": "تصدير الإعدادات",
+    "searchSettings": "البحث في الإعدادات...",
+    "openSettings": "فتح الإعدادات",
+    "useGlobalSetting": "استخدام الإعداد العام",
+    "cancelExport": "إلغاء التصدير",
+    "quickSettings": "إعدادات سريعة",
+    "globalSettings": "الإعدادات العامة",
+    "stackedOnGlobal": "يُضاف هذا الإعداد فوق ما يلي",
+    "globalSetting": "إعداد عام",
+    "inheritedFromGlobal": "موروث من",
+    "appSpecificConfig": "تهيئة خاصة بالتطبيق",
+    "interfaceSimple": "واجهة بسيطة",
+    "interfaceAdvanced": "واجهة متقدمة",
+    "interfaceDeveloper": "واجهة المطوّر",
+    "subsystem": {
+      "core": {
+        "name": "النواة"
+      },
+      "dns": {
+        "name": "DNS الآمن"
+      },
+      "filter": {
+        "name": "مرشح الخصوصية"
+      },
+      "history": {
+        "name": "سجل الشبكة"
+      },
+      "spn": {
+        "name": "SPN"
+      },
+      "splittun": {
+        "name": "النفق المنفصل"
+      }
+    },
+    "failedSaveSetting": "تعذر حفظ الإعداد",
+    "confirmRestart": "هل تريد إعادة تشغيل Portmaster الآن؟",
+    "category": {
+      "general": "عام",
+      "advanced": "متقدم",
+      "development": "التطوير",
+      "user_interface": "واجهة المستخدم",
+      "updates": "التحديثات",
+      "metrics": "المقاييس",
+      "network_service": "خدمة الشبكة",
+      "rules": "القواعد",
+      "filter_lists": "قوائم التصفية",
+      "dns_filtering": "تصفية DNS",
+      "network_scope": "نطاق الشبكة",
+      "connection_types": "أنواع الاتصالات",
+      "routing": "التوجيه",
+      "servers": "الخوادم",
+      "resolving": "التحليل",
+      "privacy_filter": "مرشح الخصوصية",
+      "other": "أخرى"
+    }
+  },
+  "rules": {
+    "addRule": "إضافة قاعدة",
+    "removeRules": "إزالة القواعد",
+    "noEntries": "لا توجد إدخالات",
+    "applied": "مطبَّق",
+    "fromGlobalSettings": "من الإعدادات العامة",
+    "fromAppSettings": "من إعدادات التطبيق",
+    "selectedCount": "تم تحديد {{ count }} قاعدة",
+    "deletion": "حذف القواعد",
+    "confirmDeleteSelected": "هل تريد حذف القواعد المحدَّدة",
+    "updated": "تم تحديث القواعد",
+    "ruleCreated": "تم إنشاء قاعدة جديدة بنجاح.",
+    "ruleRemoved": "تمت إزالة القاعدة المطابقة بنجاح.",
+    "failedUpdate": "تعذر تحديث القواعد"
+  },
+  "spn": {
+    "title": "Safing Privacy Network",
+    "status": "الحالة",
+    "connected": "متصل",
+    "disconnected": "غير متصل",
+    "connecting": "جارٍ الاتصال",
+    "disabled": "معطَّل",
+    "enableToStart": "فعّل SPN لبدء الاستخدام.",
+    "exit": "خروج SPN",
+    "increaseProtection": "زيادة حماية الخصوصية",
+    "youreProtected": "أنت محمي",
+    "connectingToSPN": "جارٍ الاتصال بـ SPN ...",
+    "map": "الخريطة",
+    "nodes": "العُقد",
+    "routes": "المسارات",
+    "identities": "الهويات",
+    "home": "الرئيسية",
+    "exitNode": "عقدة الخروج",
+    "entryNode": "عقدة الدخول",
+    "transit": "العبور",
+    "load": "الحمل",
+    "latency": "زمن الاستجابة",
+    "countries": "البلدان",
+    "loadingData": "جارٍ تحميل البيانات، يُرجى الانتظار ...",
+    "login": "تسجيل الدخول",
+    "enableSPN": "تفعيل SPN",
+    "pricing": "الأسعار",
+    "proTip": "نصيحة احترافية",
+    "statistics": "الإحصاءات",
+    "totalNodes": "إجمالي العُقد",
+    "bySafing": "من Safing",
+    "byCommunity": "من المجتمع",
+    "safingNodes": "عُقد Safing",
+    "communityNodes": "عُقد المجتمع",
+    "usedAsTransit": "مستخدمة كعبور",
+    "usedAsExit": "مستخدمة كمخرج",
+    "clickCountryForDetails": "انقر على البلد لعرض التفاصيل",
+    "exitNodes": "عُقد الخروج",
+    "nodesInUse": "العُقد المستخدمة",
+    "appsExitingInCountry": "التطبيقات التالية لها اتصالات موجّهة عبر SPN وتستخدم عقدة خروج في {{countryName}} ({{countryCode}}):",
+    "connections": "اتصالات",
+    "name": "الاسم",
+    "operator": "المشغّل",
+    "usedAs": "مستخدمة كـ",
+    "capacity": "السعة",
+    "homeNode": "العقدة الرئيسية",
+    "transitNode": "عقدة العبور",
+    "showDetails": "عرض التفاصيل",
+    "showExitConnections": "عرض اتصالات الخروج",
+    "copyNodeID": "نسخ معرّف العقدة",
+    "runBy": "يُدار بواسطة",
+    "nodeRunBy": "تُدار عقدة SPN هذه بواسطة",
+    "verifiedOperator": "المشغّل الموثَّق: {{owner}}",
+    "community": "المجتمع",
+    "nodeOffline": "العقدة غير متصلة",
+    "nodeHasIssues": "العقدة بها مشكلات",
+    "details": "التفاصيل",
+    "verifiedOwner": "مالك موثَّق",
+    "firstSeen": "أول ظهور",
+    "states": "الحالات",
+    "sessionActive": "الجلسة نشطة",
+    "hopDistance": "مسافة القفزات",
+    "hops": "قفزات",
+    "exitConnections": "اتصالات الخروج",
+    "showExitInMonitor": "عرض اتصالات الخروج في المراقب.",
+    "route": "المسار",
+    "connectedNodes": "العُقد المتصلة",
+    "homeNodeHelp": "لا تعرف هذه العقدة وجهات اتصالاتك، لكنها قد تعرف مكانك",
+    "exitNodeHelp": "لا تعرف هذه العقدة من أنت، لكنها تعرف وجهة الاتصالات التي تُستخدم لها كعقدة خروج",
+    "transitNodeHelp": "لا تعرف هذه العقدة من أنت ولا إلى أين تتصل",
+    "failsafeBlocking": "حظر الأمان مُفعَّل",
+    "failedToConnect": "تعذر اتصال SPN",
+    "homeEntryNode": "عقدة SPN الرئيسية (الدخول)",
+    "connectedTo": "متصل بـ",
+    "uplinkEncrypted": "الوصلة الصاعدة مشفّرة دائمًا",
+    "builtWithTransport": "مبني باستخدام النقل/التضليل",
+    "tips": {
+      "ctrlClick": "اضغط باستمرار على المفتاح <b><pre>CTRL</pre></b> وانقر على عقدة في الخريطة لفتح مربع تفاصيل العقدة فورًا.",
+      "shiftClick": "اضغط باستمرار على المفتاح <b><pre>SHIFT</pre></b> لفتح أكثر من طبقة عُقد عند النقر على أيقونة العقدة.",
+      "moveOverlay": "لإبقاء طبقات العُقد مفتوحة حرّكها باستخدام أيقونة التحريك. انقر نقرًا مزدوجًا لإرجاع موضع الطبقة على الخريطة.",
+      "countryClick": "انقر على بلد للحصول على مزيد من المعلومات عن جميع العُقد فيه، وقائمة التطبيقات التي تستخدم عُقدًا في ذلك البلد كهوية."
+    },
+    "carousel": {
+      "multipleIdentities": "احصل على هويات متعددة لكل تطبيق",
+      "multipleIdentitiesDesc": "احصل تلقائيًا على عدد كبير من الهويات (عناوين IP). يحسب SPN مسارًا فرديًا لكل اتصال عبر شبكة الخصوصية. وزّع اتصالاتك حول العالم دون أي جهد.",
+      "accessRegional": "الوصول إلى المحتوى الإقليمي بسهولة",
+      "accessRegionalDesc": "هل موقع ما محظور أو مقيّد في بلدك؟ لأن SPN يجعل ذلك الاتصال يخرج قرب خادم الوجهة، فسيزيل الحظر تلقائيًا. يغطي SPN أوروبا وأمريكا الشمالية بأفضل شكل.",
+      "adjustPrivacy": "اضبط بسهولة",
+      "yourPrivacy": "خصوصيتك",
+      "adjustPrivacyDesc": "يعمل SPN من تلقاء نفسه ويتولى المهام الثقيلة عنك. وبالطبع يمكنك تكوين الإعدادات بسهولة لتناسب احتياجاتك: استثنِ تطبيقات ونطاقات معينة من SPN. أو لا تخرج أبدًا في بلدان محددة. والمزيد...",
+      "builtFromScratch": "مبني من الصفر من أجل",
+      "builtFromScratchDesc": "بُني SPN من الأساس. الخصوصية متجذرة فيه. مستوحى من Tor، ويأتي بتوجيه بصلي وتشفير حديث. مفتوح المصدر بالكامل حتى يمكن التحقق من جميع ادعاءاتنا.",
+      "byeByeVpns": "وداعًا لشبكات VPN",
+      "byeByeVpnsDesc": "لم تُبنَ تقنية VPN لخصوصية المستخدم، بل لأمان الشركات. لذلك لا يمكنك الوثوق إلا بسياسة مزوّد VPN — وقد ضُبط كثيرون وهم يسيئون استخدام بيانات المستخدمين. بصراحة، أفضل طريق للأمام: توقف عن الدفع مقابل تقنية قديمة.",
+      "mostVpns": "معظم شبكات VPN",
+      "readComparisonBlog": "اقرأ مقال المقارنة",
+      "multipleIdentitiesSimultaneous": "هويات متعددة (في الوقت نفسه)",
+      "individualAppsSettings": "إعدادات فردية لكل تطبيق",
+      "easySetup": "إعداد سهل",
+      "browserOnly": "المتصفح فقط",
+      "availability": "التوفر",
+      "openSource": "مفتوح المصدر",
+      "builtForPrivacy": "مبني من أجل الخصوصية"
+    },
+    "networkStatus": {
+      "title": "حالة الشبكة",
+      "loading": "جارٍ تحميل حالة الشبكة ...",
+      "openOnGithub": "فتح على Github",
+      "opened": "فُتح",
+      "closed": "أُغلق",
+      "by": "بواسطة"
+    },
+    "loggingIn": "تسجيل دخول SPN",
+    "loggingOut": "تسجيل خروج SPN"
+  },
+  "support": {
+    "title": "الدعم",
+    "getHelp": "الحصول على المساعدة",
+    "reportBug": "الإبلاغ عن خطأ",
+    "documentation": "التوثيق",
+    "community": "المجتمع",
+    "email": "الدعم عبر البريد الإلكتروني",
+    "github": "مسائل GitHub",
+    "discord": "Discord",
+    "includedDebugInfo": "معلومات التصحيح المرفقة",
+    "ticket": "تذكرة دعم",
+    "submitTicket": "إرسال التذكرة",
+    "debugInfo": "معلومات التصحيح",
+    "systemInfo": "معلومات النظام",
+    "logs": "السجلات",
+    "copyToClipboard": "نسخ إلى الحافظة",
+    "downloadLogs": "تنزيل السجلات",
+    "openOnGithub": "فتح على GitHub",
+    "createOnGithub": "إنشاء على GitHub",
+    "sendPrivateTicket": "إرسال تذكرة خاصة",
+    "relatedIssues": "مسائل ذات صلة",
+    "publicIssuesRelated": "مسائل عامة متعلقة بعنوانك:",
+    "noRelatedIssuesFound": "لم يتم العثور على مسائل ذات صلة.",
+    "opened": "فُتح",
+    "closed": "أُغلق",
+    "debugInfoDescription": "ستُرسل معلومات التصحيح التالية مع بلاغك. راجعها وأزل أي معلومات قد تكون حساسة. تُحفظ معلومات التصحيح المرسلة مع بلاغاتك على خادم لصق (pastebin) مستضاف ذاتيًا لدى Safing ويمكن عرضها عبر الرابط الذي يُنشأ لها. تُتلف البيانات تلقائيًا بعد شهر واحد.",
+    "portmasterVersion": "إصدار Portmaster",
+    "builtOn": "مبني على",
+    "page": {
+      "sections": {
+        "resources": "الموارد",
+        "communities": "المجتمعات والدعم",
+        "makeReport": "إنشاء بلاغ"
+      },
+      "wiki": {
+        "title": "📘 ويكي Portmaster والأسئلة الشائعة",
+        "shortHelp": "ابحث في قاعدة معارف Portmaster والأسئلة الشائعة."
+      },
+      "handbook": {
+        "title": "🔖 دليل الإعدادات",
+        "shortHelp": "وثيقة مرجعية لجميع إعدادات Portmaster."
+      },
+      "blog": {
+        "title": "📑 مدونة Safing",
+        "shortHelp": "اقرأ منشورات مدونتنا وإعلاناتنا."
+      },
+      "discord": {
+        "title": "انضم إلينا على Discord",
+        "shortHelp": "احصل على مساعدة من المجتمع ومن بوت الذكاء الاصطناعي على Discord."
+      },
+      "mastodon": {
+        "title": "تابعنا على Mastodon",
+        "shortHelp": "احصل على التحديثات ونكات الخصوصية على Mastodon."
+      },
+      "twitter": {
+        "title": "تابعنا على Twitter",
+        "shortHelp": "احصل على التحديثات ونكات الخصوصية على Twitter."
+      },
+      "email": {
+        "title": "دعم Safing عبر البريد الإلكتروني",
+        "shortHelp": "تواصل مع فريق Safing مباشرة بصفتك مشتركًا."
+      },
+      "reportBug": {
+        "title": "🐞 الإبلاغ عن خطأ",
+        "shortHelp": "وجدت خطأ؟ أبلغ عن اكتشافك واجعل Portmaster أفضل للجميع.",
+        "repoHelp": "أين حدث الخطأ؟"
+      },
+      "feedback": {
+        "title": "💡 اقترح تحسينًا",
+        "shortHelp": "اقترح تحسينًا أو ميزة جديدة لـ Portmaster.",
+        "repoHelp": "ما الذي تريد تحسينه؟"
+      },
+      "compatibility": {
+        "title": "📝 إنشاء بلاغ توافق",
+        "shortHelp": "أبلغ عن توافق Portmaster أو عدم توافقه مع توزيعات Linux أو عملاء VPN أو البرامج العامة."
+      }
+    },
+    "form": {
+      "reportBug": {
+        "whatHappened": {
+          "title": "ماذا حدث؟",
+          "help": "صف ما حدث بالتفصيل"
+        },
+        "expected": {
+          "title": "ماذا كنت تتوقع أن يحدث؟",
+          "help": "صف ما كنت تتوقع حدوثه بدلاً من ذلك"
+        },
+        "reproduce": {
+          "title": "كيف كررت المشكلة؟",
+          "help": "صف كيفية إعادة إنتاج المشكلة"
+        },
+        "additionalInfo": {
+          "title": "معلومات إضافية",
+          "help": "قدّم تفاصيل إضافية إن لزم الأمر"
+        }
+      },
+      "feedback": {
+        "addOrChange": {
+          "title": "ما الذي تود إضافته أو تغييره؟"
+        },
+        "whyNeeded": {
+          "title": "لماذا تحتاج أنت وآخرون إلى هذا؟"
+        }
+      },
+      "compatibility": {
+        "whatWorked": {
+          "title": "ما الذي عمل؟",
+          "help": "صف ما عمل"
+        },
+        "whatDidntWork": {
+          "title": "ما الذي لم يعمل؟",
+          "help": "صف ما لم يعمل بالتفصيل"
+        },
+        "additionalInfo": {
+          "title": "معلومات إضافية",
+          "help": "قدّم تفاصيل إضافية إن لزم الأمر"
+        }
+      },
+      "debugDataFailed": "تعذر الحصول على بيانات التصحيح",
+      "copiedToClipboard": "تم النسخ إلى الحافظة",
+      "copyFailed": "تعذر النسخ إلى الحافظة",
+      "dialog": {
+        "githubCaption": "تنبيه",
+        "githubHeader": "إنشاء مسألة على GitHub",
+        "githubMessage": "يمكنك إنشاء المسألة بسهولة بحساب GitHub الخاص بك. أو أنشئ مسألة GitHub بشكل خاص، لكن حينها لن تكون لدينا طريقة للتواصل معك لمزيد من المعلومات.",
+        "githubWithoutAccount": "إنشاء بدون حساب",
+        "githubUseAccount": "استخدام حسابي",
+        "contactCaption": "معلومات",
+        "contactHeader": "كيف نبقى على تواصل؟",
+        "contactMessage": "يُرجى إدخال بريدك الإلكتروني حتى نتمكن من التواصل ذهابًا وإيابًا حتى تُحل المشكلة.",
+        "contactEmailPlaceholder": "بريد إلكتروني (اختياري)",
+        "contactCreate": "إنشاء تذكرة"
+      }
+    }
+  },
+  "notifications": {
+    "title": "الإشعارات",
+    "notification": "إشعار",
+    "broadcastNotification": "إشعار عام",
+    "noNotifications": "لا توجد إشعارات",
+    "markAllRead": "تحديد الكل كمقروء",
+    "clearAll": "مسح الكل",
+    "new": "جديد",
+    "read": "مقروء",
+    "failedPerformAction": "تعذر تنفيذ الإجراء: {{error}}",
+    "cannotHandleActionType": "تعذرت معالجة نوع الإجراء {{type}}"
+  },
+  "prompts": {
+    "title": "طلبات الاتصال",
+    "noPrompts": "لا توجد طلبات",
+    "allow": "سماح",
+    "block": "حظر",
+    "allowOnce": "سماح مرة واحدة",
+    "blockOnce": "حظر مرة واحدة",
+    "allowAlways": "سماح دائم",
+    "blockAlways": "حظر دائم",
+    "remember": "تذكّر هذا الاختيار",
+    "perConnection": "لكل اتصال",
+    "allowAll": "سماح للكل",
+    "blockAll": "حظر الكل",
+    "defaultAction": "الإجراء الافتراضي",
+    "allowApp": "سماح للتطبيق",
+    "blockApp": "حظر التطبيق",
+    "changeDefault": "تغيير الافتراضي",
+    "more": "المزيد",
+    "showLess": "عرض أقل",
+    "allowDomain": "سماح للنطاق",
+    "allowIp": "سماح لعنوان IP",
+    "blockDomain": "حظر النطاق",
+    "blockIp": "حظر عنوان IP",
+    "someAppsWantToConnect": "بعض التطبيقات تريد إنشاء اتصالات:"
+  },
+  "network": {
+    "rating": "تقييم الشبكة",
+    "trusted": "موثوقة",
+    "untrusted": "غير موثوقة",
+    "danger": "خطر",
+    "home": "المنزل",
+    "public": "عامة",
+    "unknown": "غير معروفة",
+    "notRoutedThroughSpn": "لم تُوجَّه اتصالات {{ app }} عبر SPN."
+  },
+  "security": {
+    "status": "حالة الأمان",
+    "secure": "آمن",
+    "warning": "تحذير",
+    "critical": "حرج",
+    "protection": "الحماية",
+    "enabled": "مُفعَّلة",
+    "disabled": "مُعطَّلة",
+    "paused": "متوقفة مؤقتًا"
+  },
+  "time": {
+    "created": "أُنشئ",
+    "lastEdited": "آخر تعديل",
+    "seconds": "{{count}} ثانية",
+    "minutes": "{{count}} دقيقة",
+    "hours": "{{count}} ساعة",
+    "days": "{{count}} يوم",
+    "weeks": "{{count}} أسبوع",
+    "months": "{{count}} شهر",
+    "years": "{{count}} سنة",
+    "ago": "مضت",
+    "in": "خلال"
+  },
+  "account": {
+    "details": "تفاصيل الحساب",
+    "yourPackage": "باقتك",
+    "accessUntil": "الوصول حتى",
+    "yourSubscription": "اشتراكك",
+    "nextPaymentDate": "تاريخ الدفعة التالية",
+    "accessPaidUntil": "الوصول المدفوع حتى",
+    "username": "اسم المستخدم",
+    "password": "كلمة المرور",
+    "deviceName": "اسم الجهاز",
+    "accountState": "حالة الحساب",
+    "features": "الميزات",
+    "deviceID": "معرّف الجهاز",
+    "loggedInSince": "مسجّل الدخول منذ",
+    "login": {
+      "title": "تسجيل الدخول إلى حساب Safing",
+      "unlockFeatures": "افتح ميزات قوية.",
+      "forcedLogout": "تم تسجيل خروجك بواسطة خادم الحساب.",
+      "checkAccount": "يُرجى التحقق من حسابك.",
+      "yourAccount": "حسابك",
+      "signIn": "تسجيل الدخول",
+      "signUpSubscribe": "إنشاء حساب والاشتراك"
+    }
+  },
+  "errors": {
+    "connectionFailed": "فشل الاتصال",
+    "loadingFailed": "تعذر تحميل البيانات",
+    "saveFailed": "تعذر الحفظ",
+    "unknownError": "حدث خطأ غير معروف",
+    "networkError": "خطأ في الشبكة",
+    "serverError": "خطأ في الخادم",
+    "notFound": "غير موجود",
+    "unauthorized": "غير مصرَّح",
+    "forbidden": "محظور"
+  },
+  "service": {
+    "connecting": "جارٍ الاتصال بخدمة النظام ...",
+    "notRunning": "خدمة نظام Portmaster غير قيد التشغيل:",
+    "startNow": "البدء الآن",
+    "notFound": "تعذر العثور على خدمة نظام Portmaster.",
+    "reinstall": "يُرجى إعادة تثبيت التطبيق.",
+    "getHelp": "الحصول على المساعدة",
+    "unsupportedManager": "مدير خدمة النظام لديك غير مدعوم. يُرجى التأكد من تشغيل Portmaster.",
+    "unknownError": "خطأ غير معروف:"
+  },
+  "intro": {
+    "step1": {
+      "title": "يحقق Portmaster حماية خصوصيتك",
+      "description": "يعزز Portmaster خصوصيتك بإعدادات افتراضية قوية — دون حاجة إلى أي تهيئة! وبالطبع يمكنك تخصيص كل شيء حسب احتياجاتك.",
+      "quickSetup": "إعداد سريع"
+    },
+    "step2": {
+      "title": "حظر المتتبعات على مستوى النظام",
+      "description": "يحظر Portmaster تلقائيًا الإعلانات والمتتبعات ومضيفي البرمجيات الخبيثة على جهازك كله. يعرف Portmaster ما يجب حظره عبر قوائم نطاقات موثوقة يستخدمها أيضًا مانعو الإعلانات في المتصفحات وغيرها. يمكنك دائمًا تخصيص ذلك في الإعدادات."
+    },
+    "step3": {
+      "title": "DNS آمن لجميع الاتصالات",
+      "description": "يشفّر Portmaster تلقائيًا جميع استعلامات DNS لديك لحمايتها من المتطفلين. يضبط Portmaster مزوّدًا افتراضيًا، لكن يمكنك دائمًا التبديل إلى مزوّد DNS-over-TLS مخصص في الإعدادات العامة."
+    },
+    "step4": {
+      "title": "تعلّم المزيد أثناء الاستكشاف",
+      "description": "يقدّم Portmaster الكثير غير ذلك. وحين تقرر التعمق يمكنك دائمًا النقر على أيقونة معلومات لمعرفة المزيد عن ميزة معينة. راقب تلك الأيقونات!",
+      "clickMe": "انقرني!"
+    }
+  },
+  "dialogs": {
+    "mergeProfileDescription": "يُرجى اختيار الملف الشخصي الأساسي. ستُدمج جميع الملفات الشخصية المحدَّدة الأخرى في الملف الأساسي بنسخ البيانات الوصفية والبصمات والأيقونات إلى ملف شخصي جديد. وستُحفظ إعدادات الملف الأساسي فقط.",
+    "primaryProfile": "الملف الشخصي الأساسي",
+    "newProfileName": "اسم الملف الشخصي الجديد",
+    "newProfileNamePlaceholder": "اسم ملف شخصي جديد",
+    "merge": "دمج",
+    "editAppProfile": "تعديل ملف التطبيق الشخصي",
+    "createNewAppProfile": "إنشاء ملف تطبيق شخصي جديد",
+    "general": "عام",
+    "processMatching": "مطابقة العمليات",
+    "configureBasicInfo": "اضبط المعلومات الأساسية للملف الشخصي مثل اسمه ووصفه وأيقونته اختياريًا.",
+    "chooseIcon": "اختيار أيقونة",
+    "resetIcon": "إعادة تعيين الأيقونة",
+    "iconRequirements": "يجب أن تكون الأيقونة أصغر من 10kB وألا تتجاوز أبعادها 512x512 بكسل. الصيغ المدعومة هي JPG وPNG فقط.",
+    "fingerprintDescription": "سيُطبَّق هذا الملف الشخصي على العمليات التي تطابق إحدى البصمات التالية:",
+    "noFingerprints": "لا توجد بصمات مكوّنة. اضغط «إضافة جديد» للبدء.",
+    "addNew": "إضافة جديد",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "confirmDelete": "هل أنت متأكد من حذف هذا؟",
+    "import": "استيراد",
+    "export": "تصدير",
+    "importSettings": "استيراد الإعدادات",
+    "exportSettings": "تصدير الإعدادات",
+    "selectFile": "اختيار ملف",
+    "downloadFile": "تنزيل الملف",
+    "closeUI": "إغلاق واجهة المستخدم",
+    "closeUIMessage": "إغلاق واجهة المستخدم لا يوقف Portmaster. يمكنك إيقاف Portmaster من الإعدادات أو من إشعار منطقة النظام.",
+    "neverShowAgain": "عدم الإظهار مجددًا",
+    "closeUIButton": "إغلاق الواجهة",
+    "progress": {
+      "status": "الحالة",
+      "uploadingDebug": "جارٍ رفع بيانات التصحيح ...",
+      "creatingIssue": "جارٍ إنشاء مسألة GitHub ...",
+      "creatingTicket": "جارٍ إنشاء تذكرة دعم خاصة ...",
+      "ticketPrepared": "تم إعداد التذكرة بنجاح",
+      "ticketCreated": "تم إنشاء التذكرة بنجاح!",
+      "useButtonToOpen": "استخدم الزر التالي لفتح نموذج مسألة GitHub المعبأ مسبقًا:",
+      "createIssue": "إنشاء مسألة",
+      "issueCreatedSuccess": "أنشأنا المسألة على GitHub بنجاح نيابة عنك.",
+      "useFollowingLink": "استخدم الرابط التالي للتحقق من التحديثات:",
+      "willContactYou": "سنتواصل معك في أقرب وقت ممكن.",
+      "failedToCreate": "تعذر إنشاء تذكرة الدعم",
+      "errorOccurred": "حدث خطأ أثناء إنشاء تذكرة الدعم الخاصة بك:",
+      "openIssue": "فتح المسألة",
+      "copyUrl": "نسخ الرابط"
+    },
+    "exportDialog": {
+      "settingsExport": "تصدير الإعدادات",
+      "profileExport": "تصدير الملف الشخصي",
+      "copyToClipboard": "نسخ إلى الحافظة",
+      "settingsExportHint": "يُرجى تحديد جميع الإعدادات التي تريد تصديرها ثم الضغط على «حفظ» لإنشاء التصدير. لاحظ أن الإعدادات ذات القيم الافتراضية للنظام لا يمكن تصديرها وتكون مخفية."
+    },
+    "importDialog": {
+      "importSettings": "استيراد الإعدادات",
+      "importProfile": "استيراد ملف شخصي",
+      "pasteContent": "يُرجى لصق «محتوى التصدير» أو استخدام «اختيار ملف» لتحديد ملف من القرص.",
+      "configuration": "التهيئة",
+      "resetSettings": "إعادة تعيين جميع الإعدادات إلى الافتراضي قبل الاستيراد",
+      "allowUnknown": "السماح بالإعدادات غير المعروفة",
+      "allowReplace": "السماح باستبدال ملف شخصي موجود",
+      "autoRestart": "إعادة تشغيل Portmaster تلقائيًا بعد نجاح الاستيراد",
+      "warningUnknown": "يحتوي هذا التصدير على إعدادات غير معروفة. لاستيراده يجب تفعيل «السماح بالإعدادات غير المعروفة».",
+      "warningOverwriteSettings": "سيستبدل هذا التصدير إعدادات سبق أن غيّرتها.",
+      "warningOverwriteProfile": "سيستبدل هذا التصدير ملفًا شخصيًا موجودًا.",
+      "deleteMergedProfiles": "ويحذف {{count}} ملف شخصي مدموج سابقًا",
+      "warningRestart": "سيتطلب هذا التصدير إعادة تشغيل Portmaster ليسري مفعوله.",
+      "chooseFile": "اختيار ملف"
+    },
+    "processDetails": {
+      "title": "تفاصيل العملية",
+      "general": "عام",
+      "name": "الاسم",
+      "user": "المستخدم",
+      "processId": "معرّف العملية",
+      "processGroupId": "معرّف مجموعة العمليات",
+      "parentProcessId": "معرّف العملية الأب",
+      "path": "المسار",
+      "createProfileForPath": "إنشاء ملف شخصي جديد لكل العمليات ذات هذا المسار",
+      "executableName": "اسم الملف التنفيذي",
+      "commandLine": "سطر الأوامر",
+      "createProfileForCmdline": "إنشاء ملف شخصي جديد لكل العمليات ذات سطر الأوامر هذا",
+      "tags": "الوسوم",
+      "noTags": "ليس لهذه العملية أي وسوم.",
+      "environment": "البيئة",
+      "noEnvVars": "ليس لهذه العملية أي متغيرات بيئة.",
+      "createProfileForEnv": "إنشاء ملف شخصي جديد لكل العمليات ذات متغير البيئة هذا"
+    },
+    "edit": {
+      "idPlaceholder": "معرّف فريد للملف الشخصي. اتركه فارغًا لتوليد معرّف عشوائي.",
+      "name": "الاسم",
+      "namePlaceholder": "اسم للملف الشخصي",
+      "description": "الوصف",
+      "descriptionPlaceholder": "وصف اختياري للملف الشخصي",
+      "icon": "الأيقونة",
+      "tag": "الوسم",
+      "commandLine": "سطر الأوامر",
+      "environment": "البيئة",
+      "path": "المسار",
+      "key": "المفتاح",
+      "equals": "يساوي",
+      "prefix": "بادئة",
+      "regex": "تعبير نمطي",
+      "value": "القيمة",
+      "copySettings": "نسخ الإعدادات",
+      "selectProfileToCopy": "اختر ملفًا شخصيًا لنسخ الإعدادات منه:",
+      "searchProfiles": "البحث في الملفات الشخصية",
+      "add": "إضافة",
+      "copySettingsInfo": "ستُنسخ الإعدادات من جميع الملفات الشخصية المحددة بالترتيب، مع أسبقية الإعدادات القادمة من ملفات أعلى. قد تُستبدل الإعدادات الموجودة."
+    }
+  },
+  "config": {
+    "core/apiKeys": {
+      "name": "مفاتيح API",
+      "description": "تحديد مفاتيح API للوصول المميز"
+    },
+    "core/automaticIntelUpdates": {
+      "name": "تحديثات الاستخبارات التلقائية",
+      "description": "تنزيل بيانات الاستخبارات تلقائيًا"
+    },
+    "core/automaticUpdates": {
+      "name": "تحديثات البرنامج التلقائية",
+      "description": "تنزيل تحديثات البرنامج تلقائيًا"
+    },
+    "core/devMode": {
+      "name": "وضع التطوير",
+      "description": "رفع قيود الأمان من أجل تصحيح الأخطاء"
+    },
+    "core/enableProcessDetection": {
+      "name": "كشف العمليات",
+      "description": "نسبة حركة الشبكة إلى العمليات"
+    },
+    "core/expertiseLevel": {
+      "name": "وضع الواجهة",
+      "description": "مقدار الإعدادات المعروضة"
+    },
+    "core/listenAddress": {
+      "name": "عنوان API",
+      "description": "IP والمنفذ لواجهة API الداخلية"
+    },
+    "core/locale": {
+      "name": "تنسيق الوقت",
+      "description": "تنسيق الوقت والتاريخ"
+    },
+    "core/log/level": {
+      "name": "مستوى السجل",
+      "description": "مستوى تفصيل التسجيل"
+    },
+    "core/metrics/comment": {
+      "name": "تعليق المقاييس",
+      "description": "تسمية تعليق المقاييس"
+    },
+    "core/metrics/instance": {
+      "name": "نسخة المقاييس",
+      "description": "اسم نسخة Prometheus"
+    },
+    "core/metrics/push": {
+      "name": "دفع المقاييس",
+      "description": "عنوان URL لدفع المقاييس"
+    },
+    "core/networkService": {
+      "name": "خدمة الشبكة",
+      "description": "الاستخدام كخدمة شبكة"
+    },
+    "core/releaseChannel": {
+      "name": "قناة الإصدار",
+      "description": "Stable للاستقرار، وBeta للميزات الجديدة"
+    },
+    "core/releaseLevel": {
+      "name": "استقرار الميزات",
+      "description": "تجربة الميزات غير المستقرة"
+    },
+    "core/useSystemNotifications": {
+      "name": "الإشعارات",
+      "description": "إرسال إشعارات سطح المكتب"
+    },
+    "dns/dontResolveSpecialDomains": {
+      "name": "حظر النطاقات العلوية الخاصة",
+      "description": "حظر .onion و.i2p وغيرها"
+    },
+    "dns/listenAddress": {
+      "name": "عنوان خادم DNS",
+      "description": "IP والمنفذ لخادم DNS الداخلي"
+    },
+    "dns/nameserverRetryRate": {
+      "name": "إعادة محاولة خادم DNS",
+      "description": "فاصل إعادة المحاولة عند فشل DNS"
+    },
+    "dns/nameservers": {
+      "name": "خوادم DNS",
+      "description": "الخوادم المستخدمة لتحليل DNS"
+    },
+    "dns/noAssignedNameservers": {
+      "name": "تجاهل DNS النظام",
+      "description": "تجاهل خوادم DNS الخاصة بالنظام"
+    },
+    "dns/noInsecureProtocols": {
+      "name": "DNS آمن فقط",
+      "description": "عدم استخدام DNS غير المشفّر"
+    },
+    "dns/noMulticastDNS": {
+      "name": "تجاهل DNS متعدد البث",
+      "description": "عدم استخدام mDNS"
+    },
+    "dns/useStaleCache": {
+      "name": "استخدام ذاكرة DNS المؤقتة",
+      "description": "استخدام الذاكرة المؤقتة حتى بعد انتهاء صلاحيتها"
+    },
+    "filter/askTimeout": {
+      "name": "مهلة الطلب",
+      "description": "الوقت المخصص لانتظار الرد على الطلب"
+    },
+    "filter/askWithSystemNotifications": {
+      "name": "طلبات سطح المكتب",
+      "description": "إرسال الطلبات إلى سطح المكتب"
+    },
+    "filter/blockInbound": {
+      "name": "حظر الاتصالات الواردة",
+      "description": "حظر الاتصالات الواردة"
+    },
+    "filter/blockInternet": {
+      "name": "حظر الإنترنت",
+      "description": "حظر الوصول إلى الإنترنت"
+    },
+    "filter/blockLAN": {
+      "name": "حظر الشبكة المحلية",
+      "description": "حظر الشبكة المحلية"
+    },
+    "filter/blockLocal": {
+      "name": "حظر المضيف المحلي",
+      "description": "حظر الاتصالات الداخلية"
+    },
+    "filter/blockP2P": {
+      "name": "حظر P2P",
+      "description": "حظر الاتصالات المباشرة"
+    },
+    "filter/customListFile": {
+      "name": "قائمة تصفية مخصصة",
+      "description": "مسار ملف التصفية"
+    },
+    "filter/defaultAction": {
+      "name": "الإجراء الافتراضي",
+      "description": "الإجراء عند عدم مطابقة أي قاعدة"
+    },
+    "filter/disableAutoPermit": {
+      "name": "تعطيل السماح التلقائي",
+      "description": "تعطيل السماح التلقائي"
+    },
+    "filter/dnsQueryInterception": {
+      "name": "DNS سلس",
+      "description": "اعتراض استعلامات DNS"
+    },
+    "filter/domainHeuristics": {
+      "name": "استدلال النطاقات",
+      "description": "حظر النطاقات المشبوهة"
+    },
+    "filter/enable": {
+      "name": "مرشح الخصوصية",
+      "description": "تفعيل مرشح الخصوصية"
+    },
+    "filter/endpoints": {
+      "name": "قواعد الصادرة",
+      "description": "قواعد الاتصالات الصادرة"
+    },
+    "filter/includeCNAMEs": {
+      "name": "حظر الأسماء المستعارة للنطاقات",
+      "description": "حظر أسماء CNAME المستعارة"
+    },
+    "filter/includeSubdomains": {
+      "name": "حظر النطاقات الفرعية",
+      "description": "حظر النطاقات الفرعية الواردة في القوائم"
+    },
+    "filter/lists": {
+      "name": "قوائم التصفية",
+      "description": "تفعيل قوائم التصفية"
+    },
+    "filter/permanentVerdicts": {
+      "name": "أحكام دائمة",
+      "description": "تحسين الأداء"
+    },
+    "filter/preventBypassing": {
+      "name": "منع تجاوز DNS",
+      "description": "منع تجاوز DNS"
+    },
+    "filter/removeBlockedDNS": {
+      "name": "رفض عناوين IP المحظورة",
+      "description": "رفض عناوين IP المحظورة"
+    },
+    "filter/removeOutOfScopeDNS": {
+      "name": "DNS منفصل العرض",
+      "description": "فصل DNS العام عن DNS الخاص"
+    },
+    "filter/serviceEndpoints": {
+      "name": "قواعد الواردة",
+      "description": "قواعد الاتصالات الواردة"
+    },
+    "history/enable": {
+      "name": "سجل الشبكة",
+      "description": "حفظ سجل الاتصالات"
+    },
+    "history/keep": {
+      "name": "الاحتفاظ بالسجل",
+      "description": "عدد الأيام للاحتفاظ بالسجل"
+    },
+    "spn/dnsExitPolicy": {
+      "name": "قواعد مخرج DNS",
+      "description": "بلدان عُقد خروج DNS"
+    },
+    "spn/enable": {
+      "name": "وحدة SPN",
+      "description": "تفعيل وحدة SPN"
+    },
+    "spn/exitHubPolicy": {
+      "name": "قواعد الخروج",
+      "description": "بلدان عُقد الخروج"
+    },
+    "spn/homePolicy": {
+      "name": "قواعد العقدة الرئيسية",
+      "description": "بلدان العقدة الرئيسية"
+    },
+    "spn/routingAlgorithm": {
+      "name": "خوارزمية SPN",
+      "description": "الموازنة بين السرعة والخصوصية"
+    },
+    "spn/specialAccessCode": {
+      "name": "رمز وصول SPN",
+      "description": "رمز للوصول التجريبي"
+    },
+    "spn/transitHubPolicy": {
+      "name": "عُقد العبور",
+      "description": "بلدان عُقد العبور"
+    },
+    "spn/trustNodes": {
+      "name": "العُقد الموثوقة",
+      "description": "عُقد المجتمع التي تُوثق بها"
+    },
+    "spn/usagePolicy": {
+      "name": "قواعد SPN",
+      "description": "المواقع التي تُوجَّه عبر SPN"
+    },
+    "spn/use": {
+      "name": "استخدام SPN",
+      "description": "حماية حركة المرور عبر SPN"
+    },
+    "spn/useCommunityNodes": {
+      "name": "عُقد المجتمع",
+      "description": "استخدام عُقد غير تابعة لـ Safing"
+    },
+    "splittun/enable": {
+      "name": "وحدة النفق المنفصل",
+      "description": "تشغيل وحدة النفق المنفصل. عند إيقافها تُعطَّل وظيفة النفق المنفصل بالكامل على هذا الجهاز."
+    },
+    "splittun/use": {
+      "name": "استخدام النفق المنفصل",
+      "description": "توجيه حركة مرور معينة عبر واجهة شبكة مختلفة، متجاوزًا توجيه النظام الافتراضي (مفيد لتجنّب شبكات VPN لتطبيقات معينة).\n\nعند تفعيل هذا الخيار وكان خيار واجهة الشبكة فارغًا، سيحاول Portmaster توجيه حركتك عبر واجهة الشبكة الفعلية الافتراضية.\n\nمهم: لـ SPN أسبقية على النفق المنفصل. لاستخدام النفق المنفصل مع SPN، اضبط SPN لكل تطبيق على حدة أو حدّد استثناءات تسمح للنفق المنفصل بالعمل."
+    },
+    "splittun/networkInterface": {
+      "name": "واجهة الشبكة",
+      "description": "حدد واجهة الشبكة التي تُوجَّه عبرها حركة النفق المنفصل. يمكنك تحديدها بـ:\n- اسم الواجهة: \"Ethernet\"، \"Wi-Fi\"، \"wlan0\"، إلخ.\n- عنوان IP للواجهة: \"192.168.1.1\"، \"10.0.0.1\"، إلخ.\n- عنوان MAC للواجهة: \"00:1A:2B:3C:4D:5E\"، \"01:23:45:67:89:AB\"، إلخ.\n\nاتركه فارغًا ليجعل Portmaster يكتشف واجهة الشبكة الفعلية ويتجاهل واجهات VPN الافتراضية. يساعد ذلك على تجاوز أنفاق VPN. ولمزيد من الموثوقية يمكنك تحديد الواجهة يدويًا إذا لم تعمل القيمة الفارغة كما هو متوقع.\n\nمهم: سيُقطع الاتصال إذا تعذر اكتشاف واجهة الشبكة أو أصبحت غير متاحة.\n\nمهم: لـ SPN أسبقية على النفق المنفصل. لاستخدام النفق المنفصل مع SPN، اضبط SPN لكل تطبيق على حدة أو حدّد استثناءات تسمح للنفق المنفصل بالعمل."
+    },
+    "splittun/usagePolicy": {
+      "name": "قواعد النفق المنفصل",
+      "description": "خصّص القواعد التي تحدد الاتصالات التي تُوجَّه أو لا تُوجَّه عبر النفق المنفصل. لا تعمل إلا عند تفعيل «استخدام النفق المنفصل».\n\nمهم: لـ SPN أسبقية على النفق المنفصل. لاستخدام النفق المنفصل مع SPN، اضبط SPN لكل تطبيق على حدة أو حدّد استثناءات تسمح للنفق المنفصل بالعمل."
+    },
+    "spn/publicHub/name": {
+      "name": "الاسم",
+      "description": "اسم مقروء لهذا المحور."
+    },
+    "spn/publicHub/group": {
+      "name": "المجموعة",
+      "description": "اسم مجموعة المحاور التي ينتمي إليها هذا المحور."
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "عنوان التواصل",
+      "description": "عنوان التواصل الذي يمكن الوصول به إلى مشغّل المحور."
+    },
+    "spn/publicHub/contactService": {
+      "name": "خدمة التواصل",
+      "description": "اسم الخدمة التي يطابقها عنوان التواصل، إن لم يكن بريدًا إلكترونيًا."
+    },
+    "spn/publicHub/hosters": {
+      "name": "المستضيفون",
+      "description": "قائمة بجميع الجهات والمنظمات المشاركة في استضافة هذا المحور."
+    },
+    "spn/publicHub/datacenter": {
+      "name": "مركز البيانات",
+      "description": "معرّف مركز البيانات الذي يُستضاف فيه هذا المحور."
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "عنوان IPv4 لهذا المحور. يجب أن يكون قابلًا للوصول عالميًا."
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "عنوان IPv6 لهذا المحور. يجب أن يكون قابلًا للوصول عالميًا."
+    },
+    "spn/publicHub/transports": {
+      "name": "وسائل النقل",
+      "description": "قائمة وسائل النقل التي يدعمها هذا المحور."
+    },
+    "spn/publicHub/entry": {
+      "name": "الدخول",
+      "description": "تحديد سياسة الدخول. التنسيق هو نفسه المستخدم في قوائم نقاط النهاية. الافتراضي هو السماح."
+    },
+    "spn/publicHub/exit": {
+      "name": "الخروج",
+      "description": "تحديد سياسة الخروج. التنسيق هو نفسه المستخدم في قوائم نقاط النهاية. الافتراضي هو السماح."
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "السماح بالاتصالات غير المشفّرة",
+      "description": "الإعلان عن أن هذا المحور متاح لمعالجة الاتصالات غير المشفّرة كما يكتشفها العملاء."
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "الاتصال من عناوين IP المعلنة فقط",
+      "description": "الاتصال (الارتباط) من عناوين IP المعلنة فقط."
+    },
+    "filter/excludePaths": {
+      "name": "المجلدات المستثناة",
+      "description": "البرامج التي تُشغَّل من هذه المجلدات أو من مجلداتها الفرعية تتجاوز مرشح الخصوصية بالكامل: لا طلبات، ولا حظر، ولا تصفية DNS."
+    },
+    "failedGenerateExport": "تعذر إنشاء التصدير"
+  },
+  "folderExclusions": {
+    "title": "اختيار مجلد",
+    "select": "اختيار هذا المجلد",
+    "up": "أعلى",
+    "refresh": "تحديث",
+    "manualPath": "أو أدخل المسار يدويًا",
+    "add": "إضافة",
+    "empty": "لا توجد مجلدات فرعية",
+    "loading": "جارٍ التحميل…",
+    "errorTitle": "تعذر فتح المجلد",
+    "drives": "محركات الأقراص",
+    "browse": "استعراض…",
+    "rootHint": "لا يمكن استثناء قرص كامل — افتح مجلدًا داخله.",
+    "truncated": "تُعرض أول 500 مجلد فقط — اكتب المسار الكامل لفتح مجلد آخر."
+  },
+  "ui": {
+    "tipup": {
+      "tip": "نصيحة",
+      "next": "التالي",
+      "readMore": "اقرأ المزيد"
+    },
+    "pagination": {
+      "previous": "السابق",
+      "next": "التالي"
+    },
+    "select": {
+      "selectedCount": "تم تحديد {{count}}",
+      "add": "إضافة"
+    }
+  },
+  "configValues": {
+    "allow": "سماح",
+    "block": "حظر",
+    "prompt": "طلب الإذن",
+    "critical": "حرج",
+    "error": "خطأ",
+    "warning": "تحذير",
+    "info": "معلومات",
+    "debug": "تصحيح",
+    "trace": "تتبّع",
+    "simple_interface": "واجهة بسيطة",
+    "advanced_interface": "واجهة متقدمة",
+    "developer_interface": "واجهة المطوّر",
+    "stable": "مستقر",
+    "beta": "Beta",
+    "experimental": "تجريبي",
+    "support": "الدعم",
+    "staging": "Staging",
+    "24h_dd_mm_yyyy": "24h DD-MM-YYYY",
+    "12h_mm_dd_yyyy": "12h MM/DD/YYYY",
+    "plain_vpn_mode": "وضع VPN بسيط",
+    "speed_focused": "موجّه للسرعة",
+    "balanced": "متوازن",
+    "privacy_focused": "موجّه للخصوصية"
+  },
+  "configUnits": {
+    "seconds": "ثانية",
+    "days": "يوم",
+    "minutes": "دقيقة",
+    "hours": "ساعة"
+  },
+  "connectionFields": {
+    "domain": "النطاق",
+    "profile": "التطبيق",
+    "path": "مسار الملف التنفيذي",
+    "scope": "المجال",
+    "as_owner": "المزوّد",
+    "country": "البلد",
+    "direction": "الاتجاه",
+    "started": "بدأ",
+    "ended": "انتهى",
+    "remote_ip": "IP البعيد",
+    "verdict": "القرار",
+    "encrypted": "مشفّر",
+    "internal": "داخلي",
+    "asn": "ASN",
+    "tunneled": "SPN نشط",
+    "active": "نشط",
+    "allowed": "مسموح",
+    "from": "من",
+    "to": "إلى",
+    "remote_port": "المنفذ",
+    "bytes_sent": "بايتات مرسلة",
+    "bytes_received": "بايتات مستلمة"
+  },
+  "features": {
+    "secure_dns": "DNS آمن",
+    "privacy_filter": "مرشح الخصوصية",
+    "network_history": "سجل الشبكة",
+    "bandwidth_visibility": "رؤية النطاق الترددي",
+    "split_tunneling": "النفق المنفصل",
+    "safing_privacy_network": "Safing Privacy Network",
+    "packages": {
+      "free": "Free",
+      "plus": "Plus",
+      "pro": "Pro"
+    }
+  }
+}
