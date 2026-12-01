@@ -16,6 +16,7 @@ package community
 
 import (
 	"context"
+	"errors"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -151,6 +152,28 @@ func TestLiveCommunityChannel(t *testing.T) {
 	}
 	if len(plan) != len(liveRequiredInstalls) {
 		t.Errorf("план установки трогает %d файлов, ожидалось %d", len(plan), len(liveRequiredInstalls))
+	}
+
+	// 5. Ядро, которое уже несёт этот релиз, не должно видеть его как обновление:
+	// иначе после установки канал предлагал бы поставить тот же релиз снова.
+	installedCfg := CurrentConfig()
+	installedCfg.CurrentVersion = status.AvailableVersion
+	if err := Configure(installedCfg); err != nil {
+		t.Fatalf("Configure(installed): %s", err)
+	}
+	installedStatus, err := Check(ctx, ChannelCommunity)
+	if err != nil {
+		t.Fatalf("Check(installed): %s", err)
+	}
+	if installedStatus.IsNewer {
+		t.Errorf("ядро %s считает %s новее себя", status.AvailableVersion, installedStatus.Tag)
+	}
+	if _, err := Install(ctx, ChannelCommunity, InstallOptions{Confirm: true}); !errors.Is(err, ErrNothingToInstall) {
+		t.Errorf("Install для уже установленного релиза вернул %v, ожидался ErrNothingToInstall", err)
+	}
+	// Дальше работаем с исходной конфигурацией.
+	if err := Configure(cfg); err != nil {
+		t.Fatalf("Configure(restore): %s", err)
 	}
 
 	// 5. Повторная проверка: кэш ETag не ломает ответ (304 не съедает квоту GitHub).

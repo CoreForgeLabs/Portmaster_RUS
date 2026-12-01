@@ -20,6 +20,7 @@ import (
 	"errors"
 	"io"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -159,7 +160,20 @@ func TestLiveCommunityInstall(t *testing.T) {
 		}
 	}
 
-	// 6. Установленный zip — валидный архив со словарями интерфейса.
+	// 6. Установленное ядро сообщает версию с русской ревизией: именно эту строку канал
+	// обновлений берёт как текущую, поэтому после установки релиз уже не предлагается.
+	selfVersion := exec.CommandContext(ctx, filepath.Join(bin, "portmaster-core.exe"), "version")
+	selfVersion.Dir = bin
+	versionOut, err := selfVersion.Output()
+	if err != nil {
+		t.Fatalf("version установленного ядра: %s", err)
+	}
+	if !strings.Contains(string(versionOut), status.AvailableVersion) {
+		t.Errorf("ядро сообщает %q, ожидалась версия %q", strings.SplitN(string(versionOut), "\n", 2)[0], status.AvailableVersion)
+	}
+	t.Logf("установленное ядро: %s", strings.SplitN(string(versionOut), "\n", 2)[0])
+
+	// 7. Установленный zip — валидный архив со словарями интерфейса.
 	zipPath := filepath.Join(bin, "portmaster.zip")
 	r, err := zip.OpenReader(zipPath)
 	if err != nil {
