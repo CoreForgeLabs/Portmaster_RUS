@@ -28,7 +28,7 @@ import { LocaleService, Language } from '../../services';
         class="px-2 py-1 text-xs bg-gray-300 border-none rounded-md cursor-pointer text-secondary hover:bg-gray-400 focus:outline-none focus:ring-1 focus:ring-blue"
       >
         <option *ngFor="let lang of languages" [value]="lang.code" [title]="lang.englishName">
-          {{ lang.nativeName }}
+          {{ optionLabel(lang) }}
         </option>
       </select>
 
@@ -100,6 +100,21 @@ export class LanguageSelectorComponent implements OnDestroy {
 
   reload(): void {
     this.localeService.reloadUi();
+  }
+
+  /**
+   * Подпись пункта списка. Самоназвание — главное, но для письменностей, которые читатель
+   * может не узнать («日本語», «한국어», «हिन्दी»), рядом даём английское имя. Латиницу и
+   * кириллицу не трогаем: «Deutsch (German)» и «Русский (Russian)» только удлиняют список.
+   */
+  optionLabel(language: Language): string {
+    const native = language.nativeName || language.code;
+    // Латиница и кириллица — узнаваемые для нашей аудитории; остальным нужен суффикс.
+    const readable = /[A-Za-z]/.test(native) || /[\u0400-\u04FF]/.test(native);
+    if (readable || !language.englishName || language.englishName === native) {
+      return native;
+    }
+    return native + ' (' + language.englishName + ')';
   }
 
   /** Подсказка: самоназвание + английское имя + покрытие перевода. */

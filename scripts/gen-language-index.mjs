@@ -79,13 +79,41 @@ for (const meta of KNOWN_LANGUAGES) {
 // английский всегда первым: он же фолбэк
 languages.sort((a, b) => (a.code === DEFAULT_LANGUAGE ? -1 : b.code === DEFAULT_LANGUAGE ? 1 : 0));
 
+// generatedAt обновляем только если состав списка реально изменился. Иначе каждая
+// сборка трогала файл одной строкой с датой, и в истории копились пустые диффы.
+let generatedAt = new Date().toISOString();
+if (fs.existsSync(OUT)) {
+  try {
+    const previous = JSON.parse(fs.readFileSync(OUT, 'utf8'));
+    const same =
+      previous &&
+      previous.default === DEFAULT_LANGUAGE &&
+      JSON.stringify(previous.languages) === JSON.stringify(languages) &&
+      typeof previous.generatedAt === 'string';
+    if (same) generatedAt = previous.generatedAt;
+  } catch {
+    // прошлый реестр битый - перезаписываем как есть
+  }
+}
+
 const payload = {
-  generatedAt: new Date().toISOString(),
+  generatedAt,
   default: DEFAULT_LANGUAGE,
   languages,
 };
 
-fs.writeFileSync(OUT, JSON.stringify(payload, null, 2) + '\n', 'utf8');
+// Переводы строк сохраняем такие, какие уже лежат на диске: git с core.autocrlf=true
+// отдаёт файл в CRLF, и запись в LF держала бы его вечно "изменённым" без диффа.
+let eol = '\n';
+if (fs.existsSync(OUT)) {
+  try {
+    if (fs.readFileSync(OUT, 'utf8').includes('\r\n')) eol = '\r\n';
+  } catch {
+    // не смогли прочитать - пишем LF
+  }
+}
+const json = JSON.stringify(payload, null, 2).replace(/\n/g, eol) + eol;
+fs.writeFileSync(OUT, json, 'utf8');
 
 if (!quiet) {
   console.log('[languages] ' + path.relative(ROOT, OUT) + ': ' + languages.length + ' языков');
