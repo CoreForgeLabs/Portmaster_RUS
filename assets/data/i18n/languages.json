@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T00:15:44.961Z",
+  "generatedAt": "2026-12-01T00:57:12.018Z",
   "default": "en",
   "languages": [
     {
@@ -66,6 +66,13 @@
       "coverage": 97
     },
     {
+      "code": "cs",
+      "nativeName": "Čeština",
+      "englishName": "Czech",
+      "dir": "ltr",
+      "coverage": 98
+    },
+    {
       "code": "nl",
       "nativeName": "Nederlands",
       "englishName": "Dutch",
@@ -98,14 +105,56 @@
       "nativeName": "简体中文",
       "englishName": "Chinese (Simplified)",
       "dir": "ltr",
-      "coverage": 54
+      "coverage": 99
     },
     {
       "code": "ja",
       "nativeName": "日本語",
       "englishName": "Japanese",
       "dir": "ltr",
-      "coverage": 6
+      "coverage": 98
+    },
+    {
+      "code": "ko",
+      "nativeName": "한국어",
+      "englishName": "Korean",
+      "dir": "ltr",
+      "coverage": 98
+    },
+    {
+      "code": "id",
+      "nativeName": "Bahasa Indonesia",
+      "englishName": "Indonesian",
+      "dir": "ltr",
+      "coverage": 96
+    },
+    {
+      "code": "vi",
+      "nativeName": "Tiếng Việt",
+      "englishName": "Vietnamese",
+      "dir": "ltr",
+      "coverage": 98
+    },
+    {
+      "code": "hi",
+      "nativeName": "हिन्दी",
+      "englishName": "Hindi",
+      "dir": "ltr",
+      "coverage": 100
+    },
+    {
+      "code": "ar",
+      "nativeName": "العربية",
+      "englishName": "Arabic",
+      "dir": "rtl",
+      "coverage": 98
+    },
+    {
+      "code": "fa",
+      "nativeName": "فارسی",
+      "englishName": "Persian",
+      "dir": "rtl",
+      "coverage": 11
     }
   ]
 }
