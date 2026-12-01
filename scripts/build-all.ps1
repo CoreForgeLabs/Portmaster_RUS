@@ -143,6 +143,18 @@ if (Test-Path $psHelptextsVerify) {
   if ($vRun.ExitCode -ne 0) { Log "  ВНИМАНИЕ: словари подсказок неполные (см. строки выше), сборка продолжается" }
 }
 
+# 0c. переводы настроек ядра (base\i18n\translations\*.json). Они встраиваются в
+#     бинарник через go:embed, генерировать нечего - проверяем только согласованность
+#     набора ключей с en.json. Как и подсказки, неполный перевод не ломает сборку:
+#     это предупреждение в логе, строгая проверка живёт в sync-upstream.ps1.
+$psCoreI18nVerify = Join-Path $repo "scripts\verify-core-i18n.mjs"
+if (Test-Path $psCoreI18nVerify) {
+  $cLog = Join-Path $env:TEMP ("core-i18n-verify-" + [guid]::NewGuid().ToString("N") + ".log")
+  $cRun = Start-Process -FilePath $node -ArgumentList @($psCoreI18nVerify, "--quiet") -Wait -PassThru -NoNewWindow -RedirectStandardOutput $cLog -RedirectStandardError ($cLog + ".err")
+  foreach ($f in @($cLog, ($cLog + ".err"))) { if (Test-Path $f) { Get-Content $f | ForEach-Object { if ($_.Trim()) { Log ("  ядро: " + $_) } }; Remove-Item $f -Force } }
+  if ($cRun.ExitCode -ne 0) { Log "  ВНИМАНИЕ: переводы настроек ядра неполные (см. строки выше), сборка продолжается" }
+}
+
 $ng = Join-Path $repo "desktop\angular"
 $env:NODE_ENV = "production"
 

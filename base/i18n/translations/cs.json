@@ -1,0 +1,386 @@
+{
+  "config": {
+    "core/apiKeys": {
+      "name": "Klíče API",
+      "description": "Definujte klíče API pro privilegovaný přístup k API.",
+      "category": "Vývoj"
+    },
+    "core/automaticIntelUpdates": {
+      "name": "Automatické aktualizace zpravodajských dat",
+      "description": "Automaticky kontrolujte a stahujte aktualizace zpravodajských dat.",
+      "category": "Aktualizace"
+    },
+    "core/automaticUpdates": {
+      "name": "Automatické aktualizace softwaru",
+      "description": "Automaticky kontrolujte a stahujte aktualizace softwaru.",
+      "category": "Aktualizace"
+    },
+    "core/devMode": {
+      "name": "Vývojový režim",
+      "description": "Ve vývojovém režimu jsou bezpečnostní omezení zmírněna.",
+      "category": "Vývoj"
+    },
+    "core/enableProcessDetection": {
+      "name": "Detekce procesů",
+      "description": "Tato možnost umožňuje přiřazovat síťový provoz k procesům.",
+      "category": "Vývoj"
+    },
+    "core/expertiseLevel": {
+      "name": "Režim rozhraní",
+      "description": "Určuje výchozí množství zobrazených nastavení a informací.",
+      "category": "Rozhraní"
+    },
+    "core/listenAddress": {
+      "name": "Adresa naslouchání API",
+      "description": "Určuje IP adresu a port, na kterých naslouchá interní API.",
+      "category": "Vývoj"
+    },
+    "core/locale": {
+      "name": "Formát času a data",
+      "description": "Nastavuje formát času a data v rozhraní.",
+      "category": "Rozhraní"
+    },
+    "core/log/level": {
+      "name": "Úroveň protokolování",
+      "description": "Nastavuje úroveň protokolování.",
+      "category": "Vývoj"
+    },
+    "core/metrics/comment": {
+      "name": "Popisek komentáře metrik",
+      "description": "Definujte popisek komentáře k metrikám.",
+      "category": "Metriky"
+    },
+    "core/metrics/instance": {
+      "name": "Název instance metrik",
+      "description": "Definujte popisek instance prometheus pro všechny exportované metriky.",
+      "category": "Metriky"
+    },
+    "core/metrics/push": {
+      "name": "Odesílání metrik Prometheus",
+      "description": "Odesílejte metriky na tuto URL ve formátu prometheus.",
+      "category": "Metriky"
+    },
+    "core/networkService": {
+      "name": "Síťová služba",
+      "description": "Používejte Portmaster jako síťovou službu.",
+      "category": "Síťová služba"
+    },
+    "core/releaseChannel": {
+      "name": "Kanál vydání",
+      "description": "Pro nejlepší zážitek použijte \"Stable\".",
+      "category": "Aktualizace"
+    },
+    "core/releaseLevel": {
+      "name": "Stabilita funkcí",
+      "description": "Rozhodněte, zda chcete experimentovat s nestabilními funkcemi.",
+      "category": "Aktualizace"
+    },
+    "core/updateChannel": {
+      "name": "Kanál aktualizací",
+      "description": "Odkud pocházejí aktualizace softwaru: z lokalizovaných vydání Portmaster RUS, z oficiálních vydání Safing, nebo odnikud.",
+      "category": "Aktualizace"
+    },
+    "core/useSystemNotifications": {
+      "name": "Oznámení na ploše",
+      "description": "Kromě oznámení v aplikaci Portmaster je posílejte i na plochu.",
+      "category": "Rozhraní"
+    },
+    "dns/dontResolveSpecialDomains": {
+      "name": "Blokovat neoficiální domény TLD",
+      "description": "Blokujte .onion, .i2p, .loki, .bit, .eth a další neoficiální domény.",
+      "category": "Překlad názvů"
+    },
+    "dns/listenAddress": {
+      "name": "Adresa naslouchání interního DNS serveru",
+      "description": "Určuje IP adresu a port, na kterých naslouchá interní DNS server.",
+      "category": "Vývoj"
+    },
+    "dns/nameserverRetryRate": {
+      "name": "Opakovat neúspěšné DNS servery",
+      "description": "Doba v sekundách, po které se má neúspěšný DNS server zkusit znovu.",
+      "category": "Servery"
+    },
+    "dns/nameservers": {
+      "name": "DNS servery",
+      "description": "DNS servery pro překlad DNS požadavků.",
+      "category": "Servery"
+    },
+    "dns/noAssignedNameservers": {
+      "name": "Ignorovat systémové/síťové servery",
+      "description": "Ignorujte DNS servery nastavené v systému nebo síti.",
+      "category": "Servery"
+    },
+    "dns/noInsecureProtocols": {
+      "name": "Pouze zabezpečené protokoly",
+      "description": "Nikdy nepřekládejte pomocí nezabezpečených protokolů, např. běžného DNS.",
+      "category": "Překlad názvů"
+    },
+    "dns/noMulticastDNS": {
+      "name": "Ignorovat Multicast DNS",
+      "description": "Nepřekládejte pomocí Multicast DNS.",
+      "category": "Překlad názvů"
+    },
+    "dns/useStaleCache": {
+      "name": "Vždy používat mezipaměť DNS",
+      "description": "Vždy používejte mezipaměť DNS, i když položky vypršely.",
+      "category": "Překlad názvů"
+    },
+    "filter/askTimeout": {
+      "name": "Časový limit výzev",
+      "description": "Jak dlouho Portmaster čeká na odpověď na výzvu.",
+      "category": "Obecné"
+    },
+    "filter/askWithSystemNotifications": {
+      "name": "Oznámení výzev na ploše",
+      "description": "Kromě výzev v aplikaci Portmaster posílejte oznámení i na plochu.",
+      "category": "Obecné"
+    },
+    "filter/blockInbound": {
+      "name": "Vynutit blokování příchozích připojení",
+      "description": "Připojení iniciovaná směrem k vašemu zařízení z LAN nebo internetu.",
+      "category": "Typy připojení"
+    },
+    "filter/blockInternet": {
+      "name": "Vynutit blokování přístupu k internetu",
+      "description": "Vynutit blokování připojení z a do internetu.",
+      "category": "Rozsah sítě"
+    },
+    "filter/blockLAN": {
+      "name": "Vynutit blokování LAN",
+      "description": "Vynutit blokování všech připojení z a do místní sítě.",
+      "category": "Rozsah sítě"
+    },
+    "filter/blockLocal": {
+      "name": "Vynutit blokování místních připojení zařízení",
+      "description": "Vynutit blokování všech interních připojení na vašem zařízení.",
+      "category": "Rozsah sítě"
+    },
+    "filter/blockP2P": {
+      "name": "Vynutit blokování připojení P2P/přímých",
+      "description": "Jde o připojení navazovaná přímo na IP adresu.",
+      "category": "Typy připojení"
+    },
+    "filter/customListFile": {
+      "name": "Vlastní seznam filtrů",
+      "description": "Zadejte cestu k souboru vlastního seznamu filtrů (.txt).",
+      "category": "Seznamy filtrů"
+    },
+    "filter/defaultAction": {
+      "name": "Výchozí síťová akce",
+      "description": "Výchozí síťová akce se použije, když nic jiného připojení nepovolí ani neblokuje.",
+      "category": "Obecné"
+    },
+    "filter/disableAutoPermit": {
+      "name": "Vypnout automatické povolení",
+      "description": "Automatické povolení hledá vztah mezi aplikací a cílem připojení.",
+      "category": "Pokročilé"
+    },
+    "filter/dnsQueryInterception": {
+      "name": "Bezproblémová integrace DNS",
+      "description": "Zachycujte a přesměrujte zbloudilé DNS dotazy na interní DNS server Portmaster.",
+      "category": "Pokročilé"
+    },
+    "filter/domainHeuristics": {
+      "name": "Zapnout heuristiky domén",
+      "description": "Kontroluje podezřelé názvy domén a blokuje je.",
+      "category": "Filtrování DNS"
+    },
+    "filter/enable": {
+      "name": "Zapnout filtr soukromí",
+      "description": "Zapněte filtr soukromí. Pokud je vypnutý, jsou všechny ochrany filtru soukromí zcela vypnuté.",
+      "category": "Obecné"
+    },
+    "filter/endpoints": {
+      "name": "Odchozí pravidla",
+      "description": "Pravidla platná pro odchozí síťová připojení.",
+      "category": "Pravidla"
+    },
+    "filter/includeCNAMEs": {
+      "name": "Blokovat aliasy domén",
+      "description": "Blokujte doménu, pokud je přeložený CNAME (alias) blokován pravidlem.",
+      "category": "Filtrování DNS"
+    },
+    "filter/includeSubdomains": {
+      "name": "Blokovat subdomény položek seznamů filtrů",
+      "description": "Navíc blokujte všechny subdomény položek ve vybraných seznamech filtrů.",
+      "category": "Seznamy filtrů"
+    },
+    "filter/lists": {
+      "name": "Seznamy filtrů",
+      "description": "Blokujte připojení odpovídající zapnutým seznamům filtrů.",
+      "category": "Seznamy filtrů"
+    },
+    "filter/permanentVerdicts": {
+      "name": "Trvalé verdikty",
+      "description": "Trvalé verdikty výrazně zvyšují výkon.",
+      "category": "Pokročilé"
+    },
+    "filter/preventBypassing": {
+      "name": "Blokovat obcházení zabezpečeného DNS",
+      "description": "Zabraňte aplikacím obcházet zabezpečený DNS resolver Portmaster.",
+      "category": "Pokročilé"
+    },
+    "filter/removeBlockedDNS": {
+      "name": "Odmítat blokované IP adresy",
+      "description": "Odmítejte blokované IP adresy přímo z odpovědi DNS.",
+      "category": "Filtrování DNS"
+    },
+    "filter/removeOutOfScopeDNS": {
+      "name": "Vynutit rozdělení globální/privátní",
+      "description": "Odmítejte privátní IP adresy ve veřejných odpovědích DNS.",
+      "category": "Filtrování DNS"
+    },
+    "filter/serviceEndpoints": {
+      "name": "Příchozí pravidla",
+      "description": "Pravidla platná pro příchozí síťová připojení.",
+      "category": "Pravidla"
+    },
+    "history/enable": {
+      "name": "Zapnout historii sítě",
+      "description": "Ukládejte připojení do databáze, abyste je mohli později prohlížet a hledat.",
+      "category": "Obecné"
+    },
+    "history/keep": {
+      "name": "Uchovávat historii sítě",
+      "description": "Určete, kolik dní se mají data historie sítě uchovávat.",
+      "category": "Obecné"
+    },
+    "splittun/enable": {
+      "name": "Modul Split Tunnel",
+      "description": "Spusťte modul Split Tunnel. Po vypnutí je funkce Split Tunnel na tomto zařízení zcela vypnuta.",
+      "category": "Obecné"
+    },
+    "splittun/networkInterface": {
+      "name": "Síťové rozhraní",
+      "description": "Určete síťové rozhraní, přes které má provoz Split Tunnel procházet. Můžete jej zadat pomocí:\n- Názvu rozhraní: \"Ethernet\", \"Wi-Fi\", \"wlan0\" atd.\n- IP adresy rozhraní: \"192.168.1.1\", \"10.0.0.1\" atd.\n- MAC adresy rozhraní: \"00:1A:2B:3C:4D:5E\", \"01:23:45:67:89:AB\" atd.\n\nPonechte prázdné, aby Portmaster sám zjistil fyzické síťové rozhraní a ignoroval virtuální VPN rozhraní. Pomáhá to obejít VPN tunely. Pro větší spolehlivost můžete rozhraní zadat ručně, pokud prázdná hodnota nefunguje podle očekávání.\n\nDůležité: připojení bude přerušeno, pokud síťové rozhraní nelze zjistit nebo přestane být dostupné.\n\nDůležité: SPN má přednost před Split Tunnel. Chcete-li používat Split Tunnel se SPN, nakonfigurujte SPN pro jednotlivé aplikace nebo definujte výjimky, které Split Tunnel umožní.",
+      "category": "Obecné"
+    },
+    "splittun/usagePolicy": {
+      "name": "Pravidla Split Tunnel",
+      "description": "Přizpůsobte pravidla, která připojení mají nebo nemají procházet Split Tunnel. Aktivní pouze při zapnutém \"Použít Split Tunnel\".\n\nDůležité: SPN má přednost před Split Tunnel. Chcete-li používat Split Tunnel se SPN, nakonfigurujte SPN pro jednotlivé aplikace nebo definujte výjimky, které Split Tunnel umožní.",
+      "category": "Obecné"
+    },
+    "splittun/use": {
+      "name": "Použít Split Tunnel",
+      "description": "Směrujte konkrétní provoz přes jiné síťové rozhraní a obejděte výchozí systémové směrování (užitečné pro vyhnutí se VPN u některých aplikací).\n\nKdyž to zapnete a možnost Síťové rozhraní je prázdná, Portmaster se pokusí směrovat váš provoz přes výchozí fyzické síťové rozhraní.\n\nDůležité: SPN má přednost před Split Tunnel. Chcete-li používat Split Tunnel se SPN, nakonfigurujte SPN pro jednotlivé aplikace nebo definujte výjimky, které Split Tunnel umožní.",
+      "category": "Obecné"
+    },
+    "spn/dnsExitPolicy": {
+      "name": "Pravidla DNS výstupních uzlů",
+      "description": "Přizpůsobte, které země se mají používat jako DNS výstupní uzly.",
+      "category": "Směrování"
+    },
+    "spn/enable": {
+      "name": "Modul SPN",
+      "description": "Spusťte modul Safing Privacy Network.",
+      "category": "Obecné"
+    },
+    "spn/exitHubPolicy": {
+      "name": "Pravidla výstupních uzlů",
+      "description": "Přizpůsobte, které země se mají používat jako výstupní uzly.",
+      "category": "Směrování"
+    },
+    "spn/homePolicy": {
+      "name": "Pravidla domovského uzlu",
+      "description": "Přizpůsobte, které země se mají používat jako domovský uzel.",
+      "category": "Směrování"
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "Povolit nešifrovaná připojení",
+      "description": "Inzerujte, že tento Hub je k dispozici pro nešifrovaná připojení, jak zjišťují klienti."
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "Připojovat se pouze z inzerovaných IP adres",
+      "description": "Připojujte se (přiřazujte) pouze z inzerovaných IP adres."
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "Kontaktní adresa",
+      "description": "Kontaktní adresa, na které je dostupný provozovatel Hub."
+    },
+    "spn/publicHub/contactService": {
+      "name": "Kontaktní služba",
+      "description": "Název služby, které kontaktní adresa odpovídá, pokud nejde o e-mail."
+    },
+    "spn/publicHub/datacenter": {
+      "name": "Datové centrum",
+      "description": "Identifikátor datového centra, ve kterém je tento Hub hostován."
+    },
+    "spn/publicHub/entry": {
+      "name": "Vstup",
+      "description": "Definujte vstupní politiku. Formát je stejný jako u seznamů koncových bodů. Výchozí je povolit."
+    },
+    "spn/publicHub/exit": {
+      "name": "Výstup",
+      "description": "Definujte výstupní politiku. Formát je stejný jako u seznamů koncových bodů. Výchozí je povolit."
+    },
+    "spn/publicHub/group": {
+      "name": "Skupina",
+      "description": "Název skupiny hubů, do které tento Hub patří."
+    },
+    "spn/publicHub/hosters": {
+      "name": "Poskytovatelé hostingu",
+      "description": "Seznam všech zúčastněných subjektů a organizací, které se podílejí na hostování tohoto Hub."
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "IPv4 adresa tohoto Hub. Musí být globálně dostupná."
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "IPv6 adresa tohoto Hub. Musí být globálně dostupná."
+    },
+    "spn/publicHub/name": {
+      "name": "Název",
+      "description": "Čitelný název Hub."
+    },
+    "spn/publicHub/transports": {
+      "name": "Přenosy",
+      "description": "Seznam přenosů, které tento Hub podporuje."
+    },
+    "spn/routingAlgorithm": {
+      "name": "Vyberte algoritmus směrování SPN",
+      "description": "Vyberte algoritmus směrování pro vaše připojení přes SPN.",
+      "category": "Směrování"
+    },
+    "spn/specialAccessCode": {
+      "name": "Zvláštní přístupový kód",
+      "description": "Zvláštní přístupové kódy udělují přístup k SPN pro testování.",
+      "category": "Pokročilé"
+    },
+    "spn/transitHubPolicy": {
+      "name": "Pravidla tranzitních uzlů",
+      "description": "Přizpůsobte, které země se mají používat jako tranzitní uzly.",
+      "category": "Směrování"
+    },
+    "spn/trustNodes": {
+      "name": "Důvěryhodné uzly",
+      "description": "Určete, kterým komunitním uzlům chcete navíc důvěřovat.",
+      "category": "Směrování"
+    },
+    "spn/usagePolicy": {
+      "name": "Pravidla SPN",
+      "description": "Přizpůsobte, které weby se mají směrovat přes SPN.",
+      "category": "Obecné"
+    },
+    "spn/use": {
+      "name": "Používat SPN",
+      "description": "Chraňte síťový provoz pomocí Safing Privacy Network.",
+      "category": "Obecné"
+    },
+    "spn/useCommunityNodes": {
+      "name": "Používat komunitní uzly",
+      "description": "Používejte uzly (servery), které neprovozuje přímo Safing.",
+      "category": "Směrování"
+    },
+    "template/language": {
+      "name": "Jazyk",
+      "description": "Nastavuje jazyk šablony [TEMPLATE]"
+    },
+    "filter/excludePaths": {
+      "name": "Vyloučené složky",
+      "description": "Programy spuštěné z těchto složek nebo jejich podsložek zcela obcházejí filtr soukromí: žádné výzvy, žádné blokování a žádné filtrování DNS.",
+      "category": "Pokročilé"
+    }
+  },
+  "ui": {}
+}

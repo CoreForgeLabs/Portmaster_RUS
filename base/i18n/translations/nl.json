@@ -1,0 +1,386 @@
+{
+  "config": {
+    "core/apiKeys": {
+      "name": "API-sleutels",
+      "description": "Definieer API-sleutels voor bevoorrechte toegang tot de API.",
+      "category": "Ontwikkeling"
+    },
+    "core/automaticIntelUpdates": {
+      "name": "Automatische updates van intelligentiedata",
+      "description": "Controleer en download automatisch updates van intelligentiedata.",
+      "category": "Updates"
+    },
+    "core/automaticUpdates": {
+      "name": "Automatische software-updates",
+      "description": "Controleer en download automatisch software-updates.",
+      "category": "Updates"
+    },
+    "core/devMode": {
+      "name": "Ontwikkelingsmodus",
+      "description": "In de ontwikkelingsmodus worden beveiligingsbeperkingen versoepeld.",
+      "category": "Ontwikkeling"
+    },
+    "core/enableProcessDetection": {
+      "name": "Procesdetectie",
+      "description": "Deze optie maakt het mogelijk netwerkverkeer aan processen toe te wijzen.",
+      "category": "Ontwikkeling"
+    },
+    "core/expertiseLevel": {
+      "name": "Interfaciemodus",
+      "description": "Bepaal de standaardhoeveelheid instellingen en informatie die wordt getoond.",
+      "category": "Interface"
+    },
+    "core/listenAddress": {
+      "name": "API-luisteradres",
+      "description": "Bepaalt het IP-adres en de poort waarop de interne API luistert.",
+      "category": "Ontwikkeling"
+    },
+    "core/locale": {
+      "name": "Tijd- en datumnotatie",
+      "description": "Stelt de tijd- en datumnotatie voor de interface in.",
+      "category": "Interface"
+    },
+    "core/log/level": {
+      "name": "Logniveau",
+      "description": "Stel het logniveau in.",
+      "category": "Ontwikkeling"
+    },
+    "core/metrics/comment": {
+      "name": "Opmerking-label voor metrieken",
+      "description": "Definieer een opmerking-label voor metrieken.",
+      "category": "Metrieken"
+    },
+    "core/metrics/instance": {
+      "name": "Naam van metriek-instantie",
+      "description": "Definieer het prometheus-instantielabel voor alle geëxporteerde metrieken.",
+      "category": "Metrieken"
+    },
+    "core/metrics/push": {
+      "name": "Prometheus-metrieken pushen",
+      "description": "Push metrieken naar deze URL in het prometheus-formaat.",
+      "category": "Metrieken"
+    },
+    "core/networkService": {
+      "name": "Netwerkdienst",
+      "description": "Gebruik Portmaster als netwerkdienst.",
+      "category": "Netwerkdienst"
+    },
+    "core/releaseChannel": {
+      "name": "Releasekanaal",
+      "description": "Gebruik \"Stable\" voor de beste ervaring.",
+      "category": "Updates"
+    },
+    "core/releaseLevel": {
+      "name": "Stabiliteit van functies",
+      "description": "Bepaal of je wilt experimenteren met onstabiele functies.",
+      "category": "Updates"
+    },
+    "core/updateChannel": {
+      "name": "Updatekanaal",
+      "description": "Waar software-updates vandaan komen: de gelokaliseerde Portmaster RUS-releases, de officiële Safing-releases of helemaal niets.",
+      "category": "Updates"
+    },
+    "core/useSystemNotifications": {
+      "name": "Bureaubladmeldingen",
+      "description": "Naast meldingen in de Portmaster-app ook meldingen naar het bureaublad sturen.",
+      "category": "Interface"
+    },
+    "dns/dontResolveSpecialDomains": {
+      "name": "Onofficiële TLD's blokkeren",
+      "description": "Blokkeer .onion, .i2p, .loki, .bit, .eth en andere onofficiële domeinen.",
+      "category": "Naamresolutie"
+    },
+    "dns/listenAddress": {
+      "name": "Luisteradres van interne DNS-server",
+      "description": "Bepaalt het IP-adres en de poort waarop de interne DNS-server luistert.",
+      "category": "Ontwikkeling"
+    },
+    "dns/nameserverRetryRate": {
+      "name": "Mislukte DNS-servers opnieuw proberen",
+      "description": "Duur in seconden waarna een mislukte DNS-server opnieuw wordt geprobeerd.",
+      "category": "Servers"
+    },
+    "dns/nameservers": {
+      "name": "DNS-servers",
+      "description": "DNS-servers om DNS-verzoeken mee te resolven.",
+      "category": "Servers"
+    },
+    "dns/noAssignedNameservers": {
+      "name": "Systeem-/netwerkservers negeren",
+      "description": "Negeer DNS-servers die in je systeem of netwerk zijn ingesteld.",
+      "category": "Servers"
+    },
+    "dns/noInsecureProtocols": {
+      "name": "Alleen veilige protocollen",
+      "description": "Nooit resolven met onveilige protocollen, zoals gewone DNS.",
+      "category": "Naamresolutie"
+    },
+    "dns/noMulticastDNS": {
+      "name": "Multicast-DNS negeren",
+      "description": "Niet resolven via Multicast DNS.",
+      "category": "Naamresolutie"
+    },
+    "dns/useStaleCache": {
+      "name": "Altijd DNS-cache gebruiken",
+      "description": "Gebruik altijd de DNS-cache, ook als items verlopen zijn.",
+      "category": "Naamresolutie"
+    },
+    "filter/askTimeout": {
+      "name": "Time-out voor prompts",
+      "description": "Hoelang Portmaster wacht op een antwoord op een promptmelding.",
+      "category": "Algemeen"
+    },
+    "filter/askWithSystemNotifications": {
+      "name": "Bureaubladmeldingen voor prompts",
+      "description": "Naast promptmeldingen in de Portmaster-app ook meldingen naar het bureaublad sturen.",
+      "category": "Algemeen"
+    },
+    "filter/blockInbound": {
+      "name": "Inkomende verbindingen geforceerd blokkeren",
+      "description": "Verbindingen die vanaf het LAN of internet naar je apparaat worden gestart.",
+      "category": "Verbindingstypen"
+    },
+    "filter/blockInternet": {
+      "name": "Internettoegang geforceerd blokkeren",
+      "description": "Blokkeer geforceerd verbindingen van en naar het internet.",
+      "category": "Netwerkbereik"
+    },
+    "filter/blockLAN": {
+      "name": "LAN geforceerd blokkeren",
+      "description": "Blokkeer geforceerd alle verbindingen van en naar het lokale netwerk.",
+      "category": "Netwerkbereik"
+    },
+    "filter/blockLocal": {
+      "name": "Apparaat-lokale verbindingen geforceerd blokkeren",
+      "description": "Blokkeer geforceerd alle interne verbindingen op je eigen apparaat.",
+      "category": "Netwerkbereik"
+    },
+    "filter/blockP2P": {
+      "name": "P2P/directe verbindingen geforceerd blokkeren",
+      "description": "Dit zijn verbindingen die direct naar een IP-adres worden opgezet.",
+      "category": "Verbindingstypen"
+    },
+    "filter/customListFile": {
+      "name": "Aangepaste filterlijst",
+      "description": "Geef het bestandspad naar een aangepaste filterlijst (.txt) op.",
+      "category": "Filterlijsten"
+    },
+    "filter/defaultAction": {
+      "name": "Standaard netwerkactie",
+      "description": "De standaard netwerkactie geldt wanneer niets anders een verbinding toestaat of blokkeert.",
+      "category": "Algemeen"
+    },
+    "filter/disableAutoPermit": {
+      "name": "Automatisch toestaan uitschakelen",
+      "description": "Automatisch toestaan zoekt een relatie tussen een app en de bestemming van een verbinding.",
+      "category": "Geavanceerd"
+    },
+    "filter/dnsQueryInterception": {
+      "name": "Naadloze DNS-integratie",
+      "description": "Onderschep en stuur verdwaalde DNS-verzoeken door naar de interne DNS-server van Portmaster.",
+      "category": "Geavanceerd"
+    },
+    "filter/domainHeuristics": {
+      "name": "Domeinheuristieken inschakelen",
+      "description": "Controleert op verdachte domeinnamen en blokkeert ze.",
+      "category": "DNS-filtering"
+    },
+    "filter/enable": {
+      "name": "Privacyfilter inschakelen",
+      "description": "Schakel het privacyfilter in. Als dit uit staat, zijn alle beschermingen van het privacyfilter volledig uitgeschakeld.",
+      "category": "Algemeen"
+    },
+    "filter/endpoints": {
+      "name": "Uitgaande regels",
+      "description": "Regels die gelden voor uitgaande netwerkverbindingen.",
+      "category": "Regels"
+    },
+    "filter/includeCNAMEs": {
+      "name": "Domeinaliassen blokkeren",
+      "description": "Blokkeer een domein als een geresolveerde CNAME (alias) door een regel wordt geblokkeerd.",
+      "category": "DNS-filtering"
+    },
+    "filter/includeSubdomains": {
+      "name": "Subdomeinen van filterlijstitems blokkeren",
+      "description": "Blokkeer daarnaast alle subdomeinen van items in geselecteerde filterlijsten.",
+      "category": "Filterlijsten"
+    },
+    "filter/lists": {
+      "name": "Filterlijsten",
+      "description": "Blokkeer verbindingen die overeenkomen met ingeschakelde filterlijsten.",
+      "category": "Filterlijsten"
+    },
+    "filter/permanentVerdicts": {
+      "name": "Permanente oordelen",
+      "description": "Deze oordelen permanent maken levert een flinke prestatieverbetering op.",
+      "category": "Geavanceerd"
+    },
+    "filter/preventBypassing": {
+      "name": "Omzeilen van veilige DNS blokkeren",
+      "description": "Voorkom dat apps de veilige DNS-resolver van Portmaster omzeilen.",
+      "category": "Geavanceerd"
+    },
+    "filter/removeBlockedDNS": {
+      "name": "Geblokkeerde IP's weigeren",
+      "description": "Weiger geblokkeerde IP-adressen rechtstreeks uit het DNS-antwoord.",
+      "category": "DNS-filtering"
+    },
+    "filter/removeOutOfScopeDNS": {
+      "name": "Globale/private splitsing afdwingen",
+      "description": "Weiger privé-IP-adressen in openbare DNS-antwoorden.",
+      "category": "DNS-filtering"
+    },
+    "filter/serviceEndpoints": {
+      "name": "Inkomende regels",
+      "description": "Regels die gelden voor inkomende netwerkverbindingen.",
+      "category": "Regels"
+    },
+    "history/enable": {
+      "name": "Netwerkgeschiedenis inschakelen",
+      "description": "Sla verbindingen op in een database om ze later te bekijken en doorzoeken.",
+      "category": "Algemeen"
+    },
+    "history/keep": {
+      "name": "Netwerkgeschiedenis bewaren",
+      "description": "Geef op hoeveel dagen de gegevens van de netwerkgeschiedenis bewaard blijven.",
+      "category": "Algemeen"
+    },
+    "splittun/enable": {
+      "name": "Split-Tunnel-module",
+      "description": "Start de Split-Tunnel-module. Als dit uit staat, is de Split-Tunnel-functionaliteit volledig uitgeschakeld op dit apparaat.",
+      "category": "Algemeen"
+    },
+    "splittun/networkInterface": {
+      "name": "Netwerkinterface",
+      "description": "Specificeer de netwerkinterface waar het Split-Tunnel-verkeer doorheen moet lopen. Je kunt deze definiëren via:\n- Interfacenaam: \"Ethernet\", \"Wi-Fi\", \"wlan0\", enz.\n- IP-adres van de interface: \"192.168.1.1\", \"10.0.0.1\", enz.\n- MAC-adres van de interface: \"00:1A:2B:3C:4D:5E\", \"01:23:45:67:89:AB\", enz.\n\nLaat leeg om Portmaster de fysieke netwerkinterface te laten detecteren en virtuele VPN-interfaces te negeren. Dit helpt VPN-tunnels te omzeilen. Voor meer betrouwbaarheid kun je de interface handmatig opgeven als een lege waarde niet werkt zoals verwacht.\n\nBelangrijk: de verbinding wordt verbroken als de netwerkinterface niet kan worden gedetecteerd of niet meer beschikbaar is.\n\nBelangrijk: SPN heeft voorrang op Split Tunnel. Om Split Tunnel met SPN te gebruiken, configureer SPN per app of definieer uitzonderingen waardoor Split Tunnel effect kan hebben.",
+      "category": "Algemeen"
+    },
+    "splittun/usagePolicy": {
+      "name": "Split-Tunnel-regels",
+      "description": "Pas regels aan voor welke verbindingen wel of niet via de Split Tunnel moeten lopen. Alleen actief als \"Split Tunnel gebruiken\" is ingeschakeld.\n\nBelangrijk: SPN heeft voorrang op Split Tunnel. Om Split Tunnel met SPN te gebruiken, configureer SPN per app of definieer uitzonderingen waardoor Split Tunnel effect kan hebben.",
+      "category": "Algemeen"
+    },
+    "splittun/use": {
+      "name": "Split Tunnel gebruiken",
+      "description": "Leid specifiek verkeer via een andere netwerkinterface, buiten de standaard systeemroutering om (nuttig om VPN's voor bepaalde apps te vermijden).\n\nAls je dit inschakelt en de optie Netwerkinterface leeg is, probeert Portmaster je verkeer via de standaard fysieke netwerkinterface te leiden.\n\nBelangrijk: SPN heeft voorrang op Split Tunnel. Om Split Tunnel met SPN te gebruiken, configureer SPN per app of definieer uitzonderingen waardoor Split Tunnel effect kan hebben.",
+      "category": "Algemeen"
+    },
+    "spn/dnsExitPolicy": {
+      "name": "Regels voor DNS-exitnodes",
+      "description": "Bepaal welke landen als DNS-exitnodes worden gebruikt.",
+      "category": "Routering"
+    },
+    "spn/enable": {
+      "name": "SPN-module",
+      "description": "Start de Safing Privacy Network-module.",
+      "category": "Algemeen"
+    },
+    "spn/exitHubPolicy": {
+      "name": "Regels voor exitnodes",
+      "description": "Bepaal welke landen voor je exitnodes worden gebruikt.",
+      "category": "Routering"
+    },
+    "spn/homePolicy": {
+      "name": "Regels voor thuisnode",
+      "description": "Bepaal welke landen voor je thuisnode worden gebruikt.",
+      "category": "Routering"
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "Onversleutelde verbindingen toestaan",
+      "description": "Maak bekend dat deze Hub beschikbaar is voor het afhandelen van onversleutelde verbindingen, zoals door clients gedetecteerd."
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "Alleen vanaf geadverteerde IP's verbinden",
+      "description": "Maak alleen verbinding vanaf (bind aan) de geadverteerde IP-adressen."
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "Contactadres",
+      "description": "Contactadres waarop de Hub-beheerder bereikbaar is."
+    },
+    "spn/publicHub/contactService": {
+      "name": "Contactdienst",
+      "description": "Naam van de dienst waar het contactadres bij hoort, als het geen e-mail is."
+    },
+    "spn/publicHub/datacenter": {
+      "name": "Datacenter",
+      "description": "Identificatie van het datacenter waarin deze Hub wordt gehost."
+    },
+    "spn/publicHub/entry": {
+      "name": "Ingang",
+      "description": "Definieer een ingangsbeleid. Het formaat is hetzelfde als voor de endpointlijsten. Standaard is toestaan."
+    },
+    "spn/publicHub/exit": {
+      "name": "Uitgang",
+      "description": "Definieer een uitgangsbeleid. Het formaat is hetzelfde als voor de endpointlijsten. Standaard is toestaan."
+    },
+    "spn/publicHub/group": {
+      "name": "Groep",
+      "description": "Naam van de hubgroep waartoe deze Hub behoort."
+    },
+    "spn/publicHub/hosters": {
+      "name": "Hostingproviders",
+      "description": "Lijst van alle betrokken partijen en organisaties die bij het hosten van deze Hub betrokken zijn."
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "IPv4-adres van deze Hub. Moet wereldwijd bereikbaar zijn."
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "IPv6-adres van deze Hub. Moet wereldwijd bereikbaar zijn."
+    },
+    "spn/publicHub/name": {
+      "name": "Naam",
+      "description": "Mensleesbare naam van de Hub."
+    },
+    "spn/publicHub/transports": {
+      "name": "Transporten",
+      "description": "Lijst van transporten die deze Hub ondersteunt."
+    },
+    "spn/routingAlgorithm": {
+      "name": "SPN-routingalgoritme kiezen",
+      "description": "Kies het routingalgoritme voor je verbindingen via het SPN.",
+      "category": "Routering"
+    },
+    "spn/specialAccessCode": {
+      "name": "Speciale toegangscode",
+      "description": "Speciale toegangscodes geven toegang tot het SPN voor tests.",
+      "category": "Geavanceerd"
+    },
+    "spn/transitHubPolicy": {
+      "name": "Regels voor transitnodes",
+      "description": "Bepaal welke landen als transitnodes worden gebruikt.",
+      "category": "Routering"
+    },
+    "spn/trustNodes": {
+      "name": "Vertrouwde nodes",
+      "description": "Geef op welke communitynodes je extra wilt vertrouwen.",
+      "category": "Routering"
+    },
+    "spn/usagePolicy": {
+      "name": "SPN-regels",
+      "description": "Bepaal welke websites via het SPN moeten lopen.",
+      "category": "Algemeen"
+    },
+    "spn/use": {
+      "name": "SPN gebruiken",
+      "description": "Bescherm netwerkverkeer met het Safing Privacy Network.",
+      "category": "Algemeen"
+    },
+    "spn/useCommunityNodes": {
+      "name": "Communitynodes gebruiken",
+      "description": "Gebruik nodes (servers) die niet door Safing zelf worden beheerd.",
+      "category": "Routering"
+    },
+    "template/language": {
+      "name": "Taal",
+      "description": "Stelt de taal in voor de template [TEMPLATE]"
+    },
+    "filter/excludePaths": {
+      "name": "Uitgesloten mappen",
+      "description": "Programma's die vanuit deze mappen of hun submappen worden gestart, omzeilen het privacyfilter volledig: geen prompts, geen blokkades en geen DNS-filtering.",
+      "category": "Geavanceerd"
+    }
+  },
+  "ui": {}
+}

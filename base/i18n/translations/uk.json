@@ -1,0 +1,400 @@
+{
+  "config": {
+    "core/apiKeys": {
+      "name": "API-ключі",
+      "description": "Визначте API-ключі для привілейованого доступу до API.",
+      "category": "Розробка"
+    },
+    "core/automaticIntelUpdates": {
+      "name": "Автооновлення даних",
+      "description": "Автоматично перевіряти й завантажувати оновлення даних.",
+      "category": "Оновлення"
+    },
+    "core/automaticUpdates": {
+      "name": "Автооновлення ПЗ",
+      "description": "Автоматично перевіряти й завантажувати оновлення ПЗ.",
+      "category": "Оновлення"
+    },
+    "core/devMode": {
+      "name": "Режим розробника",
+      "description": "У режимі розробника обмеження безпеки послаблено.",
+      "category": "Розробка"
+    },
+    "core/enableProcessDetection": {
+      "name": "Визначення процесів",
+      "description": "Прив'язує мережевий трафік до процесів.",
+      "category": "Розробка"
+    },
+    "core/expertiseLevel": {
+      "name": "Режим інтерфейсу",
+      "description": "Керує типовою кількістю налаштувань та інформації на екрані.",
+      "category": "Інтерфейс"
+    },
+    "core/listenAddress": {
+      "name": "Адреса API",
+      "description": "IP-адреса та порт, на яких слухає внутрішній API.",
+      "category": "Розробка"
+    },
+    "core/locale": {
+      "name": "Формат часу й дати",
+      "description": "Налаштовує формат часу та дати в інтерфейсі.",
+      "category": "Інтерфейс"
+    },
+    "core/log/level": {
+      "name": "Рівень журналу",
+      "description": "Визначає рівень деталізації журналу.",
+      "category": "Розробка"
+    },
+    "core/metrics/comment": {
+      "name": "Мітка коментаря метрик",
+      "description": "Визначає мітку коментаря для метрик.",
+      "category": "Метрики"
+    },
+    "core/metrics/instance": {
+      "name": "Назва екземпляра метрик",
+      "description": "Визначає мітку prometheus instance для всіх експортованих метрик.",
+      "category": "Метрики"
+    },
+    "core/metrics/push": {
+      "name": "Надсилання метрик",
+      "description": "Надсилати метрики на цю URL-адресу у форматі prometheus.",
+      "category": "Метрики"
+    },
+    "core/networkService": {
+      "name": "Мережевий сервіс",
+      "description": "Використовувати Portmaster як мережевий сервіс.",
+      "category": "Мережевий сервіс"
+    },
+    "core/releaseChannel": {
+      "name": "Канал випусків",
+      "description": "Для найкращого досвіду оберіть «Stable».",
+      "category": "Оновлення"
+    },
+    "core/releaseLevel": {
+      "name": "Стабільність функцій",
+      "description": "Вирішіть, чи хочете експериментувати з нестабільними функціями.",
+      "category": "Оновлення"
+    },
+    "core/updateChannel": {
+      "name": "Канал оновлень",
+      "description": "Звідки надходять оновлення ПЗ: локалізовані випуски Portmaster RUS, офіційні випуски Safing або нізвідки.",
+      "category": "Оновлення"
+    },
+    "core/useSystemNotifications": {
+      "name": "Сповіщення на робочому столі",
+      "description": "Окрім показу сповіщень у застосунку Portmaster, надсилати їх і на робочий стіл.",
+      "category": "Інтерфейс"
+    },
+    "dns/dontResolveSpecialDomains": {
+      "name": "Блокувати неофіційні TLD",
+      "description": "Блокувати .onion, .i2p, .loki, .bit, .eth та інші неофіційні домени.",
+      "category": "Розв'язання імен"
+    },
+    "dns/listenAddress": {
+      "name": "Адреса внутрішнього DNS-сервера",
+      "description": "IP-адреса та порт, на яких слухає внутрішній DNS-сервер.",
+      "category": "Розробка"
+    },
+    "dns/nameserverRetryRate": {
+      "name": "Повтор невдалих DNS-серверів",
+      "description": "Інтервал у секундах, з яким повторюються спроби для невдалих DNS-серверів.",
+      "category": "Сервери"
+    },
+    "dns/nameservers": {
+      "name": "DNS-сервери",
+      "description": "DNS-сервери для обробки DNS-запитів.",
+      "category": "Сервери"
+    },
+    "dns/noAssignedNameservers": {
+      "name": "Ігнорувати системні DNS",
+      "description": "Ігнорувати DNS-сервери, налаштовані в системі або мережі.",
+      "category": "Сервери"
+    },
+    "dns/noInsecureProtocols": {
+      "name": "Лише безпечні протоколи",
+      "description": "Ніколи не розв'язувати імена через незахищені протоколи, як-от звичайний DNS.",
+      "category": "Розв'язання імен"
+    },
+    "dns/noMulticastDNS": {
+      "name": "Ігнорувати Multicast DNS",
+      "description": "Не розв'язувати імена через Multicast DNS.",
+      "category": "Розв'язання імен"
+    },
+    "dns/useStaleCache": {
+      "name": "Завжди використовувати кеш DNS",
+      "description": "Використовувати кеш DNS, навіть якщо записи прострочені.",
+      "category": "Розв'язання імен"
+    },
+    "filter/askTimeout": {
+      "name": "Тайм-аут запиту",
+      "description": "Скільки Portmaster чекає на відповідь на запит.",
+      "category": "Основні"
+    },
+    "filter/askWithSystemNotifications": {
+      "name": "Запити на робочий стіл",
+      "description": "Окрім показу запитів у застосунку Portmaster, надсилати їх і на робочий стіл.",
+      "category": "Основні"
+    },
+    "filter/blockInbound": {
+      "name": "Блокувати вхідні з'єднання",
+      "description": "З'єднання, ініційовані до вашого пристрою з LAN або Інтернету.",
+      "category": "Типи з'єднань"
+    },
+    "filter/blockInternet": {
+      "name": "Блокувати доступ до Інтернету",
+      "description": "Примусово блокувати з'єднання з Інтернетом і з нього.",
+      "category": "Обсяг мережі"
+    },
+    "filter/blockLAN": {
+      "name": "Блокувати LAN",
+      "description": "Примусово блокувати всі з'єднання з локальною мережею і з неї.",
+      "category": "Обсяг мережі"
+    },
+    "filter/blockLocal": {
+      "name": "Блокувати локальні з'єднання",
+      "description": "Примусово блокувати всі внутрішні з'єднання на вашому пристрої.",
+      "category": "Обсяг мережі"
+    },
+    "filter/blockP2P": {
+      "name": "Блокувати P2P",
+      "description": "З'єднання, встановлені безпосередньо до IP-адреси.",
+      "category": "Типи з'єднань"
+    },
+    "filter/customListFile": {
+      "name": "Власний список фільтрів",
+      "description": "Шлях до файлу власного списку фільтрів (.txt).",
+      "category": "Списки фільтрів"
+    },
+    "filter/defaultAction": {
+      "name": "Дія за замовчуванням",
+      "description": "Застосовується, коли жодне правило не дозволяє і не блокує з'єднання.",
+      "category": "Основні"
+    },
+    "filter/disableAutoPermit": {
+      "name": "Вимкнути авто-дозвіл",
+      "description": "Авто-дозвіл шукає зв'язок між застосунком і призначенням з'єднання.",
+      "category": "Розширені"
+    },
+    "filter/dnsQueryInterception": {
+      "name": "Безшовна інтеграція DNS",
+      "description": "Перехоплювати й перенаправляти сторонні DNS-запити до внутрішнього DNS-сервера Portmaster.",
+      "category": "Розширені"
+    },
+    "filter/domainHeuristics": {
+      "name": "Евристика доменів",
+      "description": "Перевіряє підозрілі доменні імена та блокує їх.",
+      "category": "Фільтрація DNS"
+    },
+    "filter/enable": {
+      "name": "Увімкнути фільтр приватності",
+      "description": "Увімкнути фільтр приватності; якщо вимкнено, усі його засоби захисту повністю не діють.",
+      "category": "Основні"
+    },
+    "filter/endpoints": {
+      "name": "Правила для вихідних з'єднань",
+      "description": "Правила, що застосовуються до вихідних мережевих з'єднань.",
+      "category": "Правила"
+    },
+    "filter/includeCNAMEs": {
+      "name": "Блокувати псевдоніми доменів",
+      "description": "Блокувати домен, якщо розв'язаний CNAME (псевдонім) заблоковано правилом.",
+      "category": "Фільтрація DNS"
+    },
+    "filter/includeSubdomains": {
+      "name": "Блокувати піддомени зі списків",
+      "description": "Додатково блокувати всі піддомени записів із вибраних списків фільтрів.",
+      "category": "Списки фільтрів"
+    },
+    "filter/lists": {
+      "name": "Списки фільтрів",
+      "description": "Блокувати з'єднання, що збігаються з увімкненими списками фільтрів.",
+      "category": "Списки фільтрів"
+    },
+    "filter/permanentVerdicts": {
+      "name": "Постійні вердикти",
+      "description": "Зроблені постійними, ці вердикти помітно підвищують швидкодію.",
+      "category": "Розширені"
+    },
+    "filter/preventBypassing": {
+      "name": "Блокувати обхід захищеного DNS",
+      "description": "Не дозволяти застосункам обходити захищений DNS-резолвер Portmaster.",
+      "category": "Розширені"
+    },
+    "filter/removeBlockedDNS": {
+      "name": "Відхиляти заблоковані IP",
+      "description": "Відхиляти заблоковані IP-адреси безпосередньо у відповіді DNS.",
+      "category": "Фільтрація DNS"
+    },
+    "filter/removeOutOfScopeDNS": {
+      "name": "Розділення глобальних/приватних DNS",
+      "description": "Відхиляти приватні IP-адреси в публічних відповідях DNS.",
+      "category": "Фільтрація DNS"
+    },
+    "filter/serviceEndpoints": {
+      "name": "Правила для вхідних з'єднань",
+      "description": "Правила, що застосовуються до вхідних мережевих з'єднань.",
+      "category": "Правила"
+    },
+    "history/enable": {
+      "name": "Увімкнути історію мережі",
+      "description": "Зберігати з'єднання в базі даних для подальшого перегляду й пошуку.",
+      "category": "Основні"
+    },
+    "history/keep": {
+      "name": "Зберігати історію мережі",
+      "description": "Скільки днів зберігати дані історії мережі.",
+      "category": "Основні"
+    },
+    "splittun/enable": {
+      "name": "Модуль Split Tunnel",
+      "description": "Запустити модуль Split Tunnel; якщо вимкнено, функції Split Tunnel на цьому пристрої повністю не діють.",
+      "category": "Основні"
+    },
+    "splittun/networkInterface": {
+      "name": "Мережевий інтерфейс",
+      "description": "Укажіть мережевий інтерфейс, через який спрямовувати трафік Split Tunnel. Його можна задати за:\n- назвою інтерфейсу: \"Ethernet\", \"Wi-Fi\", \"wlan0\" тощо;\n- IP-адресою інтерфейсу: \"192.168.1.1\", \"10.0.0.1\" тощо;\n- MAC-адресою інтерфейсу: \"00:1A:2B:3C:4D:5E\", \"01:23:45:67:89:AB\" тощо.\n\nЗалиште порожнім, щоб Portmaster сам визначив фізичний мережевий інтерфейс і проігнорував віртуальні VPN-інтерфейси — це допомагає обходити VPN-тунелі. Якщо порожнє значення не працює як очікувалося, укажіть інтерфейс вручну.\n\nВажливо: з'єднання буде розірвано, якщо мережевий інтерфейс не вдається визначити або він стає недоступним.\n\nВажливо: SPN має приоритет над Split Tunnel. Щоб використовувати Split Tunnel разом із SPN, налаштуйте SPN для окремих застосунків або задайте винятки, які дозволяють Split Tunnel.",
+      "category": "Основні"
+    },
+    "splittun/usagePolicy": {
+      "name": "Правила Split Tunnel",
+      "description": "Налаштуйте правила, які з'єднання маршрутизувати через Split Tunnel, а які ні. Діє, лише якщо увімкнено «Використовувати Split Tunnel».\n\nВажливо: SPN має приоритет над Split Tunnel. Щоб використовувати Split Tunnel разом із SPN, налаштуйте SPN для окремих застосунків або задайте винятки, які дозволяють Split Tunnel.",
+      "category": "Основні"
+    },
+    "splittun/use": {
+      "name": "Використовувати Split Tunnel",
+      "description": "Спрямовувати окремий трафік через інший мережевий інтерфейс, оминаючи системну маршрутизацію (корисно, щоб обходити VPN для певних застосунків).\n\nЯкщо це ввімкнено, а мережевий інтерфейс не задано, Portmaster спробує спрямувати трафік через типовий фізичний інтерфейс.\n\nВажливо: SPN має приоритет над Split Tunnel. Щоб використовувати Split Tunnel разом із SPN, налаштуйте SPN для окремих застосунків або задайте винятки, які дозволяють Split Tunnel.",
+      "category": "Основні"
+    },
+    "spn/dnsExitPolicy": {
+      "name": "Правила DNS-вихідних вузлів",
+      "description": "Виберіть країни, які використовувати як DNS-вихідні вузли.",
+      "category": "Маршрутизація"
+    },
+    "spn/enable": {
+      "name": "Модуль SPN",
+      "description": "Запустити модуль Safing Privacy Network.",
+      "category": "Основні"
+    },
+    "spn/exitHubPolicy": {
+      "name": "Правила вихідних вузлів",
+      "description": "Виберіть країни, які використовувати для вихідних вузлів.",
+      "category": "Маршрутизація"
+    },
+    "spn/homePolicy": {
+      "name": "Правила домашнього вузла",
+      "description": "Виберіть країни, які використовувати для домашнього вузла.",
+      "category": "Маршрутизація"
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "Дозволяти незашифровані з'єднання",
+      "description": "Повідомляти, що цей Hub доступний для обробки незашифрованих з'єднань, як визначають клієнти.",
+      "category": "Публічний Hub"
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "Лише з оголошених IP",
+      "description": "Підключатися (прив'язуватися) лише з оголошених IP-адрес.",
+      "category": "Публічний Hub"
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "Контактна адреса",
+      "description": "Контактна адреса, за якою можна зв'язатися з оператором Hub.",
+      "category": "Публічний Hub"
+    },
+    "spn/publicHub/contactService": {
+      "name": "Контактний сервіс",
+      "description": "Назва сервісу, якому відповідає контактна адреса, якщо це не email.",
+      "category": "Публічний Hub"
+    },
+    "spn/publicHub/datacenter": {
+      "name": "Дата-центр",
+      "description": "Ідентифікатор дата-центру, у якому розміщено цей Hub.",
+      "category": "Публічний Hub"
+    },
+    "spn/publicHub/entry": {
+      "name": "Вхід",
+      "description": "Визначити політику входу; формат такий самий, як у списків ендпоінтів (типово — дозволяти).",
+      "category": "Публічний Hub"
+    },
+    "spn/publicHub/exit": {
+      "name": "Вихід",
+      "description": "Визначити політику виходу; формат такий самий, як у списків ендпоінтів (типово — дозволяти).",
+      "category": "Публічний Hub"
+    },
+    "spn/publicHub/group": {
+      "name": "Група",
+      "description": "Назва групи Hub, до якої належить цей Hub.",
+      "category": "Публічний Hub"
+    },
+    "spn/publicHub/hosters": {
+      "name": "Хостери",
+      "description": "Список усіх організацій і осіб, які беруть участь у розміщенні цього Hub.",
+      "category": "Публічний Hub"
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "IPv4-адреса цього Hub; має бути глобально доступною.",
+      "category": "Публічний Hub"
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "IPv6-адреса цього Hub; має бути глобально доступною.",
+      "category": "Публічний Hub"
+    },
+    "spn/publicHub/name": {
+      "name": "Назва",
+      "description": "Зрозуміла людям назва Hub.",
+      "category": "Публічний Hub"
+    },
+    "spn/publicHub/transports": {
+      "name": "Транспорти",
+      "description": "Список транспортів, які підтримує цей Hub.",
+      "category": "Публічний Hub"
+    },
+    "spn/routingAlgorithm": {
+      "name": "Вибір алгоритму маршрутизації SPN",
+      "description": "Виберіть алгоритм маршрутизації ваших з'єднань через SPN.",
+      "category": "Маршрутизація"
+    },
+    "spn/specialAccessCode": {
+      "name": "Спеціальний код доступу",
+      "description": "Спеціальні коди надають доступ до SPN для тестування.",
+      "category": "Розширені"
+    },
+    "spn/transitHubPolicy": {
+      "name": "Правила транзитних вузлів",
+      "description": "Виберіть країни, які використовувати як транзитні вузли.",
+      "category": "Маршрутизація"
+    },
+    "spn/trustNodes": {
+      "name": "Довірені вузли",
+      "description": "Укажіть, яким вузлам спільноти додатково довіряти.",
+      "category": "Маршрутизація"
+    },
+    "spn/usagePolicy": {
+      "name": "Правила SPN",
+      "description": "Виберіть сайти, трафік яких маршрутизувати через SPN.",
+      "category": "Основні"
+    },
+    "spn/use": {
+      "name": "Використовувати SPN",
+      "description": "Захищати мережевий трафік через Safing Privacy Network.",
+      "category": "Основні"
+    },
+    "spn/useCommunityNodes": {
+      "name": "Вузли спільноти",
+      "description": "Використовувати вузли (сервери), якими керує не Safing.",
+      "category": "Маршрутизація"
+    },
+    "template/language": {
+      "name": "Мова",
+      "description": "Задає мову для шаблону [TEMPLATE].",
+      "category": "Інтерфейс"
+    },
+    "filter/excludePaths": {
+      "name": "Виключені папки",
+      "description": "Програми, запущені з цих папок або їхніх підпапок, повністю обходять фільтр приватності: без запитів, блокувань і фільтрації DNS.",
+      "category": "Розширені"
+    }
+  },
+  "ui": {}
+}

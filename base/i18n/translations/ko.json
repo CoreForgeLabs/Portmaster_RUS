@@ -1,0 +1,386 @@
+{
+  "config": {
+    "core/apiKeys": {
+      "name": "API 키",
+      "description": "API에 대한 특권 접근용 API 키를 정의합니다.",
+      "category": "개발"
+    },
+    "core/automaticIntelUpdates": {
+      "name": "인텔리전스 데이터 자동 업데이트",
+      "description": "인텔리전스 데이터 업데이트를 자동으로 확인하고 내려받습니다.",
+      "category": "업데이트"
+    },
+    "core/automaticUpdates": {
+      "name": "소프트웨어 자동 업데이트",
+      "description": "소프트웨어 업데이트를 자동으로 확인하고 내려받습니다.",
+      "category": "업데이트"
+    },
+    "core/devMode": {
+      "name": "개발자 모드",
+      "description": "개발자 모드에서는 보안 제한이 해제되거나 완화됩니다.",
+      "category": "개발"
+    },
+    "core/enableProcessDetection": {
+      "name": "프로세스 감지",
+      "description": "네트워크 트래픽을 프로세스에 연결해 보여줍니다.",
+      "category": "개발"
+    },
+    "core/expertiseLevel": {
+      "name": "인터페이스 모드",
+      "description": "표시할 설정과 정보의 양을 조절합니다.",
+      "category": "인터페이스"
+    },
+    "core/listenAddress": {
+      "name": "API 수신 주소",
+      "description": "내부 API가 수신하는 IP 주소와 포트입니다.",
+      "category": "개발"
+    },
+    "core/locale": {
+      "name": "날짜와 시간 형식",
+      "description": "인터페이스의 시간 및 날짜 형식을 설정합니다.",
+      "category": "인터페이스"
+    },
+    "core/log/level": {
+      "name": "로그 수준",
+      "description": "로그의 상세 수준을 선택합니다.",
+      "category": "개발"
+    },
+    "core/metrics/comment": {
+      "name": "메트릭 주석",
+      "description": "메트릭에 붙일 주석 라벨을 정의합니다.",
+      "category": "메트릭"
+    },
+    "core/metrics/instance": {
+      "name": "메트릭 인스턴스",
+      "description": "내보내는 모든 메트릭의 prometheus 인스턴스 라벨을 정의합니다.",
+      "category": "메트릭"
+    },
+    "core/metrics/push": {
+      "name": "메트릭 전송",
+      "description": "이 URL로 prometheus 형식의 메트릭을 전송합니다.",
+      "category": "메트릭"
+    },
+    "core/networkService": {
+      "name": "네트워크 서비스",
+      "description": "Portmaster를 네트워크 서비스로 사용합니다.",
+      "category": "네트워크 서비스"
+    },
+    "core/releaseChannel": {
+      "name": "릴리스 채널",
+      "description": "가장 안정적인 환경을 위해 Stable을 선택하세요.",
+      "category": "업데이트"
+    },
+    "core/releaseLevel": {
+      "name": "기능 안정성",
+      "description": "불안정한 기능을 실험할지 결정합니다.",
+      "category": "업데이트"
+    },
+    "core/updateChannel": {
+      "name": "업데이트 채널",
+      "description": "소프트웨어 업데이트를 어디서 받을지: 현지화된 Portmaster RUS 빌드, 공식 Safing 빌드 또는 업데이트 안 함.",
+      "category": "업데이트"
+    },
+    "core/useSystemNotifications": {
+      "name": "데스크톱 알림",
+      "description": "Portmaster 앱에 더해 데스크톱에도 알림을 보냅니다.",
+      "category": "인터페이스"
+    },
+    "dns/dontResolveSpecialDomains": {
+      "name": "비공식 TLD 차단",
+      "description": ".onion, .i2p, .loki, .bit, .eth 등 비공식 도메인을 차단합니다.",
+      "category": "이름 확인"
+    },
+    "dns/listenAddress": {
+      "name": "내부 DNS 수신 주소",
+      "description": "내부 DNS 서버가 수신하는 IP 주소와 포트입니다.",
+      "category": "개발"
+    },
+    "dns/nameserverRetryRate": {
+      "name": "실패한 DNS 서버 재시도",
+      "description": "실패한 DNS 서버를 다시 시도하는 간격(초)입니다.",
+      "category": "서버"
+    },
+    "dns/nameservers": {
+      "name": "DNS 서버",
+      "description": "DNS 요청을 확인하는 데 사용할 DNS 서버입니다.",
+      "category": "서버"
+    },
+    "dns/noAssignedNameservers": {
+      "name": "시스템 DNS 무시",
+      "description": "시스템이나 네트워크에 설정된 DNS 서버를 무시합니다.",
+      "category": "서버"
+    },
+    "dns/noInsecureProtocols": {
+      "name": "보안 프로토콜만",
+      "description": "일반 DNS처럼 안전하지 않은 프로토콜로는 확인하지 않습니다.",
+      "category": "이름 확인"
+    },
+    "dns/noMulticastDNS": {
+      "name": "멀티캐스트 DNS 무시",
+      "description": "Multicast DNS로 확인하지 않습니다.",
+      "category": "이름 확인"
+    },
+    "dns/useStaleCache": {
+      "name": "DNS 캐시 사용",
+      "description": "항목이 만료되어도 DNS 캐시를 항상 사용합니다.",
+      "category": "이름 확인"
+    },
+    "filter/askTimeout": {
+      "name": "확인 요청 시간 제한",
+      "description": "확인 요청에 대한 응답을 Portmaster가 기다리는 시간입니다.",
+      "category": "일반"
+    },
+    "filter/askWithSystemNotifications": {
+      "name": "데스크톱에도 확인 요청",
+      "description": "앱에 더해 데스크톱에도 확인 요청을 보냅니다.",
+      "category": "일반"
+    },
+    "filter/blockInbound": {
+      "name": "들어오는 연결 차단",
+      "description": "LAN이나 인터넷에서 기기로 시작되는 연결입니다.",
+      "category": "연결 유형"
+    },
+    "filter/blockInternet": {
+      "name": "인터넷 차단",
+      "description": "인터넷과 주고받는 모든 연결을 차단합니다.",
+      "category": "네트워크 범위"
+    },
+    "filter/blockLAN": {
+      "name": "LAN 차단",
+      "description": "로컬 네트워크와 주고받는 모든 연결을 차단합니다.",
+      "category": "네트워크 범위"
+    },
+    "filter/blockLocal": {
+      "name": "로컬 연결 차단",
+      "description": "기기 내부의 모든 연결을 차단합니다.",
+      "category": "네트워크 범위"
+    },
+    "filter/blockP2P": {
+      "name": "P2P 연결 차단",
+      "description": "IP 주소로 직접 맺어지는 연결입니다.",
+      "category": "연결 유형"
+    },
+    "filter/customListFile": {
+      "name": "사용자 필터 목록",
+      "description": "사용자 필터 목록(.txt) 파일 경로를 지정합니다.",
+      "category": "필터 목록"
+    },
+    "filter/defaultAction": {
+      "name": "기본 네트워크 동작",
+      "description": "다른 어떤 규칙도 연결을 허용하거나 차단하지 않을 때 적용됩니다.",
+      "category": "일반"
+    },
+    "filter/disableAutoPermit": {
+      "name": "자동 허용 끄기",
+      "description": "자동 허용은 앱과 연결 대상의 관계를 찾아 판단합니다.",
+      "category": "고급"
+    },
+    "filter/dnsQueryInterception": {
+      "name": "매끄러운 DNS 통합",
+      "description": "길을 벗어난 DNS 질의를 가로채 Portmaster 내부 DNS 서버로 보냅니다.",
+      "category": "고급"
+    },
+    "filter/domainHeuristics": {
+      "name": "도메인 휴리스틱",
+      "description": "의심스러운 도메인 이름을 검사해 차단합니다.",
+      "category": "DNS 필터링"
+    },
+    "filter/enable": {
+      "name": "프라이버시 필터 켜기",
+      "description": "프라이버시 필터를 켭니다. 끄면 모든 보호 기능이 완전히 비활성화됩니다.",
+      "category": "일반"
+    },
+    "filter/endpoints": {
+      "name": "나가는 규칙",
+      "description": "나가는 네트워크 연결에 적용되는 규칙입니다.",
+      "category": "규칙"
+    },
+    "filter/includeCNAMEs": {
+      "name": "도메인 별칭 차단",
+      "description": "확인된 CNAME(별칭)이 규칙으로 차단되면 해당 도메인도 차단합니다.",
+      "category": "DNS 필터링"
+    },
+    "filter/includeSubdomains": {
+      "name": "필터 목록 하위 도메인 차단",
+      "description": "선택한 필터 목록 항목의 모든 하위 도메인도 차단합니다.",
+      "category": "필터 목록"
+    },
+    "filter/lists": {
+      "name": "필터 목록",
+      "description": "활성화된 필터 목록과 일치하는 연결을 차단합니다.",
+      "category": "필터 목록"
+    },
+    "filter/permanentVerdicts": {
+      "name": "영구 판정",
+      "description": "이 판정을 영구로 만들면 성능이 크게 향상됩니다.",
+      "category": "고급"
+    },
+    "filter/preventBypassing": {
+      "name": "DNS 우회 차단",
+      "description": "앱이 Portmaster의 안전한 DNS를 우회하지 못하게 합니다.",
+      "category": "고급"
+    },
+    "filter/removeBlockedDNS": {
+      "name": "차단 IP 거부",
+      "description": "차단된 IP 주소를 DNS 응답에서 바로 거부합니다.",
+      "category": "DNS 필터링"
+    },
+    "filter/removeOutOfScopeDNS": {
+      "name": "Split-View DNS",
+      "description": "공용 DNS 응답에서 사설 IP 주소를 거부합니다.",
+      "category": "DNS 필터링"
+    },
+    "filter/serviceEndpoints": {
+      "name": "들어오는 규칙",
+      "description": "들어오는 네트워크 연결에 적용되는 규칙입니다.",
+      "category": "규칙"
+    },
+    "history/enable": {
+      "name": "네트워크 기록",
+      "description": "연결을 데이터베이스에 저장해 나중에 보고 검색합니다.",
+      "category": "일반"
+    },
+    "history/keep": {
+      "name": "기록 보관 기간",
+      "description": "네트워크 기록 데이터를 며칠 동안 보관할지 지정합니다.",
+      "category": "일반"
+    },
+    "splittun/enable": {
+      "name": "Split Tunnel 모듈",
+      "description": "Split Tunnel 모듈을 시작합니다. 끄면 이 기기에서 Split Tunnel 기능이 완전히 비활성화됩니다.",
+      "category": "일반"
+    },
+    "splittun/networkInterface": {
+      "name": "네트워크 인터페이스",
+      "description": "Split Tunnel 트래픽을 보낼 네트워크 인터페이스를 지정합니다. 인터페이스 이름(“Ethernet”, “Wi-Fi”, “wlan0” 등), 인터페이스 IP 주소(“192.168.1.1”, “10.0.0.1” 등) 또는 MAC 주소(“00:1A:2B:3C:4D:5E”, “01:23:45:67:89:AB” 등)로 지정할 수 있습니다.\n\n비워 두면 Portmaster가 물리 인터페이스를 스스로 찾고 가상 VPN 인터페이스는 무시합니다. 이는 VPN 터널을 피하는 데 도움이 됩니다. 비워 둔 값이 예상대로 동작하지 않으면 인터페이스를 직접 지정하세요.\n\n중요: 네트워크 인터페이스를 찾지 못하거나 사용할 수 없게 되면 연결이 끊어집니다.\n\n중요: SPN이 Split Tunnel보다 우선합니다. SPN과 함께 Split Tunnel을 쓰려면 앱별로 SPN을 설정하거나 Split Tunnel이 적용되는 예외를 정의하세요.",
+      "category": "일반"
+    },
+    "splittun/usagePolicy": {
+      "name": "Split Tunnel 규칙",
+      "description": "어떤 연결을 Split Tunnel로 보낼지 규칙을 지정합니다. “Use Split Tunnel”이 켜져 있을 때만 동작합니다.\n\n중요: SPN이 Split Tunnel보다 우선합니다. SPN과 함께 Split Tunnel을 쓰려면 앱별로 SPN을 설정하거나 Split Tunnel이 적용되는 예외를 정의하세요.",
+      "category": "일반"
+    },
+    "splittun/use": {
+      "name": "Split Tunnel 사용",
+      "description": "특정 트래픽을 시스템 기본 라우팅을 우회해 다른 네트워크 인터페이스로 보냅니다(일부 앱만 VPN에서 빼고 싶을 때 유용합니다).\n\n이 옵션을 켜고 “네트워크 인터페이스”가 비어 있으면 Portmaster는 기본 물리 인터페이스로 트래픽을 보내려고 시도합니다.\n\n중요: SPN이 Split Tunnel보다 우선합니다. SPN과 함께 Split Tunnel을 쓰려면 앱별로 SPN을 설정하거나 Split Tunnel이 적용되는 예외를 정의하세요.",
+      "category": "일반"
+    },
+    "spn/dnsExitPolicy": {
+      "name": "DNS 출구 노드 규칙",
+      "description": "DNS 출구 노드로 사용할 국가를 지정합니다.",
+      "category": "라우팅"
+    },
+    "spn/enable": {
+      "name": "SPN 모듈",
+      "description": "Safing Privacy Network 모듈을 시작합니다.",
+      "category": "일반"
+    },
+    "spn/exitHubPolicy": {
+      "name": "출구 노드 규칙",
+      "description": "출구 노드로 사용할 국가를 지정합니다.",
+      "category": "라우팅"
+    },
+    "spn/homePolicy": {
+      "name": "홈 노드 규칙",
+      "description": "홈 노드로 사용할 국가를 지정합니다.",
+      "category": "라우팅"
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "암호화되지 않은 연결 허용",
+      "description": "클라이언트가 감지하는 대로 이 허브가 암호화되지 않은 연결을 처리할 수 있음을 알립니다."
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "알린 IP에서만 연결",
+      "description": "알린 IP 주소에서만 연결(바인딩)합니다."
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "연락처 주소",
+      "description": "허브 운영자에게 연락할 수 있는 주소입니다."
+    },
+    "spn/publicHub/contactService": {
+      "name": "연락 서비스",
+      "description": "연락처가 이메일이 아닐 때 해당 주소가 가리키는 서비스 이름입니다."
+    },
+    "spn/publicHub/datacenter": {
+      "name": "데이터 센터",
+      "description": "이 허브가 호스팅되는 데이터 센터의 식별자입니다."
+    },
+    "spn/publicHub/entry": {
+      "name": "입구",
+      "description": "입구 정책을 정의합니다. 형식은 엔드포인트 목록과 같습니다. 기본값은 허용입니다."
+    },
+    "spn/publicHub/exit": {
+      "name": "출구",
+      "description": "출구 정책을 정의합니다. 형식은 엔드포인트 목록과 같습니다. 기본값은 허용입니다."
+    },
+    "spn/publicHub/group": {
+      "name": "그룹",
+      "description": "이 허브가 속한 허브 그룹 이름입니다."
+    },
+    "spn/publicHub/hosters": {
+      "name": "호스터",
+      "description": "이 허브 호스팅에 참여하는 모든 단체와 조직 목록입니다."
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "이 허브의 IPv4 주소입니다. 전 세계에서 접근 가능해야 합니다."
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "이 허브의 IPv6 주소입니다. 전 세계에서 접근 가능해야 합니다."
+    },
+    "spn/publicHub/name": {
+      "name": "이름",
+      "description": "허브의 사람이 읽을 수 있는 이름입니다."
+    },
+    "spn/publicHub/transports": {
+      "name": "전송 방식",
+      "description": "이 허브가 지원하는 전송 목록입니다."
+    },
+    "spn/routingAlgorithm": {
+      "name": "SPN 라우팅 알고리즘",
+      "description": "SPN을 통한 연결의 라우팅 알고리즘을 선택합니다.",
+      "category": "라우팅"
+    },
+    "spn/specialAccessCode": {
+      "name": "SPN 특별 코드",
+      "description": "특별 액세스 코드는 테스트용 SPN 접근을 허용합니다.",
+      "category": "고급"
+    },
+    "spn/transitHubPolicy": {
+      "name": "경유 노드 규칙",
+      "description": "경유 노드로 사용할 국가를 지정합니다.",
+      "category": "라우팅"
+    },
+    "spn/trustNodes": {
+      "name": "신뢰 노드",
+      "description": "추가로 신뢰할 커뮤니티 노드를 지정합니다.",
+      "category": "라우팅"
+    },
+    "spn/usagePolicy": {
+      "name": "SPN 규칙",
+      "description": "어떤 웹사이트를 SPN으로 보낼지 지정합니다.",
+      "category": "일반"
+    },
+    "spn/use": {
+      "name": "SPN 사용",
+      "description": "Safing Privacy Network로 네트워크 트래픽을 보호합니다.",
+      "category": "일반"
+    },
+    "spn/useCommunityNodes": {
+      "name": "커뮤니티 노드",
+      "description": "Safing이 직접 운영하지 않는 노드(서버)를 사용합니다.",
+      "category": "라우팅"
+    },
+    "template/language": {
+      "name": "언어",
+      "description": "템플릿의 언어를 설정합니다."
+    },
+    "filter/excludePaths": {
+      "name": "제외 폴더",
+      "description": "이 폴더나 하위 폴더에서 시작된 프로그램은 프라이버시 필터를 완전히 우회합니다. 확인 요청, 차단, DNS 필터링이 모두 적용되지 않습니다.",
+      "category": "고급"
+    }
+  },
+  "ui": {}
+}

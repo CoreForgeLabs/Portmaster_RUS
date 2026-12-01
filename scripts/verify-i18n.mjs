@@ -186,6 +186,38 @@ report.helptexts = {
   withoutTranslation: registryCodes.filter(c => !helpJsonLangs.includes(c)),
 };
 
+// переводы настроек ядра: base/i18n/translations/<lang>.json (встраиваются в бинарник)
+const coreTrDir = path.join(repo, 'base', 'i18n', 'translations');
+const coreTrLangs = fs.existsSync(coreTrDir)
+  ? fs.readdirSync(coreTrDir).filter(f => f.endsWith('.json')).map(f => f.replace(/\.json$/, '')).sort()
+  : [];
+const coreTrSummary = [];
+let coreEnNames = {};
+try {
+  const coreEn = JSON.parse(fs.readFileSync(path.join(coreTrDir, 'en.json'), 'utf8').replace(/^\uFEFF/, ''));
+  coreEnNames = (coreEn && coreEn.config) || {};
+} catch (err) { /* до появления файлов нечего сверять */ }
+for (const lang of coreTrLangs) {
+  if (lang === 'en') continue;
+  try {
+    const data = JSON.parse(fs.readFileSync(path.join(coreTrDir, lang + '.json'), 'utf8').replace(/^\uFEFF/, ''));
+    const cfg = (data && data.config) || {};
+    const keys = Object.keys(cfg);
+    const missing = Object.keys(coreEnNames).filter(k => !keys.includes(k)).length;
+    const empty = keys.filter(k => !String((cfg[k] || {}).name || '').trim() || !String((cfg[k] || {}).description || '').trim()).length;
+    const same = keys.filter(k => String((cfg[k] || {}).name || '').trim() === String((coreEnNames[k] || {}).name || '').trim()).length;
+    coreTrSummary.push({ code: lang, keys: keys.length, missing, empty, identicalShare: keys.length ? Math.round((same / keys.length) * 100) : 0 });
+  } catch (err) {
+    coreTrSummary.push({ code: lang, error: err.message });
+  }
+}
+report.coreTranslations = {
+  languages: coreTrLangs,
+  keyCount: Object.keys(coreEnNames).length,
+  summary: coreTrSummary,
+  withoutTranslation: registryCodes.filter(c => !coreTrLangs.includes(c)),
+};
+
 report.deadKeyCount = deadKeys.length;
 report.deadKeys = deadKeys.slice(0, 25);
 
@@ -223,6 +255,16 @@ if (jsonOnly) {
     if (worst.length) console.log('  меньше всего переведено: ' + worst.map(s => s.code + ' ' + s.translatedShare + '%').join(', '));
     const broken = helpSummary.filter(s => s.error || s.missing);
     if (broken.length) console.log('  ПРОБЛЕМЫ: ' + broken.map(s => s.code + (s.error ? ' (json)' : ' (нет ' + s.missing + ')')).join(', '));
+  }
+  if (report.coreTranslations && report.coreTranslations.languages.length) {
+    const core = report.coreTranslations;
+    console.log('настройки ядра: ' + core.languages.length + ' языков (' + core.languages.join(', ') + '), ключей в en: ' + core.keyCount);
+    const noCore = (core.withoutTranslation || []);
+    if (noCore.length) console.log('  без файла перевода ядра: ' + noCore.join(', '));
+    const poorCore = core.summary.filter(s => !s.error && (s.missing || s.empty));
+    if (poorCore.length) console.log('  неполные переводы ядра: ' + poorCore.map(s => s.code + (s.missing ? ' (нет ' + s.missing + ')' : ' (пустые)')).join(', '));
+    const latin = core.summary.filter(s => !s.error).sort((a, b) => b.identicalShare - a.identicalShare)[0];
+    if (latin) console.log('  больше всего английских имён в ядре: ' + latin.code + ' ' + latin.identicalShare + '%');
   }
   if (problems.length) console.log('\nпроблемы:\n  ' + problems.join('\n  '));
   else console.log('\nпроблем нет');

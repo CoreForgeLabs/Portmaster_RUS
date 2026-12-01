@@ -451,6 +451,17 @@ if (Test-Path $helptextsVerify) {
   Write-Step "проверка подсказок (verify-helptexts)"
   [void](Invoke-Tool $NodeExe @($helptextsVerify, "--repo", $Repo, "--max-identical", ("30"), "--allow-missing") "verify-helptexts" 12)
 }
+
+# 5c. Переводы настроек ядра (base\i18n\translations\<lang>.json). Файлы встраиваются в
+#     бинарник через go:embed, поэтому проверяется только контракт: набор ключей как в
+#     en.json, непустые name/description/category, письменность. --allow-missing оставляет
+#     отсутствующий язык предупреждением: новый язык апстрима не должен валить синхронизацию,
+#     а испорченный (пустые строки, разъехавшиеся ключи) - должен.
+$coreI18nVerify = Join-Path $Repo "scripts\verify-core-i18n.mjs"
+if (Test-Path $coreI18nVerify) {
+  Write-Step "проверка переводов настроек ядра (verify-core-i18n)"
+  [void](Invoke-Tool $NodeExe @($coreI18nVerify, "--repo", $Repo, "--allow-missing") "verify-core-i18n" 12)
+}
 } else {
   Write-Log ("ВНИМАНИЕ: нет " + $gate + " - словари не проверены")
 }

@@ -91,6 +91,20 @@ node node_modules/@angular/cli/bin/ng.js build --configuration production --base
 | `verify-helptexts.mjs` | структура против `en.json`, пустые значения, изменённые `url`/`nextKey`, доля значений «как в en», письменность для нелатинских языков. `--allow-missing` — пропуски как предупреждения |
 
 `verify-helptexts.mjs` в сборке **не валит** её (неполный перевод — предупреждение в логе), а в `sync-upstream.ps1` вызывается как проверка с `--allow-missing`.
+
+### Шаг 0c: переводы настроек ядра (`base/i18n/translations`)
+
+Файлы `<код>.json` (22 штуки, по 79 ключей) встраиваются в `portmaster-core.exe` через `go:embed` — генерировать при сборке нечего, поэтому шаг только проверяет контракт:
+
+```powershell
+node scripts\verify-core-i18n.mjs              # отчёт: языки, доля английских имён, письменность
+node scripts\verify-core-i18n.mjs --quiet     # только предупреждения и проблемы (так зовёт build-all.ps1)
+node scripts\verify-core-i18n.mjs --allow-missing   # новый язык без файла — предупреждение (так зовёт sync-upstream.ps1)
+```
+
+Проверяется: набор ключей как в `en.json` (лишние и недостающие — ошибка), непустые `name`/`description`, `category` там, где она есть в английском, доля имён, совпавших с английскими (`> 25%` — ошибка; для `--allow-missing` — предупреждение), доля нелатинских букв для `ar/fa/hi/ja/ko/ru/uk/zh-CN`. Код возврата `2` — есть проблемы.
+
+После появления нового языка апстрима порядок такой: добавить файл `base/i18n/translations/<код>.json` (шаблон — `en.json`, пример перевода — `ru.json`, порядок ключей сохранять), прогнать проверку, `go test ./base/i18n/` — тесты требуют полный набор ключей и непустые значения во всех языках из встроенного каталога.
 ## 6. Упаковка `portmaster.zip`
 
 ```powershell
@@ -161,6 +175,7 @@ node scripts\verify-i18n.mjs      # проверка симметрии en/ru, �
 ```powershell
 node scripts\verify-i18n.mjs --strict   # человекочитаемый отчёт; exit 1 при реальных проблемах
 node scripts\verify-i18n-gate.mjs --repo .   # гейт для автоматики; exit 0/1/2
+node scripts\verify-core-i18n.mjs           # настройки ядра: ключи, пустые значения, письменность
 ```
 
 Ожидаемо (снимок на 01.12.2026): **22 языка, по 1166 ключей**, у всех совпадает набор ключей,

@@ -10,3 +10,4 @@
 assets/data/i18n/*.json text eol=lf
 assets/data/helptexts/*.json text eol=lf
 desktop/angular/src/i18n/helptexts.generated.ts text eol=lf
+base/i18n/translations/*.json text eol=lf

@@ -1,0 +1,386 @@
+{
+  "config": {
+    "core/apiKeys": {
+      "name": "Chei API",
+      "description": "Definiți chei API pentru accesul privilegiat la API.",
+      "category": "Dezvoltare"
+    },
+    "core/automaticIntelUpdates": {
+      "name": "Actualizări automate ale datelor de informații",
+      "description": "Verifică și descarcă automat actualizările datelor de informații.",
+      "category": "Actualizări"
+    },
+    "core/automaticUpdates": {
+      "name": "Actualizări automate ale software-ului",
+      "description": "Verifică și descarcă automat actualizările software.",
+      "category": "Actualizări"
+    },
+    "core/devMode": {
+      "name": "Modul dezvoltare",
+      "description": "În modul dezvoltare, restricțiile de securitate sunt relaxate.",
+      "category": "Dezvoltare"
+    },
+    "core/enableProcessDetection": {
+      "name": "Detectarea proceselor",
+      "description": "Această opțiune permite atribuirea traficului de rețea proceselor.",
+      "category": "Dezvoltare"
+    },
+    "core/expertiseLevel": {
+      "name": "Modul interfeței",
+      "description": "Controlează cantitatea implicită de setări și informații afișate.",
+      "category": "Interfață"
+    },
+    "core/listenAddress": {
+      "name": "Adresa de ascultare API",
+      "description": "Definește adresa IP și portul pe care ascultă API-ul intern.",
+      "category": "Dezvoltare"
+    },
+    "core/locale": {
+      "name": "Formatul datei și orei",
+      "description": "Configurează formatul datei și orei pentru interfață.",
+      "category": "Interfață"
+    },
+    "core/log/level": {
+      "name": "Nivelul de jurnalizare",
+      "description": "Configurează nivelul de jurnalizare.",
+      "category": "Dezvoltare"
+    },
+    "core/metrics/comment": {
+      "name": "Eticheta de comentariu pentru metrici",
+      "description": "Definește o etichetă de comentariu pentru metrici.",
+      "category": "Metrici"
+    },
+    "core/metrics/instance": {
+      "name": "Numele instanței de metrici",
+      "description": "Definește eticheta de instanță prometheus pentru toate metricile exportate.",
+      "category": "Metrici"
+    },
+    "core/metrics/push": {
+      "name": "Trimiterea metricilor Prometheus",
+      "description": "Trimite metricile la acest URL în formatul prometheus.",
+      "category": "Metrici"
+    },
+    "core/networkService": {
+      "name": "Serviciu de rețea",
+      "description": "Folosește Portmaster ca serviciu de rețea.",
+      "category": "Serviciu de rețea"
+    },
+    "core/releaseChannel": {
+      "name": "Canalul de lansare",
+      "description": "Folosește \"Stable\" pentru cea mai bună experiență.",
+      "category": "Actualizări"
+    },
+    "core/releaseLevel": {
+      "name": "Stabilitatea funcțiilor",
+      "description": "Decide dacă vrei să experimentezi cu funcții instabile.",
+      "category": "Actualizări"
+    },
+    "core/updateChannel": {
+      "name": "Canalul de actualizări",
+      "description": "De unde vin actualizările software: din versiunile localizate Portmaster RUS, din versiunile oficiale Safing sau de nicăieri.",
+      "category": "Actualizări"
+    },
+    "core/useSystemNotifications": {
+      "name": "Notificări pe desktop",
+      "description": "Pe lângă notificările din aplicația Portmaster, trimite-le și pe desktop.",
+      "category": "Interfață"
+    },
+    "dns/dontResolveSpecialDomains": {
+      "name": "Blochează TLD-urile neoficiale",
+      "description": "Blochează .onion, .i2p, .loki, .bit, .eth și alte domenii neoficiale.",
+      "category": "Rezolvarea numelor"
+    },
+    "dns/listenAddress": {
+      "name": "Adresa de ascultare a serverului DNS intern",
+      "description": "Definește adresa IP și portul pe care ascultă serverul DNS intern.",
+      "category": "Dezvoltare"
+    },
+    "dns/nameserverRetryRate": {
+      "name": "Reîncearcă serverele DNS defecte",
+      "description": "Durata în secunde după care un server DNS defect este reîncercat.",
+      "category": "Servere"
+    },
+    "dns/nameservers": {
+      "name": "Servere DNS",
+      "description": "Servere DNS folosite pentru rezolvarea cererilor DNS.",
+      "category": "Servere"
+    },
+    "dns/noAssignedNameservers": {
+      "name": "Ignoră serverele de sistem/rețea",
+      "description": "Ignoră serverele DNS configurate în sistem sau în rețea.",
+      "category": "Servere"
+    },
+    "dns/noInsecureProtocols": {
+      "name": "Doar protocoale sigure",
+      "description": "Nu rezolva niciodată folosind protocoale nesigure, de exemplu DNS simplu.",
+      "category": "Rezolvarea numelor"
+    },
+    "dns/noMulticastDNS": {
+      "name": "Ignoră Multicast DNS",
+      "description": "Nu rezolva folosind Multicast DNS.",
+      "category": "Rezolvarea numelor"
+    },
+    "dns/useStaleCache": {
+      "name": "Folosește mereu memoria cache DNS",
+      "description": "Folosește mereu memoria cache DNS, chiar dacă intrările au expirat.",
+      "category": "Rezolvarea numelor"
+    },
+    "filter/askTimeout": {
+      "name": "Timpul limită pentru solicitări",
+      "description": "Cât timp așteaptă Portmaster un răspuns la o solicitare.",
+      "category": "Generale"
+    },
+    "filter/askWithSystemNotifications": {
+      "name": "Notificări pe desktop pentru solicitări",
+      "description": "Pe lângă solicitările din aplicația Portmaster, trimite notificările și pe desktop.",
+      "category": "Generale"
+    },
+    "filter/blockInbound": {
+      "name": "Blochează forțat conexiunile de intrare",
+      "description": "Conexiuni inițiate către dispozitivul tău din LAN sau de pe internet.",
+      "category": "Tipuri de conexiune"
+    },
+    "filter/blockInternet": {
+      "name": "Blochează forțat accesul la internet",
+      "description": "Blochează forțat conexiunile din și către internet.",
+      "category": "Acoperire în rețea"
+    },
+    "filter/blockLAN": {
+      "name": "Blochează forțat LAN",
+      "description": "Blochează forțat toate conexiunile din și către rețeaua locală.",
+      "category": "Acoperire în rețea"
+    },
+    "filter/blockLocal": {
+      "name": "Blochează forțat conexiunile locale ale dispozitivului",
+      "description": "Blochează forțat toate conexiunile interne de pe dispozitivul tău.",
+      "category": "Acoperire în rețea"
+    },
+    "filter/blockP2P": {
+      "name": "Blochează forțat conexiunile P2P/directe",
+      "description": "Sunt conexiuni stabilite direct către o adresă IP.",
+      "category": "Tipuri de conexiune"
+    },
+    "filter/customListFile": {
+      "name": "Listă de filtre personalizată",
+      "description": "Specifică calea fișierului unei liste de filtre personalizate (.txt).",
+      "category": "Liste de filtre"
+    },
+    "filter/defaultAction": {
+      "name": "Acțiunea de rețea implicită",
+      "description": "Acțiunea de rețea implicită se aplică atunci când nimic altceva nu permite sau nu blochează o conexiune.",
+      "category": "Generale"
+    },
+    "filter/disableAutoPermit": {
+      "name": "Dezactivează permisiunea automată",
+      "description": "Permisiunea automată caută o relație între o aplicație și destinația unei conexiuni.",
+      "category": "Avansate"
+    },
+    "filter/dnsQueryInterception": {
+      "name": "Integrare DNS transparentă",
+      "description": "Interceptează și redirecționează cererile DNS rătăcite către serverul DNS intern al Portmaster.",
+      "category": "Avansate"
+    },
+    "filter/domainHeuristics": {
+      "name": "Activează euristicile de domenii",
+      "description": "Verifică numele de domenii suspecte și le blochează.",
+      "category": "Filtrare DNS"
+    },
+    "filter/enable": {
+      "name": "Activează filtrul de confidențialitate",
+      "description": "Activează filtrul de confidențialitate. Dacă este dezactivat, toate protecțiile filtrului sunt complet oprite.",
+      "category": "Generale"
+    },
+    "filter/endpoints": {
+      "name": "Reguli de ieșire",
+      "description": "Reguli aplicate conexiunilor de rețea de ieșire.",
+      "category": "Reguli"
+    },
+    "filter/includeCNAMEs": {
+      "name": "Blochează aliasurile de domenii",
+      "description": "Blochează un domeniu dacă un CNAME (alias) rezolvat este blocat de o regulă.",
+      "category": "Filtrare DNS"
+    },
+    "filter/includeSubdomains": {
+      "name": "Blochează subdomeniile intrărilor din liste",
+      "description": "Blochează suplimentar toate subdomeniile intrărilor din listele de filtre selectate.",
+      "category": "Liste de filtre"
+    },
+    "filter/lists": {
+      "name": "Liste de filtre",
+      "description": "Blochează conexiunile care corespund listelor de filtre active.",
+      "category": "Liste de filtre"
+    },
+    "filter/permanentVerdicts": {
+      "name": "Verdicte permanente",
+      "description": "Transformarea acestor verdicte în permanente aduce o creștere majoră a performanței.",
+      "category": "Avansate"
+    },
+    "filter/preventBypassing": {
+      "name": "Blochează ocolirea DNS-ului sigur",
+      "description": "Împiedică aplicațiile să ocolească resolverul DNS sigur al Portmaster.",
+      "category": "Avansate"
+    },
+    "filter/removeBlockedDNS": {
+      "name": "Respinge IP-urile blocate",
+      "description": "Respinge adresele IP blocate direct din răspunsul DNS.",
+      "category": "Filtrare DNS"
+    },
+    "filter/removeOutOfScopeDNS": {
+      "name": "Aplică separarea global/privat",
+      "description": "Respinge adresele IP private din răspunsurile DNS publice.",
+      "category": "Filtrare DNS"
+    },
+    "filter/serviceEndpoints": {
+      "name": "Reguli de intrare",
+      "description": "Reguli aplicate conexiunilor de rețea de intrare.",
+      "category": "Reguli"
+    },
+    "history/enable": {
+      "name": "Activează istoricul rețelei",
+      "description": "Salvează conexiunile într-o bază de date pentru a le vedea și căuta mai târziu.",
+      "category": "Generale"
+    },
+    "history/keep": {
+      "name": "Păstrează istoricul rețelei",
+      "description": "Specifică câte zile se păstrează datele istoricului rețelei.",
+      "category": "Generale"
+    },
+    "splittun/enable": {
+      "name": "Modul Split Tunnel",
+      "description": "Pornește modulul Split Tunnel. Dacă este dezactivat, funcționalitatea Split Tunnel este complet oprită pe acest dispozitiv.",
+      "category": "Generale"
+    },
+    "splittun/networkInterface": {
+      "name": "Interfața de rețea",
+      "description": "Specifică interfața de rețea prin care să treacă traficul Split Tunnel. O poți defini prin:\n- Numele interfeței: \"Ethernet\", \"Wi-Fi\", \"wlan0\" etc.\n- Adresa IP a interfeței: \"192.168.1.1\", \"10.0.0.1\" etc.\n- Adresa MAC a interfeței: \"00:1A:2B:3C:4D:5E\", \"01:23:45:67:89:AB\" etc.\n\nLasă gol pentru ca Portmaster să detecteze interfața de rețea fizică și să ignore interfețele VPN virtuale. Ajută la ocolirea tunelurilor VPN. Pentru o fiabilitate mai bună, poți specifica interfața manual dacă valoarea goală nu funcționează conform așteptărilor.\n\nImportant: conexiunea va fi întreruptă dacă interfața de rețea nu poate fi detectată sau devine indisponibilă.\n\nImportant: SPN are prioritate față de Split Tunnel. Pentru a folosi Split Tunnel cu SPN, configurează SPN per aplicație sau definește excepții care permit Split Tunnel să aibă efect.",
+      "category": "Generale"
+    },
+    "splittun/usagePolicy": {
+      "name": "Reguli Split Tunnel",
+      "description": "Personalizează regulile pentru care conexiuni trebuie sau nu să treacă prin Split Tunnel. Active doar dacă \"Folosește Split Tunnel\" este activat.\n\nImportant: SPN are prioritate față de Split Tunnel. Pentru a folosi Split Tunnel cu SPN, configurează SPN per aplicație sau definește excepții care permit Split Tunnel să aibă efect.",
+      "category": "Generale"
+    },
+    "splittun/use": {
+      "name": "Folosește Split Tunnel",
+      "description": "Rutează trafic specific printr-o altă interfață de rețea, ocolind rutarea implicită a sistemului (util pentru a evita VPN-urile pentru anumite aplicații).\n\nCând activezi această opțiune și opțiunea Interfața de rețea este goală, Portmaster va încerca să ruteze traficul prin interfața de rețea fizică implicită.\n\nImportant: SPN are prioritate față de Split Tunnel. Pentru a folosi Split Tunnel cu SPN, configurează SPN per aplicație sau definește excepții care permit Split Tunnel să aibă efect.",
+      "category": "Generale"
+    },
+    "spn/dnsExitPolicy": {
+      "name": "Reguli pentru nodurile de ieșire DNS",
+      "description": "Personalizează ce țări să fie folosite ca noduri de ieșire DNS.",
+      "category": "Rutare"
+    },
+    "spn/enable": {
+      "name": "Modul SPN",
+      "description": "Pornește modulul Safing Privacy Network.",
+      "category": "Generale"
+    },
+    "spn/exitHubPolicy": {
+      "name": "Reguli pentru nodurile de ieșire",
+      "description": "Personalizează ce țări să fie folosite pentru nodurile de ieșire.",
+      "category": "Rutare"
+    },
+    "spn/homePolicy": {
+      "name": "Reguli pentru nodul de domiciliu",
+      "description": "Personalizează ce țări să fie folosite pentru nodul tău de domiciliu.",
+      "category": "Rutare"
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "Permite conexiuni necriptate",
+      "description": "Anunță că acest Hub este disponibil pentru conexiuni necriptate, conform detectării de către clienți."
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "Conectează-te doar de la IP-urile anunțate",
+      "description": "Conectează-te (leagă) doar de la adresele IP anunțate."
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "Adresă de contact",
+      "description": "Adresa de contact la care poate fi găsit operatorul Hub-ului."
+    },
+    "spn/publicHub/contactService": {
+      "name": "Serviciu de contact",
+      "description": "Numele serviciului căruia îi corespunde adresa de contact, dacă nu este e-mail."
+    },
+    "spn/publicHub/datacenter": {
+      "name": "Centru de date",
+      "description": "Identificatorul centrului de date în care este găzduit acest Hub."
+    },
+    "spn/publicHub/entry": {
+      "name": "Intrare",
+      "description": "Definește o politică de intrare. Formatul este același ca pentru listele de endpoint-uri. Implicit este permis."
+    },
+    "spn/publicHub/exit": {
+      "name": "Ieșire",
+      "description": "Definește o politică de ieșire. Formatul este același ca pentru listele de endpoint-uri. Implicit este permis."
+    },
+    "spn/publicHub/group": {
+      "name": "Grup",
+      "description": "Numele grupului de huburi din care face parte acest Hub."
+    },
+    "spn/publicHub/hosters": {
+      "name": "Furnizori de hosting",
+      "description": "Lista tuturor entităților și organizațiilor implicate în găzduirea acestui Hub."
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "Adresa IPv4 a acestui Hub. Trebuie să fie accesibilă global."
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "Adresa IPv6 a acestui Hub. Trebuie să fie accesibilă global."
+    },
+    "spn/publicHub/name": {
+      "name": "Nume",
+      "description": "Nume lizibil al Hub-ului."
+    },
+    "spn/publicHub/transports": {
+      "name": "Transporturi",
+      "description": "Lista transporturilor acceptate de acest Hub."
+    },
+    "spn/routingAlgorithm": {
+      "name": "Alege algoritmul de rutare SPN",
+      "description": "Alege algoritmul de rutare pentru conexiunile tale prin SPN.",
+      "category": "Rutare"
+    },
+    "spn/specialAccessCode": {
+      "name": "Cod de acces special",
+      "description": "Codurile de acces special permit accesul la SPN pentru testare.",
+      "category": "Avansate"
+    },
+    "spn/transitHubPolicy": {
+      "name": "Reguli pentru nodurile de tranzit",
+      "description": "Personalizează ce țări să fie folosite ca noduri de tranzit.",
+      "category": "Rutare"
+    },
+    "spn/trustNodes": {
+      "name": "Noduri de încredere",
+      "description": "Specifică în care noduri ale comunității să ai încredere suplimentară.",
+      "category": "Rutare"
+    },
+    "spn/usagePolicy": {
+      "name": "Reguli SPN",
+      "description": "Personalizează ce site-uri web să fie rutate prin SPN.",
+      "category": "Generale"
+    },
+    "spn/use": {
+      "name": "Folosește SPN",
+      "description": "Protejează traficul de rețea cu Safing Privacy Network.",
+      "category": "Generale"
+    },
+    "spn/useCommunityNodes": {
+      "name": "Folosește noduri ale comunității",
+      "description": "Folosește noduri (servere) care nu sunt operate de Safing.",
+      "category": "Rutare"
+    },
+    "template/language": {
+      "name": "Limbă",
+      "description": "Setează limba pentru șablonul [TEMPLATE]"
+    },
+    "filter/excludePaths": {
+      "name": "Foldere excluse",
+      "description": "Programele pornite din aceste foldere sau din subfolderele lor ocolesc complet filtrul de confidențialitate: fără solicitări, fără blocări și fără filtrare DNS.",
+      "category": "Avansate"
+    }
+  },
+  "ui": {}
+}

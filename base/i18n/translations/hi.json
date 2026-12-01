@@ -1,0 +1,386 @@
+{
+  "config": {
+    "core/apiKeys": {
+      "name": "API कुंजियाँ",
+      "description": "API तक विशेष पहुँच के लिए API कुंजियाँ तय करें।",
+      "category": "डेवलपर मोड"
+    },
+    "core/automaticIntelUpdates": {
+      "name": "इंटेलिजेंस डेटा के स्वतः अपडेट",
+      "description": "इंटेलिजेंस डेटा के अपडेट अपने आप जाँचें और डाउनलोड करें।",
+      "category": "अपडेट"
+    },
+    "core/automaticUpdates": {
+      "name": "सॉफ़्टवेयर के स्वतः अपडेट",
+      "description": "सॉफ़्टवेयर अपडेट अपने आप जाँचें और डाउनलोड करें।",
+      "category": "अपडेट"
+    },
+    "core/devMode": {
+      "name": "डेवलपर मोड",
+      "description": "डेवलपर मोड में सुरक्षा प्रतिबंध हटाए या ढीले किए जाते हैं।",
+      "category": "डेवलपर मोड"
+    },
+    "core/enableProcessDetection": {
+      "name": "प्रोसेस पहचान",
+      "description": "नेटवर्क ट्रैफ़िक को प्रोसेस से जोड़कर दिखाएँ।",
+      "category": "डेवलपर मोड"
+    },
+    "core/expertiseLevel": {
+      "name": "इंटरफ़ेस मोड",
+      "description": "दिखाए जाने वाले सेटिंग्स और जानकारी की मात्रा तय करें।",
+      "category": "इंटरफ़ेस"
+    },
+    "core/listenAddress": {
+      "name": "API सुनने का पता",
+      "description": "वह IP पता और पोर्ट जहाँ आंतरिक API सुनता है।",
+      "category": "डेवलपर मोड"
+    },
+    "core/locale": {
+      "name": "समय और तारीख़ का प्रारूप",
+      "description": "इंटरफ़ेस के लिए समय और तारीख़ का प्रारूप सेट करें।",
+      "category": "इंटरफ़ेस"
+    },
+    "core/log/level": {
+      "name": "लॉग स्तर",
+      "description": "लॉग का विस्तार-स्तर चुनें।",
+      "category": "डेवलपर मोड"
+    },
+    "core/metrics/comment": {
+      "name": "मेट्रिक्स टिप्पणी",
+      "description": "मेट्रिक्स के लिए टिप्पणी लेबल तय करें।",
+      "category": "मेट्रिक्स"
+    },
+    "core/metrics/instance": {
+      "name": "मेट्रिक्स इंस्टेंस",
+      "description": "सभी निर्यात मेट्रिक्स के लिए prometheus इंस्टेंस लेबल तय करें।",
+      "category": "मेट्रिक्स"
+    },
+    "core/metrics/push": {
+      "name": "मेट्रिक्स भेजें",
+      "description": "इस URL पर prometheus प्रारूप में मेट्रिक्स भेजें।",
+      "category": "मेट्रिक्स"
+    },
+    "core/networkService": {
+      "name": "नेटवर्क सेवा",
+      "description": "Portmaster को नेटवर्क सेवा के रूप में इस्तेमाल करें।",
+      "category": "नेटवर्क सेवा"
+    },
+    "core/releaseChannel": {
+      "name": "रिलीज़ चैनल",
+      "description": "सबसे स्थिर अनुभव के लिए Stable चुनें।",
+      "category": "अपडेट"
+    },
+    "core/releaseLevel": {
+      "name": "फ़ीचर स्थिरता",
+      "description": "तय करें कि अस्थिर फ़ीचर आज़माने हैं या नहीं।",
+      "category": "अपडेट"
+    },
+    "core/updateChannel": {
+      "name": "अपडेट चैनल",
+      "description": "सॉफ़्टवेयर अपडेट कहाँ से लें: स्थानीयकृत Portmaster RUS संस्करण, आधिकारिक Safing संस्करण, या बिल्कुल नहीं।",
+      "category": "अपडेट"
+    },
+    "core/useSystemNotifications": {
+      "name": "डेस्कटॉप सूचनाएँ",
+      "description": "Portmaster ऐप के अलावा डेस्कटॉप पर भी सूचनाएँ भेजें।",
+      "category": "इंटरफ़ेस"
+    },
+    "dns/dontResolveSpecialDomains": {
+      "name": "अनधिकृत TLD ब्लॉक करें",
+      "description": ".onion, .i2p, .loki, .bit, .eth और अन्य अनधिकृत डोमेन ब्लॉक करें।",
+      "category": "नाम रिज़ॉल्यूशन"
+    },
+    "dns/listenAddress": {
+      "name": "आंतरिक DNS सर्वर का पता",
+      "description": "वह IP पता और पोर्ट जहाँ आंतरिक DNS सर्वर सुनता है।",
+      "category": "डेवलपर मोड"
+    },
+    "dns/nameserverRetryRate": {
+      "name": "विफल DNS सर्वर फिर आज़माएँ",
+      "description": "विफल DNS सर्वर को कितने सेकंड बाद फिर आज़माना है।",
+      "category": "सर्वर"
+    },
+    "dns/nameservers": {
+      "name": "DNS सर्वर",
+      "description": "DNS अनुरोध हल करने के लिए इस्तेमाल होने वाले DNS सर्वर।",
+      "category": "सर्वर"
+    },
+    "dns/noAssignedNameservers": {
+      "name": "सिस्टम DNS अनदेखा करें",
+      "description": "सिस्टम या नेटवर्क में सेट किए गए DNS सर्वर अनदेखा करें।",
+      "category": "सर्वर"
+    },
+    "dns/noInsecureProtocols": {
+      "name": "केवल सुरक्षित DNS",
+      "description": "असुरक्षित प्रोटोकॉल यानी सामान्य DNS से कभी हल न करें।",
+      "category": "नाम रिज़ॉल्यूशन"
+    },
+    "dns/noMulticastDNS": {
+      "name": "Multicast DNS अनदेखा करें",
+      "description": "Multicast DNS से हल न करें।",
+      "category": "नाम रिज़ॉल्यूशन"
+    },
+    "dns/useStaleCache": {
+      "name": "DNS कैश इस्तेमाल करें",
+      "description": "एंट्री की अवधि बीत जाने पर भी DNS कैश इस्तेमाल करें।",
+      "category": "नाम रिज़ॉल्यूशन"
+    },
+    "filter/askTimeout": {
+      "name": "प्रॉम्प्ट टाइमआउट",
+      "description": "Portmaster किसी प्रॉम्प्ट के जवाब का कितनी देर तक इंतज़ार करे।",
+      "category": "सामान्य"
+    },
+    "filter/askWithSystemNotifications": {
+      "name": "डेस्कटॉप पर प्रॉम्प्ट",
+      "description": "ऐप के अलावा डेस्कटॉप पर भी प्रॉम्प्ट भेजें।",
+      "category": "सामान्य"
+    },
+    "filter/blockInbound": {
+      "name": "आने वाले कनेक्शन ब्लॉक करें",
+      "description": "LAN या इंटरनेट से आपके डिवाइस की ओर बनने वाले कनेक्शन।",
+      "category": "कनेक्शन प्रकार"
+    },
+    "filter/blockInternet": {
+      "name": "इंटरनेट ब्लॉक करें",
+      "description": "इंटरनेट से आने-जाने वाले सभी कनेक्शन ब्लॉक करें।",
+      "category": "नेटवर्क दायरा"
+    },
+    "filter/blockLAN": {
+      "name": "LAN ब्लॉक करें",
+      "description": "लोकल नेटवर्क से आने-जाने वाले सभी कनेक्शन ब्लॉक करें।",
+      "category": "नेटवर्क दायरा"
+    },
+    "filter/blockLocal": {
+      "name": "Localhost ब्लॉक करें",
+      "description": "आपके डिवाइस के भीतर के सभी कनेक्शन ब्लॉक करें।",
+      "category": "नेटवर्क दायरा"
+    },
+    "filter/blockP2P": {
+      "name": "P2P ब्लॉक करें",
+      "description": "सीधे किसी IP पते से बनने वाले कनेक्शन ब्लॉक करें।",
+      "category": "कनेक्शन प्रकार"
+    },
+    "filter/customListFile": {
+      "name": "कस्टम फ़िल्टर सूची",
+      "description": "कस्टम फ़िल्टर सूची की फ़ाइल पथ (.txt) दें।",
+      "category": "फ़िल्टर सूचियाँ"
+    },
+    "filter/defaultAction": {
+      "name": "डिफ़ॉल्ट नेटवर्क क्रिया",
+      "description": "जब कोई अन्य नियम कनेक्शन की अनुमति या ब्लॉक नहीं देता, तब यह क्रिया लागू होती है।",
+      "category": "सामान्य"
+    },
+    "filter/disableAutoPermit": {
+      "name": "ऑटो-अनुमति बंद करें",
+      "description": "ऑटो-अनुमति ऐप और कनेक्शन गंतव्य के बीच संबंध खोजती है।",
+      "category": "उन्नत"
+    },
+    "filter/dnsQueryInterception": {
+      "name": "सहज DNS एकीकरण",
+      "description": "भटकी हुई DNS क्वेरी पकड़कर Portmaster के आंतरिक DNS सर्वर पर भेजें।",
+      "category": "उन्नत"
+    },
+    "filter/domainHeuristics": {
+      "name": "डोमेन ह्यूरिस्टिक्स",
+      "description": "संदिग्ध डोमेन नाम जाँचकर ब्लॉक करें।",
+      "category": "DNS फ़िल्टरिंग"
+    },
+    "filter/enable": {
+      "name": "प्राइवेसी फ़िल्टर चालू करें",
+      "description": "प्राइवेसी फ़िल्टर चालू करें। बंद होने पर इसकी सभी सुरक्षाएँ पूरी तरह अक्षम रहती हैं।",
+      "category": "सामान्य"
+    },
+    "filter/endpoints": {
+      "name": "बाहर जाने वाले नियम",
+      "description": "बाहर जाने वाले नेटवर्क कनेक्शन पर लागू नियम।",
+      "category": "नियम"
+    },
+    "filter/includeCNAMEs": {
+      "name": "डोमेन उपनाम ब्लॉक करें",
+      "description": "अगर हल किया गया CNAME (उपनाम) किसी नियम से ब्लॉक है तो डोमेन ब्लॉक करें।",
+      "category": "DNS फ़िल्टरिंग"
+    },
+    "filter/includeSubdomains": {
+      "name": "फ़िल्टर सूची के सबडोमेन ब्लॉक करें",
+      "description": "चुनी गई फ़िल्टर सूचियों की प्रविष्टियों के सभी सबडोमेन भी ब्लॉक करें।",
+      "category": "फ़िल्टर सूचियाँ"
+    },
+    "filter/lists": {
+      "name": "फ़िल्टर सूचियाँ",
+      "description": "चालू फ़िल्टर सूचियों से मेल खाने वाले कनेक्शन ब्लॉक करें।",
+      "category": "फ़िल्टर सूचियाँ"
+    },
+    "filter/permanentVerdicts": {
+      "name": "स्थायी निर्णय",
+      "description": "इन निर्णयों को स्थायी करने से प्रदर्शन काफ़ी बढ़ता है।",
+      "category": "उन्नत"
+    },
+    "filter/preventBypassing": {
+      "name": "DNS बायपास रोकें",
+      "description": "ऐप्स को Portmaster के सुरक्षित DNS से बचने से रोकें।",
+      "category": "उन्नत"
+    },
+    "filter/removeBlockedDNS": {
+      "name": "ब्लॉक IP अस्वीकार करें",
+      "description": "DNS उत्तर से ब्लॉक किए गए IP पते सीधे अस्वीकार करें।",
+      "category": "DNS फ़िल्टरिंग"
+    },
+    "filter/removeOutOfScopeDNS": {
+      "name": "Split-View DNS",
+      "description": "सार्वजनिक DNS उत्तरों से निजी IP पते अस्वीकार करें।",
+      "category": "DNS फ़िल्टरिंग"
+    },
+    "filter/serviceEndpoints": {
+      "name": "अंदर आने वाले नियम",
+      "description": "अंदर आने वाले नेटवर्क कनेक्शन पर लागू नियम।",
+      "category": "नियम"
+    },
+    "history/enable": {
+      "name": "नेटवर्क इतिहास",
+      "description": "कनेक्शन डेटाबेस में सहेजें ताकि बाद में देख और खोज सकें।",
+      "category": "सामान्य"
+    },
+    "history/keep": {
+      "name": "इतिहास कितने दिन रखें",
+      "description": "नेटवर्क इतिहास डेटा कितने दिन तक रखा जाए।",
+      "category": "सामान्य"
+    },
+    "splittun/enable": {
+      "name": "Split Tunnel मॉड्यूल",
+      "description": "Split Tunnel मॉड्यूल शुरू करें। बंद होने पर इस डिवाइस पर Split Tunnel पूरी तरह अक्षम रहता है।",
+      "category": "सामान्य"
+    },
+    "splittun/networkInterface": {
+      "name": "नेटवर्क इंटरफ़ेस",
+      "description": "वह नेटवर्क इंटरफ़ेस तय करें जिससे Split Tunnel का ट्रैफ़िक भेजा जाए। इसे इंटरफ़ेस के नाम से (जैसे “Ethernet”, “Wi-Fi”, “wlan0”), इंटरफ़ेस के IP पते से (जैसे “192.168.1.1”, “10.0.0.1”) या इंटरफ़ेस के MAC पते से (जैसे “00:1A:2B:3C:4D:5E”, “01:23:45:67:89:AB”) दें।\n\nखाली छोड़ने पर Portmaster खुद भौतिक नेटवर्क इंटरफ़ेस पहचानकर वर्चुअल VPN इंटरफ़ेस अनदेखा करेगा, जिससे VPN टनल से बचने में मदद मिलती है। अगर खाली मान अपेक्षा के अनुसार काम न करे, तो इंटरफ़ेस मैन्युअल रूप से दें।\n\nमहत्वपूर्ण: अगर नेटवर्क इंटरफ़ेस पहचाना न जा सके या अनुपलब्ध हो जाए, तो कनेक्शन टूट जाएगा।\n\nमहत्वपूर्ण: SPN का Split Tunnel पर प्राथमिकता है। SPN के साथ Split Tunnel इस्तेमाल करने के लिए SPN को हर ऐप के लिए सेट करें या ऐसे अपवाद बनाएँ जो Split Tunnel को प्रभावी होने दें।",
+      "category": "सामान्य"
+    },
+    "splittun/usagePolicy": {
+      "name": "Split Tunnel नियम",
+      "description": "तय करें कि कौन-से कनेक्शन Split Tunnel से भेजे जाएँ और कौन-से नहीं। यह केवल तब सक्रिय है जब “Use Split Tunnel” चालू हो।\n\nमहत्वपूर्ण: SPN का Split Tunnel पर प्राथमिकता है। SPN के साथ Split Tunnel इस्तेमाल करने के लिए SPN को हर ऐप के लिए सेट करें या ऐसे अपवाद बनाएँ जो Split Tunnel को प्रभावी होने दें।",
+      "category": "सामान्य"
+    },
+    "splittun/use": {
+      "name": "Split Tunnel इस्तेमाल करें",
+      "description": "खास ट्रैफ़िक को सिस्टम की डिफ़ॉल्ट रूटिंग को बायपास करते हुए दूसरे नेटवर्क इंटरफ़ेस से भेजें (कुछ ऐप्स को VPN से बाहर रखने के लिए उपयोगी)।\n\nइसे चालू करने पर, अगर “नेटवर्क इंटरफ़ेस” खाली है, तो Portmaster ट्रैफ़िक को डिफ़ॉल्ट भौतिक नेटवर्क इंटरफ़ेस से भेजने की कोशिश करेगा।\n\nमहत्वपूर्ण: SPN का Split Tunnel पर प्राथमिकता है। SPN के साथ Split Tunnel इस्तेमाल करने के लिए SPN को हर ऐप के लिए सेट करें या ऐसे अपवाद बनाएँ जो Split Tunnel को प्रभावी होने दें।",
+      "category": "सामान्य"
+    },
+    "spn/dnsExitPolicy": {
+      "name": "DNS एग्ज़िट नोड नियम",
+      "description": "DNS एग्ज़िट नोड के रूप में इस्तेमाल होने वाले देश चुनें।",
+      "category": "रूटिंग"
+    },
+    "spn/enable": {
+      "name": "SPN मॉड्यूल",
+      "description": "Safing Privacy Network मॉड्यूल शुरू करें।",
+      "category": "सामान्य"
+    },
+    "spn/exitHubPolicy": {
+      "name": "एग्ज़िट नोड नियम",
+      "description": "आपके एग्ज़िट नोड के लिए इस्तेमाल होने वाले देश चुनें।",
+      "category": "रूटिंग"
+    },
+    "spn/homePolicy": {
+      "name": "होम नोड नियम",
+      "description": "आपके होम नोड के लिए इस्तेमाल होने वाले देश चुनें।",
+      "category": "रूटिंग"
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "अनएन्क्रिप्टेड कनेक्शन अनुमति",
+      "description": "घोषित करें कि यह हब अनएन्क्रिप्टेड कनेक्शन संभाल सकता है, जैसा क्लाइंट तय करते हैं।"
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "केवल घोषित IP से",
+      "description": "केवल घोषित IP पतों से (उन्हीं पर बाइंड करके) कनेक्ट करें।"
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "संपर्क पता",
+      "description": "संपर्क पता जहाँ हब ऑपरेटर से संपर्क किया जा सके।"
+    },
+    "spn/publicHub/contactService": {
+      "name": "संपर्क सेवा",
+      "description": "संपर्क पता जिस सेवा से जुड़ा है, अगर वह ईमेल नहीं है।"
+    },
+    "spn/publicHub/datacenter": {
+      "name": "डेटा सेंटर",
+      "description": "जिस डेटा सेंटर में यह हब होस्ट है, उसका पहचानकर्ता।"
+    },
+    "spn/publicHub/entry": {
+      "name": "एंट्री",
+      "description": "एंट्री नीति तय करें। प्रारूप एंडपॉइंट सूचियों जैसा है। डिफ़ॉल्ट: अनुमति।"
+    },
+    "spn/publicHub/exit": {
+      "name": "एग्ज़िट",
+      "description": "एग्ज़िट नीति तय करें। प्रारूप एंडपॉइंट सूचियों जैसा है। डिफ़ॉल्ट: अनुमति।"
+    },
+    "spn/publicHub/group": {
+      "name": "समूह",
+      "description": "हब समूह जिसमें यह हब शामिल है।"
+    },
+    "spn/publicHub/hosters": {
+      "name": "होस्टर",
+      "description": "इस हब को होस्ट करने में शामिल सभी संस्थाएँ और संगठन।"
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "इस हब का IPv4 पता। दुनिया भर से पहुँच योग्य होना चाहिए।"
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "इस हब का IPv6 पता। दुनिया भर से पहुँच योग्य होना चाहिए।"
+    },
+    "spn/publicHub/name": {
+      "name": "नाम",
+      "description": "हब का पढ़ने में आसान नाम।"
+    },
+    "spn/publicHub/transports": {
+      "name": "ट्रांसपोर्ट",
+      "description": "इस हब द्वारा समर्थित ट्रांसपोर्ट की सूची।"
+    },
+    "spn/routingAlgorithm": {
+      "name": "SPN रूटिंग एल्गोरिदम",
+      "description": "SPN के ज़रिए अपने कनेक्शन की रूटिंग एल्गोरिदम चुनें।",
+      "category": "रूटिंग"
+    },
+    "spn/specialAccessCode": {
+      "name": "SPN विशेष कोड",
+      "description": "विशेष एक्सेस कोड परीक्षण के लिए SPN पहुँच देते हैं।",
+      "category": "उन्नत"
+    },
+    "spn/transitHubPolicy": {
+      "name": "ट्रांज़िट नोड नियम",
+      "description": "कौन-से देश ट्रांज़िट नोड के रूप में इस्तेमाल हों, यह तय करें।",
+      "category": "रूटिंग"
+    },
+    "spn/trustNodes": {
+      "name": "भरोसेमंद नोड",
+      "description": "किन समुदाय नोड पर अतिरिक्त भरोसा करना है।",
+      "category": "रूटिंग"
+    },
+    "spn/usagePolicy": {
+      "name": "SPN नियम",
+      "description": "कौन-सी वेबसाइटें SPN से रूट हों, यह तय करें।",
+      "category": "सामान्य"
+    },
+    "spn/use": {
+      "name": "SPN इस्तेमाल करें",
+      "description": "Safing Privacy Network से नेटवर्क ट्रैफ़िक सुरक्षित रखें।",
+      "category": "सामान्य"
+    },
+    "spn/useCommunityNodes": {
+      "name": "समुदाय नोड",
+      "description": "ऐसे नोड (सर्वर) इस्तेमाल करें जिन्हें Safing खुद नहीं चलाता।",
+      "category": "रूटिंग"
+    },
+    "template/language": {
+      "name": "भाषा",
+      "description": "टेम्पलेट की भाषा सेट करता है।"
+    },
+    "filter/excludePaths": {
+      "name": "बहिष्कृत फ़ोल्डर",
+      "description": "इन फ़ोल्डरों या इनके सबफ़ोल्डरों से शुरू होने वाले प्रोग्राम प्राइवेसी फ़िल्टर को पूरी तरह बायपास करते हैं: कोई प्रॉम्प्ट नहीं, कोई ब्लॉक नहीं और कोई DNS फ़िल्टरिंग नहीं।",
+      "category": "उन्नत"
+    }
+  },
+  "ui": {}
+}

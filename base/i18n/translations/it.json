@@ -1,0 +1,386 @@
+{
+  "config": {
+    "core/apiKeys": {
+      "name": "Chiavi API",
+      "description": "Definisci le chiavi API per l'accesso privilegiato all'API.",
+      "category": "Sviluppo"
+    },
+    "core/automaticIntelUpdates": {
+      "name": "Aggiornamenti automatici dei dati di intelligence",
+      "description": "Controlla e scarica automaticamente gli aggiornamenti dei dati di intelligence.",
+      "category": "Aggiornamenti"
+    },
+    "core/automaticUpdates": {
+      "name": "Aggiornamenti automatici del software",
+      "description": "Controlla e scarica automaticamente gli aggiornamenti del software.",
+      "category": "Aggiornamenti"
+    },
+    "core/devMode": {
+      "name": "Modalità sviluppo",
+      "description": "In modalità sviluppo le restrizioni di sicurezza vengono allentate.",
+      "category": "Sviluppo"
+    },
+    "core/enableProcessDetection": {
+      "name": "Rilevamento dei processi",
+      "description": "Questa opzione consente di associare il traffico di rete ai processi.",
+      "category": "Sviluppo"
+    },
+    "core/expertiseLevel": {
+      "name": "Modalità dell'interfaccia",
+      "description": "Controlla la quantità predefinita di impostazioni e informazioni mostrate.",
+      "category": "Interfaccia"
+    },
+    "core/listenAddress": {
+      "name": "Indirizzo di ascolto API",
+      "description": "Definisce l'indirizzo IP e la porta su cui è in ascolto l'API interna.",
+      "category": "Sviluppo"
+    },
+    "core/locale": {
+      "name": "Formato di data e ora",
+      "description": "Configura il formato di data e ora per l'interfaccia.",
+      "category": "Interfaccia"
+    },
+    "core/log/level": {
+      "name": "Livello di log",
+      "description": "Configura il livello di registrazione dei log.",
+      "category": "Sviluppo"
+    },
+    "core/metrics/comment": {
+      "name": "Etichetta di commento delle metriche",
+      "description": "Definisce un'etichetta di commento per le metriche.",
+      "category": "Metriche"
+    },
+    "core/metrics/instance": {
+      "name": "Nome dell'istanza delle metriche",
+      "description": "Definisce l'etichetta dell'istanza prometheus per tutte le metriche esportate.",
+      "category": "Metriche"
+    },
+    "core/metrics/push": {
+      "name": "Invio delle metriche Prometheus",
+      "description": "Invia le metriche a questo URL nel formato prometheus.",
+      "category": "Metriche"
+    },
+    "core/networkService": {
+      "name": "Servizio di rete",
+      "description": "Usa Portmaster come servizio di rete.",
+      "category": "Servizio di rete"
+    },
+    "core/releaseChannel": {
+      "name": "Canale di rilascio",
+      "description": "Usa \"Stable\" per la migliore esperienza.",
+      "category": "Aggiornamenti"
+    },
+    "core/releaseLevel": {
+      "name": "Stabilità delle funzioni",
+      "description": "Decidi se vuoi sperimentare con funzioni instabili.",
+      "category": "Aggiornamenti"
+    },
+    "core/updateChannel": {
+      "name": "Canale di aggiornamento",
+      "description": "Da dove provengono gli aggiornamenti software: le release localizzate di Portmaster RUS, le release ufficiali Safing o nessuna delle due.",
+      "category": "Aggiornamenti"
+    },
+    "core/useSystemNotifications": {
+      "name": "Notifiche desktop",
+      "description": "Oltre a mostrare le notifiche nell'app Portmaster, inviale anche al desktop.",
+      "category": "Interfaccia"
+    },
+    "dns/dontResolveSpecialDomains": {
+      "name": "Blocca i TLD non ufficiali",
+      "description": "Blocca .onion, .i2p, .loki, .bit, .eth e altri domini non ufficiali.",
+      "category": "Risoluzione dei nomi"
+    },
+    "dns/listenAddress": {
+      "name": "Indirizzo di ascolto del server DNS interno",
+      "description": "Definisce l'indirizzo IP e la porta su cui è in ascolto il server DNS interno.",
+      "category": "Sviluppo"
+    },
+    "dns/nameserverRetryRate": {
+      "name": "Riprova i server DNS non funzionanti",
+      "description": "Intervallo in secondi con cui riprovare un server DNS non funzionante.",
+      "category": "Server"
+    },
+    "dns/nameservers": {
+      "name": "Server DNS",
+      "description": "Server DNS da usare per risolvere le richieste DNS.",
+      "category": "Server"
+    },
+    "dns/noAssignedNameservers": {
+      "name": "Ignora i server di sistema/rete",
+      "description": "Ignora i server DNS configurati nel sistema o nella rete.",
+      "category": "Server"
+    },
+    "dns/noInsecureProtocols": {
+      "name": "Solo protocolli sicuri",
+      "description": "Non risolvere mai con protocolli non sicuri, ad esempio DNS in chiaro.",
+      "category": "Risoluzione dei nomi"
+    },
+    "dns/noMulticastDNS": {
+      "name": "Ignora Multicast DNS",
+      "description": "Non risolvere tramite Multicast DNS.",
+      "category": "Risoluzione dei nomi"
+    },
+    "dns/useStaleCache": {
+      "name": "Usa sempre la cache DNS",
+      "description": "Usa sempre la cache DNS, anche se le voci sono scadute.",
+      "category": "Risoluzione dei nomi"
+    },
+    "filter/askTimeout": {
+      "name": "Timeout delle richieste",
+      "description": "Quanto tempo Portmaster attende una risposta a una notifica di richiesta.",
+      "category": "Generali"
+    },
+    "filter/askWithSystemNotifications": {
+      "name": "Notifiche desktop delle richieste",
+      "description": "Oltre a mostrare le notifiche di richiesta nell'app Portmaster, inviale anche al desktop.",
+      "category": "Generali"
+    },
+    "filter/blockInbound": {
+      "name": "Blocca forzatamente le connessioni in ingresso",
+      "description": "Connessioni avviate verso il tuo dispositivo dalla LAN o da Internet.",
+      "category": "Tipi di connessione"
+    },
+    "filter/blockInternet": {
+      "name": "Blocca forzatamente l'accesso a Internet",
+      "description": "Blocca forzatamente le connessioni da e verso Internet.",
+      "category": "Ambito di rete"
+    },
+    "filter/blockLAN": {
+      "name": "Blocca forzatamente la LAN",
+      "description": "Blocca forzatamente tutte le connessioni da e verso la rete locale.",
+      "category": "Ambito di rete"
+    },
+    "filter/blockLocal": {
+      "name": "Blocca forzatamente le connessioni locali al dispositivo",
+      "description": "Blocca forzatamente tutte le connessioni interne al tuo dispositivo.",
+      "category": "Ambito di rete"
+    },
+    "filter/blockP2P": {
+      "name": "Blocca forzatamente le connessioni P2P/dirette",
+      "description": "Sono connessioni stabilite direttamente verso un indirizzo IP.",
+      "category": "Tipi di connessione"
+    },
+    "filter/customListFile": {
+      "name": "Lista di filtro personalizzata",
+      "description": "Specifica il percorso del file di una lista di filtro personalizzata (.txt).",
+      "category": "Liste di filtro"
+    },
+    "filter/defaultAction": {
+      "name": "Azione di rete predefinita",
+      "description": "L'azione di rete predefinita si applica quando nient'altro consente o blocca una connessione.",
+      "category": "Generali"
+    },
+    "filter/disableAutoPermit": {
+      "name": "Disattiva il consenso automatico",
+      "description": "Il consenso automatico cerca una relazione tra un'app e la destinazione di una connessione.",
+      "category": "Avanzate"
+    },
+    "filter/dnsQueryInterception": {
+      "name": "Integrazione DNS trasparente",
+      "description": "Intercetta e reindirizza le query DNS fuori controllo al server DNS interno di Portmaster.",
+      "category": "Avanzate"
+    },
+    "filter/domainHeuristics": {
+      "name": "Attiva le euristiche sui domini",
+      "description": "Controlla i nomi di dominio sospetti e li blocca.",
+      "category": "Filtraggio DNS"
+    },
+    "filter/enable": {
+      "name": "Attiva il filtro privacy",
+      "description": "Attiva il filtro privacy. Se disattivato, tutte le protezioni del filtro privacy sono completamente disabilitate.",
+      "category": "Generali"
+    },
+    "filter/endpoints": {
+      "name": "Regole in uscita",
+      "description": "Regole applicate alle connessioni di rete in uscita.",
+      "category": "Regole"
+    },
+    "filter/includeCNAMEs": {
+      "name": "Blocca gli alias di dominio",
+      "description": "Blocca un dominio se un CNAME (alias) risolto è bloccato da una regola.",
+      "category": "Filtraggio DNS"
+    },
+    "filter/includeSubdomains": {
+      "name": "Blocca i sottodomini delle voci delle liste",
+      "description": "Blocca inoltre tutti i sottodomini delle voci nelle liste di filtro selezionate.",
+      "category": "Liste di filtro"
+    },
+    "filter/lists": {
+      "name": "Liste di filtro",
+      "description": "Blocca le connessioni che corrispondono alle liste di filtro attive.",
+      "category": "Liste di filtro"
+    },
+    "filter/permanentVerdicts": {
+      "name": "Verdetti permanenti",
+      "description": "Rendere permanenti questi verdetti aumenta notevolmente le prestazioni.",
+      "category": "Avanzate"
+    },
+    "filter/preventBypassing": {
+      "name": "Blocca l'aggiramento del DNS sicuro",
+      "description": "Impedisci alle app di aggirare il resolver DNS sicuro di Portmaster.",
+      "category": "Avanzate"
+    },
+    "filter/removeBlockedDNS": {
+      "name": "Rifiuta gli IP bloccati",
+      "description": "Rifiuta gli indirizzi IP bloccati direttamente dalla risposta DNS.",
+      "category": "Filtraggio DNS"
+    },
+    "filter/removeOutOfScopeDNS": {
+      "name": "Applica la separazione globale/privata",
+      "description": "Rifiuta gli indirizzi IP privati nelle risposte DNS pubbliche.",
+      "category": "Filtraggio DNS"
+    },
+    "filter/serviceEndpoints": {
+      "name": "Regole in entrata",
+      "description": "Regole applicate alle connessioni di rete in entrata.",
+      "category": "Regole"
+    },
+    "history/enable": {
+      "name": "Attiva la cronologia di rete",
+      "description": "Salva le connessioni in un database per poterle vedere e cercare in seguito.",
+      "category": "Generali"
+    },
+    "history/keep": {
+      "name": "Conserva la cronologia di rete",
+      "description": "Specifica per quanti giorni conservare i dati della cronologia di rete.",
+      "category": "Generali"
+    },
+    "splittun/enable": {
+      "name": "Modulo Split Tunnel",
+      "description": "Avvia il modulo Split Tunnel. Se disattivato, la funzionalità Split Tunnel è completamente disabilitata su questo dispositivo.",
+      "category": "Generali"
+    },
+    "splittun/networkInterface": {
+      "name": "Interfaccia di rete",
+      "description": "Specifica l'interfaccia di rete attraverso cui instradare il traffico dello Split Tunnel. Puoi definirla tramite:\n- Nome dell'interfaccia: \"Ethernet\", \"Wi-Fi\", \"wlan0\", ecc.\n- Indirizzo IP dell'interfaccia: \"192.168.1.1\", \"10.0.0.1\", ecc.\n- Indirizzo MAC dell'interfaccia: \"00:1A:2B:3C:4D:5E\", \"01:23:45:67:89:AB\", ecc.\n\nLascia vuoto per far rilevare a Portmaster l'interfaccia di rete fisica e ignorare le interfacce VPN virtuali. Questo aiuta ad aggirare i tunnel VPN. Per una maggiore affidabilità puoi specificare l'interfaccia manualmente se il valore vuoto non funziona come previsto.\n\nImportante: la connessione verrà interrotta se l'interfaccia di rete non può essere rilevata o diventa non disponibile.\n\nImportante: SPN ha la precedenza sullo Split Tunnel. Per usare Split Tunnel con SPN, configura SPN per singola app o definisci eccezioni che permettano allo Split Tunnel di avere effetto.",
+      "category": "Generali"
+    },
+    "splittun/usagePolicy": {
+      "name": "Regole Split Tunnel",
+      "description": "Personalizza le regole su quali connessioni devono o non devono passare per lo Split Tunnel. Attive solo se \"Usa Split Tunnel\" è abilitato.\n\nImportante: SPN ha la precedenza sullo Split Tunnel. Per usare Split Tunnel con SPN, configura SPN per singola app o definisci eccezioni che permettano allo Split Tunnel di avere effetto.",
+      "category": "Generali"
+    },
+    "splittun/use": {
+      "name": "Usa Split Tunnel",
+      "description": "Instrada traffico specifico attraverso un'altra interfaccia di rete, aggirando l'instradamento predefinito del sistema (utile per evitare le VPN per determinate app).\n\nQuando abiliti questa opzione e il campo Interfaccia di rete è vuoto, Portmaster proverà a instradare il tuo traffico attraverso l'interfaccia di rete fisica predefinita.\n\nImportante: SPN ha la precedenza sullo Split Tunnel. Per usare Split Tunnel con SPN, configura SPN per singola app o definisci eccezioni che permettano allo Split Tunnel di avere effetto.",
+      "category": "Generali"
+    },
+    "spn/dnsExitPolicy": {
+      "name": "Regole dei nodi di uscita DNS",
+      "description": "Personalizza quali Paesi usare come nodi di uscita DNS.",
+      "category": "Routing"
+    },
+    "spn/enable": {
+      "name": "Modulo SPN",
+      "description": "Avvia il modulo Safing Privacy Network.",
+      "category": "Generali"
+    },
+    "spn/exitHubPolicy": {
+      "name": "Regole dei nodi di uscita",
+      "description": "Personalizza quali Paesi usare per i tuoi nodi di uscita.",
+      "category": "Routing"
+    },
+    "spn/homePolicy": {
+      "name": "Regole del nodo di casa",
+      "description": "Personalizza quali Paesi usare per il tuo nodo di casa.",
+      "category": "Routing"
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "Consenti connessioni non crittografate",
+      "description": "Dichiara che questo Hub è disponibile a gestire connessioni non crittografate, come rilevato dai client."
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "Connettiti solo dagli IP pubblicizzati",
+      "description": "Connettiti (e collegati) solo dagli indirizzi IP pubblicizzati."
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "Indirizzo di contatto",
+      "description": "Indirizzo di contatto tramite cui raggiungere l'operatore dell'Hub."
+    },
+    "spn/publicHub/contactService": {
+      "name": "Servizio di contatto",
+      "description": "Nome del servizio a cui corrisponde l'indirizzo di contatto, se non è un'email."
+    },
+    "spn/publicHub/datacenter": {
+      "name": "Data center",
+      "description": "Identificativo del data center in cui è ospitato questo Hub."
+    },
+    "spn/publicHub/entry": {
+      "name": "Ingresso",
+      "description": "Definisci una politica di ingresso. Il formato è lo stesso degli elenchi di endpoint. Il valore predefinito è consentire."
+    },
+    "spn/publicHub/exit": {
+      "name": "Uscita",
+      "description": "Definisci una politica di uscita. Il formato è lo stesso degli elenchi di endpoint. Il valore predefinito è consentire."
+    },
+    "spn/publicHub/group": {
+      "name": "Gruppo",
+      "description": "Nome del gruppo di hub a cui appartiene questo Hub."
+    },
+    "spn/publicHub/hosters": {
+      "name": "Hosting provider",
+      "description": "Elenco di tutte le entità e organizzazioni coinvolte nell'hosting di questo Hub."
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "Indirizzo IPv4 di questo Hub. Deve essere raggiungibile a livello globale."
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "Indirizzo IPv6 di questo Hub. Deve essere raggiungibile a livello globale."
+    },
+    "spn/publicHub/name": {
+      "name": "Nome",
+      "description": "Nome leggibile di questo Hub."
+    },
+    "spn/publicHub/transports": {
+      "name": "Trasporti",
+      "description": "Elenco dei trasporti supportati da questo Hub."
+    },
+    "spn/routingAlgorithm": {
+      "name": "Scegli l'algoritmo di instradamento SPN",
+      "description": "Scegli l'algoritmo di instradamento per le tue connessioni tramite SPN.",
+      "category": "Routing"
+    },
+    "spn/specialAccessCode": {
+      "name": "Codice di accesso speciale",
+      "description": "I codici di accesso speciali concedono l'accesso a SPN per i test.",
+      "category": "Avanzate"
+    },
+    "spn/transitHubPolicy": {
+      "name": "Regole dei nodi di transito",
+      "description": "Personalizza quali Paesi usare come nodi di transito.",
+      "category": "Routing"
+    },
+    "spn/trustNodes": {
+      "name": "Nodi fidati",
+      "description": "Specifica a quali nodi della community dare fiducia aggiuntiva.",
+      "category": "Routing"
+    },
+    "spn/usagePolicy": {
+      "name": "Regole SPN",
+      "description": "Personalizza quali siti web instradare tramite SPN.",
+      "category": "Generali"
+    },
+    "spn/use": {
+      "name": "Usa SPN",
+      "description": "Proteggi il traffico di rete con Safing Privacy Network.",
+      "category": "Generali"
+    },
+    "spn/useCommunityNodes": {
+      "name": "Usa i nodi della community",
+      "description": "Usa nodi (server) non gestiti direttamente da Safing.",
+      "category": "Routing"
+    },
+    "template/language": {
+      "name": "Lingua",
+      "description": "Imposta la lingua per il template [TEMPLATE]"
+    },
+    "filter/excludePaths": {
+      "name": "Cartelle escluse",
+      "description": "I programmi avviati da queste cartelle o dalle loro sottocartelle aggirano completamente il filtro privacy: nessuna richiesta, nessun blocco e nessun filtraggio DNS.",
+      "category": "Avanzate"
+    }
+  },
+  "ui": {}
+}

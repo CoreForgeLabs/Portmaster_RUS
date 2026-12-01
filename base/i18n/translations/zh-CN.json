@@ -1,0 +1,386 @@
+{
+  "config": {
+    "core/apiKeys": {
+      "name": "API 密钥",
+      "description": "定义用于特权访问 API 的密钥。",
+      "category": "开发"
+    },
+    "core/automaticIntelUpdates": {
+      "name": "情报数据自动更新",
+      "description": "自动检查并下载情报数据更新。",
+      "category": "更新"
+    },
+    "core/automaticUpdates": {
+      "name": "软件自动更新",
+      "description": "自动检查并下载软件更新。",
+      "category": "更新"
+    },
+    "core/devMode": {
+      "name": "开发者模式",
+      "description": "在开发者模式下，安全限制会被解除或放宽。",
+      "category": "开发"
+    },
+    "core/enableProcessDetection": {
+      "name": "进程识别",
+      "description": "将网络流量关联到具体进程。",
+      "category": "开发"
+    },
+    "core/expertiseLevel": {
+      "name": "界面模式",
+      "description": "调整显示的设置与信息数量。",
+      "category": "界面"
+    },
+    "core/listenAddress": {
+      "name": "API 监听地址",
+      "description": "内部 API 监听的 IP 地址和端口。",
+      "category": "开发"
+    },
+    "core/locale": {
+      "name": "时间与日期格式",
+      "description": "设置界面的时间和日期格式。",
+      "category": "界面"
+    },
+    "core/log/level": {
+      "name": "日志级别",
+      "description": "选择日志的详细程度。",
+      "category": "开发"
+    },
+    "core/metrics/comment": {
+      "name": "指标注释",
+      "description": "为指标定义注释标签。",
+      "category": "指标"
+    },
+    "core/metrics/instance": {
+      "name": "指标实例",
+      "description": "为所有导出的指标定义 prometheus 实例标签。",
+      "category": "指标"
+    },
+    "core/metrics/push": {
+      "name": "推送指标",
+      "description": "以 prometheus 格式把指标推送到该 URL。",
+      "category": "指标"
+    },
+    "core/networkService": {
+      "name": "网络服务",
+      "description": "将 Portmaster 作为网络服务使用。",
+      "category": "网络服务"
+    },
+    "core/releaseChannel": {
+      "name": "发布通道",
+      "description": "想要最稳定的体验就选 Stable。",
+      "category": "更新"
+    },
+    "core/releaseLevel": {
+      "name": "功能稳定性",
+      "description": "决定是否试用不稳定的功能。",
+      "category": "更新"
+    },
+    "core/updateChannel": {
+      "name": "更新通道",
+      "description": "软件更新的来源：本地化的 Portmaster RUS 版本、官方 Safing 版本或完全不更新。",
+      "category": "更新"
+    },
+    "core/useSystemNotifications": {
+      "name": "桌面通知",
+      "description": "除 Portmaster 应用内，也向桌面发送通知。",
+      "category": "界面"
+    },
+    "dns/dontResolveSpecialDomains": {
+      "name": "阻止非官方 TLD",
+      "description": "阻止 .onion、.i2p、.loki、.bit、.eth 等非官方域名。",
+      "category": "域名解析"
+    },
+    "dns/listenAddress": {
+      "name": "内部 DNS 监听地址",
+      "description": "内部 DNS 服务器监听的 IP 地址和端口。",
+      "category": "开发"
+    },
+    "dns/nameserverRetryRate": {
+      "name": "重试失败的 DNS",
+      "description": "失败 DNS 服务器的重试间隔（秒）。",
+      "category": "服务器"
+    },
+    "dns/nameservers": {
+      "name": "DNS 服务器",
+      "description": "用于解析 DNS 请求的 DNS 服务器。",
+      "category": "服务器"
+    },
+    "dns/noAssignedNameservers": {
+      "name": "忽略系统 DNS",
+      "description": "忽略系统或网络中配置的 DNS 服务器。",
+      "category": "服务器"
+    },
+    "dns/noInsecureProtocols": {
+      "name": "仅使用安全协议",
+      "description": "绝不使用普通 DNS 等不安全协议进行解析。",
+      "category": "域名解析"
+    },
+    "dns/noMulticastDNS": {
+      "name": "忽略多播 DNS",
+      "description": "不使用 Multicast DNS 解析。",
+      "category": "域名解析"
+    },
+    "dns/useStaleCache": {
+      "name": "使用 DNS 缓存",
+      "description": "即使条目已过期也使用 DNS 缓存。",
+      "category": "域名解析"
+    },
+    "filter/askTimeout": {
+      "name": "询问超时",
+      "description": "Portmaster 等待询问通知回复的时长。",
+      "category": "常规"
+    },
+    "filter/askWithSystemNotifications": {
+      "name": "桌面询问通知",
+      "description": "除应用内外，也向桌面发送询问通知。",
+      "category": "常规"
+    },
+    "filter/blockInbound": {
+      "name": "强制阻止入站连接",
+      "description": "从局域网或互联网发往本机的连接。",
+      "category": "连接类型"
+    },
+    "filter/blockInternet": {
+      "name": "强制阻止互联网",
+      "description": "阻止与互联网之间的所有连接。",
+      "category": "网络范围"
+    },
+    "filter/blockLAN": {
+      "name": "强制阻止局域网",
+      "description": "阻止与局域网之间的所有连接。",
+      "category": "网络范围"
+    },
+    "filter/blockLocal": {
+      "name": "强制阻止本机连接",
+      "description": "阻止本机内部的所有连接。",
+      "category": "网络范围"
+    },
+    "filter/blockP2P": {
+      "name": "强制阻止 P2P",
+      "description": "直接与某个 IP 地址建立的连接。",
+      "category": "连接类型"
+    },
+    "filter/customListFile": {
+      "name": "自定义过滤列表",
+      "description": "指定自定义过滤列表文件（.txt）的路径。",
+      "category": "过滤列表"
+    },
+    "filter/defaultAction": {
+      "name": "默认网络动作",
+      "description": "当其他规则都没有允许或阻止该连接时生效。",
+      "category": "常规"
+    },
+    "filter/disableAutoPermit": {
+      "name": "禁用自动允许",
+      "description": "自动允许会查找应用与连接目标之间的关联。",
+      "category": "高级"
+    },
+    "filter/dnsQueryInterception": {
+      "name": "无缝 DNS 集成",
+      "description": "拦截误发的 DNS 查询并转发到 Portmaster 内部 DNS 服务器。",
+      "category": "高级"
+    },
+    "filter/domainHeuristics": {
+      "name": "域名启发式检查",
+      "description": "检查可疑域名并予以阻止。",
+      "category": "DNS 过滤"
+    },
+    "filter/enable": {
+      "name": "启用隐私过滤器",
+      "description": "启用隐私过滤器。关闭后所有保护功能都会被完全停用。",
+      "category": "常规"
+    },
+    "filter/endpoints": {
+      "name": "出站规则",
+      "description": "适用于出站网络连接的规则。",
+      "category": "规则"
+    },
+    "filter/includeCNAMEs": {
+      "name": "阻止域名别名",
+      "description": "如果解析出的 CNAME（别名）被规则阻止，则同时阻止该域名。",
+      "category": "DNS 过滤"
+    },
+    "filter/includeSubdomains": {
+      "name": "阻止过滤列表的子域",
+      "description": "同时阻止所选过滤列表中条目的所有子域。",
+      "category": "过滤列表"
+    },
+    "filter/lists": {
+      "name": "过滤列表",
+      "description": "阻止匹配已启用过滤列表的连接。",
+      "category": "过滤列表"
+    },
+    "filter/permanentVerdicts": {
+      "name": "永久判定",
+      "description": "将这些判定设为永久可显著提升性能。",
+      "category": "高级"
+    },
+    "filter/preventBypassing": {
+      "name": "阻止绕过安全 DNS",
+      "description": "阻止应用绕过 Portmaster 的安全 DNS 解析器。",
+      "category": "高级"
+    },
+    "filter/removeBlockedDNS": {
+      "name": "拒绝被阻止的 IP",
+      "description": "直接从 DNS 响应中拒绝被阻止的 IP 地址。",
+      "category": "DNS 过滤"
+    },
+    "filter/removeOutOfScopeDNS": {
+      "name": "Split-View DNS",
+      "description": "从公共 DNS 响应中拒绝私有 IP 地址。",
+      "category": "DNS 过滤"
+    },
+    "filter/serviceEndpoints": {
+      "name": "入站规则",
+      "description": "适用于入站网络连接的规则。",
+      "category": "规则"
+    },
+    "history/enable": {
+      "name": "网络历史",
+      "description": "将连接保存到数据库，便于之后查看和搜索。",
+      "category": "常规"
+    },
+    "history/keep": {
+      "name": "历史保存天数",
+      "description": "网络历史数据保留的天数。",
+      "category": "常规"
+    },
+    "splittun/enable": {
+      "name": "Split Tunnel 模块",
+      "description": "启动 Split Tunnel 模块。关闭后本机上的 Split Tunnel 功能将完全停用。",
+      "category": "常规"
+    },
+    "splittun/networkInterface": {
+      "name": "网络接口",
+      "description": "指定 Split Tunnel 流量使用的网络接口。可以用接口名称（如 “Ethernet”“Wi-Fi”“wlan0”）、接口 IP 地址（如 “192.168.1.1”“10.0.0.1”）或接口 MAC 地址（如 “00:1A:2B:3C:4D:5E”“01:23:45:67:89:AB”）指定。\n\n留空时 Portmaster 会自动识别物理网络接口并忽略虚拟 VPN 接口，这有助于绕过 VPN 隧道。如果留空效果不符合预期，可手动指定接口。\n\n重要：如果无法识别网络接口或接口变为不可用，连接将被断开。\n\n重要：SPN 优先于 Split Tunnel。要在 SPN 下使用 Split Tunnel，请按应用单独配置 SPN，或定义允许 Split Tunnel 生效的例外。",
+      "category": "常规"
+    },
+    "splittun/usagePolicy": {
+      "name": "Split Tunnel 规则",
+      "description": "自定义哪些连接走 Split Tunnel、哪些不走。仅在「使用 Split Tunnel」开启时生效。\n\n重要：SPN 优先于 Split Tunnel。要在 SPN 下使用 Split Tunnel，请按应用单独配置 SPN，或定义允许 Split Tunnel 生效的例外。",
+      "category": "常规"
+    },
+    "splittun/use": {
+      "name": "使用 Split Tunnel",
+      "description": "让指定流量绕过系统默认路由，改走其他网络接口（适合让某些应用不经过 VPN）。\n\n开启此项且「网络接口」留空时，Portmaster 会尝试通过默认物理接口发送流量。\n\n重要：SPN 优先于 Split Tunnel。要在 SPN 下使用 Split Tunnel，请按应用单独配置 SPN，或定义允许 Split Tunnel 生效的例外。",
+      "category": "常规"
+    },
+    "spn/dnsExitPolicy": {
+      "name": "DNS 出口节点规则",
+      "description": "自定义用作 DNS 出口节点的国家。",
+      "category": "路由"
+    },
+    "spn/enable": {
+      "name": "SPN 模块",
+      "description": "启动 Safing Privacy Network 模块。",
+      "category": "常规"
+    },
+    "spn/exitHubPolicy": {
+      "name": "出口节点规则",
+      "description": "自定义用作出口节点的国家。",
+      "category": "路由"
+    },
+    "spn/homePolicy": {
+      "name": "家庭节点规则",
+      "description": "自定义用作家庭节点的国家。",
+      "category": "路由"
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "允许未加密连接",
+      "description": "宣告该 Hub 可处理客户端检测到的未加密连接。"
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "仅从公布 IP 连接",
+      "description": "仅从公布的 IP 地址发起连接（绑定）。"
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "联系地址",
+      "description": "可联系到 Hub 运营者的地址。"
+    },
+    "spn/publicHub/contactService": {
+      "name": "联系服务",
+      "description": "当联系地址不是电子邮件时，它所对应的服务名称。"
+    },
+    "spn/publicHub/datacenter": {
+      "name": "数据中心",
+      "description": "该 Hub 所在数据中心的标识。"
+    },
+    "spn/publicHub/entry": {
+      "name": "入口",
+      "description": "定义入口策略。格式与端点列表相同。默认允许。"
+    },
+    "spn/publicHub/exit": {
+      "name": "出口",
+      "description": "定义出口策略。格式与端点列表相同。默认允许。"
+    },
+    "spn/publicHub/group": {
+      "name": "分组",
+      "description": "该 Hub 所属的 Hub 分组名称。"
+    },
+    "spn/publicHub/hosters": {
+      "name": "托管方",
+      "description": "参与托管该 Hub 的所有机构与组织。"
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "该 Hub 的 IPv4 地址，必须可全球访问。"
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "该 Hub 的 IPv6 地址，必须可全球访问。"
+    },
+    "spn/publicHub/name": {
+      "name": "名称",
+      "description": "该 Hub 的易读名称。"
+    },
+    "spn/publicHub/transports": {
+      "name": "传输方式",
+      "description": "该 Hub 支持的传输方式列表。"
+    },
+    "spn/routingAlgorithm": {
+      "name": "选择 SPN 路由算法",
+      "description": "选择通过 SPN 连接时使用的路由算法。",
+      "category": "路由"
+    },
+    "spn/specialAccessCode": {
+      "name": "SPN 特殊访问码",
+      "description": "特殊访问码可用于测试性访问 SPN。",
+      "category": "高级"
+    },
+    "spn/transitHubPolicy": {
+      "name": "中转节点规则",
+      "description": "自定义用作中转节点的国家。",
+      "category": "路由"
+    },
+    "spn/trustNodes": {
+      "name": "信任节点",
+      "description": "指定额外信任的社区节点。",
+      "category": "路由"
+    },
+    "spn/usagePolicy": {
+      "name": "SPN 规则",
+      "description": "自定义哪些网站通过 SPN 路由。",
+      "category": "常规"
+    },
+    "spn/use": {
+      "name": "使用 SPN",
+      "description": "通过 Safing Privacy Network 保护网络流量。",
+      "category": "常规"
+    },
+    "spn/useCommunityNodes": {
+      "name": "社区节点",
+      "description": "使用并非由 Safing 自己运营的节点（服务器）。",
+      "category": "路由"
+    },
+    "template/language": {
+      "name": "语言",
+      "description": "设置模板的语言。"
+    },
+    "filter/excludePaths": {
+      "name": "排除文件夹",
+      "description": "从这些文件夹及其子文件夹启动的程序会完全绕过隐私过滤器：不会询问、不会阻止，也不做 DNS 过滤。",
+      "category": "高级"
+    }
+  },
+  "ui": {}
+}

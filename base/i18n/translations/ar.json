@@ -1,0 +1,386 @@
+{
+  "config": {
+    "core/apiKeys": {
+      "name": "مفاتيح API",
+      "description": "حدّد مفاتيح API للوصول المميّز إلى API.",
+      "category": "التطوير"
+    },
+    "core/automaticIntelUpdates": {
+      "name": "تحديثات بيانات الاستخبارات تلقائيًا",
+      "description": "تحقّق من تحديثات بيانات الاستخبارات ونزّلها تلقائيًا.",
+      "category": "التحديثات"
+    },
+    "core/automaticUpdates": {
+      "name": "تحديثات البرنامج تلقائيًا",
+      "description": "تحقّق من تحديثات البرنامج ونزّلها تلقائيًا.",
+      "category": "التحديثات"
+    },
+    "core/devMode": {
+      "name": "وضع المطوّر",
+      "description": "في وضع المطوّر تُرفع قيود الأمان أو تُخفَّف.",
+      "category": "التطوير"
+    },
+    "core/enableProcessDetection": {
+      "name": "التعرّف على العمليات",
+      "description": "إسناد حركة الشبكة إلى العمليات.",
+      "category": "التطوير"
+    },
+    "core/expertiseLevel": {
+      "name": "وضع الواجهة",
+      "description": "تحكّم في مقدار الإعدادات والمعلومات المعروضة.",
+      "category": "الواجهة"
+    },
+    "core/listenAddress": {
+      "name": "عنوان استماع API",
+      "description": "عنوان IP والمنفذ الذي يستمع عليه API الداخلي.",
+      "category": "التطوير"
+    },
+    "core/locale": {
+      "name": "تنسيق الوقت والتاريخ",
+      "description": "يضبط تنسيق الوقت والتاريخ في الواجهة.",
+      "category": "الواجهة"
+    },
+    "core/log/level": {
+      "name": "مستوى السجل",
+      "description": "اختر مستوى تفصيل السجل.",
+      "category": "التطوير"
+    },
+    "core/metrics/comment": {
+      "name": "تعليق المقاييس",
+      "description": "حدّد وسم تعليق للمقاييس.",
+      "category": "المقاييس"
+    },
+    "core/metrics/instance": {
+      "name": "نسخة المقاييس",
+      "description": "حدّد وسم نسخة prometheus لكل المقاييس المصدّرة.",
+      "category": "المقاييس"
+    },
+    "core/metrics/push": {
+      "name": "إرسال المقاييس",
+      "description": "أرسل المقاييس إلى هذا URL بصيغة prometheus.",
+      "category": "المقاييس"
+    },
+    "core/networkService": {
+      "name": "خدمة الشبكة",
+      "description": "استخدم Portmaster كخدمة شبكة.",
+      "category": "خدمة الشبكة"
+    },
+    "core/releaseChannel": {
+      "name": "قناة الإصدار",
+      "description": "اختر Stable لأفضل استقرار.",
+      "category": "التحديثات"
+    },
+    "core/releaseLevel": {
+      "name": "استقرار الميزات",
+      "description": "قرّر إن كنت تريد تجربة ميزات غير مستقرة.",
+      "category": "التحديثات"
+    },
+    "core/updateChannel": {
+      "name": "قناة التحديث",
+      "description": "من أين تأتي تحديثات البرنامج: إصدارات Portmaster RUS المترجمة، أو إصدارات Safing الرسمية، أو بلا تحديث إطلاقًا.",
+      "category": "التحديثات"
+    },
+    "core/useSystemNotifications": {
+      "name": "إشعارات سطح المكتب",
+      "description": "أرسل الإشعارات إلى سطح المكتب إضافةً إلى تطبيق Portmaster.",
+      "category": "الواجهة"
+    },
+    "dns/dontResolveSpecialDomains": {
+      "name": "حظر النطاقات العليا غير الرسمية",
+      "description": "احظر .onion و.i2p و.loki و.bit و.eth وغيرها من النطاقات غير الرسمية.",
+      "category": "تحليل الأسماء"
+    },
+    "dns/listenAddress": {
+      "name": "عنوان خادم DNS الداخلي",
+      "description": "عنوان IP والمنفذ الذي يستمع عليه خادم DNS الداخلي.",
+      "category": "التطوير"
+    },
+    "dns/nameserverRetryRate": {
+      "name": "إعادة محاولة خوادم DNS الفاشلة",
+      "description": "المدة بالثواني بين محاولات إعادة الاتصال بخادم DNS الفاشل.",
+      "category": "الخوادم"
+    },
+    "dns/nameservers": {
+      "name": "خوادم DNS",
+      "description": "خوادم DNS المستخدمة لتحليل طلبات DNS.",
+      "category": "الخوادم"
+    },
+    "dns/noAssignedNameservers": {
+      "name": "تجاهل خوادم النظام",
+      "description": "تجاهل خوادم DNS المضبوطة في النظام أو الشبكة.",
+      "category": "الخوادم"
+    },
+    "dns/noInsecureProtocols": {
+      "name": "بروتوكولات آمنة فقط",
+      "description": "لا تُحلّ أبدًا عبر بروتوكولات غير آمنة، مثل DNS العادي.",
+      "category": "تحليل الأسماء"
+    },
+    "dns/noMulticastDNS": {
+      "name": "تجاهل Multicast DNS",
+      "description": "لا تُحلّ باستخدام Multicast DNS.",
+      "category": "تحليل الأسماء"
+    },
+    "dns/useStaleCache": {
+      "name": "استخدام ذاكرة DNS المؤقتة",
+      "description": "استخدم ذاكرة DNS المؤقتة دائمًا حتى لو انتهت صلاحية الإدخالات.",
+      "category": "تحليل الأسماء"
+    },
+    "filter/askTimeout": {
+      "name": "مهلة الطلب",
+      "description": "كم ينتظر Portmaster ردًّا على إشعار طلب.",
+      "category": "عام"
+    },
+    "filter/askWithSystemNotifications": {
+      "name": "طلبات على سطح المكتب",
+      "description": "أرسل الطلبات إلى سطح المكتب إضافةً إلى التطبيق.",
+      "category": "عام"
+    },
+    "filter/blockInbound": {
+      "name": "حظر الاتصالات الواردة",
+      "description": "الاتصالات المتّجهة إلى جهازك من الشبكة المحلية أو الإنترنت.",
+      "category": "أنواع الاتصال"
+    },
+    "filter/blockInternet": {
+      "name": "حظر الإنترنت",
+      "description": "احظر جميع الاتصالات من الإنترنت وإليه.",
+      "category": "نطاق الشبكة"
+    },
+    "filter/blockLAN": {
+      "name": "حظر الشبكة المحلية",
+      "description": "احظر جميع الاتصالات من الشبكة المحلية وإليها.",
+      "category": "نطاق الشبكة"
+    },
+    "filter/blockLocal": {
+      "name": "حظر الاتصالات الداخلية",
+      "description": "احظر جميع الاتصالات الداخلية على جهازك.",
+      "category": "نطاق الشبكة"
+    },
+    "filter/blockP2P": {
+      "name": "حظر اتصالات P2P",
+      "description": "هي اتصالات تُقام مباشرةً مع عنوان IP.",
+      "category": "أنواع الاتصال"
+    },
+    "filter/customListFile": {
+      "name": "قائمة تصفية مخصّصة",
+      "description": "حدّد مسار ملف قائمة تصفية مخصّصة (.txt).",
+      "category": "قوائم التصفية"
+    },
+    "filter/defaultAction": {
+      "name": "إجراء الشبكة الافتراضي",
+      "description": "يُطبَّق الإجراء الافتراضي عندما لا يسمح شيء آخر بالاتصال أو يحظره.",
+      "category": "عام"
+    },
+    "filter/disableAutoPermit": {
+      "name": "تعطيل السماح التلقائي",
+      "description": "يبحث السماح التلقائي عن علاقة بين التطبيق ووجهة الاتصال.",
+      "category": "متقدم"
+    },
+    "filter/dnsQueryInterception": {
+      "name": "تكامل DNS السلس",
+      "description": "اعترض طلبات DNS الشاردة وأعد توجيهها إلى خادم DNS الداخلي في Portmaster.",
+      "category": "متقدم"
+    },
+    "filter/domainHeuristics": {
+      "name": "استدلالات النطاقات",
+      "description": "افحص أسماء النطاقات المشبوهة واحظرها.",
+      "category": "تصفية DNS"
+    },
+    "filter/enable": {
+      "name": "تفعيل مرشّح الخصوصية",
+      "description": "فعّل مرشّح الخصوصية. عند إيقافه تُعطَّل كل حمايات المرشّح بالكامل.",
+      "category": "عام"
+    },
+    "filter/endpoints": {
+      "name": "قواعد الصادرة",
+      "description": "قواعد تنطبق على اتصالات الشبكة الصادرة.",
+      "category": "القواعد"
+    },
+    "filter/includeCNAMEs": {
+      "name": "حظر أسماء النطاقات المستعارة",
+      "description": "احظر النطاق إذا كان CNAME المحلَّل (الاسم المستعار) محظورًا بقاعدة.",
+      "category": "تصفية DNS"
+    },
+    "filter/includeSubdomains": {
+      "name": "حظر النطاقات الفرعية",
+      "description": "احظر أيضًا جميع النطاقات الفرعية لمدخلات قوائم التصفية المحدّدة.",
+      "category": "قوائم التصفية"
+    },
+    "filter/lists": {
+      "name": "قوائم التصفية",
+      "description": "احظر الاتصالات المطابقة لقوائم التصفية المفعّلة.",
+      "category": "قوائم التصفية"
+    },
+    "filter/permanentVerdicts": {
+      "name": "أحكام دائمة",
+      "description": "جعل هذه الأحكام دائمة يمنح تحسّنًا كبيرًا في الأداء.",
+      "category": "متقدم"
+    },
+    "filter/preventBypassing": {
+      "name": "منع تجاوز DNS",
+      "description": "امنع التطبيقات من تجاوز محلّل DNS الآمن في Portmaster.",
+      "category": "متقدم"
+    },
+    "filter/removeBlockedDNS": {
+      "name": "رفض عناوين IP المحظورة",
+      "description": "ارفض عناوين IP المحظورة مباشرةً من رد DNS.",
+      "category": "تصفية DNS"
+    },
+    "filter/removeOutOfScopeDNS": {
+      "name": "تقسيم العرض في DNS",
+      "description": "ارفض عناوين IP الخاصة من ردود DNS العامة.",
+      "category": "تصفية DNS"
+    },
+    "filter/serviceEndpoints": {
+      "name": "قواعد الواردة",
+      "description": "قواعد تنطبق على اتصالات الشبكة الواردة.",
+      "category": "القواعد"
+    },
+    "history/enable": {
+      "name": "سجل الشبكة",
+      "description": "احفظ الاتصالات في قاعدة بيانات لعرضها والبحث فيها لاحقًا.",
+      "category": "عام"
+    },
+    "history/keep": {
+      "name": "مدة حفظ السجل",
+      "description": "حدّد عدد أيام حفظ بيانات سجل الشبكة.",
+      "category": "عام"
+    },
+    "splittun/enable": {
+      "name": "وحدة Split Tunnel",
+      "description": "شغّل وحدة Split Tunnel. عند إيقافها تُعطَّل وظائف Split Tunnel بالكامل على هذا الجهاز.",
+      "category": "عام"
+    },
+    "splittun/networkInterface": {
+      "name": "واجهة الشبكة",
+      "description": "حدّد واجهة الشبكة التي يُوجَّه عبرها مرور Split Tunnel. يمكنك تعريفها باسم الواجهة (مثل “Ethernet” أو “Wi-Fi” أو “wlan0”)، أو بعنوان IP للواجهة (مثل “192.168.1.1” أو “10.0.0.1”)، أو بعنوان MAC للواجهة (مثل “00:1A:2B:3C:4D:5E” أو “01:23:45:67:89:AB”).\n\nاتركه فارغًا ليكتشف Portmaster الواجهة الفيزيائية ويتجاهل واجهات VPN الافتراضية، وهذا يساعد على تجاوز أنفاق VPN. وإن لم يعمل الحقل الفارغ كما تتوقع، فحدّد الواجهة يدويًا.\n\nمهم: سيُقطع الاتصال إذا تعذّر اكتشاف واجهة الشبكة أو أصبحت غير متاحة.\n\nمهم: SPN له الأولوية على Split Tunnel. لاستخدام Split Tunnel مع SPN، اضبط SPN لكل تطبيق على حدة أو حدّد استثناءات تسمح بتأثير Split Tunnel.",
+      "category": "عام"
+    },
+    "splittun/usagePolicy": {
+      "name": "قواعد Split Tunnel",
+      "description": "خصّص قواعد أي الاتصالات تُوجَّه عبر Split Tunnel وأيها لا. فعّالة فقط عند تفعيل “Use Split Tunnel”.\n\nمهم: SPN له الأولوية على Split Tunnel. لاستخدام Split Tunnel مع SPN، اضبط SPN لكل تطبيق على حدة أو حدّد استثناءات تسمح بتأثير Split Tunnel.",
+      "category": "عام"
+    },
+    "splittun/use": {
+      "name": "استخدام Split Tunnel",
+      "description": "وجّه مرورًا معيّنًا عبر واجهة شبكة أخرى بتجاوز توجيه النظام الافتراضي (مفيد لإبقاء بعض التطبيقات خارج VPN).\n\nعند تفعيله مع ترك خيار “واجهة الشبكة” فارغًا، سيحاول Portmaster توجيه مرورك عبر الواجهة الفيزيائية الافتراضية.\n\nمهم: SPN له الأولوية على Split Tunnel. لاستخدام Split Tunnel مع SPN، اضبط SPN لكل تطبيق على حدة أو حدّد استثناءات تسمح بتأثير Split Tunnel.",
+      "category": "عام"
+    },
+    "spn/dnsExitPolicy": {
+      "name": "قواعد عقدة خروج DNS",
+      "description": "خصّص البلدان المستخدمة كعُقد خروج DNS.",
+      "category": "التوجيه"
+    },
+    "spn/enable": {
+      "name": "وحدة SPN",
+      "description": "شغّل وحدة Safing Privacy Network.",
+      "category": "عام"
+    },
+    "spn/exitHubPolicy": {
+      "name": "قواعد عقدة الخروج",
+      "description": "خصّص البلدان المستخدمة لعُقد الخروج لديك.",
+      "category": "التوجيه"
+    },
+    "spn/homePolicy": {
+      "name": "قواعد العقدة الرئيسية",
+      "description": "خصّص البلدان المستخدمة لعقدتك الرئيسية.",
+      "category": "التوجيه"
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "السماح بالاتصالات غير المشفّرة",
+      "description": "أعلن أن هذا الـ Hub يستقبل اتصالات غير مشفّرة كما يكتشفه العملاء."
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "فقط من عناوين IP المعلنة",
+      "description": "اتصل (وارتبط) فقط بعناوين IP المعلنة."
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "عنوان التواصل",
+      "description": "عنوان التواصل الذي يمكن الوصول إلى مشغّل الـ Hub عنده."
+    },
+    "spn/publicHub/contactService": {
+      "name": "خدمة التواصل",
+      "description": "اسم الخدمة التي يخصّها عنوان التواصل إن لم تكن بريدًا إلكترونيًا."
+    },
+    "spn/publicHub/datacenter": {
+      "name": "مركز البيانات",
+      "description": "معرّف مركز البيانات الذي يُستضاف فيه هذا الـ Hub."
+    },
+    "spn/publicHub/entry": {
+      "name": "الدخول",
+      "description": "حدّد سياسة دخول. الصيغة نفسها المستخدمة في قوائم نقاط النهاية. الافتراضي: السماح."
+    },
+    "spn/publicHub/exit": {
+      "name": "الخروج",
+      "description": "حدّد سياسة خروج. الصيغة نفسها المستخدمة في قوائم نقاط النهاية. الافتراضي: السماح."
+    },
+    "spn/publicHub/group": {
+      "name": "المجموعة",
+      "description": "اسم مجموعة الـ Hub التي ينتمي إليها هذا الـ Hub."
+    },
+    "spn/publicHub/hosters": {
+      "name": "المستضيفون",
+      "description": "قائمة بجميع الجهات والمؤسسات المشاركة في استضافة هذا الـ Hub."
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "عنوان IPv4 لهذا الـ Hub، ويجب أن يكون متاحًا عالميًا."
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "عنوان IPv6 لهذا الـ Hub، ويجب أن يكون متاحًا عالميًا."
+    },
+    "spn/publicHub/name": {
+      "name": "الاسم",
+      "description": "اسم مقروء لهذا الـ Hub."
+    },
+    "spn/publicHub/transports": {
+      "name": "الوسائط",
+      "description": "قائمة الوسائط التي يدعمها هذا الـ Hub."
+    },
+    "spn/routingAlgorithm": {
+      "name": "اختيار خوارزمية SPN",
+      "description": "اختر خوارزمية التوجيه لاتصالاتك عبر SPN.",
+      "category": "التوجيه"
+    },
+    "spn/specialAccessCode": {
+      "name": "رمز وصول SPN",
+      "description": "رموز الوصول الخاصة تمنح وصولًا إلى SPN للاختبار.",
+      "category": "متقدم"
+    },
+    "spn/transitHubPolicy": {
+      "name": "قواعد العقد العابرة",
+      "description": "خصّص البلدان المستخدمة كعقد عابرة.",
+      "category": "التوجيه"
+    },
+    "spn/trustNodes": {
+      "name": "عقد موثوقة",
+      "description": "حدّد عقد المجتمع التي تريد الوثوق بها إضافةً.",
+      "category": "التوجيه"
+    },
+    "spn/usagePolicy": {
+      "name": "قواعد SPN",
+      "description": "خصّص المواقع التي تُوجَّه عبر SPN.",
+      "category": "عام"
+    },
+    "spn/use": {
+      "name": "استخدام SPN",
+      "description": "احمِ مرور الشبكة باستخدام Safing Privacy Network.",
+      "category": "عام"
+    },
+    "spn/useCommunityNodes": {
+      "name": "عقد المجتمع",
+      "description": "استخدم عقدًا (خوادم) لا تشغّلها Safing بنفسها.",
+      "category": "التوجيه"
+    },
+    "template/language": {
+      "name": "اللغة",
+      "description": "يضبط لغة القالب."
+    },
+    "filter/excludePaths": {
+      "name": "المجلدات المستثناة",
+      "description": "البرامج التي تبدأ من هذه المجلدات أو مجلداتها الفرعية تتجاوز مرشّح الخصوصية بالكامل: بلا طلبات وبلا حظر وبلا تصفية DNS.",
+      "category": "متقدم"
+    }
+  },
+  "ui": {}
+}

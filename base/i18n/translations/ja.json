@@ -1,0 +1,386 @@
+{
+  "config": {
+    "core/apiKeys": {
+      "name": "API キー",
+      "description": "API への特権アクセス用の API キーを定義します。",
+      "category": "開発"
+    },
+    "core/automaticIntelUpdates": {
+      "name": "インテリジェンスデータの自動更新",
+      "description": "インテリジェンスデータの更新を自動で確認してダウンロードします。",
+      "category": "アップデート"
+    },
+    "core/automaticUpdates": {
+      "name": "ソフトウェアの自動更新",
+      "description": "ソフトウェア更新を自動で確認してダウンロードします。",
+      "category": "アップデート"
+    },
+    "core/devMode": {
+      "name": "開発モード",
+      "description": "開発モードではセキュリティ制限が解除・緩和されます。",
+      "category": "開発"
+    },
+    "core/enableProcessDetection": {
+      "name": "プロセス検出",
+      "description": "ネットワークトラフィックをプロセスに対応付けます。",
+      "category": "開発"
+    },
+    "core/expertiseLevel": {
+      "name": "UI モード",
+      "description": "表示する設定と情報の量を調整します。",
+      "category": "インターフェース"
+    },
+    "core/listenAddress": {
+      "name": "API 待受アドレス",
+      "description": "内部 API が待ち受ける IP アドレスとポート。",
+      "category": "開発"
+    },
+    "core/locale": {
+      "name": "日時の書式",
+      "description": "UI の時刻と日付の書式を設定します。",
+      "category": "インターフェース"
+    },
+    "core/log/level": {
+      "name": "ログレベル",
+      "description": "ログの詳細レベルを選びます。",
+      "category": "開発"
+    },
+    "core/metrics/comment": {
+      "name": "メトリクスのコメント",
+      "description": "メトリクス用のコメントラベルを定義します。",
+      "category": "メトリクス"
+    },
+    "core/metrics/instance": {
+      "name": "メトリクスのインスタンス",
+      "description": "エクスポートする全メトリクスの prometheus インスタンスラベルを定義します。",
+      "category": "メトリクス"
+    },
+    "core/metrics/push": {
+      "name": "メトリクスの送信",
+      "description": "この URL に prometheus 形式でメトリクスを送信します。",
+      "category": "メトリクス"
+    },
+    "core/networkService": {
+      "name": "ネットワークサービス",
+      "description": "Portmaster をネットワークサービスとして使用します。",
+      "category": "ネットワークサービス"
+    },
+    "core/releaseChannel": {
+      "name": "リリースチャンネル",
+      "description": "最も安定した体験には Stable を選びます。",
+      "category": "アップデート"
+    },
+    "core/releaseLevel": {
+      "name": "機能の安定性",
+      "description": "不安定な機能を試すかどうかを決めます。",
+      "category": "アップデート"
+    },
+    "core/updateChannel": {
+      "name": "更新チャンネル",
+      "description": "ソフトウェア更新の取得元：ローカライズ版 Portmaster RUS、公式 Safing 版、または更新しない。",
+      "category": "アップデート"
+    },
+    "core/useSystemNotifications": {
+      "name": "デスクトップ通知",
+      "description": "Portmaster アプリに加えてデスクトップにも通知を送ります。",
+      "category": "インターフェース"
+    },
+    "dns/dontResolveSpecialDomains": {
+      "name": "非公式 TLD をブロック",
+      "description": ".onion、.i2p、.loki、.bit、.eth などの非公式ドメインをブロックします。",
+      "category": "名前解決"
+    },
+    "dns/listenAddress": {
+      "name": "内部 DNS 待受アドレス",
+      "description": "内部 DNS サーバーが待ち受ける IP アドレスとポート。",
+      "category": "開発"
+    },
+    "dns/nameserverRetryRate": {
+      "name": "失敗した DNS の再試行",
+      "description": "失敗した DNS サーバーを再試行する間隔（秒）。",
+      "category": "サーバー"
+    },
+    "dns/nameservers": {
+      "name": "DNS サーバー",
+      "description": "DNS 要求の解決に使う DNS サーバー。",
+      "category": "サーバー"
+    },
+    "dns/noAssignedNameservers": {
+      "name": "システム DNS を無視",
+      "description": "システムやネットワークで設定された DNS サーバーを無視します。",
+      "category": "サーバー"
+    },
+    "dns/noInsecureProtocols": {
+      "name": "安全なプロトコルのみ",
+      "description": "平文 DNS など安全でないプロトコルでは解決しません。",
+      "category": "名前解決"
+    },
+    "dns/noMulticastDNS": {
+      "name": "マルチキャスト DNS を無視",
+      "description": "Multicast DNS を使った解決を行いません。",
+      "category": "名前解決"
+    },
+    "dns/useStaleCache": {
+      "name": "DNS キャッシュを使用",
+      "description": "期限切れのエントリでも DNS キャッシュを使います。",
+      "category": "名前解決"
+    },
+    "filter/askTimeout": {
+      "name": "プロンプトのタイムアウト",
+      "description": "確認プロンプトへの返答を Portmaster が待つ時間。",
+      "category": "一般"
+    },
+    "filter/askWithSystemNotifications": {
+      "name": "デスクトップにも確認を表示",
+      "description": "アプリに加えてデスクトップにも確認を送ります。",
+      "category": "一般"
+    },
+    "filter/blockInbound": {
+      "name": "着信接続をブロック",
+      "description": "LAN やインターネットから端末へ向かう接続。",
+      "category": "接続タイプ"
+    },
+    "filter/blockInternet": {
+      "name": "インターネットをブロック",
+      "description": "インターネットとの間のすべての接続をブロックします。",
+      "category": "ネットワーク範囲"
+    },
+    "filter/blockLAN": {
+      "name": "LAN をブロック",
+      "description": "ローカルネットワークとの間のすべての接続をブロックします。",
+      "category": "ネットワーク範囲"
+    },
+    "filter/blockLocal": {
+      "name": "ローカル接続をブロック",
+      "description": "端末内のすべての内部接続をブロックします。",
+      "category": "ネットワーク範囲"
+    },
+    "filter/blockP2P": {
+      "name": "P2P 接続をブロック",
+      "description": "IP アドレスへ直接確立される接続です。",
+      "category": "接続タイプ"
+    },
+    "filter/customListFile": {
+      "name": "カスタムフィルタリスト",
+      "description": "カスタムフィルタリスト（.txt）のファイルパスを指定します。",
+      "category": "フィルタリスト"
+    },
+    "filter/defaultAction": {
+      "name": "既定のネットワーク動作",
+      "description": "他のどの規則も接続を許可もブロックもしないときに適用されます。",
+      "category": "一般"
+    },
+    "filter/disableAutoPermit": {
+      "name": "自動許可を無効化",
+      "description": "自動許可はアプリと接続先の関連を探して判断します。",
+      "category": "詳細設定"
+    },
+    "filter/dnsQueryInterception": {
+      "name": "シームレス DNS 統合",
+      "description": "はぐれた DNS クエリを捕捉し、Portmaster の内部 DNS サーバーへ転送します。",
+      "category": "詳細設定"
+    },
+    "filter/domainHeuristics": {
+      "name": "ドメインのヒューリスティック",
+      "description": "疑わしいドメイン名を検査してブロックします。",
+      "category": "DNS フィルタリング"
+    },
+    "filter/enable": {
+      "name": "プライバシーフィルタを有効化",
+      "description": "プライバシーフィルタを有効にします。オフにすると保護はすべて無効になります。",
+      "category": "一般"
+    },
+    "filter/endpoints": {
+      "name": "送信ルール",
+      "description": "送信ネットワーク接続に適用されるルール。",
+      "category": "ルール"
+    },
+    "filter/includeCNAMEs": {
+      "name": "ドメインの別名をブロック",
+      "description": "解決された CNAME（別名）がルールでブロックされていれば、そのドメインをブロックします。",
+      "category": "DNS フィルタリング"
+    },
+    "filter/includeSubdomains": {
+      "name": "フィルタリストのサブドメインをブロック",
+      "description": "選択したフィルタリストの項目のサブドメインもすべてブロックします。",
+      "category": "フィルタリスト"
+    },
+    "filter/lists": {
+      "name": "フィルタリスト",
+      "description": "有効なフィルタリストに一致する接続をブロックします。",
+      "category": "フィルタリスト"
+    },
+    "filter/permanentVerdicts": {
+      "name": "判定の固定",
+      "description": "判定を固定するとパフォーマンスが大きく向上します。",
+      "category": "詳細設定"
+    },
+    "filter/preventBypassing": {
+      "name": "DNS 回避を防止",
+      "description": "アプリが Portmaster の安全な DNS を回避するのを防ぎます。",
+      "category": "詳細設定"
+    },
+    "filter/removeBlockedDNS": {
+      "name": "ブロック IP を拒否",
+      "description": "ブロックされた IP アドレスを DNS 応答から直接拒否します。",
+      "category": "DNS フィルタリング"
+    },
+    "filter/removeOutOfScopeDNS": {
+      "name": "Split-View DNS",
+      "description": "公開 DNS 応答からプライベート IP アドレスを拒否します。",
+      "category": "DNS フィルタリング"
+    },
+    "filter/serviceEndpoints": {
+      "name": "受信ルール",
+      "description": "受信ネットワーク接続に適用されるルール。",
+      "category": "ルール"
+    },
+    "history/enable": {
+      "name": "ネットワーク履歴",
+      "description": "接続をデータベースに保存し、後で表示・検索できます。",
+      "category": "一般"
+    },
+    "history/keep": {
+      "name": "履歴の保存期間",
+      "description": "ネットワーク履歴データを保存する日数。",
+      "category": "一般"
+    },
+    "splittun/enable": {
+      "name": "Split Tunnel モジュール",
+      "description": "Split Tunnel モジュールを起動します。オフにするとこの端末で Split Tunnel は完全に無効になります。",
+      "category": "一般"
+    },
+    "splittun/networkInterface": {
+      "name": "ネットワークインターフェース",
+      "description": "Split Tunnel のトラフィックを通すネットワークインターフェースを指定します。インターフェース名（“Ethernet”“Wi-Fi”“wlan0” など）、インターフェースの IP アドレス（“192.168.1.1”“10.0.0.1” など）、または MAC アドレス（“00:1A:2B:3C:4D:5E”“01:23:45:67:89:AB” など）で指定できます。\n\n空欄にすると Portmaster が物理インターフェースを自動検出し、仮想 VPN インターフェースを無視します。これは VPN トンネルの回避に役立ちます。空欄で期待どおりに動作しない場合は手動で指定してください。\n\n重要：ネットワークインターフェースを検出できない、または利用できなくなった場合、接続は切断されます。\n\n重要：SPN は Split Tunnel より優先されます。SPN と併用する場合は、アプリごとに SPN を設定するか、Split Tunnel を有効にする例外を定義してください。",
+      "category": "一般"
+    },
+    "splittun/usagePolicy": {
+      "name": "Split Tunnel ルール",
+      "description": "どの接続を Split Tunnel 経由にするかを指定します。「Use Split Tunnel」が有効なときだけ機能します。\n\n重要：SPN は Split Tunnel より優先されます。SPN と併用する場合は、アプリごとに SPN を設定するか、Split Tunnel を有効にする例外を定義してください。",
+      "category": "一般"
+    },
+    "splittun/use": {
+      "name": "Split Tunnel を使用",
+      "description": "特定のトラフィックを既定のシステムルーティングを迂回して別のネットワークインターフェースから送ります（一部のアプリを VPN から外したい場合に便利です）。\n\nこれを有効にし「ネットワークインターフェース」が空欄の場合、Portmaster は既定の物理インターフェース経由で送ろうとします。\n\n重要：SPN は Split Tunnel より優先されます。SPN と併用する場合は、アプリごとに SPN を設定するか、Split Tunnel を有効にする例外を定義してください。",
+      "category": "一般"
+    },
+    "spn/dnsExitPolicy": {
+      "name": "DNS 出口ノードのルール",
+      "description": "DNS 出口ノードとして使う国を指定します。",
+      "category": "ルーティング"
+    },
+    "spn/enable": {
+      "name": "SPN モジュール",
+      "description": "Safing Privacy Network モジュールを起動します。",
+      "category": "一般"
+    },
+    "spn/exitHubPolicy": {
+      "name": "出口ノードのルール",
+      "description": "出口ノードとして使う国を指定します。",
+      "category": "ルーティング"
+    },
+    "spn/homePolicy": {
+      "name": "ホームノードのルール",
+      "description": "ホームノードとして使う国を指定します。",
+      "category": "ルーティング"
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "暗号化なし接続を許可",
+      "description": "このハブが暗号化されていない接続を扱えることを、クライアントの検出に合わせて告知します。"
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "告知 IP からのみ接続",
+      "description": "告知された IP アドレスからのみ接続（バインド）します。"
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "連絡先",
+      "description": "ハブ運営者に連絡できる連絡先アドレス。"
+    },
+    "spn/publicHub/contactService": {
+      "name": "連絡先サービス",
+      "description": "連絡先がメールでない場合のサービス名。"
+    },
+    "spn/publicHub/datacenter": {
+      "name": "データセンター",
+      "description": "このハブが置かれているデータセンターの識別子。"
+    },
+    "spn/publicHub/entry": {
+      "name": "入口",
+      "description": "入口ポリシーを定義します。書式はエンドポイントリストと同じです。既定は許可。"
+    },
+    "spn/publicHub/exit": {
+      "name": "出口",
+      "description": "出口ポリシーを定義します。書式はエンドポイントリストと同じです。既定は許可。"
+    },
+    "spn/publicHub/group": {
+      "name": "グループ",
+      "description": "このハブが属するハブグループ名。"
+    },
+    "spn/publicHub/hosters": {
+      "name": "ホスター",
+      "description": "このハブのホスティングに関わるすべての団体・組織の一覧。"
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "このハブの IPv4 アドレス。グローバルに到達可能である必要があります。"
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "このハブの IPv6 アドレス。グローバルに到達可能である必要があります。"
+    },
+    "spn/publicHub/name": {
+      "name": "名前",
+      "description": "ハブの人が読める名前。"
+    },
+    "spn/publicHub/transports": {
+      "name": "トランスポート",
+      "description": "このハブが対応するトランスポートの一覧。"
+    },
+    "spn/routingAlgorithm": {
+      "name": "SPN ルーティングの選択",
+      "description": "SPN 経由の接続に使うルーティングアルゴリズムを選びます。",
+      "category": "ルーティング"
+    },
+    "spn/specialAccessCode": {
+      "name": "SPN 特別コード",
+      "description": "特別アクセスコードはテスト用に SPN へのアクセスを許可します。",
+      "category": "詳細設定"
+    },
+    "spn/transitHubPolicy": {
+      "name": "中継ノードのルール",
+      "description": "中継ノードとして使う国を指定します。",
+      "category": "ルーティング"
+    },
+    "spn/trustNodes": {
+      "name": "信頼ノード",
+      "description": "追加で信頼するコミュニティノードを指定します。",
+      "category": "ルーティング"
+    },
+    "spn/usagePolicy": {
+      "name": "SPN ルール",
+      "description": "どのウェブサイトを SPN 経由にするかを指定します。",
+      "category": "一般"
+    },
+    "spn/use": {
+      "name": "SPN を使用",
+      "description": "Safing Privacy Network でネットワークトラフィックを保護します。",
+      "category": "一般"
+    },
+    "spn/useCommunityNodes": {
+      "name": "コミュニティノード",
+      "description": "Safing 自身が運営しないノード（サーバー）を使用します。",
+      "category": "ルーティング"
+    },
+    "template/language": {
+      "name": "言語",
+      "description": "テンプレートの言語を設定します。"
+    },
+    "filter/excludePaths": {
+      "name": "除外フォルダー",
+      "description": "これらのフォルダーまたはサブフォルダーから起動したプログラムはプライバシーフィルタを完全に回避します（確認・ブロック・DNS フィルタは適用されません）。",
+      "category": "詳細設定"
+    }
+  },
+  "ui": {}
+}

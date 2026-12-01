@@ -1,0 +1,386 @@
+{
+  "config": {
+    "core/apiKeys": {
+      "name": "کلیدهای API",
+      "description": "کلیدهای API را برای دسترسی ویژه به API تعیین کنید.",
+      "category": "توسعه"
+    },
+    "core/automaticIntelUpdates": {
+      "name": "به‌روزرسانی خودکار داده‌های اطلاعاتی",
+      "description": "به‌روزرسانی داده‌های اطلاعاتی را خودکار بررسی و دانلود کنید.",
+      "category": "به‌روزرسانی"
+    },
+    "core/automaticUpdates": {
+      "name": "به‌روزرسانی خودکار نرم‌افزار",
+      "description": "به‌روزرسانی‌های نرم‌افزار را خودکار بررسی و دانلود کنید.",
+      "category": "به‌روزرسانی"
+    },
+    "core/devMode": {
+      "name": "حالت توسعه‌دهنده",
+      "description": "در حالت توسعه‌دهنده محدودیت‌های امنیتی برداشته یا تسهیل می‌شوند.",
+      "category": "توسعه"
+    },
+    "core/enableProcessDetection": {
+      "name": "تشخیص فرآیندها",
+      "description": "ترافیک شبکه را به فرآیندها نسبت دهید.",
+      "category": "توسعه"
+    },
+    "core/expertiseLevel": {
+      "name": "حالت رابط کاربری",
+      "description": "میزان تنظیمات و اطلاعات نمایش‌داده‌شده را کنترل کنید.",
+      "category": "رابط کاربری"
+    },
+    "core/listenAddress": {
+      "name": "نشانی شنود API",
+      "description": "نشانی IP و پورتی که API داخلی روی آن شنود می‌کند.",
+      "category": "توسعه"
+    },
+    "core/locale": {
+      "name": "قالب زمان و تاریخ",
+      "description": "قالب زمان و تاریخ رابط کاربری را تنظیم می‌کند.",
+      "category": "رابط کاربری"
+    },
+    "core/log/level": {
+      "name": "سطح گزارش",
+      "description": "سطح جزئیات گزارش را انتخاب کنید.",
+      "category": "توسعه"
+    },
+    "core/metrics/comment": {
+      "name": "برچسب توضیح متریک‌ها",
+      "description": "برچسب توضیحی برای متریک‌ها تعیین کنید.",
+      "category": "متریک‌ها"
+    },
+    "core/metrics/instance": {
+      "name": "نمونه متریک‌ها",
+      "description": "برچسب نمونه prometheus را برای همه متریک‌های صادرشده تعیین کنید.",
+      "category": "متریک‌ها"
+    },
+    "core/metrics/push": {
+      "name": "ارسال متریک‌ها",
+      "description": "متریک‌ها را با قالب prometheus به این URL بفرستید.",
+      "category": "متریک‌ها"
+    },
+    "core/networkService": {
+      "name": "سرویس شبکه",
+      "description": "از Portmaster به‌عنوان سرویس شبکه استفاده کنید.",
+      "category": "سرویس شبکه"
+    },
+    "core/releaseChannel": {
+      "name": "کانال انتشار",
+      "description": "برای پایدارترین تجربه Stable را انتخاب کنید.",
+      "category": "به‌روزرسانی"
+    },
+    "core/releaseLevel": {
+      "name": "پایداری قابلیت‌ها",
+      "description": "تصمیم بگیرید که قابلیت‌های ناپایدار را آزمایش کنید یا نه.",
+      "category": "به‌روزرسانی"
+    },
+    "core/updateChannel": {
+      "name": "کانال به‌روزرسانی",
+      "description": "منبع به‌روزرسانی نرم‌افزار: نسخه‌های بومی‌سازی‌شده Portmaster RUS، نسخه‌های رسمی Safing، یا هیچ‌کدام.",
+      "category": "به‌روزرسانی"
+    },
+    "core/useSystemNotifications": {
+      "name": "اعلان‌های دسکتاپ",
+      "description": "علاوه بر برنامه Portmaster، اعلان‌ها را به دسکتاپ هم بفرستید.",
+      "category": "رابط کاربری"
+    },
+    "dns/dontResolveSpecialDomains": {
+      "name": "مسدودسازی TLDهای غیررسمی",
+      "description": "دامنه‌های .onion، .i2p، .loki، .bit، .eth و دیگر دامنه‌های غیررسمی را مسدود کنید.",
+      "category": "تفکیک نام"
+    },
+    "dns/listenAddress": {
+      "name": "نشانی سرور DNS داخلی",
+      "description": "نشانی IP و پورتی که سرور DNS داخلی روی آن شنود می‌کند.",
+      "category": "توسعه"
+    },
+    "dns/nameserverRetryRate": {
+      "name": "تلاش مجدد سرورهای DNS ناموفق",
+      "description": "مدت به ثانیه برای تکرار تلاش به سرور DNS ناموفق.",
+      "category": "سرورها"
+    },
+    "dns/nameservers": {
+      "name": "سرورهای DNS",
+      "description": "سرورهای DNS برای تفکیک درخواست‌های DNS.",
+      "category": "سرورها"
+    },
+    "dns/noAssignedNameservers": {
+      "name": "نادیده‌گرفتن سرورهای سیستم",
+      "description": "سرورهای DNS تنظیم‌شده در سیستم یا شبکه را نادیده بگیرید.",
+      "category": "سرورها"
+    },
+    "dns/noInsecureProtocols": {
+      "name": "فقط پروتکل‌های امن",
+      "description": "هرگز با پروتکل‌های ناامن مانند DNS ساده تفکیک نکنید.",
+      "category": "تفکیک نام"
+    },
+    "dns/noMulticastDNS": {
+      "name": "نادیده‌گرفتن Multicast DNS",
+      "description": "با Multicast DNS تفکیک نکنید.",
+      "category": "تفکیک نام"
+    },
+    "dns/useStaleCache": {
+      "name": "استفاده از کش DNS",
+      "description": "حتی اگر ورودی‌ها منقضی شده باشند، از کش DNS استفاده کنید.",
+      "category": "تفکیک نام"
+    },
+    "filter/askTimeout": {
+      "name": "مهلت درخواست",
+      "description": "مدتی که Portmaster برای پاسخ به یک درخواست منتظر می‌ماند.",
+      "category": "عمومی"
+    },
+    "filter/askWithSystemNotifications": {
+      "name": "درخواست‌ها روی دسکتاپ",
+      "description": "علاوه بر برنامه، درخواست‌ها را به دسکتاپ هم بفرستید.",
+      "category": "عمومی"
+    },
+    "filter/blockInbound": {
+      "name": "مسدودسازی اتصال‌های ورودی",
+      "description": "اتصال‌هایی که از LAN یا اینترنت به سمت دستگاه شما آغاز می‌شوند.",
+      "category": "انواع اتصال"
+    },
+    "filter/blockInternet": {
+      "name": "مسدودسازی اینترنت",
+      "description": "همه اتصال‌های از/به اینترنت را مسدود کنید.",
+      "category": "دامنه شبکه"
+    },
+    "filter/blockLAN": {
+      "name": "مسدودسازی LAN",
+      "description": "همه اتصال‌های از/به شبکه محلی را مسدود کنید.",
+      "category": "دامنه شبکه"
+    },
+    "filter/blockLocal": {
+      "name": "مسدودسازی اتصال‌های داخلی",
+      "description": "همه اتصال‌های داخلی روی دستگاه خودتان را مسدود کنید.",
+      "category": "دامنه شبکه"
+    },
+    "filter/blockP2P": {
+      "name": "مسدودسازی اتصال‌های P2P",
+      "description": "اتصال‌هایی که مستقیماً به یک نشانی IP برقرار می‌شوند.",
+      "category": "انواع اتصال"
+    },
+    "filter/customListFile": {
+      "name": "فهرست فیلتر سفارشی",
+      "description": "مسیر فایل فهرست فیلتر سفارشی (.txt) را مشخص کنید.",
+      "category": "فهرست‌های فیلتر"
+    },
+    "filter/defaultAction": {
+      "name": "کنش پیش‌فرض شبکه",
+      "description": "کنش پیش‌فرض وقتی اعمال می‌شود که هیچ قاعده دیگری اتصال را مجاز یا مسدود نکند.",
+      "category": "عمومی"
+    },
+    "filter/disableAutoPermit": {
+      "name": "غیرفعال‌سازی اجازه خودکار",
+      "description": "اجازه خودکار به دنبال رابطه بین برنامه و مقصد اتصال می‌گردد.",
+      "category": "پیشرفته"
+    },
+    "filter/dnsQueryInterception": {
+      "name": "یکپارچگی بی‌درز DNS",
+      "description": "درخواست‌های سرگردان DNS را رهگیری و به سرور DNS داخلی Portmaster هدایت کنید.",
+      "category": "پیشرفته"
+    },
+    "filter/domainHeuristics": {
+      "name": "هیوریستیک دامنه",
+      "description": "نام‌های دامنه مشکوک را بررسی و مسدود کنید.",
+      "category": "فیلتر DNS"
+    },
+    "filter/enable": {
+      "name": "فعال‌سازی فیلتر حریم خصوصی",
+      "description": "فیلتر حریم خصوصی را فعال کنید. با خاموش شدن آن، همه محافظت‌های فیلتر غیرفعال می‌شوند.",
+      "category": "عمومی"
+    },
+    "filter/endpoints": {
+      "name": "قواعد خروجی",
+      "description": "قواعدی که بر اتصال‌های شبکه خروجی اعمال می‌شوند.",
+      "category": "قواعد"
+    },
+    "filter/includeCNAMEs": {
+      "name": "مسدودسازی نام‌های جایگزین دامنه",
+      "description": "اگر CNAME تفکیک‌شده (نام جایگزین) با قاعده‌ای مسدود شده باشد، دامنه را مسدود کنید.",
+      "category": "فیلتر DNS"
+    },
+    "filter/includeSubdomains": {
+      "name": "مسدودسازی زیردامنه‌های فهرست فیلتر",
+      "description": "همه زیردامنه‌های ورودی‌های فهرست‌های فیلتر انتخاب‌شده را نیز مسدود کنید.",
+      "category": "فهرست‌های فیلتر"
+    },
+    "filter/lists": {
+      "name": "فهرست‌های فیلتر",
+      "description": "اتصال‌های مطابق با فهرست‌های فیلتر فعال را مسدود کنید.",
+      "category": "فهرست‌های فیلتر"
+    },
+    "filter/permanentVerdicts": {
+      "name": "احکام دائمی",
+      "description": "دائمی کردن این احکام افزایش چشمگیر کارایی را به همراه دارد.",
+      "category": "پیشرفته"
+    },
+    "filter/preventBypassing": {
+      "name": "جلوگیری از دور زدن DNS",
+      "description": "جلوگیری از دور زدن تفکیک‌کننده DNS امن Portmaster توسط برنامه‌ها.",
+      "category": "پیشرفته"
+    },
+    "filter/removeBlockedDNS": {
+      "name": "رد IPهای مسدود",
+      "description": "نشانی‌های IP مسدود را مستقیماً از پاسخ DNS رد کنید.",
+      "category": "فیلتر DNS"
+    },
+    "filter/removeOutOfScopeDNS": {
+      "name": "Split-View DNS",
+      "description": "نشانی‌های IP خصوصی را از پاسخ‌های DNS عمومی رد کنید.",
+      "category": "فیلتر DNS"
+    },
+    "filter/serviceEndpoints": {
+      "name": "قواعد ورودی",
+      "description": "قواعدی که بر اتصال‌های شبکه ورودی اعمال می‌شوند.",
+      "category": "قواعد"
+    },
+    "history/enable": {
+      "name": "تاریخچه شبکه",
+      "description": "اتصال‌ها را در پایگاه داده ذخیره کنید تا بعداً ببینید و جست‌وجو کنید.",
+      "category": "عمومی"
+    },
+    "history/keep": {
+      "name": "مدت نگهداری تاریخچه",
+      "description": "چند روز داده‌های تاریخچه شبکه نگهداری شود.",
+      "category": "عمومی"
+    },
+    "splittun/enable": {
+      "name": "ماژول Split Tunnel",
+      "description": "ماژول Split Tunnel را اجرا کنید. با خاموش بودن آن، کارکرد Split Tunnel روی این دستگاه کاملاً غیرفعال است.",
+      "category": "عمومی"
+    },
+    "splittun/networkInterface": {
+      "name": "رابط شبکه",
+      "description": "رابط شبکه‌ای را که ترافیک Split Tunnel از آن عبور می‌کند مشخص کنید: با نام رابط (مثل “Ethernet”، “Wi-Fi”، “wlan0”)، با نشانی IP رابط (مثل “192.168.1.1”، “10.0.0.1”)، یا با نشانی MAC رابط (مثل “00:1A:2B:3C:4D:5E”، “01:23:45:67:89:AB”).\n\nخالی گذاشتن آن باعث می‌شود Portmaster رابط فیزیکی را خودش تشخیص دهد و رابط‌های مجازی VPN را نادیده بگیرد که به دور زدن تونل‌های VPN کمک می‌کند. اگر مقدار خالی مطابق انتظار کار نکرد، رابط را دستی وارد کنید.\n\nمهم: اگر رابط شبکه تشخیص داده نشود یا در دسترس نباشد، اتصال قطع می‌شود.\n\nمهم: SPN بر Split Tunnel اولویت دارد. برای استفاده از Split Tunnel همراه SPN، SPN را برای هر برنامه جداگانه تنظیم کنید یا استثناهایی تعریف کنید که Split Tunnel را مجاز کند.",
+      "category": "عمومی"
+    },
+    "splittun/usagePolicy": {
+      "name": "قواعد Split Tunnel",
+      "description": "سفارشی کردن قواعد اینکه کدام اتصال‌ها از Split Tunnel عبور کنند و کدام نه. فقط وقتی «Use Split Tunnel» فعال است کار می‌کند.\n\nمهم: SPN بر Split Tunnel اولویت دارد. برای استفاده از Split Tunnel همراه SPN، SPN را برای هر برنامه جداگانه تنظیم کنید یا استثناهایی تعریف کنید که Split Tunnel را مجاز کند.",
+      "category": "عمومی"
+    },
+    "splittun/use": {
+      "name": "استفاده از Split Tunnel",
+      "description": "ترافیک مشخصی را از رابط شبکه دیگری و با دور زدن مسیریابی پیش‌فرض سیستم عبور دهید (برای خارج نگه داشتن بعضی برنامه‌ها از VPN مفید است).\n\nبا فعال کردن این گزینه و خالی بودن «رابط شبکه»، Portmaster تلاش می‌کند ترافیک را از رابط فیزیکی پیش‌فرض عبور دهد.\n\nمهم: SPN بر Split Tunnel اولویت دارد. برای استفاده از Split Tunnel همراه SPN، SPN را برای هر برنامه جداگانه تنظیم کنید یا استثناهایی تعریف کنید که Split Tunnel را مجاز کند.",
+      "category": "عمومی"
+    },
+    "spn/dnsExitPolicy": {
+      "name": "قواعد گره خروج DNS",
+      "description": "کشورهایی را که به‌عنوان گره‌های خروج DNS استفاده می‌شوند سفارشی کنید.",
+      "category": "مسیریابی"
+    },
+    "spn/enable": {
+      "name": "ماژول SPN",
+      "description": "ماژول Safing Privacy Network را اجرا کنید.",
+      "category": "عمومی"
+    },
+    "spn/exitHubPolicy": {
+      "name": "قواعد گره خروج",
+      "description": "کشورهای مورد استفاده برای گره‌های خروج خود را سفارشی کنید.",
+      "category": "مسیریابی"
+    },
+    "spn/homePolicy": {
+      "name": "قواعد گره خانگی",
+      "description": "کشورهای مورد استفاده برای گره خانگی خود را سفارشی کنید.",
+      "category": "مسیریابی"
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "اجازه اتصال‌های رمزنگاری‌نشده",
+      "description": "اعلام کنید این هاب می‌تواند اتصال‌های رمزنگاری‌نشده را مدیریت کند، همان‌طور که کلاینت‌ها تشخیص می‌دهند."
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "فقط از IPهای اعلام‌شده",
+      "description": "فقط از نشانی‌های IP اعلام‌شده (روی آن‌ها) متصل شوید."
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "نشانی تماس",
+      "description": "نشانی تماسی که می‌توان با گرداننده هاب تماس گرفت."
+    },
+    "spn/publicHub/contactService": {
+      "name": "سرویس تماس",
+      "description": "نام سرویسی که نشانی تماس به آن مربوط است، اگر ایمیل نیست."
+    },
+    "spn/publicHub/datacenter": {
+      "name": "مرکز داده",
+      "description": "شناسه مرکز داده‌ای که این هاب در آن میزبانی می‌شود."
+    },
+    "spn/publicHub/entry": {
+      "name": "ورود",
+      "description": "سیاست ورود را تعریف کنید. قالب همان قالب فهرست‌های نقطه‌پایان است. پیش‌فرض: اجازه."
+    },
+    "spn/publicHub/exit": {
+      "name": "خروج",
+      "description": "سیاست خروج را تعریف کنید. قالب همان قالب فهرست‌های نقطه‌پایان است. پیش‌فرض: اجازه."
+    },
+    "spn/publicHub/group": {
+      "name": "گروه",
+      "description": "نام گروه هابی که این هاب به آن تعلق دارد."
+    },
+    "spn/publicHub/hosters": {
+      "name": "میزبان‌ها",
+      "description": "فهرست همه نهادها و سازمان‌های درگیر در میزبانی این هاب."
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "نشانی IPv4 این هاب. باید در سطح جهانی قابل دسترسی باشد."
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "نشانی IPv6 این هاب. باید در سطح جهانی قابل دسترسی باشد."
+    },
+    "spn/publicHub/name": {
+      "name": "نام",
+      "description": "نام خوانا برای این هاب."
+    },
+    "spn/publicHub/transports": {
+      "name": "ترانسپورت‌ها",
+      "description": "فهرست ترانسپورت‌هایی که این هاب پشتیبانی می‌کند."
+    },
+    "spn/routingAlgorithm": {
+      "name": "الگوریتم مسیریابی SPN",
+      "description": "الگوریتم مسیریابی اتصال‌ها از طریق SPN را انتخاب کنید.",
+      "category": "مسیریابی"
+    },
+    "spn/specialAccessCode": {
+      "name": "کد دسترسی ویژه SPN",
+      "description": "کدهای دسترسی ویژه، دسترسی آزمایشی به SPN می‌دهند.",
+      "category": "پیشرفته"
+    },
+    "spn/transitHubPolicy": {
+      "name": "قواعد گره‌های ترانزیت",
+      "description": "سفارشی کنید کدام کشورها به‌عنوان گره ترانزیت استفاده شوند.",
+      "category": "مسیریابی"
+    },
+    "spn/trustNodes": {
+      "name": "گره‌های مورد اعتماد",
+      "description": "کدام گره‌های جامعه را علاوه بر این‌ها قابل اعتماد بدانید.",
+      "category": "مسیریابی"
+    },
+    "spn/usagePolicy": {
+      "name": "قواعد SPN",
+      "description": "سفارشی کنید کدام وب‌سایت‌ها از SPN عبور کنند.",
+      "category": "عمومی"
+    },
+    "spn/use": {
+      "name": "استفاده از SPN",
+      "description": "ترافیک شبکه را با Safing Privacy Network محافظت کنید.",
+      "category": "عمومی"
+    },
+    "spn/useCommunityNodes": {
+      "name": "گره‌های جامعه",
+      "description": "از گره‌هایی (سرورهایی) استفاده کنید که خود Safing آن‌ها را اداره نمی‌کند.",
+      "category": "مسیریابی"
+    },
+    "template/language": {
+      "name": "زبان",
+      "description": "زبان قالب را تعیین می‌کند."
+    },
+    "filter/excludePaths": {
+      "name": "پوشه‌های استثناشده",
+      "description": "برنامه‌هایی که از این پوشه‌ها یا زیرپوشه‌هایشان اجرا می‌شوند کاملاً از فیلتر حریم خصوصی عبور می‌کنند: بدون درخواست، بدون مسدودسازی و بدون فیلتر DNS.",
+      "category": "پیشرفته"
+    }
+  },
+  "ui": {}
+}

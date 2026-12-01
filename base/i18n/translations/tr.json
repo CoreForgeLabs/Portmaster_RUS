@@ -1,0 +1,386 @@
+{
+  "config": {
+    "core/apiKeys": {
+      "name": "API Anahtarları",
+      "description": "API'ye ayrıcalıklı erişim için API anahtarlarını tanımlayın.",
+      "category": "Geliştirme"
+    },
+    "core/automaticIntelUpdates": {
+      "name": "Otomatik İstihbarat Verisi Güncellemeleri",
+      "description": "İstihbarat verisi güncellemelerini otomatik olarak denetleyin ve indirin.",
+      "category": "Güncellemeler"
+    },
+    "core/automaticUpdates": {
+      "name": "Otomatik Yazılım Güncellemeleri",
+      "description": "Yazılım güncellemelerini otomatik olarak denetleyin ve indirin.",
+      "category": "Güncellemeler"
+    },
+    "core/devMode": {
+      "name": "Geliştirme Modu",
+      "description": "Geliştirme modunda güvenlik kısıtlamaları kaldırılır veya gevşetilir.",
+      "category": "Geliştirme"
+    },
+    "core/enableProcessDetection": {
+      "name": "Süreç Algılama",
+      "description": "Bu seçenek ağ trafiğinin süreçlerle ilişkilendirilmesini sağlar.",
+      "category": "Geliştirme"
+    },
+    "core/expertiseLevel": {
+      "name": "Arayüz Modu",
+      "description": "Varsayılan olarak gösterilecek ayar ve bilgi miktarını denetler.",
+      "category": "Arayüz"
+    },
+    "core/listenAddress": {
+      "name": "API Dinleme Adresi",
+      "description": "Dahili API'nin dinlediği IP adresini ve bağlantı noktasını tanımlar.",
+      "category": "Geliştirme"
+    },
+    "core/locale": {
+      "name": "Saat ve Tarih Biçimi",
+      "description": "Arayüz için saat ve tarih biçimini yapılandırır.",
+      "category": "Arayüz"
+    },
+    "core/log/level": {
+      "name": "Günlük Kaydı Düzeyi",
+      "description": "Günlük kaydının ayrıntı düzeyini yapılandırın.",
+      "category": "Geliştirme"
+    },
+    "core/metrics/comment": {
+      "name": "Ölçüm Yorumu Etiketi",
+      "description": "Ölçümler için bir yorum etiketi tanımlayın.",
+      "category": "Ölçümler"
+    },
+    "core/metrics/instance": {
+      "name": "Ölçüm Örneği Adı",
+      "description": "Dışa aktarılan tüm ölçümler için prometheus örnek etiketini tanımlayın.",
+      "category": "Ölçümler"
+    },
+    "core/metrics/push": {
+      "name": "Prometheus Ölçümlerini Gönder",
+      "description": "Ölçümleri prometheus biçiminde bu URL'ye gönderin.",
+      "category": "Ölçümler"
+    },
+    "core/networkService": {
+      "name": "Ağ Hizmeti",
+      "description": "Portmaster'ı bir ağ hizmeti olarak kullanın.",
+      "category": "Ağ Hizmeti"
+    },
+    "core/releaseChannel": {
+      "name": "Sürüm Kanalı",
+      "description": "En iyi deneyim için \"Stable\" kanalını kullanın.",
+      "category": "Güncellemeler"
+    },
+    "core/releaseLevel": {
+      "name": "Özellik Kararlılığı",
+      "description": "Kararsız özelliklerle deneme yapmak isteyip istemediğinize karar verin.",
+      "category": "Güncellemeler"
+    },
+    "core/updateChannel": {
+      "name": "Güncelleme Kanalı",
+      "description": "Yazılım güncellemelerinin kaynağı: yerelleştirilmiş Portmaster RUS sürümleri, resmi Safing sürümleri veya hiçbiri.",
+      "category": "Güncellemeler"
+    },
+    "core/useSystemNotifications": {
+      "name": "Masaüstü Bildirimleri",
+      "description": "Portmaster uygulamasındaki bildirimlere ek olarak masaüstüne de bildirim gönderin.",
+      "category": "Arayüz"
+    },
+    "dns/dontResolveSpecialDomains": {
+      "name": "Resmi Olmayan TLD'leri Engelle",
+      "description": ".onion, .i2p, .loki, .bit, .eth ve diğer resmi olmayan alan adlarını engelleyin.",
+      "category": "Ad Çözümleme"
+    },
+    "dns/listenAddress": {
+      "name": "Dahili DNS Sunucusu Dinleme Adresi",
+      "description": "Dahili DNS sunucusunun dinlediği IP adresini ve bağlantı noktasını tanımlar.",
+      "category": "Geliştirme"
+    },
+    "dns/nameserverRetryRate": {
+      "name": "Hatalı DNS Sunucularını Yeniden Dene",
+      "description": "Hatalı bir DNS sunucusunun kaç saniyede bir yeniden deneneceğini belirtir.",
+      "category": "Sunucular"
+    },
+    "dns/nameservers": {
+      "name": "DNS Sunucuları",
+      "description": "DNS isteklerini çözümlemek için kullanılacak DNS sunucuları.",
+      "category": "Sunucular"
+    },
+    "dns/noAssignedNameservers": {
+      "name": "Sistem ve Ağ Sunucularını Yoksay",
+      "description": "Sisteminizde veya ağınızda yapılandırılmış DNS sunucularını yoksayın.",
+      "category": "Sunucular"
+    },
+    "dns/noInsecureProtocols": {
+      "name": "Yalnızca Güvenli Protokolleri Kullan",
+      "description": "Güvensiz protokollerle, örneğin düz DNS ile asla çözümleme yapmayın.",
+      "category": "Ad Çözümleme"
+    },
+    "dns/noMulticastDNS": {
+      "name": "Çoklu Yayın DNS'i Yoksay",
+      "description": "Çoklu yayın DNS ile çözümleme yapmayın.",
+      "category": "Ad Çözümleme"
+    },
+    "dns/useStaleCache": {
+      "name": "Her Zaman DNS Önbelleğini Kullan",
+      "description": "Kayıtların süresi dolmuş olsa bile DNS önbelleğini her zaman kullanın.",
+      "category": "Ad Çözümleme"
+    },
+    "filter/askTimeout": {
+      "name": "İstem Zaman Aşımı",
+      "description": "Portmaster'ın bir istem bildirimine yanıt için ne kadar bekleyeceğini belirtir.",
+      "category": "Genel"
+    },
+    "filter/askWithSystemNotifications": {
+      "name": "İstemler için Masaüstü Bildirimleri",
+      "description": "Portmaster uygulamasındaki istem bildirimlerine ek olarak masaüstüne de bildirim gönderin.",
+      "category": "Genel"
+    },
+    "filter/blockInbound": {
+      "name": "Gelen Bağlantıları Zorla Engelle",
+      "description": "LAN veya internetten cihazınıza doğru başlatılan bağlantılar.",
+      "category": "Bağlantı Türleri"
+    },
+    "filter/blockInternet": {
+      "name": "İnternet Erişimini Zorla Engelle",
+      "description": "İnternete giden ve internetten gelen bağlantıları zorla engelleyin.",
+      "category": "Ağ Kapsamı"
+    },
+    "filter/blockLAN": {
+      "name": "LAN'ı Zorla Engelle",
+      "description": "Yerel ağa giden ve yerel ağdan gelen tüm bağlantıları zorla engelleyin.",
+      "category": "Ağ Kapsamı"
+    },
+    "filter/blockLocal": {
+      "name": "Cihaz İçi Bağlantıları Zorla Engelle",
+      "description": "Kendi cihazınızdaki tüm dahili bağlantıları zorla engelleyin.",
+      "category": "Ağ Kapsamı"
+    },
+    "filter/blockP2P": {
+      "name": "P2P ve Doğrudan Bağlantıları Zorla Engelle",
+      "description": "Bunlar doğrudan bir IP adresine kurulan bağlantılardır.",
+      "category": "Bağlantı Türleri"
+    },
+    "filter/customListFile": {
+      "name": "Özel Filtre Listesi",
+      "description": "Özel bir filtre listesinin (.txt) dosya yolunu belirtin.",
+      "category": "Filtre Listeleri"
+    },
+    "filter/defaultAction": {
+      "name": "Varsayılan Ağ İşlemi",
+      "description": "Varsayılan ağ işlemi, başka hiçbir kural bir bağlantıya izin vermediğinde veya onu engellemediğinde uygulanır.",
+      "category": "Genel"
+    },
+    "filter/disableAutoPermit": {
+      "name": "Otomatik İzni Kapat",
+      "description": "Otomatik izin, bir uygulama ile bağlantı hedefi arasında ilişki arar.",
+      "category": "Gelişmiş"
+    },
+    "filter/dnsQueryInterception": {
+      "name": "Kesintisiz DNS Entegrasyonu",
+      "description": "Yoldan sapan DNS sorgularını yakalayıp Portmaster'ın dahili DNS sunucusuna yönlendirin.",
+      "category": "Gelişmiş"
+    },
+    "filter/domainHeuristics": {
+      "name": "Alan Adı Sezgilerini Etkinleştir",
+      "description": "Şüpheli alan adlarını denetler ve onları engeller.",
+      "category": "DNS Filtreleme"
+    },
+    "filter/enable": {
+      "name": "Gizlilik Filtresini Etkinleştir",
+      "description": "Gizlilik filtresini etkinleştirin. Kapatılırsa tüm gizlilik korumaları tamamen devre dışı kalır.",
+      "category": "Genel"
+    },
+    "filter/endpoints": {
+      "name": "Giden Kurallar",
+      "description": "Giden ağ bağlantılarına uygulanan kurallar.",
+      "category": "Kurallar"
+    },
+    "filter/includeCNAMEs": {
+      "name": "Alan Adı Takma Adlarını Engelle",
+      "description": "Çözümlenen bir CNAME (takma ad) bir kural tarafından engelleniyorsa alan adını engelleyin.",
+      "category": "DNS Filtreleme"
+    },
+    "filter/includeSubdomains": {
+      "name": "Filtre Listesindeki Girdilerin Alt Alan Adlarını Engelle",
+      "description": "Seçili filtre listelerindeki girdilerin tüm alt alan adlarını da engelleyin.",
+      "category": "Filtre Listeleri"
+    },
+    "filter/lists": {
+      "name": "Filtre Listeleri",
+      "description": "Etkin filtre listeleriyle eşleşen bağlantıları engelleyin.",
+      "category": "Filtre Listeleri"
+    },
+    "filter/permanentVerdicts": {
+      "name": "Kalıcı Kararlar",
+      "description": "Bu kararları kalıcı hale getirmek performansta büyük bir artış sağlar.",
+      "category": "Gelişmiş"
+    },
+    "filter/preventBypassing": {
+      "name": "Güvenli DNS'in Atlatılmasını Engelle",
+      "description": "Uygulamaların Portmaster'ın güvenli DNS çözümleyicisini atlatmasını önleyin.",
+      "category": "Gelişmiş"
+    },
+    "filter/removeBlockedDNS": {
+      "name": "Engellenen IP'leri Reddet",
+      "description": "Engellenen IP adreslerini doğrudan DNS yanıtında reddedin.",
+      "category": "DNS Filtreleme"
+    },
+    "filter/removeOutOfScopeDNS": {
+      "name": "Genel ve Özel Görünüm Ayrımını Uygula",
+      "description": "Genel DNS yanıtlarındaki özel IP adreslerini reddedin.",
+      "category": "DNS Filtreleme"
+    },
+    "filter/serviceEndpoints": {
+      "name": "Gelen Kurallar",
+      "description": "Gelen ağ bağlantılarına uygulanan kurallar.",
+      "category": "Kurallar"
+    },
+    "history/enable": {
+      "name": "Ağ Geçmişini Etkinleştir",
+      "description": "Bağlantıları bir veritabanına kaydedin, böylece sonradan görüntüleyip arayabilirsiniz.",
+      "category": "Genel"
+    },
+    "history/keep": {
+      "name": "Ağ Geçmişini Sakla",
+      "description": "Ağ geçmişi verilerinin kaç gün saklanacağını belirtin.",
+      "category": "Genel"
+    },
+    "splittun/enable": {
+      "name": "Split Tunnel Modülü",
+      "description": "Split Tunnel modülünü başlatın. Kapatılırsa Split Tunnel işlevi bu cihazda tamamen devre dışı kalır.",
+      "category": "Genel"
+    },
+    "splittun/networkInterface": {
+      "name": "Ağ Arayüzü",
+      "description": "Split Tunnel trafiğinin üzerinden yönlendirileceği ağ arayüzünü belirtin. Arayüzü şu şekillerde tanımlayabilirsiniz:\n- Arayüz adı: \"Ethernet\", \"Wi-Fi\", \"wlan0\" vb.\n- Arayüz IP adresi: \"192.168.1.1\", \"10.0.0.1\" vb.\n- Arayüz MAC adresi: \"00:1A:2B:3C:4D:5E\", \"01:23:45:67:89:AB\" vb.\n\nPortmaster'ın fiziksel ağ arayüzünü bulup sanal VPN arayüzlerini yoksayması için boş bırakın. Bu, VPN tünellerini atlamaya yardımcı olur. Daha yüksek güvenilirlik için, boş değer beklendiği gibi çalışmazsa arayüzü el ile belirtebilirsiniz.\n\nÖnemli: Ağ arayüzü bulunamazsa veya kullanılamaz hale gelirse bağlantı kesilir.\n\nÖnemli: SPN, Split Tunnel'dan önce gelir. Split Tunnel'ı SPN ile kullanmak için SPN'yi uygulama bazında yapılandırın veya Split Tunnel'ın etkili olmasını sağlayan istisnalar tanımlayın.",
+      "category": "Genel"
+    },
+    "splittun/usagePolicy": {
+      "name": "Split Tunnel Kuralları",
+      "description": "Hangi bağlantıların Split Tunnel üzerinden yönlendirilip yönlendirilmeyeceğine dair kuralları özelleştirin. Yalnızca \"Split Tunnel Kullan\" etkinken çalışır.\n\nÖnemli: SPN, Split Tunnel'dan önce gelir. Split Tunnel'ı SPN ile kullanmak için SPN'yi uygulama bazında yapılandırın veya Split Tunnel'ın etkili olmasını sağlayan istisnalar tanımlayın.",
+      "category": "Genel"
+    },
+    "splittun/use": {
+      "name": "Split Tunnel Kullan",
+      "description": "Belirli trafiği varsayılan sistem yönlendirmesini atlayarak farklı bir ağ arayüzünden yönlendirin (bazı uygulamalar için VPN'lerden kaçınmakta kullanışlıdır).\n\nBunu etkinleştirdiğinizde ve Ağ Arayüzü seçeneği boşsa Portmaster trafiğinizi varsayılan fiziksel ağ arayüzü üzerinden yönlendirmeyi dener.\n\nÖnemli: SPN, Split Tunnel'dan önce gelir. Split Tunnel'ı SPN ile kullanmak için SPN'yi uygulama bazında yapılandırın veya Split Tunnel'ın etkili olmasını sağlayan istisnalar tanımlayın.",
+      "category": "Genel"
+    },
+    "spn/dnsExitPolicy": {
+      "name": "DNS Çıkış Düğümü Kuralları",
+      "description": "DNS çıkış düğümü olarak hangi ülkelerin kullanılacağını özelleştirin.",
+      "category": "Yönlendirme"
+    },
+    "spn/enable": {
+      "name": "SPN Modülü",
+      "description": "Safing Privacy Network modülünü başlatın.",
+      "category": "Genel"
+    },
+    "spn/exitHubPolicy": {
+      "name": "Çıkış Düğümü Kuralları",
+      "description": "Çıkış düğümleriniz için hangi ülkelerin kullanılacağını özelleştirin.",
+      "category": "Yönlendirme"
+    },
+    "spn/homePolicy": {
+      "name": "Ana Düğüm Kuralları",
+      "description": "Ana düğümünüz için hangi ülkelerin kullanılacağını özelleştirin.",
+      "category": "Yönlendirme"
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "Şifrelenmemiş Bağlantılara İzin Ver",
+      "description": "Bu Hub'ın şifrelenmemiş bağlantıları işleyebildiğini, istemcilerin algıladığı biçimde duyurun."
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "Yalnızca Duyurulan IP'lerden Bağlan",
+      "description": "Yalnızca duyurulan IP adreslerinden bağlanın (bu adreslere bağlanın)."
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "İletişim Adresi",
+      "description": "Hub operatörüne ulaşılabilecek iletişim adresi."
+    },
+    "spn/publicHub/contactService": {
+      "name": "İletişim Hizmeti",
+      "description": "İletişim adresinin karşılık geldiği hizmetin adı; e-posta değilse."
+    },
+    "spn/publicHub/datacenter": {
+      "name": "Veri Merkezi",
+      "description": "Bu Hub'ın barındırıldığı veri merkezinin tanımlayıcısı."
+    },
+    "spn/publicHub/entry": {
+      "name": "Giriş",
+      "description": "Bir giriş ilkesi tanımlayın. Biçim, uç nokta listeleriyle aynıdır. Varsayılan değer permit."
+    },
+    "spn/publicHub/exit": {
+      "name": "Çıkış",
+      "description": "Bir çıkış ilkesi tanımlayın. Biçim, uç nokta listeleriyle aynıdır. Varsayılan değer permit."
+    },
+    "spn/publicHub/group": {
+      "name": "Grup",
+      "description": "Bu Hub'ın ait olduğu hub grubunun adı."
+    },
+    "spn/publicHub/hosters": {
+      "name": "Barındırıcılar",
+      "description": "Bu Hub'ın barındırılmasında yer alan tüm kuruluşların ve kişilerin listesi."
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "Bu Hub'ın IPv4 adresi. Genel olarak erişilebilir olmalıdır."
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "Bu Hub'ın IPv6 adresi. Genel olarak erişilebilir olmalıdır."
+    },
+    "spn/publicHub/name": {
+      "name": "Ad",
+      "description": "Hub'ın insan tarafından okunabilen adı."
+    },
+    "spn/publicHub/transports": {
+      "name": "Taşıma Türleri",
+      "description": "Bu Hub'ın desteklediği taşıma türlerinin listesi."
+    },
+    "spn/routingAlgorithm": {
+      "name": "SPN Yönlendirme Algoritmasını Seç",
+      "description": "SPN üzerinden bağlantılarınız için yönlendirme algoritmasını seçin.",
+      "category": "Yönlendirme"
+    },
+    "spn/specialAccessCode": {
+      "name": "Özel Erişim Kodu",
+      "description": "Özel erişim kodları, test amacıyla SPN'ye erişim sağlar.",
+      "category": "Gelişmiş"
+    },
+    "spn/transitHubPolicy": {
+      "name": "Transit Düğüm Kuralları",
+      "description": "Transit düğüm olarak hangi ülkelerin kullanılacağını özelleştirin.",
+      "category": "Yönlendirme"
+    },
+    "spn/trustNodes": {
+      "name": "Güvenilen Düğümler",
+      "description": "Ek olarak hangi topluluk düğümlerine güvenileceğini belirtin.",
+      "category": "Yönlendirme"
+    },
+    "spn/usagePolicy": {
+      "name": "SPN Kuralları",
+      "description": "Hangi web sitelerinin SPN üzerinden yönlendirileceğini özelleştirin.",
+      "category": "Genel"
+    },
+    "spn/use": {
+      "name": "SPN Kullan",
+      "description": "Ağ trafiğini Safing Privacy Network ile koruyun.",
+      "category": "Genel"
+    },
+    "spn/useCommunityNodes": {
+      "name": "Topluluk Düğümlerini Kullan",
+      "description": "Safing'in kendisi tarafından işletilmeyen düğümleri (sunucuları) kullanın.",
+      "category": "Yönlendirme"
+    },
+    "template/language": {
+      "name": "Dil",
+      "description": "[TEMPLATE] şablonunun dilini ayarlar."
+    },
+    "filter/excludePaths": {
+      "name": "Hariç Tutulan Klasörler",
+      "description": "Bu klasörlerden veya alt klasörlerinden başlatılan programlar gizlilik filtresini tamamen atlar: istem yok, engelleme yok ve DNS filtreleme yok.",
+      "category": "Gelişmiş"
+    }
+  },
+  "ui": {}
+}

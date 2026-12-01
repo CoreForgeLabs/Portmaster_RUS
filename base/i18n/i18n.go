@@ -5,6 +5,7 @@ import (
 	"embed"
 	"encoding/json"
 	"fmt"
+	"sort"
 	"strings"
 	"sync"
 
@@ -35,8 +36,57 @@ var (
 	initialized    bool
 )
 
-// SupportedLanguages returns list of supported languages.
-var SupportedLanguages = []string{"en", "ru"}
+// SupportedLanguages lists the languages that ship embedded translations.
+// The list is filled in Init from the embedded files: adding
+// translations/<lang>.json is enough to make a language available, no code
+// change is needed. English is always first, as every lookup falls back to it.
+var SupportedLanguages = []string{"en"}
+
+// detectSupportedLanguages reads the language codes from the embedded
+// translations directory.
+func detectSupportedLanguages() []string {
+	entries, err := translationsFS.ReadDir("translations")
+	if err != nil {
+		log.Warningf("i18n: failed to list embedded translations: %s", err)
+		return []string{"en"}
+	}
+
+	langs := make([]string, 0, len(entries))
+	for _, entry := range entries {
+		name := entry.Name()
+		if entry.IsDir() || !strings.HasSuffix(name, ".json") {
+			continue
+		}
+		langs = append(langs, strings.TrimSuffix(name, ".json"))
+	}
+
+	sort.Slice(langs, func(i, j int) bool {
+		if langs[i] == "en" {
+			return true
+		}
+		if langs[j] == "en" {
+			return false
+		}
+		return langs[i] < langs[j]
+	})
+	return langs
+}
+
+// Languages returns a copy of the supported language codes.
+func Languages() []string {
+	translationsMu.RLock()
+	defer translationsMu.RUnlock()
+	out := make([]string, len(SupportedLanguages))
+	copy(out, SupportedLanguages)
+	return out
+}
+
+// IsSupported reports whether the given language code has embedded translations.
+func IsSupported(lang string) bool {
+	translationsMu.RLock()
+	defer translationsMu.RUnlock()
+	return matchLanguage(lang) != ""
+}
 
 // Init initializes the i18n system.
 func Init() error {
@@ -46,6 +96,8 @@ func Init() error {
 	if initialized {
 		return nil
 	}
+
+	SupportedLanguages = detectSupportedLanguages()
 
 	for _, lang := range SupportedLanguages {
 		data, err := translationsFS.ReadFile(fmt.Sprintf("translations/%s.json", lang))
@@ -74,8 +126,10 @@ func SetLanguage(lang string) error {
 	translationsMu.Lock()
 	defer translationsMu.Unlock()
 
-	if _, ok := translations[lang]; !ok {
-		return fmt.Errorf("i18n: language %s not supported", lang)
+	requested := lang
+	lang = matchLanguage(lang)
+	if lang == "" {
+		return fmt.Errorf("i18n: language %s not supported", requested)
 	}
 
 	currentLang = lang
@@ -157,21 +211,63 @@ func GetConfigCategory(key, fallback string) string {
 // tag and falls back to English. It accepts region and encoding suffixes, for
 // example "ru", "ru-RU", "ru_RU.UTF-8" or "RU". It never changes any state.
 func NormalizeLanguage(lang string) string {
-	lang = strings.ToLower(strings.TrimSpace(lang))
-	if lang == "" {
-		return "en"
-	}
-	// Cut region or encoding suffixes, eg. "ru-RU" or "ru_RU.UTF-8".
-	if idx := strings.IndexAny(lang, "-_.@"); idx > 0 {
-		lang = lang[:idx]
-	}
-
 	translationsMu.RLock()
 	defer translationsMu.RUnlock()
-	if _, ok := translations[lang]; ok {
-		return lang
+
+	if found := matchLanguage(lang); found != "" {
+		return found
 	}
 	return "en"
+}
+
+// matchLanguage finds the supported language code for the given tag. It accepts
+// region and encoding suffixes ("ru-RU", "ru_RU.UTF-8"), matches region codes
+// case-insensitively ("zh-cn" -> "zh-CN", "pt-br" -> "pt-BR") and falls back to
+// the base language ("zh-Hans" -> "zh-CN"). The caller must hold the lock.
+func matchLanguage(lang string) string {
+	lang = strings.ToLower(strings.TrimSpace(lang))
+	if lang == "" {
+		return ""
+	}
+
+	// Exact match first: codes are case-insensitive.
+	codes := make([]string, 0, len(translations))
+	for code := range translations {
+		codes = append(codes, code)
+	}
+	sort.Strings(codes)
+	for _, code := range codes {
+		if strings.EqualFold(code, lang) {
+			return code
+		}
+	}
+
+	// Cut region or encoding suffixes, eg. "ru-RU" or "ru_RU.UTF-8".
+	base := lang
+	if idx := strings.IndexAny(base, "-_.@"); idx > 0 {
+		base = base[:idx]
+	}
+	if base == lang {
+		// No suffix: nothing else to try.
+		return ""
+	}
+
+	// Plain language: "ru-ru" -> "ru".
+	for _, code := range codes {
+		if strings.EqualFold(code, base) {
+			return code
+		}
+	}
+
+	// Regional file for a plain request: "zh" -> "zh-CN", "pt" -> "pt-BR".
+	for _, code := range codes {
+		lower := strings.ToLower(code)
+		if idx := strings.IndexAny(lower, "-_"); idx > 0 && lower[:idx] == base {
+			return code
+		}
+	}
+
+	return ""
 }
 
 // GetConfigTranslationFor returns the translation for a config key in the given

@@ -1,0 +1,386 @@
+{
+  "config": {
+    "core/apiKeys": {
+      "name": "Kunci API",
+      "description": "Tentukan kunci API untuk akses istimewa ke API.",
+      "category": "Pengembangan"
+    },
+    "core/automaticIntelUpdates": {
+      "name": "Pembaruan Data Intelijen Otomatis",
+      "description": "Periksa dan unduh pembaruan data intelijen secara otomatis.",
+      "category": "Pembaruan"
+    },
+    "core/automaticUpdates": {
+      "name": "Pembaruan Perangkat Lunak Otomatis",
+      "description": "Periksa dan unduh pembaruan perangkat lunak secara otomatis.",
+      "category": "Pembaruan"
+    },
+    "core/devMode": {
+      "name": "Mode Pengembangan",
+      "description": "Dalam mode pengembangan, pembatasan keamanan dilonggarkan atau dihapus.",
+      "category": "Pengembangan"
+    },
+    "core/enableProcessDetection": {
+      "name": "Deteksi Proses",
+      "description": "Opsi ini memungkinkan pengaitan lalu lintas jaringan dengan proses.",
+      "category": "Pengembangan"
+    },
+    "core/expertiseLevel": {
+      "name": "Mode Antarmuka",
+      "description": "Mengatur jumlah pengaturan dan informasi yang ditampilkan secara bawaan.",
+      "category": "Antarmuka"
+    },
+    "core/listenAddress": {
+      "name": "Alamat Dengar API",
+      "description": "Menentukan alamat IP dan port tempat API internal mendengarkan.",
+      "category": "Pengembangan"
+    },
+    "core/locale": {
+      "name": "Format Waktu dan Tanggal",
+      "description": "Mengatur format waktu dan tanggal untuk antarmuka.",
+      "category": "Antarmuka"
+    },
+    "core/log/level": {
+      "name": "Tingkat Log",
+      "description": "Atur seberapa rinci pencatatan log dilakukan.",
+      "category": "Pengembangan"
+    },
+    "core/metrics/comment": {
+      "name": "Label Komentar Metrik",
+      "description": "Tentukan label komentar untuk metrik.",
+      "category": "Metrik"
+    },
+    "core/metrics/instance": {
+      "name": "Nama Instans Metrik",
+      "description": "Tentukan label instans prometheus untuk semua metrik yang diekspor.",
+      "category": "Metrik"
+    },
+    "core/metrics/push": {
+      "name": "Kirim Metrik Prometheus",
+      "description": "Kirim metrik ke URL ini dalam format prometheus.",
+      "category": "Metrik"
+    },
+    "core/networkService": {
+      "name": "Layanan Jaringan",
+      "description": "Gunakan Portmaster sebagai layanan jaringan.",
+      "category": "Layanan Jaringan"
+    },
+    "core/releaseChannel": {
+      "name": "Kanal Rilis",
+      "description": "Gunakan \"Stable\" untuk pengalaman terbaik.",
+      "category": "Pembaruan"
+    },
+    "core/releaseLevel": {
+      "name": "Stabilitas Fitur",
+      "description": "Tentukan apakah Anda ingin mencoba fitur yang belum stabil.",
+      "category": "Pembaruan"
+    },
+    "core/updateChannel": {
+      "name": "Kanal Pembaruan",
+      "description": "Asal pembaruan perangkat lunak: rilis Portmaster RUS yang dilokalkan, rilis resmi Safing, atau tidak dari mana pun.",
+      "category": "Pembaruan"
+    },
+    "core/useSystemNotifications": {
+      "name": "Notifikasi Desktop",
+      "description": "Selain menampilkan notifikasi di aplikasi Portmaster, kirim juga ke desktop.",
+      "category": "Antarmuka"
+    },
+    "dns/dontResolveSpecialDomains": {
+      "name": "Blokir TLD Tidak Resmi",
+      "description": "Blokir .onion, .i2p, .loki, .bit, .eth dan domain tidak resmi lainnya.",
+      "category": "Resolusi Nama"
+    },
+    "dns/listenAddress": {
+      "name": "Alamat Dengar Server DNS Internal",
+      "description": "Menentukan alamat IP dan port tempat server DNS internal mendengarkan.",
+      "category": "Pengembangan"
+    },
+    "dns/nameserverRetryRate": {
+      "name": "Coba Ulang Server DNS yang Gagal",
+      "description": "Berapa detik jarak antar percobaan ulang pada server DNS yang gagal.",
+      "category": "Server"
+    },
+    "dns/nameservers": {
+      "name": "Server DNS",
+      "description": "Server DNS yang dipakai untuk menyelesaikan permintaan DNS.",
+      "category": "Server"
+    },
+    "dns/noAssignedNameservers": {
+      "name": "Abaikan Server Sistem dan Jaringan",
+      "description": "Abaikan server DNS yang dikonfigurasi di sistem atau jaringan Anda.",
+      "category": "Server"
+    },
+    "dns/noInsecureProtocols": {
+      "name": "Gunakan Protokol Aman Saja",
+      "description": "Jangan pernah menyelesaikan nama dengan protokol tidak aman, misalnya DNS biasa.",
+      "category": "Resolusi Nama"
+    },
+    "dns/noMulticastDNS": {
+      "name": "Abaikan Multicast DNS",
+      "description": "Jangan melakukan resolusi dengan Multicast DNS.",
+      "category": "Resolusi Nama"
+    },
+    "dns/useStaleCache": {
+      "name": "Selalu Gunakan Cache DNS",
+      "description": "Selalu gunakan cache DNS meskipun entrinya sudah kedaluwarsa.",
+      "category": "Resolusi Nama"
+    },
+    "filter/askTimeout": {
+      "name": "Batas Waktu Permintaan",
+      "description": "Berapa lama Portmaster menunggu jawaban atas notifikasi permintaan.",
+      "category": "Umum"
+    },
+    "filter/askWithSystemNotifications": {
+      "name": "Notifikasi Desktop untuk Permintaan",
+      "description": "Selain notifikasi permintaan di aplikasi Portmaster, kirim juga ke desktop.",
+      "category": "Umum"
+    },
+    "filter/blockInbound": {
+      "name": "Paksa Blokir Koneksi Masuk",
+      "description": "Koneksi yang dimulai menuju perangkat Anda dari LAN atau internet.",
+      "category": "Jenis Koneksi"
+    },
+    "filter/blockInternet": {
+      "name": "Paksa Blokir Akses Internet",
+      "description": "Paksa blokir koneksi dari dan ke internet.",
+      "category": "Cakupan Jaringan"
+    },
+    "filter/blockLAN": {
+      "name": "Paksa Blokir LAN",
+      "description": "Paksa blokir semua koneksi dari dan ke jaringan area lokal.",
+      "category": "Cakupan Jaringan"
+    },
+    "filter/blockLocal": {
+      "name": "Paksa Blokir Koneksi Lokal Perangkat",
+      "description": "Paksa blokir semua koneksi internal di perangkat Anda sendiri.",
+      "category": "Cakupan Jaringan"
+    },
+    "filter/blockP2P": {
+      "name": "Paksa Blokir Koneksi P2P dan Langsung",
+      "description": "Ini adalah koneksi yang dibuat langsung ke alamat IP.",
+      "category": "Jenis Koneksi"
+    },
+    "filter/customListFile": {
+      "name": "Daftar Filter Kustom",
+      "description": "Tentukan jalur berkas daftar filter kustom (.txt).",
+      "category": "Daftar Filter"
+    },
+    "filter/defaultAction": {
+      "name": "Tindakan Jaringan Bawaan",
+      "description": "Tindakan jaringan bawaan dipakai saat tidak ada aturan lain yang mengizinkan atau memblokir koneksi.",
+      "category": "Umum"
+    },
+    "filter/disableAutoPermit": {
+      "name": "Nonaktifkan Izin Otomatis",
+      "description": "Izin otomatis mencari hubungan antara aplikasi dan tujuan koneksi.",
+      "category": "Lanjutan"
+    },
+    "filter/dnsQueryInterception": {
+      "name": "Integrasi DNS Tanpa Hambatan",
+      "description": "Cegat dan alihkan kueri DNS yang menyimpang ke server DNS internal Portmaster.",
+      "category": "Lanjutan"
+    },
+    "filter/domainHeuristics": {
+      "name": "Aktifkan Heuristik Domain",
+      "description": "Memeriksa nama domain yang mencurigakan dan memblokirnya.",
+      "category": "Pemfilteran DNS"
+    },
+    "filter/enable": {
+      "name": "Aktifkan Filter Privasi",
+      "description": "Aktifkan filter privasi. Jika dimatikan, seluruh perlindungan filter privasi dinonaktifkan.",
+      "category": "Umum"
+    },
+    "filter/endpoints": {
+      "name": "Aturan Keluar",
+      "description": "Aturan yang berlaku untuk koneksi jaringan keluar.",
+      "category": "Aturan"
+    },
+    "filter/includeCNAMEs": {
+      "name": "Blokir Alias Domain",
+      "description": "Blokir domain jika CNAME (alias) hasil resolusi diblokir oleh aturan.",
+      "category": "Pemfilteran DNS"
+    },
+    "filter/includeSubdomains": {
+      "name": "Blokir Subdomain Entri Daftar Filter",
+      "description": "Blokir juga semua subdomain dari entri di daftar filter yang dipilih.",
+      "category": "Daftar Filter"
+    },
+    "filter/lists": {
+      "name": "Daftar Filter",
+      "description": "Blokir koneksi yang cocok dengan daftar filter yang aktif.",
+      "category": "Daftar Filter"
+    },
+    "filter/permanentVerdicts": {
+      "name": "Putusan Permanen",
+      "description": "Menjadikan putusan ini permanen memberi peningkatan kinerja yang besar.",
+      "category": "Lanjutan"
+    },
+    "filter/preventBypassing": {
+      "name": "Blokir Upaya Melewati DNS Aman",
+      "description": "Cegah aplikasi melewati resolver DNS aman milik Portmaster.",
+      "category": "Lanjutan"
+    },
+    "filter/removeBlockedDNS": {
+      "name": "Tolak IP yang Diblokir",
+      "description": "Tolak alamat IP yang diblokir langsung dalam respons DNS.",
+      "category": "Pemfilteran DNS"
+    },
+    "filter/removeOutOfScopeDNS": {
+      "name": "Tegakkan Tampilan Terpisah Publik dan Privat",
+      "description": "Tolak alamat IP privat dalam respons DNS publik.",
+      "category": "Pemfilteran DNS"
+    },
+    "filter/serviceEndpoints": {
+      "name": "Aturan Masuk",
+      "description": "Aturan yang berlaku untuk koneksi jaringan masuk.",
+      "category": "Aturan"
+    },
+    "history/enable": {
+      "name": "Aktifkan Riwayat Jaringan",
+      "description": "Simpan koneksi dalam basis data agar bisa dilihat dan dicari nanti.",
+      "category": "Umum"
+    },
+    "history/keep": {
+      "name": "Simpan Riwayat Jaringan",
+      "description": "Tentukan berapa hari data riwayat jaringan disimpan.",
+      "category": "Umum"
+    },
+    "splittun/enable": {
+      "name": "Modul Split Tunnel",
+      "description": "Jalankan modul Split Tunnel. Jika dimatikan, fungsi Split Tunnel sepenuhnya dinonaktifkan di perangkat ini.",
+      "category": "Umum"
+    },
+    "splittun/networkInterface": {
+      "name": "Antarmuka Jaringan",
+      "description": "Tentukan antarmuka jaringan untuk merutekan lalu lintas Split Tunnel. Anda dapat menentukannya dengan:\n- Nama antarmuka: \"Ethernet\", \"Wi-Fi\", \"wlan0\", dll.\n- Alamat IP antarmuka: \"192.168.1.1\", \"10.0.0.1\", dll.\n- Alamat MAC antarmuka: \"00:1A:2B:3C:4D:5E\", \"01:23:45:67:89:AB\", dll.\n\nBiarkan kosong agar Portmaster mendeteksi antarmuka jaringan fisik dan mengabaikan antarmuka VPN virtual. Ini membantu melewati terowongan VPN. Untuk keandalan yang lebih baik, Anda dapat menentukan antarmuka secara manual bila nilai kosong tidak berfungsi sebagaimana mestinya.\n\nPenting: Koneksi akan diputus jika antarmuka jaringan tidak dapat dideteksi atau menjadi tidak tersedia.\n\nPenting: SPN lebih diutamakan daripada Split Tunnel. Untuk memakai Split Tunnel bersama SPN, konfigurasikan SPN per aplikasi atau tentukan pengecualian yang membuat Split Tunnel berlaku.",
+      "category": "Umum"
+    },
+    "splittun/usagePolicy": {
+      "name": "Aturan Split Tunnel",
+      "description": "Sesuaikan aturan tentang koneksi mana yang harus atau tidak harus dirutekan melalui Split Tunnel. Hanya aktif bila \"Gunakan Split Tunnel\" diaktifkan.\n\nPenting: SPN lebih diutamakan daripada Split Tunnel. Untuk memakai Split Tunnel bersama SPN, konfigurasikan SPN per aplikasi atau tentukan pengecualian yang membuat Split Tunnel berlaku.",
+      "category": "Umum"
+    },
+    "splittun/use": {
+      "name": "Gunakan Split Tunnel",
+      "description": "Rutekan lalu lintas tertentu melalui antarmuka jaringan lain, melewati perutean bawaan sistem (berguna untuk menghindari VPN bagi aplikasi tertentu).\n\nSaat Anda mengaktifkan ini dan opsi Antarmuka Jaringan kosong, Portmaster akan mencoba merutekan lalu lintas Anda melalui antarmuka jaringan fisik bawaan.\n\nPenting: SPN lebih diutamakan daripada Split Tunnel. Untuk memakai Split Tunnel bersama SPN, konfigurasikan SPN per aplikasi atau tentukan pengecualian yang membuat Split Tunnel berlaku.",
+      "category": "Umum"
+    },
+    "spn/dnsExitPolicy": {
+      "name": "Aturan Node Keluar DNS",
+      "description": "Sesuaikan negara mana yang dipakai sebagai node keluar DNS.",
+      "category": "Perutean"
+    },
+    "spn/enable": {
+      "name": "Modul SPN",
+      "description": "Jalankan modul Safing Privacy Network.",
+      "category": "Umum"
+    },
+    "spn/exitHubPolicy": {
+      "name": "Aturan Node Keluar",
+      "description": "Sesuaikan negara mana yang dipakai untuk node keluar Anda.",
+      "category": "Perutean"
+    },
+    "spn/homePolicy": {
+      "name": "Aturan Node Rumah",
+      "description": "Sesuaikan negara mana yang dipakai untuk node rumah Anda.",
+      "category": "Perutean"
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "Izinkan Koneksi Tanpa Enkripsi",
+      "description": "Umumkan bahwa Hub ini tersedia untuk menangani koneksi tanpa enkripsi, sebagaimana terdeteksi oleh klien."
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "Hubungkan Hanya dari IP yang Diumumkan",
+      "description": "Hanya hubungkan (ikat) dari alamat IP yang diumumkan."
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "Alamat Kontak",
+      "description": "Alamat kontak tempat operator Hub dapat dihubungi."
+    },
+    "spn/publicHub/contactService": {
+      "name": "Layanan Kontak",
+      "description": "Nama layanan yang sesuai dengan alamat kontak, bila bukan surel."
+    },
+    "spn/publicHub/datacenter": {
+      "name": "Pusat Data",
+      "description": "Pengenal pusat data tempat Hub ini dihosting."
+    },
+    "spn/publicHub/entry": {
+      "name": "Masuk",
+      "description": "Tentukan kebijakan masuk. Formatnya sama dengan daftar endpoint. Bawaan adalah permit."
+    },
+    "spn/publicHub/exit": {
+      "name": "Keluar",
+      "description": "Tentukan kebijakan keluar. Formatnya sama dengan daftar endpoint. Bawaan adalah permit."
+    },
+    "spn/publicHub/group": {
+      "name": "Grup",
+      "description": "Nama grup hub tempat Hub ini bernaung."
+    },
+    "spn/publicHub/hosters": {
+      "name": "Penyedia Hosting",
+      "description": "Daftar semua pihak dan organisasi yang terlibat dalam menghosting Hub ini."
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "Alamat IPv4 Hub ini. Harus dapat dijangkau secara global."
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "Alamat IPv6 Hub ini. Harus dapat dijangkau secara global."
+    },
+    "spn/publicHub/name": {
+      "name": "Nama",
+      "description": "Nama Hub yang mudah dibaca manusia."
+    },
+    "spn/publicHub/transports": {
+      "name": "Jenis Transport",
+      "description": "Daftar jenis transport yang didukung Hub ini."
+    },
+    "spn/routingAlgorithm": {
+      "name": "Pilih Algoritme Perutean SPN",
+      "description": "Pilih algoritme perutean untuk koneksi Anda melalui SPN.",
+      "category": "Perutean"
+    },
+    "spn/specialAccessCode": {
+      "name": "Kode Akses Khusus",
+      "description": "Kode akses khusus memberi akses ke SPN untuk pengujian.",
+      "category": "Lanjutan"
+    },
+    "spn/transitHubPolicy": {
+      "name": "Aturan Node Transit",
+      "description": "Sesuaikan negara mana yang dipakai sebagai node transit.",
+      "category": "Perutean"
+    },
+    "spn/trustNodes": {
+      "name": "Node Tepercaya",
+      "description": "Tentukan node komunitas mana yang juga dipercaya.",
+      "category": "Perutean"
+    },
+    "spn/usagePolicy": {
+      "name": "Aturan SPN",
+      "description": "Sesuaikan situs web mana yang dirutekan melalui SPN.",
+      "category": "Umum"
+    },
+    "spn/use": {
+      "name": "Gunakan SPN",
+      "description": "Lindungi lalu lintas jaringan dengan Safing Privacy Network.",
+      "category": "Umum"
+    },
+    "spn/useCommunityNodes": {
+      "name": "Gunakan Node Komunitas",
+      "description": "Gunakan node (server) yang tidak dioperasikan oleh Safing sendiri.",
+      "category": "Perutean"
+    },
+    "template/language": {
+      "name": "Bahasa",
+      "description": "Mengatur bahasa untuk templat [TEMPLATE]."
+    },
+    "filter/excludePaths": {
+      "name": "Folder yang Dikecualikan",
+      "description": "Program yang dijalankan dari folder ini atau subfoldernya sepenuhnya melewati filter privasi: tanpa permintaan, tanpa pemblokiran, dan tanpa pemfilteran DNS.",
+      "category": "Lanjutan"
+    }
+  },
+  "ui": {}
+}

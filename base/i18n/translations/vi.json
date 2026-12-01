@@ -1,0 +1,386 @@
+{
+  "config": {
+    "core/apiKeys": {
+      "name": "Khóa API",
+      "description": "Định nghĩa khóa API để truy cập đặc quyền vào API.",
+      "category": "Phát triển"
+    },
+    "core/automaticIntelUpdates": {
+      "name": "Tự động cập nhật dữ liệu tình báo",
+      "description": "Tự động kiểm tra và tải xuống bản cập nhật dữ liệu tình báo.",
+      "category": "Cập nhật"
+    },
+    "core/automaticUpdates": {
+      "name": "Tự động cập nhật phần mềm",
+      "description": "Tự động kiểm tra và tải xuống bản cập nhật phần mềm.",
+      "category": "Cập nhật"
+    },
+    "core/devMode": {
+      "name": "Chế độ phát triển",
+      "description": "Ở chế độ phát triển, các hạn chế bảo mật được nới lỏng hoặc gỡ bỏ.",
+      "category": "Phát triển"
+    },
+    "core/enableProcessDetection": {
+      "name": "Phát hiện tiến trình",
+      "description": "Tùy chọn này cho phép gán lưu lượng mạng cho các tiến trình.",
+      "category": "Phát triển"
+    },
+    "core/expertiseLevel": {
+      "name": "Chế độ giao diện",
+      "description": "Điều khiển lượng cài đặt và thông tin hiển thị mặc định.",
+      "category": "Giao diện"
+    },
+    "core/listenAddress": {
+      "name": "Địa chỉ lắng nghe API",
+      "description": "Định nghĩa địa chỉ IP và cổng mà API nội bộ lắng nghe.",
+      "category": "Phát triển"
+    },
+    "core/locale": {
+      "name": "Định dạng thời gian và ngày",
+      "description": "Cấu hình định dạng thời gian và ngày cho giao diện.",
+      "category": "Giao diện"
+    },
+    "core/log/level": {
+      "name": "Mức nhật ký",
+      "description": "Cấu hình mức chi tiết của nhật ký.",
+      "category": "Phát triển"
+    },
+    "core/metrics/comment": {
+      "name": "Nhãn chú thích số liệu",
+      "description": "Định nghĩa nhãn chú thích cho số liệu.",
+      "category": "Số liệu"
+    },
+    "core/metrics/instance": {
+      "name": "Tên phiên bản số liệu",
+      "description": "Định nghĩa nhãn instance prometheus cho mọi số liệu được xuất ra.",
+      "category": "Số liệu"
+    },
+    "core/metrics/push": {
+      "name": "Gửi số liệu Prometheus",
+      "description": "Gửi số liệu tới URL này theo định dạng prometheus.",
+      "category": "Số liệu"
+    },
+    "core/networkService": {
+      "name": "Dịch vụ mạng",
+      "description": "Dùng Portmaster như một dịch vụ mạng.",
+      "category": "Dịch vụ mạng"
+    },
+    "core/releaseChannel": {
+      "name": "Kênh phát hành",
+      "description": "Dùng \"Stable\" để có trải nghiệm tốt nhất.",
+      "category": "Cập nhật"
+    },
+    "core/releaseLevel": {
+      "name": "Độ ổn định tính năng",
+      "description": "Quyết định xem bạn có muốn thử nghiệm các tính năng chưa ổn định hay không.",
+      "category": "Cập nhật"
+    },
+    "core/updateChannel": {
+      "name": "Kênh cập nhật",
+      "description": "Nguồn của bản cập nhật phần mềm: bản Portmaster RUS đã bản địa hóa, bản chính thức của Safing, hoặc không cập nhật từ đâu cả.",
+      "category": "Cập nhật"
+    },
+    "core/useSystemNotifications": {
+      "name": "Thông báo trên màn hình",
+      "description": "Ngoài thông báo trong ứng dụng Portmaster, còn gửi thông báo ra màn hình nền.",
+      "category": "Giao diện"
+    },
+    "dns/dontResolveSpecialDomains": {
+      "name": "Chặn TLD không chính thức",
+      "description": "Chặn .onion, .i2p, .loki, .bit, .eth và các tên miền không chính thức khác.",
+      "category": "Phân giải tên"
+    },
+    "dns/listenAddress": {
+      "name": "Địa chỉ lắng nghe máy chủ DNS nội bộ",
+      "description": "Định nghĩa địa chỉ IP và cổng mà máy chủ DNS nội bộ lắng nghe.",
+      "category": "Phát triển"
+    },
+    "dns/nameserverRetryRate": {
+      "name": "Thử lại máy chủ DNS bị lỗi",
+      "description": "Số giây giữa các lần thử lại một máy chủ DNS bị lỗi.",
+      "category": "Máy chủ"
+    },
+    "dns/nameservers": {
+      "name": "Máy chủ DNS",
+      "description": "Các máy chủ DNS dùng để phân giải yêu cầu DNS.",
+      "category": "Máy chủ"
+    },
+    "dns/noAssignedNameservers": {
+      "name": "Bỏ qua máy chủ hệ thống và mạng",
+      "description": "Bỏ qua các máy chủ DNS được cấu hình trong hệ thống hoặc mạng của bạn.",
+      "category": "Máy chủ"
+    },
+    "dns/noInsecureProtocols": {
+      "name": "Chỉ dùng giao thức bảo mật",
+      "description": "Không bao giờ phân giải bằng giao thức không bảo mật, ví dụ DNS thường.",
+      "category": "Phân giải tên"
+    },
+    "dns/noMulticastDNS": {
+      "name": "Bỏ qua Multicast DNS",
+      "description": "Không phân giải bằng Multicast DNS.",
+      "category": "Phân giải tên"
+    },
+    "dns/useStaleCache": {
+      "name": "Luôn dùng bộ nhớ đệm DNS",
+      "description": "Luôn dùng bộ nhớ đệm DNS kể cả khi bản ghi đã hết hạn.",
+      "category": "Phân giải tên"
+    },
+    "filter/askTimeout": {
+      "name": "Thời gian chờ phản hồi",
+      "description": "Thời gian Portmaster chờ trả lời cho một thông báo yêu cầu.",
+      "category": "Cơ bản"
+    },
+    "filter/askWithSystemNotifications": {
+      "name": "Thông báo màn hình cho yêu cầu",
+      "description": "Ngoài thông báo yêu cầu trong ứng dụng Portmaster, còn gửi ra màn hình nền.",
+      "category": "Cơ bản"
+    },
+    "filter/blockInbound": {
+      "name": "Buộc chặn kết nối đến",
+      "description": "Các kết nối được khởi tạo tới thiết bị của bạn từ LAN hoặc Internet.",
+      "category": "Loại kết nối"
+    },
+    "filter/blockInternet": {
+      "name": "Buộc chặn truy cập Internet",
+      "description": "Buộc chặn các kết nối từ và tới Internet.",
+      "category": "Phạm vi mạng"
+    },
+    "filter/blockLAN": {
+      "name": "Buộc chặn LAN",
+      "description": "Buộc chặn mọi kết nối từ và tới mạng cục bộ.",
+      "category": "Phạm vi mạng"
+    },
+    "filter/blockLocal": {
+      "name": "Buộc chặn kết nối nội bộ thiết bị",
+      "description": "Buộc chặn mọi kết nối nội bộ trên chính thiết bị của bạn.",
+      "category": "Phạm vi mạng"
+    },
+    "filter/blockP2P": {
+      "name": "Buộc chặn kết nối P2P và trực tiếp",
+      "description": "Đây là các kết nối được thiết lập trực tiếp tới một địa chỉ IP.",
+      "category": "Loại kết nối"
+    },
+    "filter/customListFile": {
+      "name": "Danh sách lọc tùy chỉnh",
+      "description": "Chỉ định đường dẫn tệp của danh sách lọc tùy chỉnh (.txt).",
+      "category": "Danh sách lọc"
+    },
+    "filter/defaultAction": {
+      "name": "Hành động mạng mặc định",
+      "description": "Hành động mạng mặc định được áp dụng khi không có quy tắc nào khác cho phép hoặc chặn kết nối.",
+      "category": "Cơ bản"
+    },
+    "filter/disableAutoPermit": {
+      "name": "Tắt tự động cho phép",
+      "description": "Tự động cho phép tìm mối liên hệ giữa ứng dụng và đích của kết nối.",
+      "category": "Nâng cao"
+    },
+    "filter/dnsQueryInterception": {
+      "name": "Tích hợp DNS liền mạch",
+      "description": "Chặn bắt và chuyển hướng các truy vấn DNS đi lạc tới máy chủ DNS nội bộ của Portmaster.",
+      "category": "Nâng cao"
+    },
+    "filter/domainHeuristics": {
+      "name": "Bật phân tích tên miền",
+      "description": "Kiểm tra các tên miền đáng ngờ và chặn chúng.",
+      "category": "Lọc DNS"
+    },
+    "filter/enable": {
+      "name": "Bật bộ lọc quyền riêng tư",
+      "description": "Bật bộ lọc quyền riêng tư. Nếu tắt, mọi bảo vệ của bộ lọc sẽ bị vô hiệu hóa hoàn toàn.",
+      "category": "Cơ bản"
+    },
+    "filter/endpoints": {
+      "name": "Quy tắc chiều ra",
+      "description": "Các quy tắc áp dụng cho kết nối mạng đi ra.",
+      "category": "Quy tắc"
+    },
+    "filter/includeCNAMEs": {
+      "name": "Chặn bí danh tên miền",
+      "description": "Chặn tên miền nếu CNAME (bí danh) được phân giải bị một quy tắc chặn.",
+      "category": "Lọc DNS"
+    },
+    "filter/includeSubdomains": {
+      "name": "Chặn tên miền con của mục trong danh sách lọc",
+      "description": "Chặn thêm mọi tên miền con của các mục trong danh sách lọc đã chọn.",
+      "category": "Danh sách lọc"
+    },
+    "filter/lists": {
+      "name": "Danh sách lọc",
+      "description": "Chặn các kết nối khớp với danh sách lọc đang bật.",
+      "category": "Danh sách lọc"
+    },
+    "filter/permanentVerdicts": {
+      "name": "Phán quyết vĩnh viễn",
+      "description": "Đặt các phán quyết này thành vĩnh viễn giúp tăng hiệu năng đáng kể.",
+      "category": "Nâng cao"
+    },
+    "filter/preventBypassing": {
+      "name": "Chặn việc vượt qua DNS bảo mật",
+      "description": "Ngăn ứng dụng vượt qua trình phân giải DNS bảo mật của Portmaster.",
+      "category": "Nâng cao"
+    },
+    "filter/removeBlockedDNS": {
+      "name": "Từ chối IP bị chặn",
+      "description": "Từ chối các địa chỉ IP bị chặn ngay trong phản hồi DNS.",
+      "category": "Lọc DNS"
+    },
+    "filter/removeOutOfScopeDNS": {
+      "name": "Áp đặt chế độ tách biệt công khai và riêng tư",
+      "description": "Từ chối các địa chỉ IP riêng trong phản hồi DNS công khai.",
+      "category": "Lọc DNS"
+    },
+    "filter/serviceEndpoints": {
+      "name": "Quy tắc chiều vào",
+      "description": "Các quy tắc áp dụng cho kết nối mạng đi vào.",
+      "category": "Quy tắc"
+    },
+    "history/enable": {
+      "name": "Bật lịch sử mạng",
+      "description": "Lưu kết nối vào cơ sở dữ liệu để xem và tìm kiếm về sau.",
+      "category": "Cơ bản"
+    },
+    "history/keep": {
+      "name": "Lưu giữ lịch sử mạng",
+      "description": "Chỉ định số ngày lưu dữ liệu lịch sử mạng.",
+      "category": "Cơ bản"
+    },
+    "splittun/enable": {
+      "name": "Mô-đun Split Tunnel",
+      "description": "Khởi động mô-đun Split Tunnel. Nếu tắt, tính năng Split Tunnel bị vô hiệu hóa hoàn toàn trên thiết bị này.",
+      "category": "Cơ bản"
+    },
+    "splittun/networkInterface": {
+      "name": "Giao diện mạng",
+      "description": "Chỉ định giao diện mạng để định tuyến lưu lượng Split Tunnel. Bạn có thể xác định bằng:\n- Tên giao diện: \"Ethernet\", \"Wi-Fi\", \"wlan0\", v.v.\n- Địa chỉ IP của giao diện: \"192.168.1.1\", \"10.0.0.1\", v.v.\n- Địa chỉ MAC của giao diện: \"00:1A:2B:3C:4D:5E\", \"01:23:45:67:89:AB\", v.v.\n\nĐể trống để Portmaster tự phát hiện giao diện mạng vật lý và bỏ qua các giao diện VPN ảo. Điều này giúp vượt qua đường hầm VPN. Để đáng tin cậy hơn, bạn có thể chỉ định giao diện thủ công nếu giá trị để trống không hoạt động như mong đợi.\n\nQuan trọng: Kết nối sẽ bị ngắt nếu không phát hiện được giao diện mạng hoặc giao diện trở nên không khả dụng.\n\nQuan trọng: SPN được ưu tiên hơn Split Tunnel. Để dùng Split Tunnel cùng SPN, hãy cấu hình SPN theo từng ứng dụng hoặc định nghĩa ngoại lệ để Split Tunnel có hiệu lực.",
+      "category": "Cơ bản"
+    },
+    "splittun/usagePolicy": {
+      "name": "Quy tắc Split Tunnel",
+      "description": "Tùy chỉnh quy tắc về việc kết nối nào nên hoặc không nên định tuyến qua Split Tunnel. Chỉ hoạt động khi \"Dùng Split Tunnel\" được bật.\n\nQuan trọng: SPN được ưu tiên hơn Split Tunnel. Để dùng Split Tunnel cùng SPN, hãy cấu hình SPN theo từng ứng dụng hoặc định nghĩa ngoại lệ để Split Tunnel có hiệu lực.",
+      "category": "Cơ bản"
+    },
+    "splittun/use": {
+      "name": "Dùng Split Tunnel",
+      "description": "Định tuyến lưu lượng cụ thể qua một giao diện mạng khác, bỏ qua định tuyến mặc định của hệ thống (hữu ích để tránh VPN cho một số ứng dụng).\n\nKhi bạn bật mục này và Giao diện mạng để trống, Portmaster sẽ cố định tuyến lưu lượng của bạn qua giao diện mạng vật lý mặc định.\n\nQuan trọng: SPN được ưu tiên hơn Split Tunnel. Để dùng Split Tunnel cùng SPN, hãy cấu hình SPN theo từng ứng dụng hoặc định nghĩa ngoại lệ để Split Tunnel có hiệu lực.",
+      "category": "Cơ bản"
+    },
+    "spn/dnsExitPolicy": {
+      "name": "Quy tắc nút thoát DNS",
+      "description": "Tùy chỉnh quốc gia nào được dùng làm nút thoát DNS.",
+      "category": "Định tuyến"
+    },
+    "spn/enable": {
+      "name": "Mô-đun SPN",
+      "description": "Khởi động mô-đun Safing Privacy Network.",
+      "category": "Cơ bản"
+    },
+    "spn/exitHubPolicy": {
+      "name": "Quy tắc nút thoát",
+      "description": "Tùy chỉnh quốc gia nào được dùng cho nút thoát của bạn.",
+      "category": "Định tuyến"
+    },
+    "spn/homePolicy": {
+      "name": "Quy tắc nút nhà",
+      "description": "Tùy chỉnh quốc gia nào được dùng cho nút nhà của bạn.",
+      "category": "Định tuyến"
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "Cho phép kết nối không mã hóa",
+      "description": "Quảng bá rằng Hub này sẵn sàng xử lý các kết nối không mã hóa, theo cách máy khách phát hiện."
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "Chỉ kết nối từ IP được quảng bá",
+      "description": "Chỉ kết nối (liên kết) từ các địa chỉ IP được quảng bá."
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "Địa chỉ liên hệ",
+      "description": "Địa chỉ liên hệ để có thể tới được người vận hành Hub."
+    },
+    "spn/publicHub/contactService": {
+      "name": "Dịch vụ liên hệ",
+      "description": "Tên dịch vụ mà địa chỉ liên hệ tương ứng, nếu không phải thư điện tử."
+    },
+    "spn/publicHub/datacenter": {
+      "name": "Trung tâm dữ liệu",
+      "description": "Mã nhận diện trung tâm dữ liệu nơi Hub này được lưu trữ."
+    },
+    "spn/publicHub/entry": {
+      "name": "Đầu vào",
+      "description": "Định nghĩa chính sách đầu vào. Định dạng giống với danh sách endpoint. Mặc định là permit."
+    },
+    "spn/publicHub/exit": {
+      "name": "Đầu ra",
+      "description": "Định nghĩa chính sách đầu ra. Định dạng giống với danh sách endpoint. Mặc định là permit."
+    },
+    "spn/publicHub/group": {
+      "name": "Nhóm",
+      "description": "Tên nhóm hub mà Hub này thuộc về."
+    },
+    "spn/publicHub/hosters": {
+      "name": "Nhà lưu trữ",
+      "description": "Danh sách mọi tổ chức và cá nhân tham gia lưu trữ Hub này."
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "Địa chỉ IPv4 của Hub này. Phải truy cập được từ toàn cầu."
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "Địa chỉ IPv6 của Hub này. Phải truy cập được từ toàn cầu."
+    },
+    "spn/publicHub/name": {
+      "name": "Tên",
+      "description": "Tên Hub dễ đọc cho con người."
+    },
+    "spn/publicHub/transports": {
+      "name": "Giao thức vận chuyển",
+      "description": "Danh sách các giao thức vận chuyển mà Hub này hỗ trợ."
+    },
+    "spn/routingAlgorithm": {
+      "name": "Chọn thuật toán định tuyến SPN",
+      "description": "Chọn thuật toán định tuyến cho các kết nối của bạn qua SPN.",
+      "category": "Định tuyến"
+    },
+    "spn/specialAccessCode": {
+      "name": "Mã truy cập đặc biệt",
+      "description": "Mã truy cập đặc biệt cấp quyền truy cập SPN để thử nghiệm.",
+      "category": "Nâng cao"
+    },
+    "spn/transitHubPolicy": {
+      "name": "Quy tắc nút trung chuyển",
+      "description": "Tùy chỉnh quốc gia nào được dùng làm nút trung chuyển.",
+      "category": "Định tuyến"
+    },
+    "spn/trustNodes": {
+      "name": "Nút tin cậy",
+      "description": "Chỉ định các nút cộng đồng được tin cậy thêm.",
+      "category": "Định tuyến"
+    },
+    "spn/usagePolicy": {
+      "name": "Quy tắc SPN",
+      "description": "Tùy chỉnh trang web nào được định tuyến qua SPN.",
+      "category": "Cơ bản"
+    },
+    "spn/use": {
+      "name": "Dùng SPN",
+      "description": "Bảo vệ lưu lượng mạng bằng Safing Privacy Network.",
+      "category": "Cơ bản"
+    },
+    "spn/useCommunityNodes": {
+      "name": "Dùng nút cộng đồng",
+      "description": "Dùng các nút (máy chủ) không do chính Safing vận hành.",
+      "category": "Định tuyến"
+    },
+    "template/language": {
+      "name": "Ngôn ngữ",
+      "description": "Đặt ngôn ngữ cho mẫu [TEMPLATE]."
+    },
+    "filter/excludePaths": {
+      "name": "Thư mục loại trừ",
+      "description": "Các chương trình chạy từ những thư mục này hoặc thư mục con của chúng bỏ qua hoàn toàn bộ lọc quyền riêng tư: không có lời nhắc, không chặn và không lọc DNS.",
+      "category": "Nâng cao"
+    }
+  },
+  "ui": {}
+}

@@ -1,0 +1,386 @@
+{
+  "config": {
+    "core/apiKeys": {
+      "name": "API-nycklar",
+      "description": "Definiera API-nycklar för privilegierad åtkomst till API:et.",
+      "category": "Utveckling"
+    },
+    "core/automaticIntelUpdates": {
+      "name": "Automatiska uppdateringar av hotdata",
+      "description": "Sök efter och ladda ner uppdateringar av hotdata automatiskt.",
+      "category": "Uppdateringar"
+    },
+    "core/automaticUpdates": {
+      "name": "Automatiska programuppdateringar",
+      "description": "Sök efter och ladda ner programuppdateringar automatiskt.",
+      "category": "Uppdateringar"
+    },
+    "core/devMode": {
+      "name": "Utvecklingsläge",
+      "description": "I utvecklingsläget minskas eller tas säkerhetsbegränsningarna bort.",
+      "category": "Utveckling"
+    },
+    "core/enableProcessDetection": {
+      "name": "Processidentifiering",
+      "description": "Gör att nätverkstrafik kan kopplas till processer.",
+      "category": "Utveckling"
+    },
+    "core/expertiseLevel": {
+      "name": "Gränssnittsläge",
+      "description": "Styr hur många inställningar och hur mycket information som visas som standard.",
+      "category": "Gränssnitt"
+    },
+    "core/listenAddress": {
+      "name": "API-lyssnaradress",
+      "description": "Anger IP-adress och port som det interna API:et lyssnar på.",
+      "category": "Utveckling"
+    },
+    "core/locale": {
+      "name": "Tids- och datumformat",
+      "description": "Ställer in tids- och datumformatet för gränssnittet.",
+      "category": "Gränssnitt"
+    },
+    "core/log/level": {
+      "name": "Loggnivå",
+      "description": "Ställ in hur detaljerad loggningen ska vara.",
+      "category": "Utveckling"
+    },
+    "core/metrics/comment": {
+      "name": "Etikett för mätvärdeskommentar",
+      "description": "Definiera en etikett för kommentaren till mätvärden.",
+      "category": "Mätvärden"
+    },
+    "core/metrics/instance": {
+      "name": "Namn på mätvärdesinstans",
+      "description": "Definiera prometheus-instansetiketten för alla exporterade mätvärden.",
+      "category": "Mätvärden"
+    },
+    "core/metrics/push": {
+      "name": "Skicka prometheus-mätvärden",
+      "description": "Skicka mätvärden till den här URL:en i prometheus-format.",
+      "category": "Mätvärden"
+    },
+    "core/networkService": {
+      "name": "Nätverkstjänst",
+      "description": "Använd Portmaster som en nätverkstjänst.",
+      "category": "Nätverkstjänst"
+    },
+    "core/releaseChannel": {
+      "name": "Släppkanal",
+      "description": "Använd \"Stable\" för bästa upplevelse.",
+      "category": "Uppdateringar"
+    },
+    "core/releaseLevel": {
+      "name": "Funktionsstabilitet",
+      "description": "Bestäm om du vill experimentera med instabila funktioner.",
+      "category": "Uppdateringar"
+    },
+    "core/updateChannel": {
+      "name": "Uppdateringskanal",
+      "description": "Varifrån programuppdateringar hämtas: de lokaliserade Portmaster RUS-utgåvorna, de officiella Safing-utgåvorna eller ingenstans ifrån.",
+      "category": "Uppdateringar"
+    },
+    "core/useSystemNotifications": {
+      "name": "Skrivbordsaviseringar",
+      "description": "Skicka även aviseringar till skrivbordet, utöver de som visas i Portmaster-appen.",
+      "category": "Gränssnitt"
+    },
+    "dns/dontResolveSpecialDomains": {
+      "name": "Blockera inofficiella TLD:er",
+      "description": "Blockera .onion, .i2p, .loki, .bit, .eth och andra inofficiella domäner.",
+      "category": "Namnuppslagning"
+    },
+    "dns/listenAddress": {
+      "name": "Lyssnaradress för intern DNS-server",
+      "description": "Anger IP-adress och port som den interna DNS-servern lyssnar på.",
+      "category": "Utveckling"
+    },
+    "dns/nameserverRetryRate": {
+      "name": "Försök igen med felande DNS-servrar",
+      "description": "Hur många sekunder det dröjer innan en felande DNS-server används igen.",
+      "category": "Servrar"
+    },
+    "dns/nameservers": {
+      "name": "DNS-servrar",
+      "description": "DNS-servrar som används för att slå upp DNS-förfrågningar.",
+      "category": "Servrar"
+    },
+    "dns/noAssignedNameservers": {
+      "name": "Ignorera system- och nätverksservrar",
+      "description": "Ignorera DNS-servrar som är inställda i systemet eller nätverket.",
+      "category": "Servrar"
+    },
+    "dns/noInsecureProtocols": {
+      "name": "Använd endast säkra protokoll",
+      "description": "Slå aldrig upp namn med osäkra protokoll, till exempel vanlig DNS.",
+      "category": "Namnuppslagning"
+    },
+    "dns/noMulticastDNS": {
+      "name": "Ignorera multicast-DNS",
+      "description": "Slå inte upp namn via multicast-DNS.",
+      "category": "Namnuppslagning"
+    },
+    "dns/useStaleCache": {
+      "name": "Använd alltid DNS-cachen",
+      "description": "Använd DNS-cachen även när posterna har gått ut.",
+      "category": "Namnuppslagning"
+    },
+    "filter/askTimeout": {
+      "name": "Tidsgräns för frågor",
+      "description": "Hur länge Portmaster väntar på svar på en fråga.",
+      "category": "Allmänt"
+    },
+    "filter/askWithSystemNotifications": {
+      "name": "Skrivbordsaviseringar för frågor",
+      "description": "Skicka även frågeaviseringar till skrivbordet, utöver de som visas i Portmaster-appen.",
+      "category": "Allmänt"
+    },
+    "filter/blockInbound": {
+      "name": "Tvinga blockering av inkommande anslutningar",
+      "description": "Anslutningar som startas mot din enhet från LAN eller internet.",
+      "category": "Anslutningstyper"
+    },
+    "filter/blockInternet": {
+      "name": "Tvinga blockering av internetåtkomst",
+      "description": "Tvinga blockering av anslutningar till och från internet.",
+      "category": "Nätverkets omfattning"
+    },
+    "filter/blockLAN": {
+      "name": "Tvinga blockering av LAN",
+      "description": "Tvinga blockering av alla anslutningar till och från det lokala nätverket.",
+      "category": "Nätverkets omfattning"
+    },
+    "filter/blockLocal": {
+      "name": "Tvinga blockering av enhetslokala anslutningar",
+      "description": "Tvinga blockering av alla interna anslutningar på din egen enhet.",
+      "category": "Nätverkets omfattning"
+    },
+    "filter/blockP2P": {
+      "name": "Tvinga blockering av P2P- och direktanslutningar",
+      "description": "Det här är anslutningar som upprättas direkt mot en IP-adress.",
+      "category": "Anslutningstyper"
+    },
+    "filter/customListFile": {
+      "name": "Egen filterlista",
+      "description": "Ange sökvägen till en egen filterlista (.txt).",
+      "category": "Filterlistor"
+    },
+    "filter/defaultAction": {
+      "name": "Standardåtgärd för nätverk",
+      "description": "Standardåtgärden används när inget annat tillåter eller blockerar en anslutning.",
+      "category": "Allmänt"
+    },
+    "filter/disableAutoPermit": {
+      "name": "Stäng av automatiskt tillåt",
+      "description": "Automatiskt tillåt söker efter ett samband mellan en app och anslutningens mål.",
+      "category": "Avancerat"
+    },
+    "filter/dnsQueryInterception": {
+      "name": "Sömlös DNS-integration",
+      "description": "Fånga upp och skicka vidare felriktade DNS-förfrågningar till Portmasters interna DNS-server.",
+      "category": "Avancerat"
+    },
+    "filter/domainHeuristics": {
+      "name": "Aktivera domänheuristik",
+      "description": "Söker efter misstänkta domännamn och blockerar dem.",
+      "category": "DNS-filtrering"
+    },
+    "filter/enable": {
+      "name": "Aktivera sekretessfiltret",
+      "description": "Aktivera sekretessfiltret. Om det stängs av inaktiveras allt skydd helt.",
+      "category": "Allmänt"
+    },
+    "filter/endpoints": {
+      "name": "Regler för utgående trafik",
+      "description": "Regler som gäller för utgående nätverksanslutningar.",
+      "category": "Regler"
+    },
+    "filter/includeCNAMEs": {
+      "name": "Blockera domänalias",
+      "description": "Blockera en domän om ett uppslaget CNAME (alias) blockeras av en regel.",
+      "category": "DNS-filtrering"
+    },
+    "filter/includeSubdomains": {
+      "name": "Blockera underdomäner till filterlisteposter",
+      "description": "Blockera även alla underdomäner till poster i valda filterlistor.",
+      "category": "Filterlistor"
+    },
+    "filter/lists": {
+      "name": "Filterlistor",
+      "description": "Blockera anslutningar som matchar aktiverade filterlistor.",
+      "category": "Filterlistor"
+    },
+    "filter/permanentVerdicts": {
+      "name": "Permanenta beslut",
+      "description": "Permanenta beslut ger en betydligt bättre prestanda.",
+      "category": "Avancerat"
+    },
+    "filter/preventBypassing": {
+      "name": "Blockera kringgående av säker DNS",
+      "description": "Förhindra att appar kringgår Portmasters säkra DNS-resolver.",
+      "category": "Avancerat"
+    },
+    "filter/removeBlockedDNS": {
+      "name": "Avvisa blockerade IP-adresser",
+      "description": "Avvisa blockerade IP-adresser direkt i DNS-svaret.",
+      "category": "DNS-filtrering"
+    },
+    "filter/removeOutOfScopeDNS": {
+      "name": "Tvinga global och privat delad vy",
+      "description": "Avvisa privata IP-adresser i publika DNS-svar.",
+      "category": "DNS-filtrering"
+    },
+    "filter/serviceEndpoints": {
+      "name": "Regler för inkommande trafik",
+      "description": "Regler som gäller för inkommande nätverksanslutningar.",
+      "category": "Regler"
+    },
+    "history/enable": {
+      "name": "Aktivera nätverkshistorik",
+      "description": "Spara anslutningar i en databas så att du kan visa och söka i dem senare.",
+      "category": "Allmänt"
+    },
+    "history/keep": {
+      "name": "Behåll nätverkshistorik",
+      "description": "Ange hur många dagar nätverkshistoriken ska sparas.",
+      "category": "Allmänt"
+    },
+    "splittun/enable": {
+      "name": "Split Tunnel-modul",
+      "description": "Starta Split Tunnel-modulen. Om den stängs av inaktiveras funktionen helt på enheten.",
+      "category": "Allmänt"
+    },
+    "splittun/networkInterface": {
+      "name": "Nätverksgränssnitt",
+      "description": "Ange det nätverksgränssnitt som Split Tunnel-trafiken ska gå via. Du kan ange det med:\n- Gränssnittsnamn: \"Ethernet\", \"Wi-Fi\", \"wlan0\" osv.\n- Gränssnittets IP-adress: \"192.168.1.1\", \"10.0.0.1\" osv.\n- Gränssnittets MAC-adress: \"00:1A:2B:3C:4D:5E\", \"01:23:45:67:89:AB\" osv.\n\nLämna tomt för att låta Portmaster hitta det fysiska nätverksgränssnittet och ignorera virtuella VPN-gränssnitt. Det hjälper till att kringgå VPN-tunnlar. För bättre tillförlitlighet kan du ange gränssnittet manuellt om tomt värde inte fungerar som förväntat.\n\nViktigt: Anslutningen bryts om nätverksgränssnittet inte kan hittas eller blir otillgängligt.\n\nViktigt: SPN har prioritet över Split Tunnel. För att använda Split Tunnel tillsammans med SPN, ställ in SPN per app eller definiera undantag som gör att Split Tunnel fungerar.",
+      "category": "Allmänt"
+    },
+    "splittun/usagePolicy": {
+      "name": "Regler för Split Tunnel",
+      "description": "Anpassa reglerna för vilka anslutningar som ska eller inte ska gå via Split Tunnel. Endast aktivt när \"Använd Split Tunnel\" är på.\n\nViktigt: SPN har prioritet över Split Tunnel. För att använda Split Tunnel tillsammans med SPN, ställ in SPN per app eller definiera undantag som gör att Split Tunnel fungerar.",
+      "category": "Allmänt"
+    },
+    "splittun/use": {
+      "name": "Använd Split Tunnel",
+      "description": "Dirigera viss trafik via ett annat nätverksgränssnitt och förbi systemets standardrouting (användbart för att undvika VPN för vissa appar).\n\nNär du aktiverar detta och Nätverksgränssnitt är tomt försöker Portmaster dirigera trafiken via det fysiska standardgränssnittet.\n\nViktigt: SPN har prioritet över Split Tunnel. För att använda Split Tunnel tillsammans med SPN, ställ in SPN per app eller definiera undantag som gör att Split Tunnel fungerar.",
+      "category": "Allmänt"
+    },
+    "spn/dnsExitPolicy": {
+      "name": "Regler för DNS-utnoder",
+      "description": "Anpassa vilka länder som ska användas som DNS-utnoder.",
+      "category": "Routing"
+    },
+    "spn/enable": {
+      "name": "SPN-modul",
+      "description": "Starta modulen för Safing Privacy Network.",
+      "category": "Allmänt"
+    },
+    "spn/exitHubPolicy": {
+      "name": "Regler för utnoder",
+      "description": "Anpassa vilka länder som ska användas för dina utnoder.",
+      "category": "Routing"
+    },
+    "spn/homePolicy": {
+      "name": "Regler för hemnod",
+      "description": "Anpassa vilka länder som ska användas för din hemnod.",
+      "category": "Routing"
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "Tillåt okrypterade anslutningar",
+      "description": "Meddela att den här Hubben kan hantera okrypterade anslutningar, så som klienter upptäcker det."
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "Anslut endast från annonserade IP-adresser",
+      "description": "Anslut bara från (bind till) de annonserade IP-adresserna."
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "Kontaktadress",
+      "description": "Kontaktadress där Hubbens operatör kan nås."
+    },
+    "spn/publicHub/contactService": {
+      "name": "Kontakttjänst",
+      "description": "Namnet på den tjänst som kontaktadressen hör till, om det inte är e-post."
+    },
+    "spn/publicHub/datacenter": {
+      "name": "Datacenter",
+      "description": "Identifierare för det datacenter där den här Hubben ligger."
+    },
+    "spn/publicHub/entry": {
+      "name": "Ingång",
+      "description": "Definiera en ingångspolicy. Formatet är detsamma som för endpoint-listorna. Standard är permit."
+    },
+    "spn/publicHub/exit": {
+      "name": "Utgång",
+      "description": "Definiera en utgångspolicy. Formatet är detsamma som för endpoint-listorna. Standard är permit."
+    },
+    "spn/publicHub/group": {
+      "name": "Grupp",
+      "description": "Namn på den hubgrupp som den här Hubben tillhör."
+    },
+    "spn/publicHub/hosters": {
+      "name": "Värdar",
+      "description": "Lista över alla aktörer och organisationer som deltar i att vara värd för den här Hubben."
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "IPv4-adress för den här Hubben. Måste vara globalt nåbar."
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "IPv6-adress för den här Hubben. Måste vara globalt nåbar."
+    },
+    "spn/publicHub/name": {
+      "name": "Namn",
+      "description": "Namn på Hubben som är lätt att läsa."
+    },
+    "spn/publicHub/transports": {
+      "name": "Transporttyper",
+      "description": "Lista över de transporttyper som den här Hubben stöder."
+    },
+    "spn/routingAlgorithm": {
+      "name": "Välj SPN-routingalgoritm",
+      "description": "Välj routingalgoritm för dina anslutningar genom SPN.",
+      "category": "Routing"
+    },
+    "spn/specialAccessCode": {
+      "name": "Särskild åtkomstkod",
+      "description": "Särskilda åtkomstkoder ger åtkomst till SPN för testning.",
+      "category": "Avancerat"
+    },
+    "spn/transitHubPolicy": {
+      "name": "Regler för transitnoder",
+      "description": "Anpassa vilka länder som ska användas som transitnoder.",
+      "category": "Routing"
+    },
+    "spn/trustNodes": {
+      "name": "Betrodda noder",
+      "description": "Ange vilka gemenskapsnoder som ska betros utöver standard.",
+      "category": "Routing"
+    },
+    "spn/usagePolicy": {
+      "name": "SPN-regler",
+      "description": "Anpassa vilka webbplatser som ska dirigeras via SPN.",
+      "category": "Allmänt"
+    },
+    "spn/use": {
+      "name": "Använd SPN",
+      "description": "Skydda nätverkstrafiken med Safing Privacy Network.",
+      "category": "Allmänt"
+    },
+    "spn/useCommunityNodes": {
+      "name": "Använd gemenskapsnoder",
+      "description": "Använd noder (servrar) som inte drivs av Safing själva.",
+      "category": "Routing"
+    },
+    "template/language": {
+      "name": "Språk",
+      "description": "Anger språket för mallen [TEMPLATE]."
+    },
+    "filter/excludePaths": {
+      "name": "Undantagna mappar",
+      "description": "Program som startas från dessa mappar eller deras undermappar kringgår sekretessfiltret helt: inga frågor, inga blockeringar och ingen DNS-filtrering.",
+      "category": "Avancerat"
+    }
+  },
+  "ui": {}
+}
