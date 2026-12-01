@@ -229,3 +229,55 @@ func TestCheckIgnoresBrokenCache(t *testing.T) {
 		t.Errorf("a conditional request was sent for a broken cache: If-None-Match = %q", got)
 	}
 }
+
+// TestCheckUsesManifestWhenRateLimitedWithoutCache proves that even the very first
+// check works behind an exhausted API quota: the release is then described from the
+// stable manifest asset, which is a plain download and costs no API quota.
+func TestCheckUsesManifestWhenRateLimitedWithoutCache(t *testing.T) {
+	api := &scriptedReleaseAPI{answers: []func(t *testing.T, w http.ResponseWriter, r *http.Request){
+		answerRateLimit(http.StatusForbidden),
+	}}
+
+	manifest := buildManifest(t, "2.2.9", "v2.2.9-r5", "new-zip", "new-core", true, true)
+	manifest.RusManifest.ReleaseURL = "https://github.com/CoreForgeLabs/Portmaster_RUS/releases/tag/v2.2.9-r5"
+
+	handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Host == "api.github.com" {
+			api.handler(t).ServeHTTP(w, r)
+			return
+		}
+		data, err := json.Marshal(manifest)
+		if err != nil {
+			t.Errorf("failed to marshal the fallback manifest: %s", err)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write(data)
+	})
+
+	cfg := testConfig(&http.Client{Transport: &fakeRoundTripper{handler: handler}}, t.TempDir())
+	configureTest(t, cfg)
+
+	status, err := Check(context.Background(), ChannelCommunity)
+	if err != nil {
+		t.Fatalf("Check behind a rate limit failed although the manifest was available: %s", err)
+	}
+	if status.Tag != "v2.2.9-r5" {
+		t.Errorf("tag = %q, want %q", status.Tag, "v2.2.9-r5")
+	}
+	if status.AvailableVersion != "2.2.9-r5" {
+		t.Errorf("available version = %q, want %q", status.AvailableVersion, "2.2.9-r5")
+	}
+	if !status.Stale {
+		t.Error("the manifest answer is not marked stale")
+	}
+	if status.ManifestURL != DefaultFallbackManifestURL {
+		t.Errorf("manifest URL = %q, want %q", status.ManifestURL, DefaultFallbackManifestURL)
+	}
+	if len(status.Assets) == 0 {
+		t.Error("the manifest answer has no assets, the installer cannot work with it")
+	}
+	if status.ReleaseURL == "" {
+		t.Error("the manifest answer lost the release URL")
+	}
+}

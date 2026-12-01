@@ -68,6 +68,11 @@ const (
 
 	// DefaultTimeout is the default timeout of a single operation.
 	DefaultTimeout = 2 * time.Minute
+
+	// DefaultFallbackManifestURL is the stable manifest alias of the latest
+	// release. It is a plain asset download, not an API call, so it does not
+	// consume the GitHub API quota (60 anonymous requests per hour per address).
+	DefaultFallbackManifestURL = "https://github.com/CoreForgeLabs/Portmaster_RUS/releases/latest/download/manifest.json"
 )
 
 // DefaultAllowedHosts are the hosts a community update may be downloaded from.
@@ -94,6 +99,10 @@ type Config struct {
 	CacheFile string
 	// ReleaseAPIURL is the GitHub API endpoint of the latest release.
 	ReleaseAPIURL string
+	// FallbackManifestURL is the stable manifest alias of the latest release. When
+	// the API is rate limited and nothing is cached yet, the release is described
+	// from this manifest instead, so that a first-time check still works. Optional.
+	FallbackManifestURL string
 	// CurrentVersion is the version of the running core. Defaults to the
 	// version of this build.
 	CurrentVersion string
@@ -131,6 +140,9 @@ var (
 func Configure(cfg Config) error {
 	if cfg.ReleaseAPIURL == "" {
 		cfg.ReleaseAPIURL = DefaultReleaseAPIURL
+	}
+	if cfg.FallbackManifestURL == "" {
+		cfg.FallbackManifestURL = DefaultFallbackManifestURL
 	}
 	if cfg.UserAgent == "" {
 		cfg.UserAgent = DefaultUserAgent
@@ -362,6 +374,21 @@ func fetchRelease(ctx context.Context, cfg Config) (release *Release, stale bool
 				)
 				return cached, true, nil
 			}
+			// Совсем нет кэша (первый запуск, свежая установка), а адрес уже
+			// упёрся в лимит: берём манифест последнего релиза. Он лежит по
+			// обычному адресу ассета и квоту API не расходует. Заметок к релизу в
+			// манифесте нет, зато версия, ссылка и файлы установки известны.
+			if cfg.FallbackManifestURL != "" {
+				if fallback, fallbackErr := fetchReleaseFromManifest(ctx, cfg); fallbackErr == nil {
+					log.Warningf(
+						"community updates: GitHub rate limit (%d), using the release manifest %s",
+						statusErr.statusCode, fallback.TagName,
+					)
+					return fallback, true, nil
+				} else {
+					log.Infof("community updates: fallback manifest failed too: %s", fallbackErr)
+				}
+			}
 		}
 		return nil, false, fmt.Errorf("community updates: failed to fetch release: %w", err)
 	}
@@ -383,6 +410,61 @@ func fetchRelease(ctx context.Context, cfg Config) (release *Release, stale bool
 	}
 
 	return release, false, nil
+}
+
+// fetchReleaseFromManifest describes the latest release from its manifest instead of
+// the API. It is used when the API is rate limited and nothing is cached: the
+// manifest URL is a plain asset download, and it carries the tag, the version, the
+// release page and the install URLs. Only the release notes are missing, they come
+// from the API.
+func fetchReleaseFromManifest(ctx context.Context, cfg Config) (*Release, error) {
+	data, err := getLimited(ctx, cfg, cfg.FallbackManifestURL, maxManifestSize, true)
+	if err != nil {
+		return nil, fmt.Errorf("community updates: failed to fetch the fallback manifest: %w", err)
+	}
+
+	manifest, err := ParseManifest(data)
+	if err != nil {
+		return nil, fmt.Errorf("community updates: failed to parse the fallback manifest: %w", err)
+	}
+	tag := manifest.RusManifest.Tag
+	if tag == "" {
+		return nil, errors.New("community updates: fallback manifest has no tag")
+	}
+
+	release := &Release{
+		TagName: tag,
+		HTMLURL: manifest.RusManifest.ReleaseURL,
+	}
+	if release.HTMLURL == "" {
+		release.HTMLURL = "https://github.com/CoreForgeLabs/Portmaster_RUS/releases/tag/" + tag
+	}
+
+	// Инсталлятору нужен адрес манифеста в списке ассетов: по нему он находит
+	// манифест релиза. Здесь это ровно тот файл, который мы только что прочитали.
+	release.Assets = append(release.Assets, ReleaseAsset{
+		// Имя файла именно такое: FallbackManifestURL - это алиас "manifest.json".
+		// По нему findManifestAsset и находит манифест, когда именованного
+		// manifest-<версия>.json под этим тегом нет.
+		Name: "manifest.json",
+		URL:  cfg.FallbackManifestURL,
+	})
+	for _, artifact := range manifest.RusManifest.Artifacts {
+		if len(artifact.URLs) == 0 {
+			continue
+		}
+		name := artifact.InstallPath
+		if name == "" {
+			name = artifact.Filename
+		}
+		release.Assets = append(release.Assets, ReleaseAsset{
+			Name: name,
+			URL:  artifact.URLs[0],
+			Size: artifact.Size,
+		})
+	}
+
+	return release, nil
 }
 
 // getLimited downloads a small document with a size limit.
