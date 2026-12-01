@@ -58,7 +58,22 @@ if ($Manifest) {
   else {
     try {
       $m = Get-Content -LiteralPath $Manifest -Raw | ConvertFrom-Json
-      foreach ($a in $m.artifacts) { $want[$a.name] = ([string]$a.sha256).ToUpper() }
+# У релизного манифеста корень - Artifacts/Filename/SHA256, а у минимального
+      # (RusManifest.artifacts) - artifacts/filename/sha256. Раньше скрипт читал только
+      # вторую форму и на настоящем манифесте падал с 'индекс массива вычислен как NULL':
+      # у него нет поля Name, есть Filename.
+      $arts = @()
+      if ($m.PSObject.Properties.Name -contains 'Artifacts') { $arts = @($m.Artifacts) }
+      elseif ($m.RusManifest -and ($m.RusManifest.PSObject.Properties.Name -contains 'artifacts')) { $arts = @($m.RusManifest.artifacts) }
+      foreach ($a in $arts) {
+        $fname = ''
+        if ($a.PSObject.Properties.Name -contains 'Filename') { $fname = [string]$a.Filename }
+        elseif ($a.PSObject.Properties.Name -contains 'filename') { $fname = [string]$a.filename }
+        $sh = ''
+        if ($a.PSObject.Properties.Name -contains 'SHA256') { $sh = [string]$a.SHA256 }
+        elseif ($a.PSObject.Properties.Name -contains 'sha256') { $sh = [string]$a.sha256 }
+        if ($fname -and $sh) { $want[$fname] = $sh.ToUpper() }
+      }
       Say ('   манифест: ' + $Manifest + ', артефактов ' + $want.Count)
     } catch { Fail ('манифест не разобран: ' + $_.Exception.Message) }
   }
