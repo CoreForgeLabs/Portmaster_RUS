@@ -1,0 +1,1434 @@
+{
+  "common": {
+    "save": "Uložit",
+    "cancel": "Zrušit",
+    "close": "Zavřít",
+    "delete": "Smazat",
+    "edit": "Upravit",
+    "add": "Přidat",
+    "remove": "Odebrat",
+    "confirm": "Potvrdit",
+    "yes": "Ano",
+    "no": "Ne",
+    "ok": "OK",
+    "loading": "Načítání...",
+    "search": "Hledat",
+    "filter": "Filtr",
+    "clear": "Vymazat",
+    "reset": "Obnovit",
+    "apply": "Použít",
+    "back": "Zpět",
+    "next": "Další",
+    "previous": "Předchozí",
+    "enabled": "Zapnuto",
+    "enable": "Zapnout",
+    "disabled": "Vypnuto",
+    "active": "Aktivní",
+    "inactive": "Neaktivní",
+    "all": "Vše",
+    "none": "Žádné",
+    "other": "Jiné",
+    "unknown": "Neznámé",
+    "never": "nikdy",
+    "now": "nyní",
+    "today": "dnes",
+    "yesterday": "včera",
+    "error": "Chyba",
+    "warning": "Upozornění",
+    "info": "Informace",
+    "success": "Úspěch",
+    "import": "Importovat",
+    "customize": "Přizpůsobit",
+    "custom": "Vlastní",
+    "tip": "Tip",
+    "status": "Stav",
+    "apps": "Aplikace",
+    "copy": "Kopírovat",
+    "title": "Název",
+    "faq": "FAQ",
+    "where": "kde",
+    "by": "od",
+    "beta": "Beta",
+    "experimental": "Experimentální",
+    "advanced": "Pokročilé",
+    "developer": "Vývojář",
+    "home": "Domů",
+    "exit": "Ukončit",
+    "noLocation": "Bez polohy",
+    "community": "Komunita",
+    "prompting": "Dotazování",
+    "destination": "Cíl",
+    "interferingSettings": "Následující zapnutá nastavení mohou rušit",
+    "groupBy": "Seskupit podle",
+    "sort": "Seřadit",
+    "automatic": "Automaticky",
+    "getPro": "Získat Pro",
+    "yourDevice": "Vaše zařízení",
+    "asOrgNotInDB": "AS organizace není v DB",
+    "logout": "Odhlásit",
+    "refresh": "Obnovit",
+    "reload": "Znovu načíst",
+    "clearAll": "Vymazat vše",
+    "openAccountPage": "Otevřít stránku účtu",
+    "saved": "Uloženo",
+    "restartRequired": "Vyžadován restart",
+    "reloadRequired": "Vyžadováno znovu načtení",
+    "invalidValue": "Neplatná hodnota",
+    "lastReload": "Poslední načtení",
+    "showMore": "Zobrazit více identit",
+    "showLess": "Zobrazit méně identit",
+    "more": "Více",
+    "comingSoon": "již brzy",
+    "availableIn": "K dispozici v",
+    "upgrade": "Upgradovat",
+    "in": "v",
+    "via": "přes",
+    "expand": "Rozbalit",
+    "collapse": "Sbalit",
+    "seeNotifications": "Zobrazit oznámení",
+    "requiresSubscription": "Tato funkce vyžaduje předplatné.",
+    "caution": "Pozor",
+    "copiedToClipboard": "Zkopírováno do schránky",
+    "copyFailed": "Kopírování do schránky se nezdařilo",
+    "urlCopiedToClipboard": "URL zkopírována do schránky",
+    "maybeLater": "Možná později",
+    "restartPortmaster": "Restartovat Portmaster",
+    "reloadToApplyLanguage": "Znovu načtěte rozhraní, aby se jazyk použil na data a texty nápovědy"
+  },
+  "search": {
+    "placeholder": "Hledat připojení, stiskněte ENTER pro použití",
+    "fullTextSearch": "Fulltextové hledání",
+    "filterBy": "Filtrovat podle",
+    "searchFaqs": "Hledat v FAQ",
+    "summarizeReport": "Shrnout vaši zprávu",
+    "loadingSuggestions": "Načítání návrhů ...",
+    "noSuggestions": "Pro váš dotaz nejsou žádné návrhy. Stiskněte",
+    "toPerformFullTextSearch": "pro provedení fulltextového hledání."
+  },
+  "nav": {
+    "dashboard": "Přehled",
+    "networkActivity": "Síťová aktivita",
+    "appsAndProfiles": "Aplikace a profily",
+    "spn": "Safing Privacy Network",
+    "globalSettings": "Globální nastavení",
+    "getHelp": "Získat pomoc",
+    "versionAndTools": "Verze a nástroje",
+    "version": "Verze",
+    "releaseChannel": "Kanál vydání",
+    "shutdown": "Vypnout",
+    "restart": "Restartovat",
+    "pause": "Pozastavit",
+    "resume": "Obnovit",
+    "pauseSpn": "Pozastavit SPN",
+    "pauseAll": "Pozastavit veškerou ochranu",
+    "notifications": "Oznámení",
+    "language": "Jazyk",
+    "checkUpdates": "Zkontrolovat aktualizace",
+    "viewChangelog": "Zobrazit seznam změn",
+    "reloadUI": "Znovu načíst rozhraní",
+    "showIntro": "Zobrazit úvodní obrazovku",
+    "reinitSPN": "Znovu inicializovat SPN",
+    "logoutCompletely": "Úplně odhlásit",
+    "resetBroadcast": "Resetovat stav rozesílání",
+    "clearDNS": "Vymazat DNS cache",
+    "openDataDir": "Otevřít složku s daty",
+    "copyDebugInfo": "Kopírovat ladicí informace",
+    "cleanupHistory": "Vyčistit historii sítě",
+    "pauseSpn5min": "Pozastavit SPN na 5 minut",
+    "pauseSpn15min": "Pozastavit SPN na 15 minut",
+    "pauseSpn1hour": "Pozastavit SPN na 1 hodinu",
+    "pause5min": "Pozastavit na 5 minut",
+    "pause15min": "Pozastavit na 15 minut",
+    "pause1hour": "Pozastavit na 1 hodinu",
+    "resumeNow": "Obnovit nyní",
+    "pauseAndResume": "Pozastavení a obnovení",
+    "shutdownAndRestart": "Vypnutí a restart",
+    "tooltipCheckUpdates": "Spustit kontrolu dostupných aktualizací Portmasteru a dat intelligence",
+    "tooltipViewChangelog": "Procházet všechny poznámky k vydání Portmasteru na GitHubu",
+    "tooltipReloadUI": "Znovu načíst rozhraní Portmasteru bez restartu služby",
+    "tooltipShowIntro": "Přehrát uvítací úvodní obrazovky",
+    "tooltipReinitSPN": "Zastavit SPN, vymazat všechny cache a znovu jej spustit; účet a nastavení zůstanou nezměněny",
+    "tooltipLogoutCompletely": "Odhlásit se a odstranit všechna lokální data účtu SPN z tohoto zařízení",
+    "tooltipResetBroadcast": "Vymazat stav odmítnutí, aby se všechna oznámení zobrazila znovu",
+    "tooltipClearDNS": "Vyprázdnit cache lokálního DNS resolveru",
+    "tooltipCleanupHistory": "Použít nastavení uchovávání historie k odstranění zastaralých záznamů připojení",
+    "tooltipOpenDataDir": "Otevřít složku, kam Portmaster ukládá svá data",
+    "tooltipCopyDebugInfo": "Zkopírovat diagnostické informace do schránky pro podporu",
+    "pausedBoth": "Portmaster a SPN jsou pozastaveny",
+    "pausedPortmaster": "Portmaster je pozastaven",
+    "pausedSpn": "SPN je pozastaveno",
+    "reloadingUi": "Znovu načítání rozhraní ...",
+    "failedReloadUi": "Znovu načtení rozhraní se nezdařilo",
+    "spnReinitialized": "SPN znovu inicializováno",
+    "failedSpnReinit": "Znovu inicializace SPN se nezdařila",
+    "logout": "Odhlásit",
+    "loggedOutSpn": "Byli jste úplně odhlášeni ze SPN.",
+    "dnsCacheCleared": "DNS cache vymazána",
+    "failedDnsClear": "Vymazání DNS cache se nezdařilo.",
+    "historyCleaned": "Historie sítě vyčištěna",
+    "failedHistoryCleanup": "Vyčištění historie sítě se nezdařilo.",
+    "downloadingUpdates": "Stahování aktualizací ...",
+    "failedCheckUpdates": "Kontrola aktualizací se nezdařila",
+    "restarting": "Restartování ...",
+    "failedRestart": "Restart se nezdařil",
+    "pausing": "Pozastavování ...",
+    "failedPause": "Pozastavení se nezdařilo",
+    "pausingSpn": "Pozastavování SPN...",
+    "failedPauseSpn": "Pozastavení SPN se nezdařilo",
+    "resuming": "Obnovování ...",
+    "resumingBoth": "Obnovování Portmasteru a SPN ...",
+    "resumingPortmaster": "Obnovování Portmasteru ...",
+    "resumingSpn": "Obnovování SPN ...",
+    "failedResume": "Obnovení se nezdařilo",
+    "failedOpenDataDir": "Otevření složky s daty se nezdařilo",
+    "notificationsCleared": "Stav oznámení vymazán",
+    "failedResetNotifications": "Resetování stavu oznámení se nezdařilo.",
+    "failedLoadingDebugData": "Načtení ladicích dat se nezdařilo",
+    "connectingToPortmaster": "Připojování k Portmasteru",
+    "shuttingDownPortmaster": "Vypínání Portmasteru",
+    "restartingPortmaster": "Restartování Portmasteru",
+    "shutdownWarning": "Vypnutím Portmasteru zastavíte všechny jeho komponenty a váš systém zůstane nechráněný!",
+    "shutDownPortmaster": "Vypnout Portmaster",
+    "shuttingDown": "Vypínání ...",
+    "failedShutDown": "Vypnutí se nezdařilo"
+  },
+  "dashboard": {
+    "title": "Přehled",
+    "welcomeBack": "Vítejte zpět",
+    "welcomeBackUser": "Vítejte zpět, {{username}}!",
+    "currentPlan": "Váš aktuální plán je",
+    "portmasterFree": "Portmaster Free",
+    "endsIn": "a končí za",
+    "endsNever": "nikdy",
+    "autoRenewsIn": "a automaticky se obnoví za",
+    "accountDetails": "Údaje účtu",
+    "loginSubscribe": "Přihlásit / Předplatit",
+    "features": "Funkce",
+    "recentActivity": "Nedávná aktivita",
+    "connectionsBlocked": "Blokovaná připojení",
+    "activeConnections": "Aktivní připojení",
+    "activeApps": "Aktivní aplikace",
+    "dataReceived": "Přijatá data",
+    "dataSent": "Odeslaná data",
+    "spnIdentities": "Identity SPN",
+    "availableInPlus": "K dispozici v Portmaster Plus",
+    "availableInPro": "K dispozici v Portmaster Pro",
+    "activeBlockedConnections": "Aktivní/blokovaná připojení",
+    "connectionsTunneledSpn": "Připojení tunelovaná přes SPN",
+    "recentConnectionsPerCountry": "Nedávná připojení podle země",
+    "recentlyBlockedApps": "Nedávno blokované aplikace",
+    "noBlockedApps": "Za posledních 10 minut nebyly blokovány žádné aplikace.",
+    "recentConnectionCountries": "Země nedávných připojení",
+    "recentTopConsumers": "Nedávní největší spotřebitelé",
+    "recentBandwidthUsage": "Nedávné využití šířky pásma",
+    "news": "Novinky",
+    "newsUnavailable": "Novinky jsou dostupné pouze při zapnutých aktualizacích dat intelligence",
+    "newsLoading": "Moment, načítáme nejnovější novinky..."
+  },
+  "monitor": {
+    "title": "Síťový monitor",
+    "networkActivity": "Síťová aktivita",
+    "connections": "připojení",
+    "historyAvailable": "Data historie sítě k dispozici od",
+    "noHistoryData": "Nejsou k dispozici žádná data historie sítě.",
+    "searchHint": "Pomocí vyhledávacího pole a rozbalovacích seznamů prohledávejte a filtrujte síťový provoz za posledních 10 minut. Volitelně můžete prohledat všechna data historie sítě, pokud je zapnutá.",
+    "blocked": "Blokováno",
+    "allowed": "Povoleno",
+    "failed": "Nezdařilo se",
+    "tunneled": "Tunelováno",
+    "encrypted": "Šifrováno",
+    "internal": "Interní",
+    "details": "Podrobnosti",
+    "process": "Proces",
+    "domain": "Doména",
+    "ip": "IP adresa",
+    "port": "Port",
+    "protocol": "Protokol",
+    "country": "Země",
+    "started": "Zahájeno",
+    "ended": "Ukončeno",
+    "duration": "Trvání",
+    "bytesIn": "Přijaté bajty",
+    "bytesOut": "Odeslané bajty",
+    "verdict": "Verdikt",
+    "reason": "Důvod",
+    "profile": "Profil",
+    "scope": "Rozsah",
+    "exitNode": "Výstupní uzel",
+    "entryNode": "Vstupní uzel",
+    "route": "Trasa",
+    "dataUsage": "Využití dat",
+    "copyJSON": "Kopírovat JSON",
+    "internetPeerToPeer": "Internetový peer-to-peer",
+    "internetMulticast": "Internetový multicast",
+    "deviceLocal": "Místní v zařízení",
+    "lanPeerToPeer": "LAN peer-to-peer",
+    "lanMulticast": "LAN multicast",
+    "spnTunnel": "Tunel SPN",
+    "results": "Výsledky",
+    "ofTotalConnections": "z {{count}} celkových připojení",
+    "useAsFilter": "Použít jako filtr",
+    "copyQueryToClipboard": "Kopírovat dotaz do schránky",
+    "internalConnectionsDevMode": "Interní připojení se zobrazují pouze ve vývojářském režimu",
+    "app": "Aplikace",
+    "global": "Globální",
+    "proTipShiftClick": "Přidání atributů připojení do aktuálního filtru provedete pomocí <pre>Shift + kliknutí</pre>.",
+    "proTipShiftHighlight": "Přidržte <pre>Shift</pre> pro zvýraznění atributů, které lze použít ve filtru.",
+    "proTipCtrlCopy": "Přidržte <pre>CTRL</pre> a klikněte na atributy pro jejich zkopírování do schránky.",
+    "splitTunnel": "Rozdělený tunel",
+    "routedThroughInterface": "Toto připojení je směrováno přes rozhraní",
+    "profileRevision": "Revize profilu",
+    "connectionId": "ID připojení",
+    "internalConnection": "Interní připojení",
+    "localAddress": "Lokální adresa",
+    "direction": "Směr",
+    "spnProtected": "Chráněno SPN",
+    "tlsVersion": "Verze TLS",
+    "tlsSni": "TLS SNI",
+    "tlsCertificate": "TLS certifikát",
+    "trustChain": "Řetězec důvěry",
+    "query": "Dotaz",
+    "response": "Odpověď",
+    "servedFromCache": "Poskytnuto z cache",
+    "expires": "Vyprší",
+    "remotePeer": "Vzdálený peer",
+    "asOrg": "AS organizace",
+    "binaryPath": "Cesta ke spustitelnému souboru",
+    "appliedSetting": "Použité nastavení",
+    "appSetting": "Nastavení aplikace",
+    "globalSetting": "Globální nastavení",
+    "fromAppSettings": "z nastavení aplikace",
+    "fromGlobalSettings": "z globálního nastavení",
+    "notRoutedThroughSpn": "Toto připojení nebylo směrováno přes Safing Privacy Network.",
+    "tunnelInfoUnavailable": "Připojení bylo směrováno přes Safing Privacy Network, ale informace o tunelu nejsou k dispozici. Zkuste připojení znovu načíst.",
+    "pathCosts": "Ceny cest",
+    "routingAlgorithm": "Algoritmus směrování",
+    "incoming": "Příchozí",
+    "outgoing": "Odchozí",
+    "dnsRequest": "DNS dotaz",
+    "endedLower": "ukončeno",
+    "startedLower": "zahájeno",
+    "startedAt": "Zahájeno {{time}}",
+    "searchHistory": "Historie hledání",
+    "loadingChart": "Načítání grafu",
+    "inSeconds": "(za {{interval}} s)",
+    "allConnectionsRemoved": "Všechna připojení skončila před více než 10 minutami a byla odstraněna.",
+    "loadingConnections": "Načítání připojení ...",
+    "proTipPress": "Stiskněte",
+    "proTipQuickSearch": "na libovolné stránce pro zobrazení rychlého vyhledávání.",
+    "proTipKeyboardNav": "Pomocí šipek na klávesnici procházejte návrhy vyhledávání. Stiskněte",
+    "proTipEnterSearch": "pro vyhledání návrhu nebo použijte",
+    "proTipShiftEnterAdd": "pro jeho přidání do textu hledání.",
+    "proTipInsideSearchUse": "V poli hledání použijte",
+    "proTipForceLoad": "pro vynucení načtení návrhů.",
+    "internalError": "Interní chyba",
+    "failedLoadChart": "Načtení grafu se nezdařilo: ",
+    "failedLoadBandwidthChart": "Načtení grafu šířky pásma se nezdařilo: ",
+    "copiedValues": "Hodnota {{value}} byla úspěšně zkopírována do schránky",
+    "queryCopied": "Dotaz zkopírován do schránky",
+    "queryCopiedHint": "Klidně se o svůj dotaz podělte!",
+    "invalidSearchQuery": "Neplatný vyhledávací dotaz",
+    "columnNotAllowedGroupBy": "Sloupec {{column}} není povolen pro seskupení",
+    "columnNotAllowedOrderBy": "Sloupec {{column}} není povolen pro řazení",
+    "columnNotAllowedFilter": "Sloupec {{column}} není povolen pro filtrování",
+    "notConditionsUnsupported": "Podmínky NOT zatím nejsou podporovány",
+    "failedFetchCountryData": "Načtení dat o zemích se nezdařilo"
+  },
+  "apps": {
+    "title": "Aplikace",
+    "overview": "Přehled",
+    "settings": "Nastavení",
+    "history": "Historie",
+    "active": "Aktivní",
+    "recentlyUsed": "Nedávno použité",
+    "recentlyEdited": "Nedávno upravené",
+    "other": "Jiné",
+    "allApps": "Všechny aplikace",
+    "noApps": "Nebyly nalezeny žádné aplikace",
+    "noAppsMatch": "Vašemu hledanému výrazu neodpovídají žádné aplikace.",
+    "blockConnections": "Blokovat připojení",
+    "useSPN": "Použít SPN",
+    "keepHistory": "Uchovávat historii",
+    "viewActive": "Zobrazit aktivní",
+    "viewAll": "Zobrazit vše",
+    "quickSettings": "Rychlé nastavení",
+    "appSettings": "Nastavení aplikace",
+    "globalDefault": "Globální výchozí",
+    "appSpecific": "Specifické pro aplikaci",
+    "createProfile": "Vytvořit profil",
+    "importProfile": "Importovat profil",
+    "mergeOrDelete": "Sloučit nebo smazat profily",
+    "manage": "Spravovat",
+    "mergeProfiles": "Sloučit profily",
+    "deleteProfiles": "Smazat profily",
+    "selected": "vybráno",
+    "settingsEdited": "Nastavení upraveno",
+    "connections": "Připojení",
+    "dataUsage": "Využití dat",
+    "countries": "Země",
+    "blocked": "Blokováno",
+    "received": "Přijato",
+    "sent": "Odesláno",
+    "availableInPlus": "K dispozici v Plus",
+    "more": "Více",
+    "editAppProfile": "Upravit profil aplikace",
+    "exportAppProfile": "Exportovat profil aplikace",
+    "deleteAppProfile": "Smazat profil aplikace",
+    "searchSettings": "Hledat v nastavení",
+    "getHelp": "Získat pomoc",
+    "sortBy": "Seřadit podle",
+    "appSpecificSettings": "Nastavení specifická pro aplikaci",
+    "usingGlobalSettings": "plně používá globální nastavení.",
+    "startCreatingExceptions": "Začněte pro ni nyní vytvářet výjimky.",
+    "editSettings": "Upravit nastavení",
+    "details": "Podrobnosti",
+    "name": "Název",
+    "path": "Cesta",
+    "binary": "Spustitelný soubor",
+    "activeConnections": "Aktivní připojení",
+    "networkHistory": "Historie sítě",
+    "asOf": "K datu",
+    "removeConnections": "Odebrat vše",
+    "none": "Žádné",
+    "networkHistoryTooltip": "Funkce historie sítě je k dispozici v Portmaster Plus",
+    "internal": "Interní",
+    "source": "Zdroj",
+    "revision": "Revize",
+    "layers": "Vrstvy",
+    "description": "Popis",
+    "fingerprints": "Otisky",
+    "fingerprintsDescription": "Tento profil bude použit pro procesy, které odpovídají jednomu z následujících otisků:",
+    "deleteProfile": "Smazat profil",
+    "deleteProfileDescription": "Tento profil můžete zcela smazat, abyste se zbavili všech nastavení. Profil bude automaticky znovu vytvořen s výchozím nastavením, jakmile aplikace začne používat síť.",
+    "debugging": "Ladění",
+    "debuggingDescription": "Při hlášení problémů s touto aplikací nezapomeňte uvést následující ladicí informace:",
+    "copyDebugInfo": "Kopírovat ladicí informace",
+    "insights": "Přehledy",
+    "delete": "Smazat",
+    "updated": "aktualizováno",
+    "getPlus": "Získat Plus",
+    "enableSplitTunnelingToUse": "Chcete-li to použít, zapněte rozdělené tunelování.",
+    "splittunInterfering": "Nastavení, která mohou rušit rozdělený tunel:",
+    "splittunSpnFullOverride": "SPN směruje veškerý provoz a zcela obchází rozdělený tunel",
+    "splittunSpnPartialOverride": "SPN směruje nevyloučená připojení a částečně obchází rozdělený tunel",
+    "profileIdChanged": "ID profilu se změnilo",
+    "profileRekeyed": "Změna otisku způsobila opětovné vytvoření klíče profilu. Aplikaci najdete v seznamu aplikací a můžete pokračovat v úpravách.",
+    "historyRemoved": "Historie byla úspěšně odebrána",
+    "failedRemoveHistory": "Odebrání historie se nezdařilo",
+    "failedGetProfile": "Načtení profilu se nezdařilo",
+    "deletingProfile": "Mazání profilu {{name}}",
+    "deleteProfileWarning": "Opravdu chcete tento profil smazat? Všechna nastavení budou ztracena.",
+    "confirmDeleteProfile": "Chcete tento profil smazat?",
+    "confirmProfileDeletion": "Potvrdit smazání profilu",
+    "yesDelete": "Ano, smazat",
+    "profileDeleted": "Profil smazán",
+    "profileDeletedDesc": "Profil {{name}} byl úspěšně smazán",
+    "deleteSelectedProfiles": {
+      "one": "Opravdu chcete smazat {{count}} vybraný profil?",
+      "few": "Opravdu chcete smazat {{count}} vybrané profily?",
+      "many": "Opravdu chcete smazat {{count}} vybraných profilů?",
+      "other": "Opravdu chcete smazat {{count}} vybraných profilů?"
+    },
+    "selectedProfilesDeleted": "Profily smazány",
+    "selectedProfilesDeletedDesc": "Všechny vybrané profily byly smazány",
+    "failedDeleteProfiles": "Smazání profilů se nezdařilo",
+    "failedDeleteProfilesDesc": "Při mazání některých profilů došlo k chybě: {{error}}",
+    "profilesMerged": "Profily úspěšně sloučeny",
+    "profilesMergedDesc": "Všechny vybrané profily byly sloučeny",
+    "failedMergeProfiles": "Sloučení profilů se nezdařilo",
+    "failedDeleteProfile": "Smazání profilu se nezdařilo",
+    "profileSaved": "Profil byl úspěšně uložen",
+    "failedSaveProfile": "Uložení profilu se nezdařilo",
+    "failedGetImage": "Načtení obrázku se nezdařilo",
+    "failedChangeAppSettings": "Změna nastavení aplikace se nezdařila"
+  },
+  "settings": {
+    "title": "Globální nastavení",
+    "general": "Obecné",
+    "privacy": "Soukromí",
+    "security": "Zabezpečení",
+    "network": "Síť",
+    "dns": "DNS",
+    "connections": "Připojení",
+    "filter": "Filtr",
+    "spn": "SPN",
+    "advanced": "Pokročilé",
+    "resetToDefault": "Obnovit výchozí",
+    "importSettings": "Importovat nastavení",
+    "exportSettings": "Exportovat nastavení",
+    "searchSettings": "Hledat v nastavení...",
+    "openSettings": "Otevřít nastavení",
+    "useGlobalSetting": "Použít globální nastavení",
+    "cancelExport": "Zrušit export",
+    "quickSettings": "Rychlé nastavení",
+    "globalSettings": "Globální nastavení",
+    "stackedOnGlobal": "Toto nastavení se sčítá s následujícím",
+    "globalSetting": "globální nastavení",
+    "inheritedFromGlobal": "Zděděno z",
+    "appSpecificConfig": "Konfigurace specifická pro aplikaci",
+    "interfaceSimple": "Jednoduché rozhraní",
+    "interfaceAdvanced": "Pokročilé rozhraní",
+    "interfaceDeveloper": "Vývojářské rozhraní",
+    "subsystem": {
+      "core": {
+        "name": "Jádro"
+      },
+      "dns": {
+        "name": "Zabezpečené DNS"
+      },
+      "filter": {
+        "name": "Filtr soukromí"
+      },
+      "history": {
+        "name": "Historie sítě"
+      },
+      "spn": {
+        "name": "SPN"
+      },
+      "splittun": {
+        "name": "Rozdělený tunel"
+      }
+    },
+    "failedSaveSetting": "Nastavení se nepodařilo uložit",
+    "confirmRestart": "Chcete nyní restartovat Portmaster?",
+    "category": {
+      "general": "Obecné",
+      "advanced": "Pokročilé",
+      "development": "Vývoj",
+      "user_interface": "Uživatelské rozhraní",
+      "updates": "Aktualizace",
+      "metrics": "Metriky",
+      "network_service": "Síťová služba",
+      "rules": "Pravidla",
+      "filter_lists": "Seznamy filtrů",
+      "dns_filtering": "Filtrování DNS",
+      "network_scope": "Rozsah sítě",
+      "connection_types": "Typy připojení",
+      "routing": "Směrování",
+      "servers": "Servery",
+      "resolving": "Překlad jmen",
+      "privacy_filter": "Filtr soukromí",
+      "other": "ostatní"
+    }
+  },
+  "rules": {
+    "addRule": "Přidat pravidlo",
+    "removeRules": "Odebrat pravidla",
+    "noEntries": "Nejsou k dispozici žádné položky",
+    "applied": "použito",
+    "fromGlobalSettings": "z globálního nastavení",
+    "fromAppSettings": "z nastavení aplikace",
+    "selectedCount": "{{ count }} vybraných pravidel",
+    "deletion": "Smazání pravidla",
+    "confirmDeleteSelected": "Chcete smazat vybraná pravidla",
+    "updated": "Pravidla aktualizována",
+    "ruleCreated": "Nové pravidlo bylo úspěšně vytvořeno.",
+    "ruleRemoved": "Odpovídající pravidlo bylo úspěšně odebráno.",
+    "failedUpdate": "Aktualizace pravidel se nezdařila"
+  },
+  "spn": {
+    "title": "Safing Privacy Network",
+    "status": "Stav",
+    "connected": "Připojeno",
+    "disconnected": "Odpojeno",
+    "connecting": "Připojování",
+    "disabled": "Vypnuto",
+    "enableToStart": "Zapněte SPN, abyste jej mohli začít používat.",
+    "exit": "Výstup SPN",
+    "increaseProtection": "Zvýšit ochranu soukromí",
+    "youreProtected": "Jste chráněni",
+    "connectingToSPN": "Připojování k SPN ...",
+    "map": "Mapa",
+    "nodes": "Uzly",
+    "routes": "Trasy",
+    "identities": "Identity",
+    "home": "Domov",
+    "exitNode": "Výstupní uzel",
+    "entryNode": "Vstupní uzel",
+    "transit": "Tranzit",
+    "load": "Zatížení",
+    "latency": "Latence",
+    "countries": "Země",
+    "loadingData": "Načítání dat, čekejte prosím ...",
+    "login": "Přihlásit se",
+    "enableSPN": "Zapnout SPN",
+    "pricing": "Ceník",
+    "proTip": "Tip profesionála",
+    "statistics": "Statistiky",
+    "totalNodes": "Celkem uzlů",
+    "bySafing": "od Safingu",
+    "byCommunity": "od komunity",
+    "safingNodes": "Uzly Safingu",
+    "communityNodes": "Uzly komunity",
+    "usedAsTransit": "použito jako tranzit",
+    "usedAsExit": "použito jako výstup",
+    "clickCountryForDetails": "Klikněte na zemi pro podrobnosti",
+    "exitNodes": "Výstupní uzly",
+    "nodesInUse": "Uzly v použití",
+    "appsExitingInCountry": "Následující aplikace mají připojení směrovaná přes SPN a používají výstupní uzel v zemi {{countryName}} ({{countryCode}}):",
+    "connections": "připojení",
+    "name": "Název",
+    "operator": "Provozovatel",
+    "usedAs": "Použito jako",
+    "capacity": "Kapacita",
+    "homeNode": "Domovský uzel",
+    "transitNode": "Tranzitní uzel",
+    "showDetails": "Zobrazit podrobnosti",
+    "showExitConnections": "Zobrazit výstupní připojení",
+    "copyNodeID": "Kopírovat ID uzlu",
+    "runBy": "Provozuje",
+    "nodeRunBy": "Tento uzel SPN provozuje",
+    "verifiedOperator": "Ověřený provozovatel: {{owner}}",
+    "community": "Komunita",
+    "nodeOffline": "Uzel je offline",
+    "nodeHasIssues": "Uzel má problémy",
+    "details": "Podrobnosti",
+    "verifiedOwner": "Ověřený vlastník",
+    "firstSeen": "Poprvé spatřen",
+    "states": "Stavy",
+    "sessionActive": "Relace aktivní",
+    "hopDistance": "Vzdálenost skoků",
+    "hops": "SKOKŮ",
+    "exitConnections": "Výstupní připojení",
+    "showExitInMonitor": "Zobrazit výstupní připojení v monitoru.",
+    "route": "Trasa",
+    "connectedNodes": "Připojené uzly",
+    "homeNodeHelp": "Tento uzel nezná cíle vašich připojení, ale může vědět, kde se nacházíte",
+    "exitNodeHelp": "Tento uzel neví, kdo jste, ale zná cíl připojení, pro která je použit jako výstupní uzel",
+    "transitNodeHelp": "Tento uzel neví, kdo jste ani kam se připojujete",
+    "failsafeBlocking": "Zapnuto blokování při selhání",
+    "failedToConnect": "SPN se nepodařilo připojit",
+    "homeEntryNode": "Domovský (vstupní) uzel SPN",
+    "connectedTo": "Připojeno k",
+    "uplinkEncrypted": "Uplink je vždy šifrován",
+    "builtWithTransport": "Sestaveno s transport/decoy",
+    "tips": {
+      "ctrlClick": "Podržte klávesu <b><pre>CTRL</pre></b> a klikněte na uzel v mapě pro okamžité otevření dialogu s podrobnostmi uzlu.",
+      "shiftClick": "Podržte klávesu <b><pre>SHIFT</pre></b> a kliknutím na ikonu uzlu otevřete více překryvů uzlů.",
+      "moveOverlay": "Chcete-li ponechat překryvy uzlů otevřené, přesuňte je pomocí ikony přesunu. Dvojklikem vrátíte polohu překryvu na mapě.",
+      "countryClick": "Klikněte na zemi pro více informací o všech uzlech v této zemi a seznam aplikací, které používají uzly v této zemi jako identitu."
+    },
+    "carousel": {
+      "multipleIdentities": "Získejte více identit pro každou aplikaci",
+      "multipleIdentitiesDesc": "Automaticky získáte obrovské množství identit (IP adres). SPN vypočítá individuální trasu pro každé připojení přes síť soukromí. Rozprostřete svá připojení po celém světě bez jakékoli námahy.",
+      "accessRegional": "Snadný přístup k regionálnímu obsahu",
+      "accessRegionalDesc": "Je webová stránka ve vaší zemi blokována nebo omezena? Protože SPN nechává toto připojení vystupovat v blízkosti cílového serveru, obsah se automaticky odblokuje. SPN má nejlepší pokrytí v Evropě a Severní Americe.",
+      "adjustPrivacy": "Snadno si upravte",
+      "yourPrivacy": "své soukromí",
+      "adjustPrivacyDesc": "SPN prostě funguje a dělá těžkou práci za vás. Nastavení si ale samozřejmě můžete snadno přizpůsobit: vylučte určité aplikace a domény ze SPN. Nebo nikdy nevystupujte v konkrétních zemích. A mnohem více...",
+      "builtFromScratch": "Postaveno od základů pro",
+      "builtFromScratchDesc": "SPN je postaveno od základů. Soukromí je do něj zabudováno. Inspirováno Tor, přichází s onion routing a nejmodernějším šifrováním. Plně open source, takže všechna naše tvrzení lze ověřit.",
+      "byeByeVpns": "Sbohem, VPN",
+      "byeByeVpnsDesc": "Technologie VPN NEBYLA vytvořena pro soukromí uživatelů, ale pro bezpečnost firem. Proto můžete důvěřovat pouze zásadám poskytovatele VPN – a mnoho z nich bylo přistiženo při zneužívání uživatelských dat. Upřímně, nejlepší cesta vpřed: přestaňte platit za zastaralou technologii.",
+      "mostVpns": "Většina VPN",
+      "readComparisonBlog": "Přečíst blog o srovnání",
+      "multipleIdentitiesSimultaneous": "Více identit (současně)",
+      "individualAppsSettings": "Individuální nastavení aplikací",
+      "easySetup": "Snadné nastavení",
+      "browserOnly": "Pouze prohlížeč",
+      "availability": "Dostupnost",
+      "openSource": "Open Source",
+      "builtForPrivacy": "Stvořeno pro soukromí"
+    },
+    "networkStatus": {
+      "title": "Stav sítě",
+      "loading": "Načítání stavu sítě ...",
+      "openOnGithub": "Otevřít na Githubu",
+      "opened": "otevřeno",
+      "closed": "uzavřeno",
+      "by": "od"
+    },
+    "loggingIn": "Přihlášení SPN",
+    "loggingOut": "Odhlášení SPN"
+  },
+  "support": {
+    "title": "Podpora",
+    "getHelp": "Získat pomoc",
+    "reportBug": "Nahlásit chybu",
+    "documentation": "Dokumentace",
+    "community": "Komunita",
+    "email": "Podpora e-mailem",
+    "github": "Problémy na GitHubu",
+    "discord": "Discord",
+    "includedDebugInfo": "Přiložené ladicí informace",
+    "ticket": "Tiket podpory",
+    "submitTicket": "Odeslat tiket",
+    "debugInfo": "Ladicí informace",
+    "systemInfo": "Systémové informace",
+    "logs": "Protokoly",
+    "copyToClipboard": "Kopírovat do schránky",
+    "downloadLogs": "Stáhnout protokoly",
+    "openOnGithub": "Otevřít na GitHubu",
+    "createOnGithub": "Vytvořit na GitHubu",
+    "sendPrivateTicket": "Odeslat soukromý tiket",
+    "relatedIssues": "Související problémy",
+    "publicIssuesRelated": "Veřejné problémy související s vaším názvem:",
+    "noRelatedIssuesFound": "Nebyly nalezeny žádné související problémy.",
+    "opened": "otevřeno",
+    "closed": "uzavřeno",
+    "debugInfoDescription": "Následující ladicí informace budou odeslány společně s vaší zprávou. Zkontrolujte je prosím a odstraňte případné citlivé údaje. Ladicí informace odeslané s vašimi zprávami budou uloženy na pastebin serveru Safingu a budou viditelné přes vytvořenou url. Data jsou automaticky zničena po jednom měsíci.",
+    "portmasterVersion": "Verze Portmasteru",
+    "builtOn": "sestaveno",
+    "page": {
+      "sections": {
+        "resources": "Zdroje",
+        "communities": "Komunity a podpora",
+        "makeReport": "Vytvořit zprávu"
+      },
+      "wiki": {
+        "title": "📘 Portmaster Wiki a FAQ",
+        "shortHelp": "Prohledejte znalostní bázi Portmasteru a FAQ."
+      },
+      "handbook": {
+        "title": "🔖 Příručka nastavení",
+        "shortHelp": "Referenční dokument všech nastavení Portmasteru."
+      },
+      "blog": {
+        "title": "📑 Blog Safingu",
+        "shortHelp": "Čtěte naše blogové příspěvky a oznámení."
+      },
+      "discord": {
+        "title": "Přidejte se k nám na Discordu",
+        "shortHelp": "Získejte pomoc od komunity a našeho AI bota na Discordu."
+      },
+      "mastodon": {
+        "title": "Sledujte nás na Mastodonu",
+        "shortHelp": "Získejte novinky a vtipy o soukromí na Mastodonu."
+      },
+      "twitter": {
+        "title": "Sledujte nás na Twitteru",
+        "shortHelp": "Získejte novinky a vtipy o soukromí na Twitteru."
+      },
+      "email": {
+        "title": "Podpora Safingu e-mailem",
+        "shortHelp": "Jako předplatitel se můžete obrátit přímo na tým Safingu."
+      },
+      "reportBug": {
+        "title": "🐞 Nahlásit chybu",
+        "shortHelp": "Našli jste chybu? Nahlaste svůj objev a pomozte zlepšit Portmaster pro všechny.",
+        "repoHelp": "Kde k chybě došlo?"
+      },
+      "feedback": {
+        "title": "💡 Navrhnout vylepšení",
+        "shortHelp": "Navrhněte vylepšení nebo novou funkci pro Portmaster.",
+        "repoHelp": "Co byste chtěli zlepšit?"
+      },
+      "compatibility": {
+        "title": "📝 Vytvořit zprávu o kompatibilitě",
+        "shortHelp": "Nahlaste kompatibilitu či nekompatibilitu Portmasteru s linuxovými distribucemi, VPN klienty nebo obecným softwarem."
+      }
+    },
+    "form": {
+      "reportBug": {
+        "whatHappened": {
+          "title": "Co se stalo?",
+          "help": "Podrobně popište, co se stalo"
+        },
+        "expected": {
+          "title": "Co jste očekávali, že se stane?",
+          "help": "Popište, co jste místo toho očekávali"
+        },
+        "reproduce": {
+          "title": "Jak jste to reprodukovali?",
+          "help": "Popište, jak problém reprodukovat"
+        },
+        "additionalInfo": {
+          "title": "Doplňující informace",
+          "help": "V případě potřeby uveďte další podrobnosti"
+        }
+      },
+      "feedback": {
+        "addOrChange": {
+          "title": "Co byste chtěli přidat nebo změnit?"
+        },
+        "whyNeeded": {
+          "title": "Proč to potřebujete vy i ostatní?"
+        }
+      },
+      "compatibility": {
+        "whatWorked": {
+          "title": "Co fungovalo?",
+          "help": "Popište, co fungovalo"
+        },
+        "whatDidntWork": {
+          "title": "Co nefungovalo?",
+          "help": "Podrobně popište, co nefungovalo"
+        },
+        "additionalInfo": {
+          "title": "Doplňující informace",
+          "help": "V případě potřeby uveďte další podrobnosti"
+        }
+      },
+      "debugDataFailed": "Načtení ladicích dat se nezdařilo",
+      "copiedToClipboard": "Zkopírováno do schránky",
+      "copyFailed": "Kopírování do schránky se nezdařilo",
+      "dialog": {
+        "githubCaption": "Pozor",
+        "githubHeader": "Vytvořit problém na GitHubu",
+        "githubMessage": "Problém můžete snadno vytvořit pomocí vlastního účtu GitHub. Nebo problém na GitHubu vytvořte soukromě, ale pak s vámi nebudeme moci komunikovat za účelem dalších informací.",
+        "githubWithoutAccount": "Vytvořit bez účtu",
+        "githubUseAccount": "Použít můj účet",
+        "contactCaption": "Informace",
+        "contactHeader": "Jak máme zůstat v kontaktu?",
+        "contactMessage": "Zadejte prosím svou e-mailovou adresu, abychom si mohli psát, dokud problém nevyřešíme.",
+        "contactEmailPlaceholder": "Volitelný e-mail",
+        "contactCreate": "Vytvořit tiket"
+      }
+    }
+  },
+  "notifications": {
+    "title": "Oznámení",
+    "notification": "Oznámení",
+    "broadcastNotification": "Rozesílané oznámení",
+    "noNotifications": "Žádná oznámení",
+    "markAllRead": "Označit vše jako přečtené",
+    "clearAll": "Vymazat vše",
+    "new": "Nové",
+    "read": "Přečteno",
+    "failedPerformAction": "Akci se nepodařilo provést: {{error}}",
+    "cannotHandleActionType": "Typ akce {{type}} nelze zpracovat"
+  },
+  "prompts": {
+    "title": "Dotazy na připojení",
+    "noPrompts": "Žádné dotazy",
+    "allow": "Povolit",
+    "block": "Blokovat",
+    "allowOnce": "Povolit jednou",
+    "blockOnce": "Blokovat jednou",
+    "allowAlways": "Vždy povolit",
+    "blockAlways": "Vždy blokovat",
+    "remember": "Zapamatovat tuto volbu",
+    "perConnection": "Pro každé připojení",
+    "allowAll": "Povolit vše",
+    "blockAll": "Blokovat vše",
+    "defaultAction": "Výchozí akce",
+    "allowApp": "Povolit aplikaci",
+    "blockApp": "Blokovat aplikaci",
+    "changeDefault": "Změnit výchozí",
+    "more": "více",
+    "showLess": "Zobrazit méně",
+    "allowDomain": "Povolit doménu",
+    "allowIp": "Povolit IP",
+    "blockDomain": "Blokovat doménu",
+    "blockIp": "Blokovat IP",
+    "someAppsWantToConnect": "Některé aplikace chtějí navázat připojení:"
+  },
+  "network": {
+    "rating": "Hodnocení sítě",
+    "trusted": "Důvěryhodná",
+    "untrusted": "Nedůvěryhodná",
+    "danger": "Nebezpečná",
+    "home": "Domácí",
+    "public": "Veřejná",
+    "unknown": "Neznámá",
+    "notRoutedThroughSpn": "Připojení z {{ app }} nebyla směrována přes SPN."
+  },
+  "security": {
+    "status": "Stav zabezpečení",
+    "secure": "Zabezpečeno",
+    "warning": "Upozornění",
+    "critical": "Kritické",
+    "protection": "Ochrana",
+    "enabled": "Zapnuto",
+    "disabled": "Vypnuto",
+    "paused": "Pozastaveno"
+  },
+  "time": {
+    "created": "Vytvořeno",
+    "lastEdited": "Naposledy upraveno",
+    "seconds": "{{count}} sekund",
+    "minutes": "{{count}} minut",
+    "hours": "{{count}} hodin",
+    "days": "{{count}} dní",
+    "weeks": "{{count}} týdnů",
+    "months": "{{count}} měsíců",
+    "years": "{{count}} let",
+    "ago": "před",
+    "in": "za"
+  },
+  "account": {
+    "details": "Údaje účtu",
+    "yourPackage": "Váš balíček",
+    "accessUntil": "Přístup do",
+    "yourSubscription": "Vaše předplatné",
+    "nextPaymentDate": "Datum další platby",
+    "accessPaidUntil": "Přístup zaplacen do",
+    "username": "Uživatelské jméno",
+    "password": "Heslo",
+    "deviceName": "Název zařízení",
+    "accountState": "Stav účtu",
+    "features": "Funkce",
+    "deviceID": "ID zařízení",
+    "loggedInSince": "Přihlášen od",
+    "login": {
+      "title": "Přihlášení k účtu Safing",
+      "unlockFeatures": "Odemkněte výkonné funkce.",
+      "forcedLogout": "Byli jste odhlášeni serverem účtu.",
+      "checkAccount": "Zkontrolujte prosím svůj účet.",
+      "yourAccount": "váš účet",
+      "signIn": "PŘIHLÁSIT SE",
+      "signUpSubscribe": "Registrovat se a předplatit"
+    }
+  },
+  "errors": {
+    "connectionFailed": "Připojení se nezdařilo",
+    "loadingFailed": "Načtení dat se nezdařilo",
+    "saveFailed": "Uložení se nezdařilo",
+    "unknownError": "Došlo k neznámé chybě",
+    "networkError": "Chyba sítě",
+    "serverError": "Chyba serveru",
+    "notFound": "Nenalezeno",
+    "unauthorized": "Neautorizováno",
+    "forbidden": "Zakázáno"
+  },
+  "service": {
+    "connecting": "Připojování k systémové službě ...",
+    "notRunning": "Systémová služba Portmaster není spuštěna:",
+    "startNow": "Spustit nyní",
+    "notFound": "Systémovou službu Portmaster se nepodařilo najít.",
+    "reinstall": "Přeinstalujte prosím aplikaci.",
+    "getHelp": "Získat pomoc",
+    "unsupportedManager": "Váš správce systémových služeb není podporován. Ujistěte se, že je Portmaster spuštěn.",
+    "unknownError": "Neznámá chyba:"
+  },
+  "intro": {
+    "step1": {
+      "title": "Portmaster chrání vaše soukromí",
+      "description": "Portmaster posiluje vaše soukromí díky účinnému výchozímu nastavení – konfigurace není nutná! Vše si samozřejmě můžete přizpůsobit podle svých potřeb.",
+      "quickSetup": "Rychlé nastavení"
+    },
+    "step2": {
+      "title": "Trackery jsou blokovány v celém systému",
+      "description": "Portmaster automaticky blokuje reklamy, trackery a hostitele malwaru na celém vašem zařízení. Portmaster ví, co blokovat, díky důvěryhodným seznamům domén, které používají i blokátory reklam v prohlížečích atd. Vše můžete kdykoli přizpůsobit v nastavení."
+    },
+    "step3": {
+      "title": "Zabezpečené DNS pro všechna připojení",
+      "description": "Portmaster automaticky šifruje všechny vaše DNS dotazy, aby je ochránil před zvědavými pohledy. Portmaster nastavuje výchozího poskytovatele, ale v globálním nastavení můžete kdykoli přejít na vlastního poskytovatele DNS-over-TLS."
+    },
+    "step4": {
+      "title": "Při objevování se dozvíte více",
+      "description": "Portmaster toho nabízí mnohem více. Pokud se rozhodnete ponořit hlouběji, můžete vždy kliknout na ikonu informací a dozvědět se více o určité funkci. Hledejte je!",
+      "clickMe": "Klikněte na mě!"
+    }
+  },
+  "dialogs": {
+    "mergeProfileDescription": "Vyberte prosím primární profil. Všechny ostatní vybrané profily budou sloučeny do primárního profilu zkopírováním metadat, otisků a ikon do nového profilu. Zachováno zůstane pouze nastavení primárního profilu.",
+    "primaryProfile": "Primární profil",
+    "newProfileName": "Název nového profilu",
+    "newProfileNamePlaceholder": "Název nového profilu",
+    "merge": "Sloučit",
+    "editAppProfile": "Upravit profil aplikace",
+    "createNewAppProfile": "Vytvořit nový profil aplikace",
+    "general": "Obecné",
+    "processMatching": "Porovnávání procesů",
+    "configureBasicInfo": "Nastavte základní informace o profilu, jako je název, popis a volitelně ikona profilu.",
+    "chooseIcon": "Vybrat ikonu",
+    "resetIcon": "Obnovit ikonu",
+    "iconRequirements": "Ikona musí být menší než 10 kB a její rozměry nesmí přesáhnout 512x512 px. Podporovány jsou pouze soubory JPG a PNG.",
+    "fingerprintDescription": "Tento profil bude použit pro procesy, které odpovídají jednomu z následujících otisků:",
+    "noFingerprints": "Nejsou nastaveny žádné otisky. Začněte stisknutím „Přidat nový“.",
+    "addNew": "Přidat nový",
+    "save": "Uložit",
+    "cancel": "Zrušit",
+    "confirmDelete": "Opravdu to chcete smazat?",
+    "import": "Importovat",
+    "export": "Exportovat",
+    "importSettings": "Importovat nastavení",
+    "exportSettings": "Exportovat nastavení",
+    "selectFile": "Vybrat soubor",
+    "downloadFile": "Stáhnout soubor",
+    "closeUI": "Zavřít uživatelské rozhraní",
+    "closeUIMessage": "Zavřením uživatelského rozhraní se Portmaster nevypne. Portmaster můžete vypnout v nastavení nebo v oznamovací oblasti.",
+    "neverShowAgain": "Už nikdy nezobrazovat",
+    "closeUIButton": "Zavřít rozhraní",
+    "progress": {
+      "status": "Stav",
+      "uploadingDebug": "Nahrávání ladicích dat ...",
+      "creatingIssue": "Vytváření problému na GitHubu ...",
+      "creatingTicket": "Vytváření soukromého tiketu podpory ...",
+      "ticketPrepared": "Tiket úspěšně připraven",
+      "ticketCreated": "Tiket úspěšně vytvořen!",
+      "useButtonToOpen": "Pomocí následujícího tlačítka otevřete předvyplněný formulář problému na GitHubu:",
+      "createIssue": "Vytvořit problém",
+      "issueCreatedSuccess": "Problém jsme za vás úspěšně vytvořili na GitHubu.",
+      "useFollowingLink": "Pomocí následujícího odkazu zkontrolujte aktualizace:",
+      "willContactYou": "Ozve se vám co nejdříve.",
+      "failedToCreate": "Vytvoření tiketu podpory se nezdařilo",
+      "errorOccurred": "Při vytváření vašeho tiketu podpory došlo k chybě:",
+      "openIssue": "Otevřít problém",
+      "copyUrl": "Kopírovat URL"
+    },
+    "exportDialog": {
+      "settingsExport": "Export nastavení",
+      "profileExport": "Export profilu",
+      "copyToClipboard": "Kopírovat do schránky",
+      "settingsExportHint": "Vyberte všechna nastavení, která chcete exportovat, a stisknutím „Uložit“ vygenerujte export. Upozorňujeme, že nastavení se systémovými výchozími hodnotami nelze exportovat a jsou skryta."
+    },
+    "importDialog": {
+      "importSettings": "Importovat nastavení",
+      "importProfile": "Importovat profil",
+      "pasteContent": "Vložte prosím „Export Content“ nebo pomocí „Vybrat soubor“ vyberte soubor z disku.",
+      "configuration": "Konfigurace",
+      "resetSettings": "Před importem obnovit všechna nastavení na výchozí",
+      "allowUnknown": "Povolit neznámá nastavení",
+      "allowReplace": "Povolit nahrazení existujícího profilu",
+      "autoRestart": "Po úspěšném importu automaticky restartovat Portmaster",
+      "warningUnknown": "Tento export obsahuje neznámá nastavení. Chcete-li jej importovat, musíte zapnout „Povolit neznámá nastavení“.",
+      "warningOverwriteSettings": "Tento export přepíše nastavení, která jste změnili.",
+      "warningOverwriteProfile": "Tento export přepíše existující profil.",
+      "deleteMergedProfiles": "A smaže {{count}} dříve sloučených profilů",
+      "warningRestart": "Tento export vyžaduje restart Portmasteru, aby se projevil.",
+      "chooseFile": "Vybrat soubor"
+    },
+    "processDetails": {
+      "title": "Podrobnosti procesu",
+      "general": "Obecné",
+      "name": "Název",
+      "user": "Uživatel",
+      "processId": "ID procesu",
+      "processGroupId": "ID skupiny procesů",
+      "parentProcessId": "ID nadřazeného procesu",
+      "path": "Cesta",
+      "createProfileForPath": "Vytvořit nový profil pro všechny procesy s touto cestou",
+      "executableName": "Název spustitelného souboru",
+      "commandLine": "Příkazový řádek",
+      "createProfileForCmdline": "Vytvořit nový profil pro všechny procesy s tímto příkazovým řádkem",
+      "tags": "Štítky",
+      "noTags": "Tento proces nemá žádné štítky.",
+      "environment": "Prostředí",
+      "noEnvVars": "Tento proces nemá žádné proměnné prostředí.",
+      "createProfileForEnv": "Vytvořit nový profil pro všechny procesy s touto proměnnou prostředí"
+    },
+    "edit": {
+      "idPlaceholder": "Jedinečný identifikátor profilu. Ponechte prázdné pro vygenerování náhodného.",
+      "name": "Název",
+      "namePlaceholder": "Název profilu",
+      "description": "Popis",
+      "descriptionPlaceholder": "Volitelný popis profilu",
+      "icon": "Ikona",
+      "tag": "Štítek",
+      "commandLine": "Příkazový řádek",
+      "environment": "Prostředí",
+      "path": "Cesta",
+      "key": "Klíč",
+      "equals": "Rovná se",
+      "prefix": "Předpona",
+      "regex": "Regex",
+      "value": "Hodnota",
+      "copySettings": "Kopírovat nastavení",
+      "selectProfileToCopy": "Vyberte profil, ze kterého chcete zkopírovat nastavení:",
+      "searchProfiles": "Hledat profily",
+      "add": "Přidat",
+      "copySettingsInfo": "Nastavení budou zkopírována ze všech uvedených profilů v pořadí, přičemž nastavení z vyšších profilů mají přednost. Existující nastavení mohou být přepsána."
+    }
+  },
+  "config": {
+    "core/apiKeys": {
+      "name": "API klíče",
+      "description": "Definovat API klíče pro privilegovaný přístup"
+    },
+    "core/automaticIntelUpdates": {
+      "name": "Automatické aktualizace intelligence",
+      "description": "Automaticky stahovat data intelligence"
+    },
+    "core/automaticUpdates": {
+      "name": "Automatické aktualizace softwaru",
+      "description": "Automaticky stahovat aktualizace softwaru"
+    },
+    "core/devMode": {
+      "name": "Vývojový režim",
+      "description": "Uvolnit bezpečnostní omezení pro ladění"
+    },
+    "core/enableProcessDetection": {
+      "name": "Detekce procesů",
+      "description": "Přiřazovat síťový provoz procesům"
+    },
+    "core/expertiseLevel": {
+      "name": "Režim rozhraní",
+      "description": "Množství zobrazených nastavení"
+    },
+    "core/listenAddress": {
+      "name": "Adresa API",
+      "description": "IP a port interního API"
+    },
+    "core/locale": {
+      "name": "Formát času",
+      "description": "Formát času a data"
+    },
+    "core/log/level": {
+      "name": "Úroveň protokolování",
+      "description": "Míra podrobnosti protokolů"
+    },
+    "core/metrics/comment": {
+      "name": "Komentář metrik",
+      "description": "Štítek komentáře metrik"
+    },
+    "core/metrics/instance": {
+      "name": "Instance metrik",
+      "description": "Název instance Prometheus"
+    },
+    "core/metrics/push": {
+      "name": "Odesílání metrik",
+      "description": "URL pro odesílání metrik"
+    },
+    "core/networkService": {
+      "name": "Síťová služba",
+      "description": "Použít jako síťovou službu"
+    },
+    "core/releaseChannel": {
+      "name": "Kanál vydání",
+      "description": "Stable pro stabilitu, Beta pro nové funkce"
+    },
+    "core/releaseLevel": {
+      "name": "Stabilita funkcí",
+      "description": "Experimentujte s nestabilními funkcemi"
+    },
+    "core/useSystemNotifications": {
+      "name": "Oznámení",
+      "description": "Odesílat oznámení na plochu"
+    },
+    "dns/dontResolveSpecialDomains": {
+      "name": "Blokovat speciální TLD",
+      "description": "Blokovat .onion, .i2p atd."
+    },
+    "dns/listenAddress": {
+      "name": "Adresa DNS serveru",
+      "description": "IP a port interního DNS"
+    },
+    "dns/nameserverRetryRate": {
+      "name": "Opakování DNS serveru",
+      "description": "Interval opakování při selhání DNS"
+    },
+    "dns/nameservers": {
+      "name": "DNS servery",
+      "description": "Servery pro překlad DNS"
+    },
+    "dns/noAssignedNameservers": {
+      "name": "Ignorovat systémové DNS",
+      "description": "Ignorovat systémové DNS servery"
+    },
+    "dns/noInsecureProtocols": {
+      "name": "Pouze zabezpečené DNS",
+      "description": "Nepoužívat prosté DNS"
+    },
+    "dns/noMulticastDNS": {
+      "name": "Ignorovat multicast DNS",
+      "description": "Nepoužívat mDNS"
+    },
+    "dns/useStaleCache": {
+      "name": "Použít DNS cache",
+      "description": "Použít cache i po vypršení platnosti"
+    },
+    "filter/askTimeout": {
+      "name": "Časový limit dotazu",
+      "description": "Doba čekání na odpověď na dotaz"
+    },
+    "filter/askWithSystemNotifications": {
+      "name": "Dotazy na ploše",
+      "description": "Odesílat dotazy na plochu"
+    },
+    "filter/blockInbound": {
+      "name": "Blokovat příchozí",
+      "description": "Blokovat příchozí připojení"
+    },
+    "filter/blockInternet": {
+      "name": "Blokovat internet",
+      "description": "Blokovat přístup k internetu"
+    },
+    "filter/blockLAN": {
+      "name": "Blokovat LAN",
+      "description": "Blokovat lokální síť"
+    },
+    "filter/blockLocal": {
+      "name": "Blokovat localhost",
+      "description": "Blokovat interní připojení"
+    },
+    "filter/blockP2P": {
+      "name": "Blokovat P2P",
+      "description": "Blokovat přímá připojení"
+    },
+    "filter/customListFile": {
+      "name": "Vlastní seznam filtrů",
+      "description": "Cesta k souboru filtrů"
+    },
+    "filter/defaultAction": {
+      "name": "Výchozí akce",
+      "description": "Akce, když neodpovídá žádné pravidlo"
+    },
+    "filter/disableAutoPermit": {
+      "name": "Vypnout automatické povolení",
+      "description": "Vypnout automatické povolování"
+    },
+    "filter/dnsQueryInterception": {
+      "name": "Plynulé DNS",
+      "description": "Zachytávat DNS dotazy"
+    },
+    "filter/domainHeuristics": {
+      "name": "Heuristiky domén",
+      "description": "Blokovat podezřelé domény"
+    },
+    "filter/enable": {
+      "name": "Filtr soukromí",
+      "description": "Zapnout filtr soukromí"
+    },
+    "filter/endpoints": {
+      "name": "Pravidla odchozích připojení",
+      "description": "Pravidla pro odchozí připojení"
+    },
+    "filter/includeCNAMEs": {
+      "name": "Blokovat aliasy domén",
+      "description": "Blokovat aliasy CNAME"
+    },
+    "filter/includeSubdomains": {
+      "name": "Blokovat subdomény",
+      "description": "Blokovat subdomény ze seznamů"
+    },
+    "filter/lists": {
+      "name": "Seznamy filtrů",
+      "description": "Zapnout seznamy filtrů"
+    },
+    "filter/permanentVerdicts": {
+      "name": "Trvalé verdikty",
+      "description": "Zlepšit výkon"
+    },
+    "filter/preventBypassing": {
+      "name": "Zabránit obcházení DNS",
+      "description": "Zabránit obcházení DNS"
+    },
+    "filter/removeBlockedDNS": {
+      "name": "Odmítat blokované IP",
+      "description": "Odmítat blokované IP adresy"
+    },
+    "filter/removeOutOfScopeDNS": {
+      "name": "Rozdělené DNS",
+      "description": "Rozdělit globální a soukromé DNS"
+    },
+    "filter/serviceEndpoints": {
+      "name": "Pravidla příchozích připojení",
+      "description": "Pravidla pro příchozí připojení"
+    },
+    "history/enable": {
+      "name": "Historie sítě",
+      "description": "Ukládat historii připojení"
+    },
+    "history/keep": {
+      "name": "Uchovávat historii",
+      "description": "Počet dní pro uchování historie"
+    },
+    "spn/dnsExitPolicy": {
+      "name": "Pravidla výstupu DNS",
+      "description": "Země pro výstupní uzly DNS"
+    },
+    "spn/enable": {
+      "name": "Modul SPN",
+      "description": "Zapnout modul SPN"
+    },
+    "spn/exitHubPolicy": {
+      "name": "Pravidla výstupu",
+      "description": "Země pro výstupní uzly"
+    },
+    "spn/homePolicy": {
+      "name": "Pravidla domovského uzlu",
+      "description": "Země pro domovský uzel"
+    },
+    "spn/routingAlgorithm": {
+      "name": "Algoritmus SPN",
+      "description": "Vyvážit rychlost a soukromí"
+    },
+    "spn/specialAccessCode": {
+      "name": "Přístupový kód SPN",
+      "description": "Kód pro testovací přístup"
+    },
+    "spn/transitHubPolicy": {
+      "name": "Tranzitní uzly",
+      "description": "Země pro tranzitní uzly"
+    },
+    "spn/trustNodes": {
+      "name": "Důvěryhodné uzly",
+      "description": "Uzly komunity, kterým důvěřovat"
+    },
+    "spn/usagePolicy": {
+      "name": "Pravidla SPN",
+      "description": "Weby směrované přes SPN"
+    },
+    "spn/use": {
+      "name": "Použít SPN",
+      "description": "Chránit provoz přes SPN"
+    },
+    "spn/useCommunityNodes": {
+      "name": "Uzly komunity",
+      "description": "Používat uzly mimo Safing"
+    },
+    "splittun/enable": {
+      "name": "Modul rozděleného tunelu",
+      "description": "Spustit modul rozděleného tunelu. Pokud je vypnutý, je funkce rozděleného tunelu na tomto zařízení zcela zakázána."
+    },
+    "splittun/use": {
+      "name": "Použít rozdělený tunel",
+      "description": "Směrovat konkrétní provoz přes jiné síťové rozhraní s obejitím výchozího systémového směrování (užitečné pro obcházení VPN u určitých aplikací).\n\nKdyž toto zapnete a možnost Síťové rozhraní zůstane prázdná, Portmaster se pokusí směrovat váš provoz přes výchozí fyzické síťové rozhraní.\n\nDůležité: SPN má přednost před rozděleným tunelem. Chcete-li použít rozdělený tunel se SPN, nastavte SPN pro jednotlivé aplikace nebo definujte výjimky, které umožní rozdělenému tunelu se projevit."
+    },
+    "splittun/networkInterface": {
+      "name": "Síťové rozhraní",
+      "description": "Určete síťové rozhraní, přes které se má provoz rozděleného tunelu směrovat. Můžete jej určit pomocí:\n- názvu rozhraní: „Ethernet“, „Wi-Fi“, „wlan0“ atd.\n- IP adresy rozhraní: „192.168.1.1“, „10.0.0.1“ atd.\n- MAC adresy rozhraní: „00:1A:2B:3C:4D:5E“, „01:23:45:67:89:AB“ atd.\n\nPonechte prázdné, aby Portmaster sám detekoval fyzické síťové rozhraní a ignoroval virtuální VPN rozhraní. To pomáhá obcházet VPN tunely. Pro větší spolehlivost můžete rozhraní zadat ručně, pokud prázdná hodnota nefunguje podle očekávání.\n\nDůležité: Připojení bude zrušeno, pokud síťové rozhraní nelze detekovat nebo přestane být dostupné.\n\nDůležité: SPN má přednost před rozděleným tunelem. Chcete-li použít rozdělený tunel se SPN, nastavte SPN pro jednotlivé aplikace nebo definujte výjimky, které umožní rozdělenému tunelu se projevit."
+    },
+    "splittun/usagePolicy": {
+      "name": "Pravidla rozděleného tunelu",
+      "description": "Přizpůsobte pravidla, která připojení mají nebo nemají být směrována přes rozdělený tunel. Aktivní pouze při zapnuté možnosti „Použít rozdělený tunel“.\n\nDůležité: SPN má přednost před rozděleným tunelem. Chcete-li použít rozdělený tunel se SPN, nastavte SPN pro jednotlivé aplikace nebo definujte výjimky, které umožní rozdělenému tunelu se projevit."
+    },
+    "spn/publicHub/name": {
+      "name": "Název",
+      "description": "Čitelný název Hubu."
+    },
+    "spn/publicHub/group": {
+      "name": "Skupina",
+      "description": "Název skupiny hubů, do které tento Hub patří."
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "Kontaktní adresa",
+      "description": "Kontaktní adresa, na které lze provozovatele Hubu zastihnout."
+    },
+    "spn/publicHub/contactService": {
+      "name": "Kontaktní služba",
+      "description": "Název služby, které kontaktní adresa odpovídá, pokud nejde o e-mail."
+    },
+    "spn/publicHub/hosters": {
+      "name": "Poskytovatelé hostingu",
+      "description": "Seznam všech zúčastněných subjektů a organizací, které se podílejí na hostování tohoto Hubu."
+    },
+    "spn/publicHub/datacenter": {
+      "name": "Datové centrum",
+      "description": "Identifikátor datového centra, ve kterém je tento Hub hostován."
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "IPv4 adresa tohoto Hubu. Musí být globálně dostupná."
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "IPv6 adresa tohoto Hubu. Musí být globálně dostupná."
+    },
+    "spn/publicHub/transports": {
+      "name": "Transporty",
+      "description": "Seznam transportů, které tento Hub podporuje."
+    },
+    "spn/publicHub/entry": {
+      "name": "Vstup",
+      "description": "Definujte vstupní zásadu. Formát je stejný jako u seznamů koncových bodů. Výchozí je permit."
+    },
+    "spn/publicHub/exit": {
+      "name": "Výstup",
+      "description": "Definujte výstupní zásadu. Formát je stejný jako u seznamů koncových bodů. Výchozí je permit."
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "Povolit nešifrovaná připojení",
+      "description": "Inzerovat, že tento Hub je k dispozici pro zpracování nešifrovaných připojení, jak je detekují klienti."
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "Připojovat se pouze z inzerovaných IP",
+      "description": "Připojovat se (vázat) pouze z inzerovaných IP adres."
+    },
+    "filter/excludePaths": {
+      "name": "Vyloučené složky",
+      "description": "Programy spuštěné z těchto složek nebo jejich podsložek zcela obcházejí filtr soukromí: žádné dotazy, žádné blokování a žádné filtrování DNS."
+    },
+    "failedGenerateExport": "Export se nepodařilo vygenerovat"
+  },
+  "folderExclusions": {
+    "title": "Vyberte složku",
+    "select": "Vybrat tuto složku",
+    "up": "Nahoru",
+    "refresh": "Obnovit",
+    "manualPath": "Nebo zadejte cestu ručně",
+    "add": "Přidat",
+    "empty": "Žádné podsložky",
+    "loading": "Načítání…",
+    "errorTitle": "Složku nelze otevřít",
+    "drives": "Disky",
+    "browse": "Procházet…",
+    "rootHint": "Celý disk nelze vyloučit — otevřete složku v něm.",
+    "truncated": "Zobrazeno pouze prvních 500 složek — pro otevření další zadejte celou cestu."
+  },
+  "ui": {
+    "tipup": {
+      "tip": "Tip",
+      "next": "Další",
+      "readMore": "Zjistit více"
+    },
+    "pagination": {
+      "previous": "Předchozí",
+      "next": "Další"
+    },
+    "select": {
+      "selectedCount": "{{count}} vybráno",
+      "add": "Přidat"
+    }
+  },
+  "configValues": {
+    "allow": "Povolit",
+    "block": "Blokovat",
+    "prompt": "Dotázat se",
+    "critical": "Kritické",
+    "error": "Chyba",
+    "warning": "Upozornění",
+    "info": "Informace",
+    "debug": "Ladění",
+    "trace": "Trasování",
+    "simple_interface": "Jednoduché rozhraní",
+    "advanced_interface": "Pokročilé rozhraní",
+    "developer_interface": "Vývojářské rozhraní",
+    "stable": "Stabilní",
+    "beta": "Beta",
+    "experimental": "Experimentální",
+    "support": "Podpora",
+    "staging": "Staging",
+    "24h_dd_mm_yyyy": "24h DD-MM-YYYY",
+    "12h_mm_dd_yyyy": "12h MM/DD/YYYY",
+    "plain_vpn_mode": "Režim prosté VPN",
+    "speed_focused": "Zaměřeno na rychlost",
+    "balanced": "Vyvážené",
+    "privacy_focused": "Zaměřeno na soukromí"
+  },
+  "configUnits": {
+    "seconds": "sekund",
+    "days": "dní",
+    "minutes": "minut",
+    "hours": "hodin"
+  },
+  "connectionFields": {
+    "domain": "Doména",
+    "profile": "Aplikace",
+    "path": "Cesta ke spustitelnému souboru",
+    "scope": "Rozsah",
+    "as_owner": "Poskytovatel",
+    "country": "Země",
+    "direction": "Směr",
+    "started": "Zahájeno",
+    "ended": "Ukončeno",
+    "remote_ip": "Vzdálená IP",
+    "verdict": "Verdikt",
+    "encrypted": "Šifrováno",
+    "internal": "Interní",
+    "asn": "ASN",
+    "tunneled": "SPN aktivní",
+    "active": "Aktivní",
+    "allowed": "Povoleno",
+    "from": "Od",
+    "to": "Do",
+    "remote_port": "Port",
+    "bytes_sent": "Odeslané bajty",
+    "bytes_received": "Přijaté bajty"
+  },
+  "features": {
+    "secure_dns": "Zabezpečené DNS",
+    "privacy_filter": "Filtr soukromí",
+    "network_history": "Historie sítě",
+    "bandwidth_visibility": "Přehled šířky pásma",
+    "split_tunneling": "Rozdělené tunelování",
+    "safing_privacy_network": "Safing Privacy Network",
+    "packages": {
+      "free": "Free",
+      "plus": "Plus",
+      "pro": "Pro"
+    }
+  }
+}
