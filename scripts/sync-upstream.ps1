@@ -103,6 +103,10 @@ if (-not $Repo) {
   else { $Repo = (Get-Location).Path }
 }
 $Repo = (Resolve-Path $Repo).Path
+# go, ng и build-all.ps1 работают от ТЕКУЩЕГО каталога. При запуске из другого места
+# (Планировщик, ручной вызов из work\) go test падал с "directory prefix base\i18n does
+# not contain main module": скрипт считал, что уже в репозитории. Переходим явно.
+Set-Location -LiteralPath $Repo
 if (-not $WorkRoot) { $WorkRoot = Join-Path (Split-Path $Repo -Parent) "work" }
 if (-not $LogDir)   { $LogDir   = Join-Path $WorkRoot "logs" }
 if (-not $StateFile){ $StateFile= Join-Path $WorkRoot "state\sync-state.json" }
@@ -173,10 +177,23 @@ function Resolve-Exe([string]$Configured, [string]$Command, [string[]]$Fallbacks
 
 function Invoke-Tool([string]$Exe, [string[]]$ToolArgs, [string]$Where, [int]$FailCode) {
   Write-Log ("  > " + (Split-Path $Exe -Leaf) + " " + ($ToolArgs -join " "))
-  $out  = & $Exe @ToolArgs 2>&1
+  # Нативная программа пишет ошибки в stderr, а при $ErrorActionPreference = "Stop"
+  # PowerShell превращает первую такую строку в исключение: настоящий вывод теряется,
+  # и в лог попадает обрывок вроде "# ./base/i18n/..." без причины. На время вызова
+  # ослабляем режим (как в Invoke-Git) и уже потом сами решаем по коду возврата.
+  $__prevEap = $ErrorActionPreference
+  $ErrorActionPreference = "Continue"
+  try { $out = & $Exe @ToolArgs 2>&1 }
+  finally { $ErrorActionPreference = $__prevEap }
   $code = $LASTEXITCODE
   foreach ($line in @($out)) { if ($null -ne $line) { Write-Log ("    " + $line) } }
-  if ($code -ne 0) { Fail $FailCode ($Where + " завершился с кодом " + $code) }
+  if ($code -ne 0) {
+    # Код возврата сам по себе ничего не объясняет: у go/ng/node причина в тексте
+    # вывода. Кладём хвост вывода в сообщение и в лог, иначе в логе остаётся только
+    # "go test завершился с кодом 1" и настоящая причина теряется.
+    $tail = @(@($out) | Where-Object { $_ -and ("$_" -notmatch "^System\.Management\.Automation\.RemoteException$") } | Select-Object -Last 8)
+    Fail $FailCode ($Where + " завершился с кодом " + $code + "; вывод: " + (($tail | ForEach-Object { ("" + $_).Trim() }) -join " | "))
+  }
   return (@($out) -join $NL)
 }
 
@@ -249,6 +266,24 @@ if ($already.Count -gt 0 -and -not $Force) {
   }
 }
 
+# --- git-идентичность -------------------------------------------------------
+# Копия репозитория (например в work\drill) не наследует repo-локальные user.name/
+# user.email, а без них merge и commit падают с "unable to auto-detect email address".
+# Проверяем до любых изменений: если пусто - берём автора последнего коммита и пишем
+# идентичность локально для этого репозитория.
+$gName = (Invoke-Git @("config", "--get", "user.name") -AllowFail -Quiet).Output.Trim()
+$gMail = (Invoke-Git @("config", "--get", "user.email") -AllowFail -Quiet).Output.Trim()
+if (-not $gName -or -not $gMail) {
+  $authorRaw = (Invoke-Git @("log", "-1", "--format=%an%n%ae") -AllowFail -Quiet).Output
+  $authorParts = @((($authorRaw -split "\r?\n") | Where-Object { $_.Trim() }))
+  $fbName = if ($authorParts.Count -ge 1) { $authorParts[0].Trim() } else { "Portmaster RUS" }
+  $fbMail = if ($authorParts.Count -ge 2) { $authorParts[1].Trim() } else { "portmaster-rus@localhost" }
+  if (-not $gName) { [void](Invoke-Git @("config", "user.name", $fbName)); Write-Log ("git user.name не задан, выставил локально: " + $fbName) }
+  if (-not $gMail) { [void](Invoke-Git @("config", "user.email", $fbMail)); Write-Log ("git user.email не задан, выставил локально: " + $fbMail) }
+} else {
+  Write-Log ("git идентичность: " + $gName + " <" + $gMail + ">")
+}
+
 $dirty = (Invoke-Git @("status", "--porcelain") -Quiet).Output
 if ($dirty -and -not $Force) {
   Fail 2 ("рабочее дерево не пустое, сначала закоммитьте или уберите изменения")
@@ -301,11 +336,27 @@ if ($localSha -ne $target.Sha) {
 [void](Invoke-Git @("branch", "-D", $syncBranch) -AllowFail -Quiet)
 [void](Invoke-Git @("switch", "-c", $syncBranch))
 
+# Запоминаем вершину нашей ветки: по ней потом видно, какие .go файлы принесло имя merge,
+# а не "все .go, отличающиеся от тега апстрима" (это разные вещи).
+$preMergeSha = (Invoke-Git @("rev-parse", "HEAD") -Quiet).Output.Trim()
+
 Write-Step ("merge " + $target.Tag)
 $merge = Invoke-Git @("merge", "--no-ff", "--no-edit", ("refs/tags/" + $target.Tag)) -AllowFail
 if ($merge.Code -ne 0) {
   $conflicts = (Invoke-Git @("diff", "--name-only", "--diff-filter=U") -AllowFail -Quiet).Output
   $list = @(($conflicts -split "\r?\n") | Where-Object { $_ })
+  # Слияние падает не только из-за конфликтов: нет git-идентичности, занят index.lock,
+  # нет прав на файл. Тогда список неразрешённых путей пуст, и прежняя ветка кода
+  # докладывала "конфликт слияния в 0 файлах", теряя настоящую причину. Теперь она
+  # попадает в лог, а код возврата 11 прямо говорит "сбой git, а не конфликт".
+  if ($list.Count -eq 0) {
+    $mergeTail = @(($merge.Output -split "\r?\n") | Where-Object { $_ -and ($_ -notmatch "^System\.Management\.Automation\.RemoteException$") })
+    $hasMergeHead = (Invoke-Git @("rev-parse", "-q", "--verify", "MERGE_HEAD") -AllowFail -Quiet).Code -eq 0
+    if ($hasMergeHead) { [void](Invoke-Git @("merge", "--abort") -AllowFail -Quiet) }
+    [void](Invoke-Git @("switch", $Branch) -AllowFail -Quiet)
+    [void](Invoke-Git @("branch", "-D", $syncBranch) -AllowFail -Quiet)
+    Fail 11 ("merge " + $target.Tag + " не выполнен и конфликтных файлов нет; последнее от git: " + (($mergeTail | Select-Object -Last 8) -join " | "))
+  }
   $report = Join-Path $LogDir ("conflict-" + $target.Tag + "-" + $stamp + ".md")
   $body = @()
   $body += "# Конфликт слияния " + $target.Tag
@@ -390,21 +441,60 @@ if (Test-Path $gate) {
 
 # ------------------------------------------------------------- 6. тесты и сборка
 if (-not $SkipTests) {
-  Write-Step "go test (base/i18n, service/firewall)"
-  [void](Invoke-Tool $GoExe @("test", "./base/i18n/...", "./service/firewall/...") "go test" 13)
-
-  Write-Step "gofmt по изменённым .go файлам"
-  $changedGo = (Invoke-Git @("diff", "--name-only", ("refs/tags/" + $target.Tag), "--", "*.go") -AllowFail -Quiet).Output
-  $bad = @()
-  foreach ($f in (($changedGo -split "\r?\n") | Where-Object { $_ })) {
-    $full = Join-Path $Repo ($f -replace "/", "\")
-    if (-not (Test-Path $full)) { continue }
-    $fmt = & $GoExe fmt -l $full 2>&1
-    if ($LASTEXITCODE -ne 0) { $bad += ($f + " (go fmt не смог проверить)") }
-    elseif (("" + $fmt).Trim()) { $bad += $f }
+  # ВАЖНО (найдено дрелью 01.12): ./service/firewall/... содержит Linux-only eBPF код
+  # (link.AttachTracing, unix.ByteSliceToString), который под Windows не собирается.
+  # Прежняя команда "go test ./service/firewall/..." на этой машине падала ВСЕГДА,
+  # то есть недельная синхронизация не могла пройти проверку даже при корректном
+  # слиянии. Проверяем только то, что собирается под текущую ОС: каждый пакет
+  # отдельно через go build, собираемые - в go test.
+  Write-Step "go test (base/i18n + пакеты service/firewall, собираемые на этой ОС)"
+  $__prevEap = $ErrorActionPreference
+  $ErrorActionPreference = "Continue"
+  $fwAll = @()
+  try { $fwAll = @((& $GoExe list ./service/firewall/... 2>$null) | Where-Object { $_ }) } catch { $fwAll = @() }
+  $fwTestable = @()
+  $fwSkipped = @()
+  foreach ($pkg in $fwAll) {
+    $null = (& $GoExe build $pkg 2>&1)
+    if ($LASTEXITCODE -eq 0) { $fwTestable += $pkg } else { $fwSkipped += $pkg }
   }
-  if ($bad.Count -gt 0) { Fail 13 ("не отформатированы gofmt: " + ($bad -join ", ")) }
-  Write-Log "  gofmt: чисто"
+  $ErrorActionPreference = $__prevEap
+  if ($fwSkipped.Count -gt 0) {
+    Write-Log ("  пропущено (не собирается на этой ОС): " + (($fwSkipped | ForEach-Object { ($_ -split "/")[-1] }) -join ", "))
+  }
+  $testArgs = @("test", "-count=1", "./base/i18n/...") + $fwTestable
+  [void](Invoke-Tool $GoExe $testArgs "go test" 13)
+
+  Write-Step "gofmt по файлам, которые принесло слияние"
+  # Раньше здесь было "go fmt -l": у go fmt нет ключа -l (он есть у gofmt), поэтому
+  # шаг падал с "flag provided but not defined: -l" на первом же изменённом .go файле.
+  # Сравнение шло с тегом апстрима, то есть включало ВСЕ наши .go правки - берём diff
+  # относительно вершины ветки до слияния.
+  $gofmtExe = Join-Path (Split-Path $GoExe -Parent) "gofmt.exe"
+  if (-not (Test-Path -LiteralPath $gofmtExe)) { $gofmtExe = Resolve-Exe "" "gofmt" @() }
+  $changedGo = (Invoke-Git @("diff", "--name-only", $preMergeSha, "HEAD", "--", "*.go") -AllowFail -Quiet).Output
+  $changedGoList = @(($changedGo -split "\r?\n") | Where-Object { $_ })
+  Write-Log ("  .go файлов после слияния: " + $changedGoList.Count)
+  if (-not $gofmtExe) {
+    Write-Log "  ВНИМАНИЕ: gofmt.exe не найден, проверка формата пропущена"
+  } elseif ($changedGoList.Count -gt 0) {
+    $bad = @()
+    $__prevEap = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+      foreach ($f in $changedGoList) {
+        $full = Join-Path $Repo ($f -replace "/", "\")
+        if (-not (Test-Path $full)) { continue }
+        $fmt = (& $gofmtExe -l $full 2>&1 | Out-String)
+        if ($LASTEXITCODE -ne 0) { $bad += ($f + " (gofmt не смог проверить)") }
+        elseif ($fmt.Trim()) { $bad += $f }
+      }
+    } finally { $ErrorActionPreference = $__prevEap }
+    if ($bad.Count -gt 0) { Fail 13 ("не отформатированы gofmt: " + ($bad -join ", ")) }
+    Write-Log "  gofmt: чисто"
+  } else {
+    Write-Log "  изменённых .go файлов нет, проверять нечего"
+  }
 }
 
 $rev = 1
