@@ -217,7 +217,9 @@ if ($assets.Count -eq 0) { Write-Log ("в " + $ArtifactsDir + " нет арте�
 # ------------------------------------------------------------- changelog -------
 $body = ""
 if ($NotesFile -and (Test-Path $NotesFile)) {
-  $body = Get-Content -LiteralPath $NotesFile -Raw -Encoding UTF8
+  # Читаем через .NET: Get-Content добавляет к строке PSPath/ReadCount, и ConvertTo-Json
+  # в PowerShell 5.1 сериализует её как объект {"value": ...} - GitHub отвечает 422.
+  $body = [System.IO.File]::ReadAllText($NotesFile, [System.Text.Encoding]::UTF8).TrimStart([char]0xFEFF)
 } else {
   $upCommit = ""
   try { $upCommit = (& $script:GitExe -C $Repo rev-parse --short $UpstreamTag 2>$null) } catch { $upCommit = "" }
