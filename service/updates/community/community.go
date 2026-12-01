@@ -88,6 +88,10 @@ type Config struct {
 	// BackupDir is where previous versions are kept
 	// (C:\ProgramData\Portmaster\ru-backup).
 	BackupDir string
+	// CacheFile stores the last release document and its ETag. It is optional:
+	// without it every check is a plain request, and GitHub rate limits are
+	// reported as errors instead of falling back to the last known release.
+	CacheFile string
 	// ReleaseAPIURL is the GitHub API endpoint of the latest release.
 	ReleaseAPIURL string
 	// CurrentVersion is the version of the running core. Defaults to the
@@ -212,7 +216,10 @@ type Status struct {
 	PublishedAt      time.Time   `json:"publishedAt,omitempty"`
 	ManifestURL      string      `json:"manifestUrl,omitempty"`
 	Assets           []AssetInfo `json:"assets,omitempty"`
-	CheckedAt        time.Time   `json:"checkedAt,omitempty"`
+	// Stale marks an answer that was served from the cache because GitHub rate
+	// limited the check. It is not an error: the release is the last known one.
+	Stale     bool      `json:"stale,omitempty"`
+	CheckedAt time.Time `json:"checkedAt,omitempty"`
 }
 
 // CurrentStatus returns the last known state of the community channel without
@@ -253,7 +260,7 @@ func Check(ctx context.Context, channel string) (*Status, error) {
 	checkCtx, cancel := context.WithTimeout(ctx, cfg.Timeout)
 	defer cancel()
 
-	release, err := fetchRelease(checkCtx, cfg)
+	release, stale, err := fetchRelease(checkCtx, cfg)
 	if err != nil {
 		return nil, err
 	}
@@ -271,6 +278,7 @@ func Check(ctx context.Context, channel string) (*Status, error) {
 		ReleaseURL:       release.HTMLURL,
 		Notes:            release.Body,
 		PublishedAt:      release.PublishedAt,
+		Stale:            stale,
 		CheckedAt:        time.Now().UTC(),
 	}
 
@@ -324,21 +332,57 @@ func findManifestAsset(release *Release) string {
 	return fallback
 }
 
-func fetchRelease(ctx context.Context, cfg Config) (*Release, error) {
-	data, err := getLimited(ctx, cfg, cfg.ReleaseAPIURL, maxAPIResponseSize, true)
+// fetchRelease returns the latest release document.
+//
+// The request is conditional: the previous document and its ETag are sent back as
+// If-None-Match, so a repeated check usually costs nothing (GitHub does not count
+// 304 answers against the rate limit). When GitHub still rate limits the request
+// (403/429, which happens quickly behind a shared address), the last cached
+// document is used and stale is reported, instead of turning the check into an
+// error: the user asked for the newest release we know of, not for a network
+// diagnosis.
+func fetchRelease(ctx context.Context, cfg Config) (release *Release, stale bool, err error) {
+	cache := loadReleaseCache(cfg.CacheFile)
+
+	body, etag, notModified, err := requestReleaseDocument(ctx, cfg, cache)
+	if notModified {
+		cached, cachedErr := cachedRelease(cache)
+		if cachedErr != nil {
+			return nil, false, fmt.Errorf("community updates: %w", cachedErr)
+		}
+		return cached, false, nil
+	}
 	if err != nil {
-		return nil, fmt.Errorf("community updates: failed to fetch release: %w", err)
+		var statusErr *apiStatusError
+		if errors.As(err, &statusErr) && statusErr.rateLimited {
+			if cached, cachedErr := cachedRelease(cache); cachedErr == nil {
+				log.Warningf(
+					"community updates: GitHub rate limit (%d), using the cached release %s",
+					statusErr.statusCode, cached.TagName,
+				)
+				return cached, true, nil
+			}
+		}
+		return nil, false, fmt.Errorf("community updates: failed to fetch release: %w", err)
 	}
 
-	release := new(Release)
-	if err := json.Unmarshal(data, release); err != nil {
-		return nil, fmt.Errorf("community updates: failed to parse release: %w", err)
+	release = new(Release)
+	if err := json.Unmarshal(body, release); err != nil {
+		return nil, false, fmt.Errorf("community updates: failed to parse release: %w", err)
 	}
 	if release.TagName == "" {
-		return nil, errors.New("community updates: release has no tag")
+		return nil, false, errors.New("community updates: release has no tag")
 	}
 
-	return release, nil
+	if cfg.CacheFile != "" {
+		(&releaseCacheFile{
+			ETag:      etag,
+			FetchedAt: time.Now().UTC(),
+			Body:      json.RawMessage(append([]byte(nil), body...)),
+		}).save(cfg.CacheFile)
+	}
+
+	return release, false, nil
 }
 
 // getLimited downloads a small document with a size limit.

@@ -200,8 +200,12 @@ func configureUpdates() {
 	// Configure the community update channel. It always knows the binary and
 	// backup directories and the version of the running core.
 	err := community.Configure(community.Config{
-		BinDir:         module.instance.BinDir(),
-		BackupDir:      filepath.Join(module.instance.DataDir(), community.DefaultBackupDirName),
+		BinDir:    module.instance.BinDir(),
+		BackupDir: filepath.Join(module.instance.DataDir(), community.DefaultBackupDirName),
+		// Кэш документа релиза с его ETag: повторная проверка не тратит лимит
+		// GitHub, а при 403/429 канал показывает последнюю известную версию
+		// вместо ошибки.
+		CacheFile:      filepath.Join(module.instance.DataDir(), "ru-update-cache.json"),
 		CurrentVersion: info.VersionNumber(),
 	})
 	if err != nil {
