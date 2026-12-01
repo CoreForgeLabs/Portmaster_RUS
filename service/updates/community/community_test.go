@@ -285,6 +285,30 @@ func TestParseManifestRejectsBrokenData(t *testing.T) {
 	}
 }
 
+func TestParseManifestAcceptsByteOrderMark(t *testing.T) {
+	t.Parallel()
+
+	// PowerShell 5.1 пишет UTF-8 с меткой BOM, а encoding/json на ней падает
+	// ("invalid character 'ï' looking for beginning of value"). Так выглядели все
+	// манифесты, которые публиковал наш публикатор, - установка обновления упиралась
+	// в нечитаемый манифест. BOM не должен ломать разбор.
+	withBOM := append([]byte{0xEF, 0xBB, 0xBF}, []byte(testManifestFixture)...)
+
+	manifest, err := ParseManifest(withBOM)
+	if err != nil {
+		t.Fatalf("ParseManifest with BOM failed: %s", err)
+	}
+	if manifest.Version != "2.2.9-r3" {
+		t.Errorf("Version = %q, want %q", manifest.Version, "2.2.9-r3")
+	}
+	if manifest.RusManifest.Revision != 3 {
+		t.Errorf("revision = %d, want 3", manifest.RusManifest.Revision)
+	}
+	if _, err := manifest.InstallPlan(DefaultAllowedHosts); err != nil {
+		t.Errorf("InstallPlan(%q) with BOM manifest failed: %s", "BOM", err)
+	}
+}
+
 func TestInstallPlanFiltersWhitelist(t *testing.T) {
 	t.Parallel()
 

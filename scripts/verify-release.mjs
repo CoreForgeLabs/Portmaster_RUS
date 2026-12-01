@@ -183,7 +183,14 @@ async function main() {
       try {
         const res = await fetchAssetBytes(manifestAsset, apiUrl, downloadHeaders);
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        manifest = JSON.parse(await res.text());
+        // Релиз читает не Node, а Go-ядро: encoding/json падает на метке BOM, и установка
+        // обновления упирается в "invalid character 'ï'". Node прячет BOM при декодировании,
+        // поэтому смотрим байты, а не текст.
+        const manifestBytes = new Uint8Array(await res.arrayBuffer());
+        if (manifestBytes.length > 2 && manifestBytes[0] === 0xef && manifestBytes[1] === 0xbb && manifestBytes[2] === 0xbf) {
+          throw new Error('манифест начинается с метки BOM: Go-ядро такой файл не разберёт');
+        }
+        manifest = JSON.parse(new TextDecoder().decode(manifestBytes));
         lastError = null;
         if (manifestMatchesAssets(manifest, byName)) break;
         lastError = new Error('манифест ещё не совпадает с ассетами (попытка ' + attempt + ' из 8)');
@@ -197,6 +204,17 @@ async function main() {
   }
 
   if (manifest) {
+    note('манифест без BOM, ядро его разберёт');
+    if (args.localDir) {
+      for (const name of ['manifest-' + version + '.json', 'manifest.json']) {
+        const p = path.join(args.localDir, name);
+        if (!fs.existsSync(p)) continue;
+        const buf = fs.readFileSync(p);
+        if (buf.length > 2 && buf[0] === 0xef && buf[1] === 0xbb && buf[2] === 0xbf) {
+          fail('локальный ' + name + ' начинается с BOM: ядро не прочитает манифест');
+        }
+      }
+    }
     if (manifest.Version !== version) fail('Version в манифесте ' + manifest.Version + ' не равен ' + version);
     const rus = manifest.RusManifest || {};
     if (rus.tag && rus.tag !== args.tag) fail('RusManifest.tag ' + rus.tag + ' не равен ' + args.tag);

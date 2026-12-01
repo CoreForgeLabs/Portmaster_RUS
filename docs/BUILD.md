@@ -213,7 +213,8 @@ curl -s http://127.0.0.1:817/api/v1/updates/community
 
 Что проверяет `verify-release.mjs`: тег и отсутствие `draft`; наличие всех обязательных
 ассетов (`portmaster.zip`, `portmaster-core.exe`, `manifest-<версия>.json`, `manifest.json`),
-их состояние и размер; что манифест скачивается и разбирается; совпадение `Version`,
+их состояние и размер; что манифест скачивается, разбирается и приходит без метки BOM (с BOM его
+не прочитает Go-ядро); совпадение `Version`,
 `RusManifest.tag` и `revision` с тегом; корректность SHA-256 (64 hex) и `https`-адресов из белого
 списка хостов GitHub; совпадение SHA-256 и размеров из манифеста с дайджестами, которые посчитал
 GitHub; и с `--dir` — побайтовое совпадение с локальными файлами. Коды возврата: 0 — всё сошлось,
@@ -253,3 +254,4 @@ SYSTEM с `Highest`; служба и драйвер `Running`. Журнал си
 | Проверка сразу после публикации: «манифест ещё не совпадает с ассетами» / SHA-256 старого файла | ссылка `releases/download/...` минутy отдаёт прошлую копию перезаписанного ассета (CDN) | проверка качает манифест через API-эндпоинт ассета и повторяет до 8 раз; если не сошлось — это настоящая ошибка манифеста |
 | Скачивание ассета отдаёт `404 BlobNotFound`, хотя файл в релизе | на адрес скачивания отправлен `Accept: application/vnd.github+json` (или `Cache-Control: no-cache`) — GitHub уводит запрос на устаревший blob | качать с обычным `Accept`, как это делает `verify-release.mjs` |
 | Node-скрипт вернул `-1073740791` вместо кода выхода | `process.exit()` сразу после `fetch` в Node 24 на Windows | выставлять `process.exitCode` и давать процессу завершиться самому |
+| Установка обновления падает с `invalid release manifest: invalid character 'ï' looking for beginning of value` | манифест записан с меткой BOM (`Set-Content -Encoding UTF8` в PowerShell 5.1), а `encoding/json` в Go её не пропускает | публикатор пишет файл через `UTF8Encoding($false)`, ядро срезает BOM в `ParseManifest`; `verify-release.mjs` валит релиз, если манифест с BOM |

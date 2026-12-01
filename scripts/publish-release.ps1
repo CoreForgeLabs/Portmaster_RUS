@@ -406,7 +406,10 @@ foreach ($__name in @(("manifest-" + $Version + ".json"), "manifest.json", ("cha
 }
 
 $manifestPath = Join-Path $ArtifactsDir ("manifest-" + $Version + ".json")
-$manifestJson | Set-Content -LiteralPath $manifestPath -Encoding UTF8
+# Только UTF-8 без BOM: Set-Content -Encoding UTF8 в PowerShell 5.1 добавляет метку BOM,
+# а encoding/json в Go на ней падает ("invalid character 'ï'"), то есть наш же апдейтер
+# не смог бы прочитать манифест. Пишем байты напрямую с UTF8Encoding($false).
+[System.IO.File]::WriteAllText($manifestPath, $manifestJson, (New-Object System.Text.UTF8Encoding($false)))
 $manifestUrl = Publish-Asset $manifestPath ("manifest-" + $Version + ".json")
 
 # Постоянные адреса канала (одно и то же имя файла в каждом релизе):

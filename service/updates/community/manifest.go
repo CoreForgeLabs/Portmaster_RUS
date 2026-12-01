@@ -1,6 +1,7 @@
 package community
 
 import (
+	"bytes"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
@@ -75,6 +76,11 @@ type RusArtifact struct {
 
 // ParseManifest parses and validates a release manifest.
 func ParseManifest(data []byte) (*Manifest, error) {
+	// Манифест может прийти с меткой BOM в начале: PowerShell 5.1 пишет UTF-8 с BOM,
+	// и encoding/json на такой метке падает, хотя файл корректный. Наш собственный
+	// публикатор уже пишет без BOM, но чужие и старые манифесты так делать могут.
+	data = bytes.TrimPrefix(data, []byte{0xEF, 0xBB, 0xBF})
+
 	manifest := new(Manifest)
 	if err := json.Unmarshal(data, manifest); err != nil {
 		return nil, fmt.Errorf("%w: %s", ErrInvalidManifest, err)

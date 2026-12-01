@@ -434,6 +434,34 @@ func TestHardeningCaseVariantsInstallCanonicalNames(t *testing.T) {
 	}
 }
 
+// TestHardeningInstallsWithBomManifest proves that the installer accepts a
+// release manifest that starts with a UTF-8 byte order mark. Our publisher wrote
+// exactly such files (PowerShell 5.1 "Set-Content -Encoding UTF8"), and Go's
+// encoding/json rejects them, so every install failed with
+// "invalid character 'ï' looking for beginning of value".
+func TestHardeningInstallsWithBomManifest(t *testing.T) {
+	binDir, _ := prepareBinDir(t)
+
+	api := &hardeningAPI{tag: "v2.2.9-r3"}
+	api.manifest = manifestWithTargets(t, api.tag, TargetPortmasterZip, TargetPortmasterCore)
+	data, err := json.Marshal(api.manifest)
+	if err != nil {
+		t.Fatalf("failed to marshal the test manifest: %s", err)
+	}
+	api.manifestRaw = append([]byte{0xEF, 0xBB, 0xBF}, data...)
+
+	_, result, err := api.installWith(t, binDir, "2.2.9")
+	if err != nil {
+		t.Fatalf("install with a BOM manifest failed: %s", err)
+	}
+	if len(result.Files) != 2 {
+		t.Fatalf("installed files = %d, want 2", len(result.Files))
+	}
+
+	assertFileContent(t, filepath.Join(binDir, TargetPortmasterZip), "new-zip")
+	assertFileContent(t, filepath.Join(binDir, TargetPortmasterCore), "new-core")
+}
+
 // --- 2. backup before replacement, rollback on a failed swap ---
 
 // TestHardeningRollsBackFirstFileWhenSecondSwapFails blocks the swap of the
