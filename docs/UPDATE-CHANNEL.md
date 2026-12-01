@@ -252,6 +252,8 @@ Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:817/api/v1/updates/communi
   `portmaster.exe`, `assets.zip`, kext и `uninstall.exe` не тронуты),
   `service/core/update_channel_test.go` (опция, регистрация эндпоинтов, коды ошибок),
   `base/i18n/translations_test.go` (наличие перевода опции и паритет ключей en/ru).
+  `service/updates/community/live_test.go` — живой тест (`-tags live`, `PORTMASTER_RU_LIVE=1`):
+  проверяет настоящий релиз в GitHub тем же кодом, что и ядро (проверка, манифест, план установки).
 
 Проверка:
 
