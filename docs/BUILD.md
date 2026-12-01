@@ -193,17 +193,35 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-all.ps1 -SkipL
 
 ### Релиз
 
-```powershell
-# 1. дайджесты ассетов на GitHub должны совпасть с локальными SHA-256
-curl -s https://api.github.com/repos/CoreForgeLabs/Portmaster_RUS/releases/latest
+Публикатор проверяет себя сам: после загрузки ассетов `scripts\publish-release.ps1` вызывает
+`scripts\verify-release.mjs`, и релиз не считается выпущенным, если проверка не прошла (код 15).
 
-# 2. живое ядро должно увидеть новый тег
+```powershell
+# 1. публикация (или перепубликация) тега; последние строки лога - "проверка релиза: OK"
+powershell -ExecutionPolicy Bypass -File scripts\publish-release.ps1 -Tag v2.2.9-r3 -Version 2.2.9 `
+  -Revision 3 -UpstreamTag v2.2.9 -UpstreamVersion 2.2.9 `
+  -ArtifactsDir ..\work\build\v2.2.9-r3 -NotesFile ..\work\release-notes-2.2.9-r3.md
+
+# 2. та же проверка отдельно, для любого уже опубликованного релиза
+node scripts\verify-release.mjs --tag v2.2.9-r3 --dir ..\work\build\v2.2.9-r3
+node scripts\verify-release.mjs --tag v2.2.9-r3 --json   # машинный вывод для CI
+
+# 3. живое ядро должно увидеть новый тег
 curl -s -X POST http://127.0.0.1:817/api/v1/updates/community/check
 curl -s http://127.0.0.1:817/api/v1/updates/community
 ```
 
-Ожидаемо: `/releases/latest` отдаёт новый тег, `digest` каждого ассета равен локальному SHA-256,
-все `browser_download_url` отвечают 200; `check` возвращает
+Что проверяет `verify-release.mjs`: тег и отсутствие `draft`; наличие всех обязательных
+ассетов (`portmaster.zip`, `portmaster-core.exe`, `manifest-<версия>.json`, `manifest.json`),
+их состояние и размер; что манифест скачивается и разбирается; совпадение `Version`,
+`RusManifest.tag` и `revision` с тегом; корректность SHA-256 (64 hex) и `https`-адресов из белого
+списка хостов GitHub; совпадение SHA-256 и размеров из манифеста с дайджестами, которые посчитал
+GitHub; и с `--dir` — побайтовое совпадение с локальными файлами. Коды возврата: 0 — всё сошлось,
+1 — есть расхождения, 2 — проверить не удалось. Флаг `-SkipVerify` у публикатора отключает
+встроенную проверку (нужен только для отладки самого публикатора).
+
+Ожидаемо: в логе `проверка релиза: OK`; `/releases/latest` отдаёт новый тег, `digest` каждого
+ассета равен локальному SHA-256, все `browser_download_url` отвечают 200; `check` возвращает
 `newer community release available: <версия> (installed: <версия>)`, а `GET` — `isNewer: true`.
 
 ### Планировщик
@@ -231,3 +249,6 @@ SYSTEM с `Highest`; служба и драйвер `Running`. Журнал си
 | Установщик 2.2.9 в тихом режиме завис | живы служба/процесс Portmaster | `sc stop PortmasterCore`, `sc stop PortmasterKext`, `Stop-Process -Name portmaster*` перед запуском |
 | В UI вместо русского — сырые ключи `monitor.splitTunnel` | словари не попали в zip | пересобрать по шагам 2 и 6, проверить два файла внутри zip |
 | В UI пусто/белый экран после замены zip | битые бандлы или несовпадение версии UI и ядра | вернуть `portmaster.zip` из бэкапа, пересобрать из того же тега |
+| Повторная публикация тега: `422 Unprocessable Entity` на манифесте | GitHub не разрешает два ассета с одинаковым именем | публикатор сам удаляет старые `manifest*.json` перед загрузкой; если ошибка осталась — удалить их в релизе вручную |
+| Скачивание ассета отдаёт `404 BlobNotFound`, хотя файл в релизе | на адрес скачивания отправлен `Accept: application/vnd.github+json` (или `Cache-Control: no-cache`) — GitHub уводит запрос на устаревший blob | качать с обычным `Accept`, как это делает `verify-release.mjs` |
+| Node-скрипт вернул `-1073740791` вместо кода выхода | `process.exit()` сразу после `fetch` в Node 24 на Windows | выставлять `process.exitCode` и давать процессу завершиться самому |

@@ -8,7 +8,9 @@
     3. Загружает артефакты как assets.
     4. Формирует манифест JSON (наш формат + совместимый с индексом обновлений Portmaster)
        и загружает его как asset manifest-<version>.json.
-    5. Печатает в stdout URL релиза (его разбирает sync-upstream.ps1).
+    5. Проверяет опубликованное по факту (scripts/verify-release.mjs): тег, состав ассетов,
+       манифест, SHA-256 и размеры против дайджестов GitHub и локальных файлов.
+    6. Печатает в stdout URL релиза (его разбирает sync-upstream.ps1).
 
   Токен ищется по порядку:
     -Token  ->  $env:PORTMASTER_RU_GH_TOKEN  ->  $env:GITHUB_TOKEN  ->
@@ -20,6 +22,11 @@
   Нужен classic PAT со scope "repo" (fine-grained: Contents=Read+Write на репозиторий форка).
 
   ПРИМЕЧАНИЕ ПРО ПРАВА: публикация релиза не требует администратора и UAC - это обычный HTTPS-запрос.
+
+  Коды выхода:
+    0  - успех (релиз опубликован и прошёл проверку verify-release.mjs);
+    2  - ошибка параметров/подготовки, до публикации дело не дошло;
+    15 - релиз опубликован, но проверка verify-release.mjs не прошла (см. строки FAIL в логе).
 #>
 param(
   [string]$Repo          = "",
@@ -40,6 +47,7 @@ param(
   [switch]$Draft,
   [switch]$Prerelease,
   [switch]$StoreToken,
+  [switch]$SkipVerify,
   [switch]$WhatIf
 )
 
@@ -380,6 +388,20 @@ $manifestJson = ($manifest | ConvertTo-Json -Depth 8)
 $manifestJson = $manifestJson.Replace("\u003e", ">").Replace("\u003c", "<").Replace("\u0026", "&")
 # самопроверка: манифест обязан разбираться обратно
 try { $null = $manifestJson | ConvertFrom-Json } catch { Write-Log ("ОШИБКА: манифест не является валидным JSON: " + $_.Exception.Message); exit 2 }
+# Манифест загружается под теми же именами, что и в прошлый раз, а GitHub не разрешает
+# два ассета с одинаковым именем: повторная публикация того же тега падала с 422
+# Unprocessable Entity. Чистим манифестные ассеты прошлой попытки так же, как артефакты.
+foreach ($__name in @(("manifest-" + $Version + ".json"), "manifest.json", ("channel-" + $Channel + ".json"))) {
+  foreach ($__old in @($existingAssets | Where-Object { $_.name -eq $__name })) {
+    try {
+      Invoke-RestMethod -Uri ($apiBase + "/releases/assets/" + $__old.id) -Headers $headers -Method Delete -TimeoutSec 40 | Out-Null
+      Write-Log ("  удалён старый asset " + $__name)
+    } catch {
+      Write-Log ("  не удалось удалить старый asset " + $__name)
+    }
+  }
+}
+
 $manifestPath = Join-Path $ArtifactsDir ("manifest-" + $Version + ".json")
 $manifestJson | Set-Content -LiteralPath $manifestPath -Encoding UTF8
 $manifestUrl = Publish-Asset $manifestPath ("manifest-" + $Version + ".json")
@@ -403,6 +425,44 @@ if ($Channel) {
     [void](& $script:GitExe -C $Repo rev-parse -q --verify ("refs/heads/" + $branchName) 2>$null)
     Write-Log ("ветка канала " + $branchName + ": манифест складывается туда же (см. README, шаг про channel.json)")
   } catch { }
+}
+
+# ------------------------------------------------------- проверка релиза ------
+# API не ругался - это ещё не значит, что релиз целый. Проверяем результат по факту:
+# скачиваем манифест из релиза, сверяем тег/ревизию/размеры и SHA-256 с дайджестами,
+# которые посчитал GitHub, и, пока артефакты лежат на диске, - с локальными файлами.
+if (-not $SkipVerify) {
+  $nodeExe = ""
+  # Get-Command может вернуть массив (как и с git выше) - берём ровно первый путь.
+  $__node = @(Get-Command node -CommandType Application -ErrorAction SilentlyContinue)
+  if ($__node.Count -gt 0) { $nodeExe = [string]$__node[0].Source }
+  if (-not $nodeExe) {
+    foreach ($__cand in @((Join-Path $env:ProgramFiles "nodejs\node.exe"), (Join-Path $env:LOCALAPPDATA "Programs\nodejs\node.exe"))) {
+      if ($__cand -and (Test-Path -LiteralPath $__cand)) { $nodeExe = $__cand; break }
+    }
+  }
+  $verifyScript = Join-Path $PSScriptRoot "verify-release.mjs"
+  if (-not $nodeExe -or -not (Test-Path -LiteralPath $verifyScript)) {
+    Write-Log "ВНИМАНИЕ: проверить релиз нечем (нет node.exe или scripts\verify-release.mjs) - проверка пропущена"
+  } else {
+    Write-Log "проверяю опубликованный релиз по факту"
+    # node печатает в UTF-8, а PowerShell читает stdout дочернего процесса в кодировке
+    # консоли (OEM/cp866) - без этого кириллица в логе превращается в мусор.
+    $__prevOutEnc = [Console]::OutputEncoding
+    try {
+      [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+      $verifyOut = & $nodeExe $verifyScript --tag $Tag --dir $ArtifactsDir 2>&1
+    } finally {
+      [Console]::OutputEncoding = $__prevOutEnc
+    }
+    $verifyCode = $LASTEXITCODE
+    foreach ($__line in @($verifyOut)) { Write-Log ("  " + [string]$__line) }
+    if ($verifyCode -ne 0) {
+      Write-Log ("ОШИБКА: релиз " + $Tag + " опубликован, но проверка не прошла (код " + $verifyCode + "). Смотри FAIL выше.")
+      exit 15
+    }
+    Write-Log "проверка релиза: OK"
+  }
 }
 
 Write-Log ("готово. релиз: " + $rel.html_url)
