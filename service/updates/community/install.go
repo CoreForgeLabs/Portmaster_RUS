@@ -212,7 +212,19 @@ func (m *Manifest) matchesRelease(status *Status) error {
 	if err != nil {
 		return fmt.Errorf("%w: version %q: %s", ErrInvalidManifest, m.Version, err)
 	}
-	if manifestVersion.Compare(remote) != 0 {
+	// Version манифеста — это версия апстрима ("2.2.9"), без русской ревизии: ревизия
+	// живёт в теге релиза и в RusManifest. Поэтому сравниваем только номер версии,
+	// иначе манифест "2.2.9" никогда не подошёл бы к тегу "v2.2.9-r7".
+	if manifestVersion.Number == nil || remote.Number == nil ||
+		manifestVersion.Number.Compare(remote.Number) != 0 {
+		return fmt.Errorf(
+			"%w: manifest version %q does not match release tag %q",
+			ErrInvalidManifest, m.Version, status.Tag,
+		)
+	}
+	// Если манифест всё-таки указывает ревизию в Version ("2.2.9-r2"), она должна
+	// совпадать с тегом: иначе это манифест другого релиза.
+	if manifestVersion.Revision != 0 && remote.Revision != 0 && manifestVersion.Revision != remote.Revision {
 		return fmt.Errorf(
 			"%w: manifest version %q does not match release tag %q",
 			ErrInvalidManifest, m.Version, status.Tag,
@@ -222,6 +234,12 @@ func (m *Manifest) matchesRelease(status *Status) error {
 		return fmt.Errorf(
 			"%w: manifest tag %q does not match release tag %q",
 			ErrInvalidManifest, m.RusManifest.Tag, status.Tag,
+		)
+	}
+	if m.RusManifest.Revision != 0 && remote.Revision != 0 && m.RusManifest.Revision != remote.Revision {
+		return fmt.Errorf(
+			"%w: manifest revision %d does not match release tag %q",
+			ErrInvalidManifest, m.RusManifest.Revision, status.Tag,
 		)
 	}
 
