@@ -61,7 +61,11 @@ if ($Unregister) {
 }
 
 $ps51 = Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\powershell.exe"
-$argument = '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $full + '" -Repo "' + $Repo + '"'
+# Код 2 у sync-upstream.ps1 означает "нового тега нет, делать нечего" - это НЕ сбой,
+# но Планировщик считает любой ненулевой код ошибкой и запускает задачу повторно.
+# Поэтому оборачиваем запуск: 0 и 2 -> успех, остальные коды пробрасываем как есть.
+$__inner = "& '" + $full + "' -Repo '" + $Repo + "'; $__c = $LASTEXITCODE; if ($__c -eq 2) { exit 0 }; exit $__c"
+$argument = '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -Command "' + $__inner + '"'
 
 $action = New-ScheduledTaskAction -Execute $ps51 -Argument $argument -WorkingDirectory (Split-Path $full -Parent)
 
@@ -100,11 +104,11 @@ foreach ($path in $candidates) {
   try {
     $ex = Get-ScheduledTask -TaskPath $path -TaskName $TaskName -ErrorAction SilentlyContinue
     if ($ex) {
-      Set-ScheduledTask -TaskPath $path -TaskName $TaskName -Action $action -Trigger @($weekly, $logon) -Settings $settings -Principal $principal -Description $desc | Out-Null
+      Set-ScheduledTask -TaskPath $path -TaskName $TaskName -Action $action -Trigger @($weekly, $logon) -Settings $settings -Principal $principal | Out-Null
       Write-Step ("задача уже была в " + $path + ", обновлена")
     } else {
-      $t = New-ScheduledTask -Action $action -Trigger @($weekly, $logon) -Settings $settings -Principal $principal -Description $desc
-      Register-ScheduledTask -TaskPath $path -TaskName $TaskName -InputObject $t | Out-Null
+      $t = New-ScheduledTask -Action $action -Trigger @($weekly, $logon) -Settings $settings -Principal $principal
+      Register-ScheduledTask -TaskPath $path -TaskName $TaskName -InputObject $t -Description $desc -ErrorAction Stop | Out-Null
       Write-Step ("задача создана в " + $path)
     }
     $effectivePath = $path

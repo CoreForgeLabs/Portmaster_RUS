@@ -50,8 +50,12 @@ $ErrorActionPreference = "Stop"
 # запуск) переменная PATHEXT может быть пуста, и тогда простое "git" не находится,
 # хотя git.exe на месте. Все вызовы ниже идут через $script:GitExe.
 $script:GitExe = ""
-$__git = Get-Command git -CommandType Application -ErrorAction SilentlyContinue
-if ($__git) { $script:GitExe = $__git.Source }
+# Get-Command может вернуть НЕСКОЛЬКО git.exe (в Планировщике PATH шире, чем в нашей
+# консоли). Тогда $__git.Source - это массив, и имя команды склеивалось в
+# "C:\Program Files\Git\cmd\git.exe C:\Program Files\Git\cmd\git.exe" - git не
+# запускался, скрипт падал с кодом 1 без записи в лог. Берём ровно первый путь.
+$__git = @(Get-Command git -CommandType Application -ErrorAction SilentlyContinue)
+if ($__git.Count -gt 0) { $script:GitExe = [string]$__git[0].Source }
 if (-not $script:GitExe) {
   $__cands = @(
     (Join-Path $env:ProgramFiles "Git\cmd\git.exe"),
@@ -60,7 +64,7 @@ if (-not $script:GitExe) {
   )
   foreach ($__c in $__cands) { if ($__c -and (Test-Path $__c)) { $script:GitExe = $__c; break } }
 }
-if (-not $script:GitExe) { throw "не найден git.exe: установите Git for Windows" }
+if (-not $script:GitExe -or -not (Test-Path -LiteralPath $script:GitExe)) { throw ("не найден git.exe: " + $script:GitExe) }
 
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 

@@ -35,7 +35,10 @@ $repo = Split-Path $PSScriptRoot -Parent
 if (-not (Test-Path (Join-Path $repo "desktop\angular\package.json"))) { $repo = (Get-Location).Path }
 if (-not $OutDir) { $OutDir = Join-Path (Split-Path $repo -Parent) "work" }
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
-$node  = (Get-Command node -ErrorAction SilentlyContinue).Source
+# Get-Command может вернуть массив (несколько node.exe в PATH) - берём первый.
+$__n = @(Get-Command node -ErrorAction SilentlyContinue)
+$node = ""
+if ($__n.Count -gt 0) { $node = [string]$__n[0].Source }
 if (-not $node) { $node = "C:\Program Files\nodejs\node.exe" }
 # Выбор Go: go.mod требует toolchain go1.26.3, а установленный в системе может быть старее.
 # Тогда go пробует переключиться на скачанный toolchain и на Windows это иногда падает
@@ -56,8 +59,8 @@ $cached = Get-ChildItem (Join-Path $env:GOMODCACHE "golang.org") -Directory -Fil
   if ($cached) { $go = Join-Path $cached.FullName "bin\go.exe" }
 }
 if (-not $go) {
-  $cmd = Get-Command go -ErrorAction Ignore
-  if ($cmd) { $go = $cmd.Source } else { $go = "C:\Program Files\Go\bin\go.exe" }
+  $cmd = @(Get-Command go -ErrorAction Ignore)
+  if ($cmd.Count -gt 0) { $go = [string]$cmd[0].Source } else { $go = "C:\Program Files\Go\bin\go.exe" }
 }
 $log   = Join-Path $OutDir ("build-" + (Get-Date -Format "yyyyMMdd-HHmmss") + ".log")
 function Log($m) { $l = "[{0}] {1}" -f (Get-Date -Format HH:mm:ss), $m; Write-Host $l; Add-Content -Path $log -Value $l -Encoding utf8 }
