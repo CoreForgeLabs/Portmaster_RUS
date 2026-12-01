@@ -1,0 +1,1434 @@
+{
+  "common": {
+    "save": "Opslaan",
+    "cancel": "Annuleren",
+    "close": "Sluiten",
+    "delete": "Verwijderen",
+    "edit": "Bewerken",
+    "add": "Toevoegen",
+    "remove": "Verwijderen",
+    "confirm": "Bevestigen",
+    "yes": "Ja",
+    "no": "Nee",
+    "ok": "Oké",
+    "loading": "Laden...",
+    "search": "Zoeken",
+    "filter": "Filteren",
+    "clear": "Wissen",
+    "reset": "Herstellen",
+    "apply": "Toepassen",
+    "back": "Terug",
+    "next": "Volgende",
+    "previous": "Vorige",
+    "enabled": "Ingeschakeld",
+    "enable": "Inschakelen",
+    "disabled": "Uitgeschakeld",
+    "active": "Actief",
+    "inactive": "Inactief",
+    "all": "Alles",
+    "none": "Geen",
+    "other": "Overig",
+    "unknown": "Onbekend",
+    "never": "nooit",
+    "now": "nu",
+    "today": "vandaag",
+    "yesterday": "gisteren",
+    "error": "Fout",
+    "warning": "Waarschuwing",
+    "info": "Info",
+    "success": "Geslaagd",
+    "import": "Importeren",
+    "customize": "Aanpassen",
+    "custom": "Aangepast",
+    "tip": "Tip",
+    "status": "Toestand",
+    "apps": "Apps",
+    "copy": "Kopiëren",
+    "title": "Titel",
+    "faq": "FAQ",
+    "where": "waar",
+    "by": "door",
+    "beta": "Beta",
+    "experimental": "Experimenteel",
+    "advanced": "Geavanceerd",
+    "developer": "Ontwikkelaar",
+    "home": "Start",
+    "exit": "Afsluiten",
+    "noLocation": "Geen locatie",
+    "community": "Community",
+    "prompting": "Vragen",
+    "destination": "Bestemming",
+    "interferingSettings": "De volgende ingeschakelde instellingen kunnen storen",
+    "groupBy": "Groeperen op",
+    "sort": "Sorteren",
+    "automatic": "Automatisch",
+    "getPro": "Pro nemen",
+    "yourDevice": "Uw apparaat",
+    "asOrgNotInDB": "AS-organisatie niet in DB",
+    "logout": "Afmelden",
+    "refresh": "Vernieuwen",
+    "reload": "Herladen",
+    "clearAll": "Alles wissen",
+    "openAccountPage": "Accountpagina openen",
+    "saved": "Opgeslagen",
+    "restartRequired": "Herstart vereist",
+    "reloadRequired": "Herladen vereist",
+    "invalidValue": "Ongeldige waarde",
+    "lastReload": "Laatst herladen",
+    "showMore": "Meer identiteiten tonen",
+    "showLess": "Minder identiteiten tonen",
+    "more": "Meer",
+    "comingSoon": "binnenkort beschikbaar",
+    "availableIn": "Beschikbaar in",
+    "upgrade": "Upgraden",
+    "in": "in",
+    "via": "via",
+    "expand": "Uitvouwen",
+    "collapse": "Inklappen",
+    "seeNotifications": "Meldingen bekijken",
+    "requiresSubscription": "Deze functie vereist een abonnement.",
+    "caution": "Let op",
+    "copiedToClipboard": "Gekopieerd naar klembord",
+    "copyFailed": "Kopiëren naar klembord mislukt",
+    "urlCopiedToClipboard": "URL gekopieerd naar klembord",
+    "maybeLater": "Misschien later",
+    "restartPortmaster": "Portmaster herstarten",
+    "reloadToApplyLanguage": "Herlaad de interface om de taal toe te passen op datums en helpteksten"
+  },
+  "search": {
+    "placeholder": "Zoek verbindingen, druk op ENTER om toe te passen",
+    "fullTextSearch": "Volledige tekst zoeken",
+    "filterBy": "Filteren op",
+    "searchFaqs": "FAQ doorzoeken",
+    "summarizeReport": "Uw rapport samenvatten",
+    "loadingSuggestions": "Suggesties laden ...",
+    "noSuggestions": "Er zijn geen suggesties voor uw zoekopdracht. Druk op",
+    "toPerformFullTextSearch": "om een volledige tekstzoekopdracht uit te voeren."
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "networkActivity": "Netwerkactiviteit",
+    "appsAndProfiles": "Apps en profielen",
+    "spn": "Safing Privacy Network",
+    "globalSettings": "Algemene instellingen",
+    "getHelp": "Hulp zoeken",
+    "versionAndTools": "Versie en hulpmiddelen",
+    "version": "Versie",
+    "releaseChannel": "Releasekanaal",
+    "shutdown": "Afsluiten",
+    "restart": "Herstarten",
+    "pause": "Pauzeren",
+    "resume": "Hervatten",
+    "pauseSpn": "SPN pauzeren",
+    "pauseAll": "Alle bescherming pauzeren",
+    "notifications": "Meldingen",
+    "language": "Taal",
+    "checkUpdates": "Op updates controleren",
+    "viewChangelog": "Wijzigingslogboek bekijken",
+    "reloadUI": "Interface herladen",
+    "showIntro": "Introscherm tonen",
+    "reinitSPN": "SPN opnieuw initialiseren",
+    "logoutCompletely": "Volledig afmelden",
+    "resetBroadcast": "Uitzendstatus herstellen",
+    "clearDNS": "DNS-cache wissen",
+    "openDataDir": "Gegevensmap openen",
+    "copyDebugInfo": "Foutopsporingsinfo kopiëren",
+    "cleanupHistory": "Netwerkgeschiedenis opschonen",
+    "pauseSpn5min": "SPN 5 minuten pauzeren",
+    "pauseSpn15min": "SPN 15 minuten pauzeren",
+    "pauseSpn1hour": "SPN 1 uur pauzeren",
+    "pause5min": "5 minuten pauzeren",
+    "pause15min": "15 minuten pauzeren",
+    "pause1hour": "1 uur pauzeren",
+    "resumeNow": "Nu hervatten",
+    "pauseAndResume": "Pauzeren en hervatten",
+    "shutdownAndRestart": "Afsluiten en herstarten",
+    "tooltipCheckUpdates": "Controleer op beschikbare updates voor Portmaster en de intelligence-gegevens",
+    "tooltipViewChangelog": "Bekijk alle releaseopmerkingen van Portmaster op GitHub",
+    "tooltipReloadUI": "Herlaad de Portmaster-interface zonder de service te herstarten",
+    "tooltipShowIntro": "Speel de welkomstintroductie opnieuw af",
+    "tooltipReinitSPN": "Stop de SPN, wis alle caches en start opnieuw; account en instellingen blijven ongewijzigd",
+    "tooltipLogoutCompletely": "Meld u af en verwijder alle lokale SPN-accountgegevens van dit apparaat",
+    "tooltipResetBroadcast": "Wis de genegeerde status zodat alle meldingen weer verschijnen",
+    "tooltipClearDNS": "Leeg de cache van de lokale DNS-resolver",
+    "tooltipCleanupHistory": "Pas de bewaarinstellingen toe om verouderde verbindingsgegevens te verwijderen",
+    "tooltipOpenDataDir": "Open de map waarin Portmaster zijn gegevens opslaat",
+    "tooltipCopyDebugInfo": "Kopieer diagnostische informatie naar het klembord voor ondersteuning",
+    "pausedBoth": "Portmaster en SPN zijn gepauzeerd",
+    "pausedPortmaster": "Portmaster is gepauzeerd",
+    "pausedSpn": "SPN is gepauzeerd",
+    "reloadingUi": "Interface herladen ...",
+    "failedReloadUi": "Interface herladen mislukt",
+    "spnReinitialized": "SPN opnieuw geïnitialiseerd",
+    "failedSpnReinit": "SPN opnieuw initialiseren mislukt",
+    "logout": "Afmelden",
+    "loggedOutSpn": "U bent volledig afgemeld bij de SPN.",
+    "dnsCacheCleared": "DNS-cache gewist",
+    "failedDnsClear": "DNS-cache wissen mislukt.",
+    "historyCleaned": "Netwerkgeschiedenis opgeschoond",
+    "failedHistoryCleanup": "Netwerkgeschiedenis opschonen mislukt.",
+    "downloadingUpdates": "Updates downloaden ...",
+    "failedCheckUpdates": "Controleren op updates mislukt",
+    "restarting": "Herstarten ...",
+    "failedRestart": "Herstarten mislukt",
+    "pausing": "Pauzeren ...",
+    "failedPause": "Pauzeren mislukt",
+    "pausingSpn": "SPN pauzeren...",
+    "failedPauseSpn": "SPN pauzeren mislukt",
+    "resuming": "Hervatten ...",
+    "resumingBoth": "Portmaster en SPN hervatten ...",
+    "resumingPortmaster": "Portmaster hervatten ...",
+    "resumingSpn": "SPN hervatten ...",
+    "failedResume": "Hervatten mislukt",
+    "failedOpenDataDir": "Gegevensmap openen mislukt",
+    "notificationsCleared": "Meldingsstatus gewist",
+    "failedResetNotifications": "Meldingsstatus herstellen mislukt.",
+    "failedLoadingDebugData": "Foutopsporingsgegevens laden mislukt",
+    "connectingToPortmaster": "Verbinden met Portmaster",
+    "shuttingDownPortmaster": "Portmaster afsluiten",
+    "restartingPortmaster": "Portmaster herstarten",
+    "shutdownWarning": "Als u Portmaster afsluit, stoppen alle Portmaster-onderdelen en blijft uw systeem onbeschermd!",
+    "shutDownPortmaster": "Portmaster afsluiten",
+    "shuttingDown": "Afsluiten ...",
+    "failedShutDown": "Afsluiten mislukt"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcomeBack": "Welkom terug",
+    "welcomeBackUser": "Welkom terug, {{username}}!",
+    "currentPlan": "Uw huidige abonnement is",
+    "portmasterFree": "Portmaster Free",
+    "endsIn": "en eindigt over",
+    "endsNever": "nooit",
+    "autoRenewsIn": "en wordt automatisch verlengd over",
+    "accountDetails": "Accountgegevens",
+    "loginSubscribe": "Inloggen / Abonneren",
+    "features": "Functies",
+    "recentActivity": "Recente activiteit",
+    "connectionsBlocked": "Geblokkeerde verbindingen",
+    "activeConnections": "Actieve verbindingen",
+    "activeApps": "Actieve apps",
+    "dataReceived": "Ontvangen gegevens",
+    "dataSent": "Verzonden gegevens",
+    "spnIdentities": "SPN-identiteiten",
+    "availableInPlus": "Beschikbaar in Portmaster Plus",
+    "availableInPro": "Beschikbaar in Portmaster Pro",
+    "activeBlockedConnections": "Actieve/geblokkeerde verbindingen",
+    "connectionsTunneledSpn": "Verbindingen via SPN getunneld",
+    "recentConnectionsPerCountry": "Recente verbindingen per land",
+    "recentlyBlockedApps": "Onlangs geblokkeerde toepassingen",
+    "noBlockedApps": "De afgelopen 10 minuten zijn er geen toepassingen geblokkeerd.",
+    "recentConnectionCountries": "Recente verbindingslanden",
+    "recentTopConsumers": "Recente grootste verbruikers",
+    "recentBandwidthUsage": "Recent bandbreedtegebruik",
+    "news": "Nieuws",
+    "newsUnavailable": "Nieuws is alleen beschikbaar als intelligence-updates zijn ingeschakeld",
+    "newsLoading": "Een ogenblik, we laden het laatste nieuws..."
+  },
+  "monitor": {
+    "title": "Netwerkmonitor",
+    "networkActivity": "Netwerkactiviteit",
+    "connections": "verbindingen",
+    "historyAvailable": "Netwerkgeschiedenis beschikbaar vanaf",
+    "noHistoryData": "Geen netwerkgeschiedenisgegevens beschikbaar.",
+    "searchHint": "Gebruik de zoekbalk en de vervolgkeuzelijsten om het netwerkverkeer van de afgelopen 10 minuten te doorzoeken en filteren. Indien ingeschakeld kunt u ook alle netwerkgeschiedenis doorzoeken.",
+    "blocked": "Geblokkeerd",
+    "allowed": "Toegestaan",
+    "failed": "Mislukt",
+    "tunneled": "Getunneld",
+    "encrypted": "Versleuteld",
+    "internal": "Intern",
+    "details": "Details",
+    "process": "Proces",
+    "domain": "Domein",
+    "ip": "IP-adres",
+    "port": "Poort",
+    "protocol": "Protocol",
+    "country": "Land",
+    "started": "Gestart",
+    "ended": "Beëindigd",
+    "duration": "Duur",
+    "bytesIn": "Bytes ontvangen",
+    "bytesOut": "Bytes verzonden",
+    "verdict": "Oordeel",
+    "reason": "Reden",
+    "profile": "Profiel",
+    "scope": "Bereik",
+    "exitNode": "Exitnode",
+    "entryNode": "Entrynode",
+    "route": "Route",
+    "dataUsage": "Gegevensgebruik",
+    "copyJSON": "JSON kopiëren",
+    "internetPeerToPeer": "Internet peer-to-peer",
+    "internetMulticast": "Internet-multicast",
+    "deviceLocal": "Lokaal op apparaat",
+    "lanPeerToPeer": "LAN peer-to-peer",
+    "lanMulticast": "LAN-multicast",
+    "spnTunnel": "SPN-tunnel",
+    "results": "Resultaten",
+    "ofTotalConnections": "van {{count}} verbindingen in totaal",
+    "useAsFilter": "Als filter gebruiken",
+    "copyQueryToClipboard": "Zoekopdracht naar klembord kopiëren",
+    "internalConnectionsDevMode": "Interne verbindingen worden alleen in de ontwikkelaarsmodus getoond",
+    "app": "App",
+    "global": "Globaal",
+    "proTipShiftClick": "Gebruik <pre>Shift + Click</pre> om verbindingskenmerken aan het huidige filter toe te voegen.",
+    "proTipShiftHighlight": "Houd <pre>Shift</pre> ingedrukt om kenmerken te markeren die in het filter kunnen worden gebruikt.",
+    "proTipCtrlCopy": "Houd <pre>CTRL</pre> ingedrukt en klik op kenmerken om ze naar het klembord te kopiëren.",
+    "splitTunnel": "Split-tunnel",
+    "routedThroughInterface": "Deze verbinding loopt via de interface",
+    "profileRevision": "Profielrevisie",
+    "connectionId": "Verbindings-ID",
+    "internalConnection": "Interne verbinding",
+    "localAddress": "Lokaal adres",
+    "direction": "Richting",
+    "spnProtected": "SPN-beveiligd",
+    "tlsVersion": "TLS-versie",
+    "tlsSni": "TLS SNI",
+    "tlsCertificate": "TLS-certificaat",
+    "trustChain": "Vertrouwensketen",
+    "query": "Query",
+    "response": "Antwoord",
+    "servedFromCache": "Uit cache geleverd",
+    "expires": "Verloopt",
+    "remotePeer": "Externe peer",
+    "asOrg": "AS-organisatie",
+    "binaryPath": "Pad naar programma",
+    "appliedSetting": "Toegepaste instelling",
+    "appSetting": "App-instelling",
+    "globalSetting": "Globale instelling",
+    "fromAppSettings": "uit app-instellingen",
+    "fromGlobalSettings": "uit globale instellingen",
+    "notRoutedThroughSpn": "Deze verbinding is niet via het Safing Privacy Network geleid.",
+    "tunnelInfoUnavailable": "De verbinding is via het Safing Privacy Network geleid, maar de tunnelinformatie is niet beschikbaar. Probeer de verbindingen opnieuw te laden.",
+    "pathCosts": "Padkosten",
+    "routingAlgorithm": "Routingalgoritme",
+    "incoming": "Inkomend",
+    "outgoing": "Uitgaand",
+    "dnsRequest": "DNS-verzoek",
+    "endedLower": "beëindigd",
+    "startedLower": "gestart",
+    "startedAt": "Gestart {{time}}",
+    "searchHistory": "Zoekgeschiedenis",
+    "loadingChart": "Grafiek laden",
+    "inSeconds": "(in {{interval}} sec)",
+    "allConnectionsRemoved": "Alle verbindingen zijn meer dan 10 minuten geleden beëindigd en verwijderd.",
+    "loadingConnections": "Verbindingen laden ...",
+    "proTipPress": "Druk op",
+    "proTipQuickSearch": "op een willekeurige pagina om het snelzoekvenster te openen.",
+    "proTipKeyboardNav": "Gebruik de pijltjestoetsen om door de zoeksuggesties te navigeren. Druk op",
+    "proTipEnterSearch": "om naar de suggestie te zoeken of gebruik",
+    "proTipShiftEnterAdd": "om deze aan de zoektekst toe te voegen.",
+    "proTipInsideSearchUse": "Gebruik in het zoekvak",
+    "proTipForceLoad": "om het laden van suggesties af te dwingen.",
+    "internalError": "Interne fout",
+    "failedLoadChart": "Grafiek laden mislukt: ",
+    "failedLoadBandwidthChart": "Bandbreedtegrafiek laden mislukt: ",
+    "copiedValues": "{{value}} is naar uw klembord gekopieerd",
+    "queryCopied": "Zoekopdracht naar klembord gekopieerd",
+    "queryCopiedHint": "Deel gerust uw zoekopdracht!",
+    "invalidSearchQuery": "Ongeldige zoekopdracht",
+    "columnNotAllowedGroupBy": "Kolom {{column}} is niet toegestaan voor groupby",
+    "columnNotAllowedOrderBy": "Kolom {{column}} is niet toegestaan voor orderby",
+    "columnNotAllowedFilter": "Kolom {{column}} is niet toegestaan voor filteren",
+    "notConditionsUnsupported": "NOT-voorwaarden worden nog niet ondersteund",
+    "failedFetchCountryData": "Landgegevens ophalen mislukt"
+  },
+  "apps": {
+    "title": "Toepassingen",
+    "overview": "Overzicht",
+    "settings": "Instellingen",
+    "history": "Geschiedenis",
+    "active": "Actief",
+    "recentlyUsed": "Onlangs gebruikt",
+    "recentlyEdited": "Onlangs bewerkt",
+    "other": "Overig",
+    "allApps": "Alle apps",
+    "noApps": "Geen toepassingen gevonden",
+    "noAppsMatch": "Geen toepassingen komen overeen met uw zoekterm.",
+    "blockConnections": "Verbindingen blokkeren",
+    "useSPN": "SPN gebruiken",
+    "keepHistory": "Geschiedenis bewaren",
+    "viewActive": "Actieve tonen",
+    "viewAll": "Alles tonen",
+    "quickSettings": "Snelle instellingen",
+    "appSettings": "App-instellingen",
+    "globalDefault": "Globale standaard",
+    "appSpecific": "App-specifiek",
+    "createProfile": "Profiel aanmaken",
+    "importProfile": "Profiel importeren",
+    "mergeOrDelete": "Profielen samenvoegen of verwijderen",
+    "manage": "Beheren",
+    "mergeProfiles": "Profielen samenvoegen",
+    "deleteProfiles": "Profielen verwijderen",
+    "selected": "geselecteerd",
+    "settingsEdited": "Instellingen bewerkt",
+    "connections": "Verbindingen",
+    "dataUsage": "Gegevensgebruik",
+    "countries": "Landen",
+    "blocked": "Geblokkeerd",
+    "received": "Ontvangen",
+    "sent": "Verzonden",
+    "availableInPlus": "Beschikbaar in Plus",
+    "more": "Meer",
+    "editAppProfile": "App-profiel bewerken",
+    "exportAppProfile": "App-profiel exporteren",
+    "deleteAppProfile": "App-profiel verwijderen",
+    "searchSettings": "Instellingen zoeken",
+    "getHelp": "Hulp zoeken",
+    "sortBy": "Sorteren op",
+    "appSpecificSettings": "App-specifieke instellingen",
+    "usingGlobalSettings": "gebruikt volledig de globale instellingen.",
+    "startCreatingExceptions": "Maak nu uitzonderingen voor deze app aan.",
+    "editSettings": "Instellingen bewerken",
+    "details": "Details",
+    "name": "Naam",
+    "path": "Pad",
+    "binary": "Programma",
+    "activeConnections": "Actieve verbindingen",
+    "networkHistory": "Netwerkgeschiedenis",
+    "asOf": "Vanaf",
+    "removeConnections": "Alles verwijderen",
+    "none": "Geen",
+    "networkHistoryTooltip": "De functie Netwerkgeschiedenis is beschikbaar in Portmaster Plus",
+    "internal": "Intern",
+    "source": "Bron",
+    "revision": "Revisie",
+    "layers": "Lagen",
+    "description": "Beschrijving",
+    "fingerprints": "Vingerafdrukken",
+    "fingerprintsDescription": "Dit profiel wordt toegepast op processen die overeenkomen met een van de volgende vingerafdrukken:",
+    "deleteProfile": "Profiel verwijderen",
+    "deleteProfileDescription": "U kunt dit profiel volledig verwijderen om alle instellingen kwijt te raken. Het profiel wordt automatisch opnieuw aangemaakt met standaardinstellingen zodra de toepassing het netwerk gaat gebruiken.",
+    "debugging": "Foutopsporing",
+    "debuggingDescription": "Als u problemen met deze app meldt, voeg dan de volgende foutopsporingsinformatie toe:",
+    "copyDebugInfo": "Foutopsporingsinformatie kopiëren",
+    "insights": "Inzichten",
+    "delete": "Verwijderen",
+    "updated": "bijgewerkt",
+    "getPlus": "Plus nemen",
+    "enableSplitTunnelingToUse": "Schakel Split-tunneling in om dit te gebruiken.",
+    "splittunInterfering": "Instellingen die kunnen storen bij Split-tunnel:",
+    "splittunSpnFullOverride": "SPN leidt al het verkeer en omzeilt Split-tunnel volledig",
+    "splittunSpnPartialOverride": "SPN leidt niet-uitgesloten verbindingen en omzeilt Split-tunnel gedeeltelijk",
+    "profileIdChanged": "Profiel-ID gewijzigd",
+    "profileRekeyed": "Door de wijziging van de vingerafdruk is het profiel opnieuw gesleuteld. U vindt de app in de app-lijst om verder te bewerken.",
+    "historyRemoved": "Geschiedenis verwijderd",
+    "failedRemoveHistory": "Geschiedenis verwijderen mislukt",
+    "failedGetProfile": "Profiel ophalen mislukt",
+    "deletingProfile": "Profiel {{name}} verwijderen",
+    "deleteProfileWarning": "Wilt u dit profiel echt verwijderen? Alle instellingen gaan verloren.",
+    "confirmDeleteProfile": "Wilt u dit profiel verwijderen?",
+    "confirmProfileDeletion": "Verwijderen van profiel bevestigen",
+    "yesDelete": "Ja, verwijderen",
+    "profileDeleted": "Profiel verwijderd",
+    "profileDeletedDesc": "Profiel {{name}} is verwijderd",
+    "deleteSelectedProfiles": {
+      "one": "Weet u zeker dat u {{count}} geselecteerd profiel wilt verwijderen?",
+      "few": "Weet u zeker dat u {{count}} geselecteerde profielen wilt verwijderen?",
+      "many": "Weet u zeker dat u {{count}} geselecteerde profielen wilt verwijderen?",
+      "other": "Weet u zeker dat u {{count}} geselecteerde profielen wilt verwijderen?"
+    },
+    "selectedProfilesDeleted": "Profielen verwijderd",
+    "selectedProfilesDeletedDesc": "Alle geselecteerde profielen zijn verwijderd",
+    "failedDeleteProfiles": "Profielen verwijderen mislukt",
+    "failedDeleteProfilesDesc": "Er is een fout opgetreden bij het verwijderen van enkele profielen: {{error}}",
+    "profilesMerged": "Profielen samengevoegd",
+    "profilesMergedDesc": "Alle geselecteerde profielen zijn samengevoegd",
+    "failedMergeProfiles": "Profielen samenvoegen mislukt",
+    "failedDeleteProfile": "Profiel verwijderen mislukt",
+    "profileSaved": "Profiel opgeslagen",
+    "failedSaveProfile": "Profiel opslaan mislukt",
+    "failedGetImage": "Afbeelding ophalen mislukt",
+    "failedChangeAppSettings": "App-instellingen wijzigen mislukt"
+  },
+  "settings": {
+    "title": "Algemene instellingen",
+    "general": "Algemeen",
+    "privacy": "Privacy",
+    "security": "Beveiliging",
+    "network": "Netwerk",
+    "dns": "DNS",
+    "connections": "Verbindingen",
+    "filter": "Filter",
+    "spn": "SPN",
+    "advanced": "Geavanceerd",
+    "resetToDefault": "Terug naar standaard",
+    "importSettings": "Instellingen importeren",
+    "exportSettings": "Instellingen exporteren",
+    "searchSettings": "Instellingen zoeken...",
+    "openSettings": "Instellingen openen",
+    "useGlobalSetting": "Globale instelling gebruiken",
+    "cancelExport": "Exporteren annuleren",
+    "quickSettings": "Snelle instellingen",
+    "globalSettings": "Algemene instellingen",
+    "stackedOnGlobal": "Deze instelling wordt bovenop het volgende toegepast",
+    "globalSetting": "globale instelling",
+    "inheritedFromGlobal": "Geërfd van",
+    "appSpecificConfig": "App-specifieke configuratie",
+    "interfaceSimple": "Eenvoudige interface",
+    "interfaceAdvanced": "Geavanceerde interface",
+    "interfaceDeveloper": "Ontwikkelaarsinterface",
+    "subsystem": {
+      "core": {
+        "name": "Kern"
+      },
+      "dns": {
+        "name": "Veilige DNS"
+      },
+      "filter": {
+        "name": "Privacyfilter"
+      },
+      "history": {
+        "name": "Netwerkgeschiedenis"
+      },
+      "spn": {
+        "name": "SPN"
+      },
+      "splittun": {
+        "name": "Split-tunnel"
+      }
+    },
+    "failedSaveSetting": "Instelling opslaan mislukt",
+    "confirmRestart": "Wilt u Portmaster nu herstarten?",
+    "category": {
+      "general": "Algemeen",
+      "advanced": "Geavanceerd",
+      "development": "Ontwikkeling",
+      "user_interface": "Gebruikersinterface",
+      "updates": "Updates",
+      "metrics": "Meetgegevens",
+      "network_service": "Netwerkservice",
+      "rules": "Regels",
+      "filter_lists": "Filterlijsten",
+      "dns_filtering": "DNS-filtering",
+      "network_scope": "Netwerkbereik",
+      "connection_types": "Verbindingstypen",
+      "routing": "Routering",
+      "servers": "Servers",
+      "resolving": "Resolutie",
+      "privacy_filter": "Privacyfilter",
+      "other": "overig"
+    }
+  },
+  "rules": {
+    "addRule": "Regel toevoegen",
+    "removeRules": "Regels verwijderen",
+    "noEntries": "Geen items beschikbaar",
+    "applied": "toegepast",
+    "fromGlobalSettings": "uit globale instellingen",
+    "fromAppSettings": "uit app-instellingen",
+    "selectedCount": "{{ count }} regel(s) geselecteerd",
+    "deletion": "Regel verwijderen",
+    "confirmDeleteSelected": "Wilt u de geselecteerde regels verwijderen",
+    "updated": "Regels bijgewerkt",
+    "ruleCreated": "Nieuwe regel aangemaakt.",
+    "ruleRemoved": "Overeenkomende regel verwijderd.",
+    "failedUpdate": "Regels bijwerken mislukt"
+  },
+  "spn": {
+    "title": "Safing Privacy Network",
+    "status": "Toestand",
+    "connected": "Verbonden",
+    "disconnected": "Niet verbonden",
+    "connecting": "Verbinden",
+    "disabled": "Uitgeschakeld",
+    "enableToStart": "Schakel SPN in om te beginnen.",
+    "exit": "SPN-exit",
+    "increaseProtection": "Privacybescherming verhogen",
+    "youreProtected": "U bent beschermd",
+    "connectingToSPN": "Verbinden met de SPN ...",
+    "map": "Kaart",
+    "nodes": "Nodes",
+    "routes": "Routes",
+    "identities": "Identiteiten",
+    "home": "Start",
+    "exitNode": "Exitnode",
+    "entryNode": "Entrynode",
+    "transit": "Transit",
+    "load": "Belasting",
+    "latency": "Latentie",
+    "countries": "Landen",
+    "loadingData": "Gegevens laden, even geduld ...",
+    "login": "Inloggen",
+    "enableSPN": "SPN inschakelen",
+    "pricing": "Prijzen",
+    "proTip": "Pro-tip",
+    "statistics": "Statistieken",
+    "totalNodes": "Nodes in totaal",
+    "bySafing": "door Safing",
+    "byCommunity": "door de community",
+    "safingNodes": "Safing-nodes",
+    "communityNodes": "Community-nodes",
+    "usedAsTransit": "als transit gebruikt",
+    "usedAsExit": "als exit gebruikt",
+    "clickCountryForDetails": "Klik op een land voor details",
+    "exitNodes": "Exitnodes",
+    "nodesInUse": "Nodes in gebruik",
+    "appsExitingInCountry": "De volgende apps hebben verbindingen die via de SPN lopen en een exitnode in {{countryName}} ({{countryCode}}) gebruiken:",
+    "connections": "verbindingen",
+    "name": "Naam",
+    "operator": "Exploitant",
+    "usedAs": "Gebruikt als",
+    "capacity": "Capaciteit",
+    "homeNode": "Homenode",
+    "transitNode": "Transitnode",
+    "showDetails": "Details tonen",
+    "showExitConnections": "Exitverbindingen tonen",
+    "copyNodeID": "Node-ID kopiëren",
+    "runBy": "Beheerd door",
+    "nodeRunBy": "Deze SPN-node wordt beheerd door",
+    "verifiedOperator": "Geverifieerde exploitant: {{owner}}",
+    "community": "Community",
+    "nodeOffline": "Node is offline",
+    "nodeHasIssues": "Node heeft problemen",
+    "details": "Details",
+    "verifiedOwner": "Geverifieerde eigenaar",
+    "firstSeen": "Voor het eerst gezien",
+    "states": "Statussen",
+    "sessionActive": "Sessie actief",
+    "hopDistance": "Hopafstand",
+    "hops": "HOPS",
+    "exitConnections": "Exitverbindingen",
+    "showExitInMonitor": "Exitverbindingen in de monitor tonen.",
+    "route": "Route",
+    "connectedNodes": "Verbonden nodes",
+    "homeNodeHelp": "Deze node kent de bestemmingen van uw verbindingen niet, maar weet mogelijk waar u zich bevindt",
+    "exitNodeHelp": "Deze node weet niet wie u bent, maar kent de bestemming van verbindingen waarvoor hij als exitnode wordt gebruikt",
+    "transitNodeHelp": "Deze node weet niet wie u bent en waar u naartoe verbindt",
+    "failsafeBlocking": "Fail-safe blokkering ingeschakeld",
+    "failedToConnect": "SPN kon geen verbinding maken",
+    "homeEntryNode": "SPN-home (entry)node",
+    "connectedTo": "Verbonden met",
+    "uplinkEncrypted": "Uplink is altijd versleuteld",
+    "builtWithTransport": "Gebouwd met transport/decoy",
+    "tips": {
+      "ctrlClick": "Houd de toets <b><pre>CTRL</pre></b> ingedrukt en klik op een node op de kaart om direct het detailvenster van de node te openen.",
+      "shiftClick": "Houd de toets <b><pre>SHIFT</pre></b> ingedrukt om bij het klikken op het node-pictogram meer dan één node-overlay te openen.",
+      "moveOverlay": "Gebruik het verplaatsingspictogram om node-overlays open te houden. Dubbelklik om de positie van de overlay op de kaart terug te zetten.",
+      "countryClick": "Klik op een land voor meer informatie over alle nodes in dat land en een lijst met apps die nodes in dat land als identiteit gebruiken."
+    },
+    "carousel": {
+      "multipleIdentities": "Meerdere identiteiten per app",
+      "multipleIdentitiesDesc": "Krijg automatisch een groot aantal identiteiten (IP-adressen). De SPN berekent voor elke verbinding een individueel pad door het privacy-netwerk. Verdeel uw verbindingen over de hele wereld, zonder enige moeite.",
+      "accessRegional": "Eenvoudig toegang tot regionale inhoud",
+      "accessRegionalDesc": "Is een website geblokkeerd of beperkt in uw land? Omdat SPN die verbinding vlak bij de doelserver laat uitkomen, wordt de inhoud automatisch ontgrendeld. SPN heeft de beste dekking in Europa en Noord-Amerika.",
+      "adjustPrivacy": "Eenvoudig aanpassen",
+      "yourPrivacy": "uw privacy",
+      "adjustPrivacyDesc": "SPN werkt gewoon en neemt het zware werk uit handen. Natuurlijk kunt u de instellingen eenvoudig aanpassen aan uw behoeften: sluit bepaalde apps en domeinen uit van de SPN. Of kom nooit uit in specifieke landen. En nog veel meer...",
+      "builtFromScratch": "Vanaf nul gebouwd, voor",
+      "builtFromScratchDesc": "SPN is vanaf de grond opgebouwd. Privacy zit erin verweven. Geïnspireerd door Tor biedt het onion routing en moderne versleuteling. Volledig open source, zodat al onze beweringen kunnen worden gecontroleerd.",
+      "byeByeVpns": "Dag VPN's",
+      "byeByeVpnsDesc": "VPN-technologie is NIET gebouwd voor de privacy van gebruikers, maar voor bedrijfsbeveiliging. Daarom kunt u alleen het beleid van een VPN-aanbieder vertrouwen - en velen zijn betrapt op misbruik van gebruikersgegevens. Eerlijk gezegd is de beste weg vooruit: stop gewoon met betalen voor verouderde technologie.",
+      "mostVpns": "De meeste VPN's",
+      "readComparisonBlog": "Vergelijkingsblog lezen",
+      "multipleIdentitiesSimultaneous": "Meerdere identiteiten (gelijktijdig)",
+      "individualAppsSettings": "Instellingen per app",
+      "easySetup": "Eenvoudige installatie",
+      "browserOnly": "Alleen browser",
+      "availability": "Beschikbaarheid",
+      "openSource": "Open source",
+      "builtForPrivacy": "Gebouwd voor privacy"
+    },
+    "networkStatus": {
+      "title": "Netwerkstatus",
+      "loading": "Netwerkstatus laden ...",
+      "openOnGithub": "Openen op Github",
+      "opened": "geopend",
+      "closed": "gesloten",
+      "by": "door"
+    },
+    "loggingIn": "SPN-inloggen",
+    "loggingOut": "SPN-uitloggen"
+  },
+  "support": {
+    "title": "Ondersteuning",
+    "getHelp": "Hulp zoeken",
+    "reportBug": "Een bug melden",
+    "documentation": "Documentatie",
+    "community": "Community",
+    "email": "E-mailsupport",
+    "github": "GitHub-issues",
+    "discord": "Discord",
+    "includedDebugInfo": "Meegeleverde foutopsporingsinfo",
+    "ticket": "Supportticket",
+    "submitTicket": "Ticket indienen",
+    "debugInfo": "Foutopsporingsinformatie",
+    "systemInfo": "Systeeminformatie",
+    "logs": "Logboeken",
+    "copyToClipboard": "Naar klembord kopiëren",
+    "downloadLogs": "Logboeken downloaden",
+    "openOnGithub": "Openen op GitHub",
+    "createOnGithub": "Aanmaken op GitHub",
+    "sendPrivateTicket": "Privéticket versturen",
+    "relatedIssues": "Gerelateerde issues",
+    "publicIssuesRelated": "Openbare issues die verband houden met uw titel:",
+    "noRelatedIssuesFound": "Er zijn geen gerelateerde issues gevonden.",
+    "opened": "geopend",
+    "closed": "gesloten",
+    "debugInfoDescription": "De volgende foutopsporingsinformatie wordt samen met uw melding verzonden. Controleer deze en verwijder mogelijk gevoelige informatie. De foutopsporingsinformatie bij uw meldingen wordt opgeslagen op de zelf gehoste pastebin-server van Safing en is via de aangemaakte URL te bekijken. De gegevens worden na één maand automatisch vernietigd.",
+    "portmasterVersion": "Portmaster-versie",
+    "builtOn": "gebouwd op",
+    "page": {
+      "sections": {
+        "resources": "Hulpbronnen",
+        "communities": "Communities en ondersteuning",
+        "makeReport": "Een melding maken"
+      },
+      "wiki": {
+        "title": "📘 Portmaster-wiki en FAQ",
+        "shortHelp": "Doorzoek de kennisbank en FAQ van Portmaster."
+      },
+      "handbook": {
+        "title": "🔖 Handboek instellingen",
+        "shortHelp": "Een naslagdocument met alle instellingen van Portmaster."
+      },
+      "blog": {
+        "title": "📑 Safing-blog",
+        "shortHelp": "Lees onze blogberichten en aankondigingen."
+      },
+      "discord": {
+        "title": "Sluit u aan bij Discord",
+        "shortHelp": "Krijg hulp van de community en onze AI-bot op Discord."
+      },
+      "mastodon": {
+        "title": "Volg ons op Mastodon",
+        "shortHelp": "Ontvang updates en privacymoppen op Mastodon."
+      },
+      "twitter": {
+        "title": "Volg ons op Twitter",
+        "shortHelp": "Ontvang updates en privacymoppen op Twitter."
+      },
+      "email": {
+        "title": "Safing-ondersteuning per e-mail",
+        "shortHelp": "Neem als abonnee rechtstreeks contact op met het Safing-team."
+      },
+      "reportBug": {
+        "title": "🐞 Een bug melden",
+        "shortHelp": "Een bug gevonden? Meld uw ontdekking en maak Portmaster beter voor iedereen.",
+        "repoHelp": "Waar deed de bug zich voor?"
+      },
+      "feedback": {
+        "title": "💡 Een verbetering voorstellen",
+        "shortHelp": "Stel een verbetering of nieuwe functie voor Portmaster voor.",
+        "repoHelp": "Wat zou u willen verbeteren?"
+      },
+      "compatibility": {
+        "title": "📝 Een compatibiliteitsmelding maken",
+        "shortHelp": "Meld de (in)compatibiliteit van Portmaster met Linux-distributies, VPN-clients of andere software."
+      }
+    },
+    "form": {
+      "reportBug": {
+        "whatHappened": {
+          "title": "Wat is er gebeurd?",
+          "help": "Beschrijf in detail wat er is gebeurd"
+        },
+        "expected": {
+          "title": "Wat had u verwacht?",
+          "help": "Beschrijf wat er volgens u in plaats daarvan had moeten gebeuren"
+        },
+        "reproduce": {
+          "title": "Hoe heeft u het gereproduceerd?",
+          "help": "Beschrijf hoe het probleem te reproduceren is"
+        },
+        "additionalInfo": {
+          "title": "Aanvullende informatie",
+          "help": "Geef indien nodig extra details"
+        }
+      },
+      "feedback": {
+        "addOrChange": {
+          "title": "Wat wilt u toevoegen of wijzigen?"
+        },
+        "whyNeeded": {
+          "title": "Waarom hebt u en anderen dit nodig?"
+        }
+      },
+      "compatibility": {
+        "whatWorked": {
+          "title": "Wat werkte er?",
+          "help": "Beschrijf wat werkte"
+        },
+        "whatDidntWork": {
+          "title": "Wat werkte er niet?",
+          "help": "Beschrijf in detail wat niet werkte"
+        },
+        "additionalInfo": {
+          "title": "Aanvullende informatie",
+          "help": "Geef indien nodig extra details"
+        }
+      },
+      "debugDataFailed": "Foutopsporingsgegevens ophalen mislukt",
+      "copiedToClipboard": "Gekopieerd naar klembord",
+      "copyFailed": "Kopiëren naar klembord mislukt",
+      "dialog": {
+        "githubCaption": "Let op",
+        "githubHeader": "Issue aanmaken op GitHub",
+        "githubMessage": "U kunt de issue eenvoudig met uw eigen GitHub-account aanmaken. Of maak de GitHub-issue privé aan, maar dan hebben wij geen mogelijkheid om met u te communiceren voor meer informatie.",
+        "githubWithoutAccount": "Aanmaken zonder account",
+        "githubUseAccount": "Mijn account gebruiken",
+        "contactCaption": "Info",
+        "contactHeader": "Hoe houden we contact?",
+        "contactMessage": "Vul uw e-mailadres in zodat we kunnen overleggen tot het probleem is opgelost.",
+        "contactEmailPlaceholder": "Optioneel e-mailadres",
+        "contactCreate": "Ticket aanmaken"
+      }
+    }
+  },
+  "notifications": {
+    "title": "Meldingen",
+    "notification": "Melding",
+    "broadcastNotification": "Uitgezonden melding",
+    "noNotifications": "Geen meldingen",
+    "markAllRead": "Alles als gelezen markeren",
+    "clearAll": "Alles wissen",
+    "new": "Nieuw",
+    "read": "Gelezen",
+    "failedPerformAction": "Actie uitvoeren mislukt: {{error}}",
+    "cannotHandleActionType": "Actietype {{type}} kan niet worden verwerkt"
+  },
+  "prompts": {
+    "title": "Verbindingsvragen",
+    "noPrompts": "Geen vragen",
+    "allow": "Toestaan",
+    "block": "Blokkeren",
+    "allowOnce": "Eenmalig toestaan",
+    "blockOnce": "Eenmalig blokkeren",
+    "allowAlways": "Altijd toestaan",
+    "blockAlways": "Altijd blokkeren",
+    "remember": "Deze keuze onthouden",
+    "perConnection": "Per verbinding",
+    "allowAll": "Alles toestaan",
+    "blockAll": "Alles blokkeren",
+    "defaultAction": "Standaardactie",
+    "allowApp": "App toestaan",
+    "blockApp": "App blokkeren",
+    "changeDefault": "Standaard wijzigen",
+    "more": "meer",
+    "showLess": "Minder tonen",
+    "allowDomain": "Domein toestaan",
+    "allowIp": "IP toestaan",
+    "blockDomain": "Domein blokkeren",
+    "blockIp": "IP blokkeren",
+    "someAppsWantToConnect": "Sommige toepassingen willen verbindingen maken:"
+  },
+  "network": {
+    "rating": "Netwerkbeoordeling",
+    "trusted": "Vertrouwd",
+    "untrusted": "Niet vertrouwd",
+    "danger": "Gevaar",
+    "home": "Thuis",
+    "public": "Openbaar",
+    "unknown": "Onbekend",
+    "notRoutedThroughSpn": "Verbindingen van {{ app }} zijn niet via de SPN geleid."
+  },
+  "security": {
+    "status": "Beveiligingsstatus",
+    "secure": "Veilig",
+    "warning": "Waarschuwing",
+    "critical": "Kritiek",
+    "protection": "Bescherming",
+    "enabled": "Ingeschakeld",
+    "disabled": "Uitgeschakeld",
+    "paused": "Gepauzeerd"
+  },
+  "time": {
+    "created": "Aangemaakt",
+    "lastEdited": "Laatst bewerkt",
+    "seconds": "{{count}} seconden",
+    "minutes": "{{count}} minuten",
+    "hours": "{{count}} uur",
+    "days": "{{count}} dagen",
+    "weeks": "{{count}} weken",
+    "months": "{{count}} maanden",
+    "years": "{{count}} jaar",
+    "ago": "geleden",
+    "in": "over"
+  },
+  "account": {
+    "details": "Accountgegevens",
+    "yourPackage": "Uw pakket",
+    "accessUntil": "Toegang tot",
+    "yourSubscription": "Uw abonnement",
+    "nextPaymentDate": "Volgende betaaldatum",
+    "accessPaidUntil": "Toegang betaald tot",
+    "username": "Gebruikersnaam",
+    "password": "Wachtwoord",
+    "deviceName": "Apparaatnaam",
+    "accountState": "Accountstatus",
+    "features": "Functies",
+    "deviceID": "Apparaat-ID",
+    "loggedInSince": "Ingelogd sinds",
+    "login": {
+      "title": "Inloggen bij Safing-account",
+      "unlockFeatures": "Ontgrendel krachtige functies.",
+      "forcedLogout": "U bent door de accountserver afgemeld.",
+      "checkAccount": "Controleer uw account.",
+      "yourAccount": "uw account",
+      "signIn": "INLOGGEN",
+      "signUpSubscribe": "Registreren en abonneren"
+    }
+  },
+  "errors": {
+    "connectionFailed": "Verbinding mislukt",
+    "loadingFailed": "Gegevens laden mislukt",
+    "saveFailed": "Opslaan mislukt",
+    "unknownError": "Er is een onbekende fout opgetreden",
+    "networkError": "Netwerkfout",
+    "serverError": "Serverfout",
+    "notFound": "Niet gevonden",
+    "unauthorized": "Niet geautoriseerd",
+    "forbidden": "Verboden"
+  },
+  "service": {
+    "connecting": "Verbinden met systeemservice ...",
+    "notRunning": "De Portmaster-systeemservice wordt niet uitgevoerd:",
+    "startNow": "Nu starten",
+    "notFound": "Portmaster-systeemservice niet gevonden.",
+    "reinstall": "Installeer de toepassing opnieuw.",
+    "getHelp": "Hulp zoeken",
+    "unsupportedManager": "Uw systeemservicebeheerder wordt niet ondersteund. Zorg dat Portmaster wordt uitgevoerd.",
+    "unknownError": "Onbekende fout:"
+  },
+  "intro": {
+    "step1": {
+      "title": "Portmaster beschermt uw privacy",
+      "description": "Portmaster verbetert uw privacy met krachtige standaardinstellingen - geen configuratie nodig! Natuurlijk kunt u alles aanpassen aan uw eigen behoeften.",
+      "quickSetup": "Snelle configuratie"
+    },
+    "step2": {
+      "title": "Trackers worden systeembreed geblokkeerd",
+      "description": "Portmaster blokkeert automatisch advertenties, trackers en malware-hosts op uw hele apparaat. Portmaster weet wat het moet blokkeren via vertrouwde domeinlijsten, die ook door advertentieblokkeerders in browsers worden gebruikt. U kunt dit altijd aanpassen in de instellingen."
+    },
+    "step3": {
+      "title": "Veilige DNS voor alle verbindingen",
+      "description": "Portmaster versleutelt automatisch al uw DNS-query's om ze tegen nieuwsgierige blikken te beschermen. Portmaster stelt een standaardprovider in, maar u kunt in de algemene instellingen altijd overschakelen naar een eigen DNS-over-TLS-provider."
+    },
+    "step4": {
+      "title": "Leer meer terwijl u verkent",
+      "description": "Portmaster heeft nog veel meer te bieden. Als u dieper wilt duiken, kunt u altijd op een informatiepictogram klikken om meer over een functie te weten te komen. Let op die pictogrammen!",
+      "clickMe": "Klik op mij!"
+    }
+  },
+  "dialogs": {
+    "mergeProfileDescription": "Selecteer het primaire profiel. Alle andere geselecteerde profielen worden in het primaire profiel samengevoegd door metadata, vingerafdrukken en pictogrammen naar een nieuw profiel te kopiëren. Alleen de instellingen van het primaire profiel blijven behouden.",
+    "primaryProfile": "Primair profiel",
+    "newProfileName": "Naam voor het nieuwe profiel",
+    "newProfileNamePlaceholder": "Naam van nieuw profiel",
+    "merge": "Samenvoegen",
+    "editAppProfile": "App-profiel bewerken",
+    "createNewAppProfile": "Nieuw app-profiel aanmaken",
+    "general": "Algemeen",
+    "processMatching": "Proceskoppeling",
+    "configureBasicInfo": "Stel basisinformatie van het profiel in, zoals de naam, de beschrijving en eventueel het pictogram.",
+    "chooseIcon": "Pictogram kiezen",
+    "resetIcon": "Pictogram herstellen",
+    "iconRequirements": "Het pictogram moet kleiner zijn dan 10 kB en de afmetingen mogen niet groter zijn dan 512x512 px. Alleen JPG- en PNG-bestanden worden ondersteund.",
+    "fingerprintDescription": "Dit profiel wordt toegepast op processen die overeenkomen met een van de volgende vingerafdrukken:",
+    "noFingerprints": "Geen vingerafdrukken geconfigureerd. Druk op 'Nieuwe toevoegen' om te beginnen.",
+    "addNew": "Nieuwe toevoegen",
+    "save": "Opslaan",
+    "cancel": "Annuleren",
+    "confirmDelete": "Weet u zeker dat u dit wilt verwijderen?",
+    "import": "Importeren",
+    "export": "Exporteren",
+    "importSettings": "Instellingen importeren",
+    "exportSettings": "Instellingen exporteren",
+    "selectFile": "Bestand selecteren",
+    "downloadFile": "Bestand downloaden",
+    "closeUI": "Gebruikersinterface sluiten",
+    "closeUIMessage": "Het sluiten van de gebruikersinterface sluit Portmaster niet af. U kunt Portmaster afsluiten via de instellingen of het systeemvakpictogram.",
+    "neverShowAgain": "Nooit meer tonen",
+    "closeUIButton": "Interface sluiten",
+    "progress": {
+      "status": "Toestand",
+      "uploadingDebug": "Foutopsporingsgegevens uploaden ...",
+      "creatingIssue": "GitHub-issue aanmaken ...",
+      "creatingTicket": "Privé-supportticket aanmaken ...",
+      "ticketPrepared": "Ticket succesvol voorbereid",
+      "ticketCreated": "Ticket succesvol aangemaakt!",
+      "useButtonToOpen": "Gebruik de volgende knop om het vooraf ingevulde GitHub-issueformulier te openen:",
+      "createIssue": "Issue aanmaken",
+      "issueCreatedSuccess": "We hebben de issue met succes voor u aangemaakt op GitHub.",
+      "useFollowingLink": "Gebruik de volgende link om op updates te controleren:",
+      "willContactYou": "We nemen zo snel mogelijk contact met u op.",
+      "failedToCreate": "Supportticket aanmaken mislukt",
+      "errorOccurred": "Er is een fout opgetreden bij het aanmaken van uw supportticket:",
+      "openIssue": "Issue openen",
+      "copyUrl": "URL kopiëren"
+    },
+    "exportDialog": {
+      "settingsExport": "Instellingen exporteren",
+      "profileExport": "Profiel exporteren",
+      "copyToClipboard": "Naar klembord kopiëren",
+      "settingsExportHint": "Selecteer alle instellingen die u wilt exporteren en druk op \"Opslaan\" om de export te genereren. Instellingen met systeemstandaarden kunnen niet worden geëxporteerd en worden verborgen."
+    },
+    "importDialog": {
+      "importSettings": "Instellingen importeren",
+      "importProfile": "Profiel importeren",
+      "pasteContent": "Plak de \"Exportinhoud\" of gebruik \"Bestand kiezen\" om er een van uw harde schijf te selecteren.",
+      "configuration": "Configuratie",
+      "resetSettings": "Alle instellingen naar standaard herstellen vóór het importeren",
+      "allowUnknown": "Onbekende instellingen toestaan",
+      "allowReplace": "Vervangen van een bestaand profiel toestaan",
+      "autoRestart": "Portmaster na een geslaagde import automatisch herstarten",
+      "warningUnknown": "Deze export bevat onbekende instellingen. Om hem te importeren moet u \"Onbekende instellingen toestaan\" inschakelen.",
+      "warningOverwriteSettings": "Deze export overschrijft instellingen die u hebt gewijzigd.",
+      "warningOverwriteProfile": "Deze export overschrijft een bestaand profiel.",
+      "deleteMergedProfiles": "En verwijdert {{count}} eerder samengevoegde profiel(en)",
+      "warningRestart": "Deze export vereist een herstart van Portmaster om van kracht te worden.",
+      "chooseFile": "Bestand kiezen"
+    },
+    "processDetails": {
+      "title": "Procesdetails",
+      "general": "Algemeen",
+      "name": "Naam",
+      "user": "Gebruiker",
+      "processId": "Proces-ID",
+      "processGroupId": "Procesgroep-ID",
+      "parentProcessId": "Bovenliggend proces-ID",
+      "path": "Pad",
+      "createProfileForPath": "Een nieuw profiel aanmaken voor alle processen met dit pad",
+      "executableName": "Naam van programma",
+      "commandLine": "Opdrachtregel",
+      "createProfileForCmdline": "Een nieuw profiel aanmaken voor alle processen met deze opdrachtregel",
+      "tags": "Labels",
+      "noTags": "Dit proces heeft geen labels.",
+      "environment": "Omgeving",
+      "noEnvVars": "Dit proces heeft geen omgevingsvariabelen.",
+      "createProfileForEnv": "Een nieuw profiel aanmaken voor alle processen met deze omgevingsvariabele"
+    },
+    "edit": {
+      "idPlaceholder": "Een unieke identificatie voor het profiel. Laat leeg om er een willekeurige te genereren.",
+      "name": "Naam",
+      "namePlaceholder": "Een naam voor het profiel",
+      "description": "Beschrijving",
+      "descriptionPlaceholder": "Een optionele beschrijving van het profiel",
+      "icon": "Pictogram",
+      "tag": "Label",
+      "commandLine": "Opdrachtregel",
+      "environment": "Omgeving",
+      "path": "Pad",
+      "key": "Sleutel",
+      "equals": "Gelijk aan",
+      "prefix": "Voorvoegsel",
+      "regex": "Regex",
+      "value": "Waarde",
+      "copySettings": "Instellingen kopiëren",
+      "selectProfileToCopy": "Selecteer een profiel om instellingen van te kopiëren:",
+      "searchProfiles": "Profielen zoeken",
+      "add": "Toevoegen",
+      "copySettingsInfo": "Instellingen worden in volgorde van alle opgegeven profielen gekopieerd, waarbij instellingen van hogere profielen voorrang krijgen. Bestaande instellingen kunnen worden overschreven."
+    }
+  },
+  "config": {
+    "core/apiKeys": {
+      "name": "API-sleutels",
+      "description": "API-sleutels voor bevoorrechte toegang definiëren"
+    },
+    "core/automaticIntelUpdates": {
+      "name": "Automatische intelligence-updates",
+      "description": "Intelligence-gegevens automatisch downloaden"
+    },
+    "core/automaticUpdates": {
+      "name": "Automatische software-updates",
+      "description": "Software-updates automatisch downloaden"
+    },
+    "core/devMode": {
+      "name": "Ontwikkelaarsmodus",
+      "description": "Beveiligingsbeperkingen opheffen voor foutopsporing"
+    },
+    "core/enableProcessDetection": {
+      "name": "Procesdetectie",
+      "description": "Netwerkverkeer aan processen toewijzen"
+    },
+    "core/expertiseLevel": {
+      "name": "Interfacemodus",
+      "description": "Aantal getoonde instellingen"
+    },
+    "core/listenAddress": {
+      "name": "API-adres",
+      "description": "IP en poort voor de interne API"
+    },
+    "core/locale": {
+      "name": "Tijdnotatie",
+      "description": "Tijd- en datumnotatie"
+    },
+    "core/log/level": {
+      "name": "Logniveau",
+      "description": "Detailniveau van de logboeken"
+    },
+    "core/metrics/comment": {
+      "name": "Metrics-opmerking",
+      "description": "Label voor metrics-opmerking"
+    },
+    "core/metrics/instance": {
+      "name": "Metrics-instantie",
+      "description": "Naam van de Prometheus-instantie"
+    },
+    "core/metrics/push": {
+      "name": "Metrics pushen",
+      "description": "URL voor het pushen van metrics"
+    },
+    "core/networkService": {
+      "name": "Netwerkservice",
+      "description": "Als netwerkservice gebruiken"
+    },
+    "core/releaseChannel": {
+      "name": "Releasekanaal",
+      "description": "Stable voor stabiliteit, Beta voor nieuwe functies"
+    },
+    "core/releaseLevel": {
+      "name": "Functiestabiliteit",
+      "description": "Experimenteren met onstabiele functies"
+    },
+    "core/useSystemNotifications": {
+      "name": "Meldingen",
+      "description": "Bureaubladmeldingen verzenden"
+    },
+    "dns/dontResolveSpecialDomains": {
+      "name": "Speciale TLD's blokkeren",
+      "description": "Blokkeer .onion, .i2p, enz."
+    },
+    "dns/listenAddress": {
+      "name": "DNS-serveradres",
+      "description": "IP en poort voor interne DNS"
+    },
+    "dns/nameserverRetryRate": {
+      "name": "DNS-server opnieuw proberen",
+      "description": "Interval voor opnieuw proberen bij falende DNS"
+    },
+    "dns/nameservers": {
+      "name": "DNS-servers",
+      "description": "Servers voor DNS-resolutie"
+    },
+    "dns/noAssignedNameservers": {
+      "name": "Systeem-DNS negeren",
+      "description": "DNS-servers van het systeem negeren"
+    },
+    "dns/noInsecureProtocols": {
+      "name": "Alleen veilige DNS",
+      "description": "Geen onversleutelde DNS gebruiken"
+    },
+    "dns/noMulticastDNS": {
+      "name": "Multicast-DNS negeren",
+      "description": "Geen mDNS gebruiken"
+    },
+    "dns/useStaleCache": {
+      "name": "DNS-cache gebruiken",
+      "description": "Cache ook gebruiken als deze verlopen is"
+    },
+    "filter/askTimeout": {
+      "name": "Time-out voor vragen",
+      "description": "Wachttijd voor antwoord op een vraag"
+    },
+    "filter/askWithSystemNotifications": {
+      "name": "Bureaubladvragen",
+      "description": "Vragen naar het bureaublad sturen"
+    },
+    "filter/blockInbound": {
+      "name": "Inkomend blokkeren",
+      "description": "Inkomende verbindingen blokkeren"
+    },
+    "filter/blockInternet": {
+      "name": "Internet blokkeren",
+      "description": "Internettoegang blokkeren"
+    },
+    "filter/blockLAN": {
+      "name": "LAN blokkeren",
+      "description": "Lokaal netwerk blokkeren"
+    },
+    "filter/blockLocal": {
+      "name": "Localhost blokkeren",
+      "description": "Interne verbindingen blokkeren"
+    },
+    "filter/blockP2P": {
+      "name": "P2P blokkeren",
+      "description": "Directe verbindingen blokkeren"
+    },
+    "filter/customListFile": {
+      "name": "Eigen filterlijst",
+      "description": "Pad naar het filterbestand"
+    },
+    "filter/defaultAction": {
+      "name": "Standaardactie",
+      "description": "Actie als geen regel overeenkomt"
+    },
+    "filter/disableAutoPermit": {
+      "name": "Automatisch toestaan uitschakelen",
+      "description": "Automatisch toestaan uitschakelen"
+    },
+    "filter/dnsQueryInterception": {
+      "name": "Naadloze DNS",
+      "description": "DNS-query's onderscheppen"
+    },
+    "filter/domainHeuristics": {
+      "name": "Domeinheuristiek",
+      "description": "Verdachte domeinen blokkeren"
+    },
+    "filter/enable": {
+      "name": "Privacyfilter",
+      "description": "Privacyfilter inschakelen"
+    },
+    "filter/endpoints": {
+      "name": "Uitgaande regels",
+      "description": "Regels voor uitgaande verbindingen"
+    },
+    "filter/includeCNAMEs": {
+      "name": "Domeinaliassen blokkeren",
+      "description": "CNAME-aliassen blokkeren"
+    },
+    "filter/includeSubdomains": {
+      "name": "Subdomeinen blokkeren",
+      "description": "Subdomeinen uit lijsten blokkeren"
+    },
+    "filter/lists": {
+      "name": "Filterlijsten",
+      "description": "Filterlijsten inschakelen"
+    },
+    "filter/permanentVerdicts": {
+      "name": "Permanente oordelen",
+      "description": "Prestaties verbeteren"
+    },
+    "filter/preventBypassing": {
+      "name": "DNS-omzeiling voorkomen",
+      "description": "DNS-omzeiling voorkomen"
+    },
+    "filter/removeBlockedDNS": {
+      "name": "Geblokkeerde IP's weigeren",
+      "description": "Geblokkeerde IP-adressen weigeren"
+    },
+    "filter/removeOutOfScopeDNS": {
+      "name": "Split-view-DNS",
+      "description": "Globale en private DNS splitsen"
+    },
+    "filter/serviceEndpoints": {
+      "name": "Inkomende regels",
+      "description": "Regels voor inkomende verbindingen"
+    },
+    "history/enable": {
+      "name": "Netwerkgeschiedenis",
+      "description": "Verbindingsgeschiedenis opslaan"
+    },
+    "history/keep": {
+      "name": "Geschiedenis bewaren",
+      "description": "Aantal dagen dat de geschiedenis wordt bewaard"
+    },
+    "spn/dnsExitPolicy": {
+      "name": "DNS-exitregels",
+      "description": "Landen voor DNS-exitnodes"
+    },
+    "spn/enable": {
+      "name": "SPN-module",
+      "description": "SPN-module inschakelen"
+    },
+    "spn/exitHubPolicy": {
+      "name": "Exitregels",
+      "description": "Landen voor exitnodes"
+    },
+    "spn/homePolicy": {
+      "name": "Homenode-regels",
+      "description": "Landen voor de homenode"
+    },
+    "spn/routingAlgorithm": {
+      "name": "SPN-algoritme",
+      "description": "Snelheid en privacy in balans brengen"
+    },
+    "spn/specialAccessCode": {
+      "name": "SPN-toegangscode",
+      "description": "Code voor testtoegang"
+    },
+    "spn/transitHubPolicy": {
+      "name": "Transitnodes",
+      "description": "Landen voor transitnodes"
+    },
+    "spn/trustNodes": {
+      "name": "Vertrouwde nodes",
+      "description": "Community-nodes die worden vertrouwd"
+    },
+    "spn/usagePolicy": {
+      "name": "SPN-regels",
+      "description": "Sites die via de SPN worden geleid"
+    },
+    "spn/use": {
+      "name": "SPN gebruiken",
+      "description": "Verkeer via de SPN beschermen"
+    },
+    "spn/useCommunityNodes": {
+      "name": "Community-nodes",
+      "description": "Niet-Safing-nodes gebruiken"
+    },
+    "splittun/enable": {
+      "name": "Split-tunnelmodule",
+      "description": "Start de split-tunnelmodule. Als deze is uitgeschakeld, is de split-tunnelfunctie volledig uitgeschakeld op dit apparaat."
+    },
+    "splittun/use": {
+      "name": "Split-tunnel gebruiken",
+      "description": "Leid specifiek verkeer via een andere netwerkinterface en omzeil daarbij de standaard systeemroutering (handig om VPN's voor bepaalde apps te omzeilen).\n\nAls u dit inschakelt en de optie Netwerkinterface leeg is, probeert Portmaster uw verkeer via de standaard fysieke netwerkinterface te leiden.\n\nBelangrijk: SPN heeft voorrang op Split-tunnel. Om Split-tunnel met SPN te gebruiken, configureert u SPN per app of definieert u uitzonderingen waardoor Split-tunnel van kracht wordt."
+    },
+    "splittun/networkInterface": {
+      "name": "Netwerkinterface",
+      "description": "Geef de netwerkinterface op waar het Split-tunnelverkeer via moet lopen. U kunt deze definiëren met:\n- Interfacenaam: \"Ethernet\", \"Wi-Fi\", \"wlan0\", enz.\n- IP-adres van de interface: \"192.168.1.1\", \"10.0.0.1\", enz.\n- MAC-adres van de interface: \"00:1A:2B:3C:4D:5E\", \"01:23:45:67:89:AB\", enz.\n\nLaat leeg zodat Portmaster de fysieke netwerkinterface detecteert en virtuele VPN-interfaces negeert. Dit helpt VPN-tunnels te omzeilen. Voor meer betrouwbaarheid kunt u de interface handmatig opgeven als een lege waarde niet werkt zoals verwacht.\n\nBelangrijk: de verbinding wordt verbroken als de netwerkinterface niet kan worden gedetecteerd of niet beschikbaar is.\n\nBelangrijk: SPN heeft voorrang op Split-tunnel. Om Split-tunnel met SPN te gebruiken, configureert u SPN per app of definieert u uitzonderingen waardoor Split-tunnel van kracht wordt."
+    },
+    "splittun/usagePolicy": {
+      "name": "Split-tunnelregels",
+      "description": "Pas regels aan voor verbindingen die wel of niet via de Split-tunnel moeten lopen. Alleen actief als \"Split-tunnel gebruiken\" is ingeschakeld.\n\nBelangrijk: SPN heeft voorrang op Split-tunnel. Om Split-tunnel met SPN te gebruiken, configureert u SPN per app of definieert u uitzonderingen waardoor Split-tunnel van kracht wordt."
+    },
+    "spn/publicHub/name": {
+      "name": "Naam",
+      "description": "Mensleesbare naam van de hub."
+    },
+    "spn/publicHub/group": {
+      "name": "Groep",
+      "description": "Naam van de hubgroep waartoe deze hub behoort."
+    },
+    "spn/publicHub/contactAddress": {
+      "name": "Contactadres",
+      "description": "Contactadres waarop de hubbeheerder bereikbaar is."
+    },
+    "spn/publicHub/contactService": {
+      "name": "Contactdienst",
+      "description": "Naam van de dienst waarmee het contactadres overeenkomt, als dit geen e-mail is."
+    },
+    "spn/publicHub/hosters": {
+      "name": "Hostingpartijen",
+      "description": "Lijst van alle betrokken entiteiten en organisaties die bij het hosten van deze hub betrokken zijn."
+    },
+    "spn/publicHub/datacenter": {
+      "name": "Datacenter",
+      "description": "Identificatie van het datacenter waar deze hub wordt gehost."
+    },
+    "spn/publicHub/ip4": {
+      "name": "IPv4",
+      "description": "IPv4-adres van deze hub. Moet wereldwijd bereikbaar zijn."
+    },
+    "spn/publicHub/ip6": {
+      "name": "IPv6",
+      "description": "IPv6-adres van deze hub. Moet wereldwijd bereikbaar zijn."
+    },
+    "spn/publicHub/transports": {
+      "name": "Transporten",
+      "description": "Lijst van transporten die deze hub ondersteunt."
+    },
+    "spn/publicHub/entry": {
+      "name": "Ingang",
+      "description": "Definieer een ingangsbeleid. Het formaat is hetzelfde als bij de endpointlijsten. Standaard is toestaan."
+    },
+    "spn/publicHub/exit": {
+      "name": "Uitgang",
+      "description": "Definieer een uitgangsbeleid. Het formaat is hetzelfde als bij de endpointlijsten. Standaard is toestaan."
+    },
+    "spn/publicHub/allowUnencrypted": {
+      "name": "Onversleutelde verbindingen toestaan",
+      "description": "Geef aan dat deze hub beschikbaar is voor het verwerken van onversleutelde verbindingen, zoals door clients gedetecteerd."
+    },
+    "spn/publicHub/bindToAdvertised": {
+      "name": "Alleen vanaf geadverteerde IP's verbinden",
+      "description": "Alleen verbinding maken vanaf (binden aan) de geadverteerde IP-adressen."
+    },
+    "filter/excludePaths": {
+      "name": "Uitgesloten mappen",
+      "description": "Programma's die vanuit deze mappen of hun submappen worden gestart, omzeilen het privacyfilter volledig: geen vragen, geen blokkeringen en geen DNS-filtering."
+    },
+    "failedGenerateExport": "Exporteren mislukt"
+  },
+  "folderExclusions": {
+    "title": "Kies een map",
+    "select": "Deze map selecteren",
+    "up": "Omhoog",
+    "refresh": "Vernieuwen",
+    "manualPath": "Of voer het pad handmatig in",
+    "add": "Toevoegen",
+    "empty": "Geen submappen",
+    "loading": "Laden…",
+    "errorTitle": "Kan de map niet openen",
+    "drives": "Stations",
+    "browse": "Bladeren…",
+    "rootHint": "Een heel station kan niet worden uitgesloten — open een map erbinnen.",
+    "truncated": "Alleen de eerste 500 mappen worden getoond — typ het volledige pad om een andere map te openen."
+  },
+  "ui": {
+    "tipup": {
+      "tip": "Tip",
+      "next": "Volgende",
+      "readMore": "Meer lezen"
+    },
+    "pagination": {
+      "previous": "Vorige",
+      "next": "Volgende"
+    },
+    "select": {
+      "selectedCount": "{{count}} geselecteerd",
+      "add": "Toevoegen"
+    }
+  },
+  "configValues": {
+    "allow": "Toestaan",
+    "block": "Blokkeren",
+    "prompt": "Vragen",
+    "critical": "Kritiek",
+    "error": "Fout",
+    "warning": "Waarschuwing",
+    "info": "Info",
+    "debug": "Foutopsporing",
+    "trace": "Traceren",
+    "simple_interface": "Eenvoudige interface",
+    "advanced_interface": "Geavanceerde interface",
+    "developer_interface": "Ontwikkelaarsinterface",
+    "stable": "Stabiel",
+    "beta": "Beta",
+    "experimental": "Experimenteel",
+    "support": "Ondersteuning",
+    "staging": "Staging",
+    "24h_dd_mm_yyyy": "24h DD-MM-YYYY",
+    "12h_mm_dd_yyyy": "12h MM/DD/YYYY",
+    "plain_vpn_mode": "Eenvoudige VPN-modus",
+    "speed_focused": "Gericht op snelheid",
+    "balanced": "Gebalanceerd",
+    "privacy_focused": "Gericht op privacy"
+  },
+  "configUnits": {
+    "seconds": "seconden",
+    "days": "dagen",
+    "minutes": "minuten",
+    "hours": "uur"
+  },
+  "connectionFields": {
+    "domain": "Domein",
+    "profile": "App",
+    "path": "Pad naar programma",
+    "scope": "Bereik",
+    "as_owner": "Aanbieder",
+    "country": "Land",
+    "direction": "Richting",
+    "started": "Gestart",
+    "ended": "Beëindigd",
+    "remote_ip": "Extern IP",
+    "verdict": "Oordeel",
+    "encrypted": "Versleuteld",
+    "internal": "Intern",
+    "asn": "ASN",
+    "tunneled": "SPN actief",
+    "active": "Actief",
+    "allowed": "Toegestaan",
+    "from": "Van",
+    "to": "Naar",
+    "remote_port": "Poort",
+    "bytes_sent": "Verzonden bytes",
+    "bytes_received": "Ontvangen bytes"
+  },
+  "features": {
+    "secure_dns": "Veilige DNS",
+    "privacy_filter": "Privacyfilter",
+    "network_history": "Netwerkgeschiedenis",
+    "bandwidth_visibility": "Bandbreedte-inzicht",
+    "split_tunneling": "Split-tunneling",
+    "safing_privacy_network": "Safing Privacy Network",
+    "packages": {
+      "free": "Free",
+      "plus": "Plus",
+      "pro": "Pro"
+    }
+  }
+}
