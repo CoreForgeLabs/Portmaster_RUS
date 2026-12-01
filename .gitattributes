@@ -4,3 +4,9 @@
 
 *.go -text diff=golang
 
+# Наши словари и подсказки: в репозитории и в рабочем каталоге LF. Скрипты
+# сверяют содержимое побайтно (helptexts-to-json.mjs --check), а глобальный
+# core.autocrlf=true иначе переписывает файлы в CRLF при checkout.
+assets/data/i18n/*.json text eol=lf
+assets/data/helptexts/*.json text eol=lf
+desktop/angular/src/i18n/helptexts.generated.ts text eol=lf
