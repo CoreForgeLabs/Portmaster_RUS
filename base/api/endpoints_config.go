@@ -20,12 +20,14 @@ func registerConfigEndpoints() error {
 	return nil
 }
 
-// LocalizedOption is an Option with localized Name, Description and Category.
+// LocalizedOption is an Option with localized Name, Description, Category and
+// Help.
 type LocalizedOption struct {
 	*config.Option
 	Name        string `json:"Name"`
 	Description string `json:"Description"`
 	Category    string `json:"Category,omitempty"`
+	Help        string `json:"Help,omitempty"`
 }
 
 // optionCategory returns the category annotation of an option.
@@ -61,17 +63,27 @@ func listConfig(ar *Request) (i interface{}, err error) {
 	// only and never changes the globally selected language.
 	localizedOpts := make([]*LocalizedOption, 0, len(opts))
 	for _, opt := range opts {
-		if opt == nil {
-			continue
+		if localized := localizeOption(lang, opt); localized != nil {
+			localizedOpts = append(localizedOpts, localized)
 		}
-
-		localizedOpts = append(localizedOpts, &LocalizedOption{
-			Option:      opt,
-			Name:        i18n.GetConfigNameFor(lang, opt.Key, opt.Name),
-			Description: i18n.GetConfigDescriptionFor(lang, opt.Key, opt.Description),
-			Category:    i18n.GetConfigCategoryFor(lang, opt.Key, optionCategory(opt)),
-		})
 	}
 
 	return localizedOpts, nil
+}
+
+// localizeOption returns a copy of the option with the fields that have a
+// translation in the given language replaced. Fields without a translation fall
+// back to the English values of the option.
+func localizeOption(lang string, opt *config.Option) *LocalizedOption {
+	if opt == nil {
+		return nil
+	}
+
+	return &LocalizedOption{
+		Option:      opt,
+		Name:        i18n.GetConfigNameFor(lang, opt.Key, opt.Name),
+		Description: i18n.GetConfigDescriptionFor(lang, opt.Key, opt.Description),
+		Category:    i18n.GetConfigCategoryFor(lang, opt.Key, optionCategory(opt)),
+		Help:        i18n.GetConfigHelpFor(lang, opt.Key, opt.Help),
+	}
 }

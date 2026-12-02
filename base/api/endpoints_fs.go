@@ -25,8 +25,8 @@ type DirListing struct {
 	Parent string     `json:"parent,omitempty"`
 	Dirs   []DirEntry `json:"dirs"`
 	// Truncated is true when the directory has more entries than are returned.
-	Truncated bool `json:"truncated,omitempty"`
-	Error  string     `json:"error,omitempty"`
+	Truncated bool   `json:"truncated,omitempty"`
+	Error     string `json:"error,omitempty"`
 }
 
 func registerFSEndpoints() error {
@@ -46,47 +46,51 @@ func listDirectories(w http.ResponseWriter, r *http.Request) {
 	listing := DirListing{Dirs: []DirEntry{}}
 	requested := strings.TrimSpace(r.URL.Query().Get("path"))
 
+	// Without a path, return the available volumes.
 	if requested == "" {
-		// Return the available volumes.
-		for _, letter := range "ABCDEFGHIJKLMNOPQRSTUVWXYZ" {
-			root := string(letter) + ":\\"
-			if st, err := os.Stat(root); err == nil && st.IsDir() {
-				listing.Dirs = append(listing.Dirs, DirEntry{
-					Name: string(letter) + ":",
-					Path: root,
-				})
-			}
-		}
+		listing.Dirs = listVolumeDirs()
 		writeDirListing(w, listing)
 		return
 	}
 
 	clean := filepath.Clean(requested)
+
+	// Always report which path was asked for, so that the user interface can
+	// show a useful message for every error below.
+	listing.Path = clean
+
 	if !filepath.IsAbs(clean) {
-		listing.Error = "path is not absolute"
+		listing.Error = "path is not absolute: " + requested
 		writeDirListing(w, listing)
 		return
 	}
 
+	// Check the path once, so that a missing path and a file get different error
+	// messages. The listing itself needs only one directory read below, checking
+	// every entry again would double the number of disk accesses.
 	st, err := os.Stat(clean)
 	switch {
 	case err != nil:
-		listing.Error = "cannot access path: " + err.Error()
+		listing.Error = "cannot access path " + clean + ": " + err.Error()
 		writeDirListing(w, listing)
 		return
 	case !st.IsDir():
-		listing.Error = "path is not a directory"
+		listing.Error = "path is not a directory: " + clean
 		writeDirListing(w, listing)
 		return
 	}
 
 	entries, err := os.ReadDir(clean)
 	if err != nil {
-		listing.Error = "cannot read directory: " + err.Error()
+		listing.Error = "cannot read directory " + clean + ": " + err.Error()
 		writeDirListing(w, listing)
 		return
 	}
 
+	// Collect every subdirectory first and sort the whole list, so that the
+	// truncation below keeps the alphabetically first entries instead of the
+	// first ones the filesystem happened to return.
+	dirs := make([]DirEntry, 0, len(entries))
 	for _, entry := range entries {
 		// Skip files, symlinks and junctions, but keep real directories.
 		if !entry.IsDir() || entry.Type()&os.ModeSymlink != 0 {
@@ -97,21 +101,27 @@ func listDirectories(w http.ResponseWriter, r *http.Request) {
 			continue
 		}
 
-		listing.Dirs = append(listing.Dirs, DirEntry{
+		dirs = append(dirs, DirEntry{
 			Name: name,
 			Path: filepath.Join(clean, name),
 		})
-		if len(listing.Dirs) >= maxDirListingEntries {
-			listing.Truncated = true
-			break
-		}
 	}
 
-	sort.Slice(listing.Dirs, func(i, j int) bool {
-		return strings.ToLower(listing.Dirs[i].Name) < strings.ToLower(listing.Dirs[j].Name)
+	sort.Slice(dirs, func(i, j int) bool {
+		left, right := strings.ToLower(dirs[i].Name), strings.ToLower(dirs[j].Name)
+		if left == right {
+			// Keep the result deterministic for names that differ in case only.
+			return dirs[i].Name < dirs[j].Name
+		}
+		return left < right
 	})
 
-	listing.Path = clean
+	if len(dirs) > maxDirListingEntries {
+		dirs = dirs[:maxDirListingEntries]
+		listing.Truncated = true
+	}
+	listing.Dirs = dirs
+
 	if parent := filepath.Dir(clean); parent != clean {
 		listing.Parent = parent
 	}

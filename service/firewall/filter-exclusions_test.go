@@ -2,6 +2,7 @@ package firewall
 
 import (
 	"bytes"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"os"
@@ -10,6 +11,7 @@ import (
 	"runtime"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/safing/portmaster/base/config"
 	"github.com/safing/portmaster/base/notifications"
@@ -87,6 +89,12 @@ func TestNormalizeExcludedPath(t *testing.T) {
 			{name: "unc folder", in: "\\\\server\\share\\games", want: "\\\\server\\share\\games"},
 			{name: "long path prefix", in: "\\\\?\\C:\\Games", want: "C:\\Games"},
 			{name: "long unc prefix", in: "\\\\?\\UNC\\server\\share\\games", want: "\\\\server\\share\\games"},
+			{name: "long unc prefix lowercase", in: "\\\\?\\unc\\server\\share\\games", want: "\\\\server\\share\\games"},
+			{name: "long path with dot dot", in: "\\\\?\\C:\\Games\\Sub\\..\\Other", want: "C:\\Games\\Other"},
+			{name: "trailing dot", in: "C:\\Games.", want: "C:\\Games"},
+			{name: "trailing dot and space in an element", in: "C:\\Games. \\Sub", want: "C:\\Games\\Sub"},
+			{name: "long path prefix keeps literal trailing dot", in: "\\\\?\\C:\\Games.", want: "C:\\Games."},
+			{name: "cyrillic path within the character limit", in: "C:\\" + strings.Repeat("ж", 600), want: "C:\\" + strings.Repeat("ж", 600)},
 			{name: "unicode and spaces", in: "C:\\Игры\\Моя папка", want: "C:\\Игры\\Моя папка"},
 			{name: "empty", in: "", wantErr: true},
 			{name: "blank", in: "   ", wantErr: true},
@@ -609,6 +617,24 @@ func configFileExcludePaths(t *testing.T, dataDir string) (paths []string, found
 	return paths, true
 }
 
+// allStoredConfigValues reads the whole configuration file as a flat map, so
+// that a test can check that a repair did not touch any other setting.
+func allStoredConfigValues(t *testing.T, dataDir string) map[string]interface{} {
+	t.Helper()
+
+	data, err := os.ReadFile(filepath.Join(dataDir, "config.json"))
+	if err != nil {
+		t.Fatalf("failed to read the config file: %v", err)
+	}
+
+	values, err := config.JSONToMap(data)
+	if err != nil {
+		t.Fatalf("failed to parse the config file: %v", err)
+	}
+
+	return values
+}
+
 // TestHasExcludePathsLoadError tests the detection of a load error of the
 // exclusion list.
 func TestHasExcludePathsLoadError(t *testing.T) {
@@ -641,8 +667,13 @@ func TestHasExcludePathsLoadError(t *testing.T) {
 	}
 }
 
-// TestSurvivingExcludePaths tests the split of a rejected list into usable and
-// dropped entries.
+// TestSurvivingExcludePaths tests the split of a rejected list into the entries
+// that can be stored again and the entries that have to be dropped.
+//
+// The split is structural only: it must never touch the filesystem, because it
+// runs while the service starts and a folder on an unavailable network share
+// would block the start. Folders that vanished from disk therefore survive, they
+// simply never match a process path and do no harm.
 func TestSurvivingExcludePaths(t *testing.T) {
 	t.Parallel()
 
@@ -660,6 +691,16 @@ func TestSurvivingExcludePaths(t *testing.T) {
 		relative = "relative\\folder"
 	}
 
+	// A list with more entries than the limit: the repair must cut it down,
+	// otherwise the repaired list would be rejected again and could never be
+	// stored.
+	oversize := make([]string, 0, maxExcludePathsEntries+3)
+	for pos := 0; pos < maxExcludePathsEntries+3; pos++ {
+		folder := filepath.Join(dataDir, fmt.Sprintf("folder-%02d", pos))
+		mustMkdirAll(t, folder)
+		oversize = append(oversize, folder)
+	}
+
 	tests := []struct {
 		name        string
 		in          []string
@@ -672,22 +713,14 @@ func TestSurvivingExcludePaths(t *testing.T) {
 			wantKept: []string{present},
 		},
 		{
-			name:        "vanished folder",
-			in:          []string{present, vanished},
-			wantKept:    []string{present},
-			wantDropped: []string{vanished},
+			name:     "vanished folder is kept (structural only)",
+			in:       []string{present, vanished},
+			wantKept: []string{present, vanished},
 		},
 		{
-			name:        "every folder vanished",
-			in:          []string{vanished, filepath.Join(dataDir, "also-vanished")},
-			wantKept:    []string{},
-			wantDropped: []string{vanished, filepath.Join(dataDir, "also-vanished")},
-		},
-		{
-			name:        "file instead of folder",
-			in:          []string{regularFile},
-			wantKept:    []string{},
-			wantDropped: []string{regularFile},
+			name:     "file instead of folder is kept (structural only)",
+			in:       []string{regularFile},
+			wantKept: []string{regularFile},
 		},
 		{
 			name:     "empty entries are ignored",
@@ -696,8 +729,8 @@ func TestSurvivingExcludePaths(t *testing.T) {
 		},
 		{
 			name:        "filesystem root",
-			in:          []string{root},
-			wantKept:    []string{},
+			in:          []string{root, present},
+			wantKept:    []string{present},
 			wantDropped: []string{root},
 		},
 		{
@@ -710,6 +743,12 @@ func TestSurvivingExcludePaths(t *testing.T) {
 			name:     "duplicates",
 			in:       []string{present, present},
 			wantKept: []string{present},
+		},
+		{
+			name:        "too many entries are cut down",
+			in:          oversize,
+			wantKept:    oversize[:maxExcludePathsEntries],
+			wantDropped: oversize[maxExcludePathsEntries:],
 		},
 	}
 
@@ -727,6 +766,18 @@ func TestSurvivingExcludePaths(t *testing.T) {
 				t.Error("kept must never be nil")
 			}
 		})
+	}
+
+	// The repaired list must be valid again, otherwise it could never be saved.
+	kept, dropped := survivingExcludePaths(oversize)
+	if len(kept) != maxExcludePathsEntries {
+		t.Fatalf("kept %d entries, want %d", len(kept), maxExcludePathsEntries)
+	}
+	if len(dropped) != 3 {
+		t.Fatalf("dropped %d entries, want 3", len(dropped))
+	}
+	if err := validateExcludePaths(kept); err != nil {
+		t.Errorf("the repaired list is still invalid: %v", err)
 	}
 }
 
@@ -753,6 +804,11 @@ func TestRepairExcludePaths(t *testing.T) {
 	mustMkdirAll(t, present)
 	vanished := filepath.Join(dataDir, "vanished")
 
+	root := "/"
+	if isWindows {
+		root = "C:\\"
+	}
+
 	tests := []struct {
 		name             string
 		loadErrors       []*config.ValidationError
@@ -770,20 +826,20 @@ func TestRepairExcludePaths(t *testing.T) {
 			rawPaths: []string{present, vanished},
 		},
 		{
-			name:         "vanished folder is dropped",
+			name:         "filesystem root is dropped",
 			loadErrors:   []*config.ValidationError{testLoadError()},
-			rawPaths:     []string{present, vanished},
+			rawPaths:     []string{root, present},
 			wantKept:     []string{present},
-			wantDropped:  []string{vanished},
+			wantDropped:  []string{root},
 			wantWrite:    true,
 			wantRepaired: true,
 		},
 		{
-			name:             "all folders vanished, empty list is stored",
+			name:             "all folders are invalid, empty list is stored",
 			loadErrors:       []*config.ValidationError{testLoadError()},
-			rawPaths:         []string{vanished},
+			rawPaths:         []string{root},
 			wantKept:         []string{},
-			wantDropped:      []string{vanished},
+			wantDropped:      []string{root},
 			wantWrite:        true,
 			wantPersistedNil: true,
 			wantRepaired:     true,
@@ -802,9 +858,9 @@ func TestRepairExcludePaths(t *testing.T) {
 		{
 			name:         "writing the repaired value fails",
 			loadErrors:   []*config.ValidationError{testLoadError()},
-			rawPaths:     []string{present, vanished},
+			rawPaths:     []string{present, root},
 			persistFails: true,
-			wantDropped:  []string{vanished},
+			wantDropped:  []string{root},
 			wantErr:      true,
 		},
 	}
@@ -871,10 +927,37 @@ func TestExcludePathsStartupRepair(t *testing.T) {
 	mustMkdirAll(t, present)
 	vanished := filepath.Join(dataDir, "vanished")
 
-	// Write a configuration with one valid and one vanished folder.
+	root := "/"
+	if isWindows {
+		root = "C:\\"
+	}
+
+	// One folder more than fits into the repaired list, so that the repair also
+	// has to cut the list down: otherwise the repaired list would be rejected
+	// again and could never be stored.
+	keptFolders := maxExcludePathsEntries - 1
+	extraFolders := make([]string, 0, keptFolders+1)
+	for pos := 0; pos < keptFolders+1; pos++ {
+		folder := filepath.Join(dataDir, fmt.Sprintf("folder-%02d", pos))
+		mustMkdirAll(t, folder)
+		extraFolders = append(extraFolders, folder)
+	}
+
+	// Write a configuration with a rejected exclusion list and with values that
+	// must survive the repair: one value that fails to load and one key that the
+	// configuration does not know.
 	configFile := filepath.Join(dataDir, "config.json")
-	initialConfig := fmt.Sprintf(`{"filter":{"excludePaths":[%q,%q]}}`, present, vanished)
-	if err := os.WriteFile(configFile, []byte(initialConfig), 0o600); err != nil {
+	initialConfig, err := json.MarshalIndent(map[string]interface{}{
+		"filter": map[string]interface{}{
+			"excludePaths": append([]string{root, present}, extraFolders...),
+		},
+		"core": map[string]interface{}{"devMode": "not-a-bool"},
+		"some": map[string]interface{}{"unknown": 1},
+	}, "", "  ")
+	if err != nil {
+		t.Fatalf("failed to encode the test config: %v", err)
+	}
+	if err := os.WriteFile(configFile, initialConfig, 0o600); err != nil {
 		t.Fatalf("failed to write test config file: %v", err)
 	}
 
@@ -921,23 +1004,37 @@ func TestExcludePathsStartupRepair(t *testing.T) {
 		t.Fatalf("expected the module state %q to exist", configValidationStateID)
 	}
 
-	// Repair the list: only the folder that still exists may survive.
+	// Repair the list: the filesystem root is dropped and the list is cut down
+	// to the limit, everything else survives.
 	repairExcludePathsOnStartup()
 
+	wantSurviving := append([]string{present}, extraFolders[:keptFolders]...)
+
 	active := config.Concurrent.GetAsStringArray(CfgOptionExcludePathsKey, nil)()
-	if !sameStrings(active, []string{present}) {
-		t.Fatalf("active value = %#v, want %#v", active, []string{present})
+	if !sameStrings(active, wantSurviving) {
+		t.Fatalf("active value = %#v, want %#v", active, wantSurviving)
 	}
 	stored, found := configFileExcludePaths(t, dataDir)
 	if !found {
 		t.Fatal("the option was removed from the config file")
 	}
-	if !sameStrings(stored, []string{present}) {
-		t.Fatalf("stored value = %#v, want %#v", stored, []string{present})
+	if !sameStrings(stored, wantSurviving) {
+		t.Fatalf("stored value = %#v, want %#v", stored, wantSurviving)
 	}
 	// The repaired list must load without errors on the next start.
 	if err := validateExcludePaths(stored); err != nil {
 		t.Fatalf("the repaired list is not valid: %v", err)
+	}
+
+	// Repairing the exclusion list must not touch anything else in the config
+	// file: storing the repaired value with SaveConfig used to drop every value
+	// that failed to load and every key this version does not know.
+	storedValues := allStoredConfigValues(t, dataDir)
+	if devMode, ok := storedValues["core/devMode"]; !ok || devMode != "not-a-bool" {
+		t.Errorf("core/devMode = %#v, want the value that failed to load", storedValues["core/devMode"])
+	}
+	if _, ok := storedValues["some/unknown"]; !ok {
+		t.Error("the unknown key some/unknown was removed by the repair")
 	}
 
 	// The stale notification of the invalid setting was removed again.
@@ -945,18 +1042,18 @@ func TestExcludePathsStartupRepair(t *testing.T) {
 		t.Error("the notification of the invalid setting was not removed")
 	}
 
-	// The module state about invalid settings is gone as well: our option was the
-	// only one that failed to load and it has just been repaired.
-	if hasModuleState(notificationsModule, configValidationStateID) {
-		t.Errorf("the module state %q was not removed after the repair", configValidationStateID)
+	// The module state about invalid settings stays: another option is still
+	// invalid, so the user must still be asked to fix the configuration.
+	if !hasModuleState(notificationsModule, configValidationStateID) {
+		t.Errorf("the module state %q was removed although another option is still invalid", configValidationStateID)
 	}
 
-	// The surviving folder is still excluded, the vanished one is not.
+	// The surviving folders are still excluded.
 	if !isExcludedProcessPath(filepath.Join(present, "app.exe")) {
 		t.Error("the process of the surviving folder is not excluded anymore")
 	}
-	if isExcludedProcessPath(filepath.Join(vanished, "app.exe")) {
-		t.Error("the process of the vanished folder must not be excluded anymore")
+	if !isExcludedProcessPath(filepath.Join(extraFolders[0], "app.exe")) {
+		t.Error("the process of the extra folder is not excluded anymore")
 	}
 
 	// A second call must neither write nor log: the config file stays as it is.
@@ -999,11 +1096,10 @@ func TestExcludePathsStartupRepair(t *testing.T) {
 		t.Error("the notification was removed although nothing was repaired")
 	}
 
-	// When every folder vanished, an empty list is stored, so that the option
-	// does not disappear from the config file on the next save.
-	if err := persistExcludedPaths([]string{vanished}); err == nil {
-		t.Fatal("setting a vanished folder must fail")
-	}
+	// When every entry of the rejected list is invalid, an empty list is stored,
+	// so that the option does not disappear from the config file on the next
+	// save.
+	captureExcludePaths([]string{root})
 
 	repairExcludePathsOnStartup()
 
@@ -1021,6 +1117,12 @@ func TestExcludePathsStartupRepair(t *testing.T) {
 	// This repair dropped the last folder, so the decoy notification is gone too.
 	if notifications.Get(excludePathsNotificationID) != nil {
 		t.Error("the notification was not removed after the last folder was dropped")
+	}
+
+	// Saving a folder that does not exist is still refused: the filesystem is
+	// only skipped while the configuration is being loaded.
+	if err := validateExcludePaths([]string{vanished}); err == nil {
+		t.Error("saving a vanished folder must still fail")
 	}
 }
 
@@ -1062,4 +1164,125 @@ func hasModuleState(module *notifications.Notifications, id string) bool {
 	}
 
 	return false
+}
+
+// excludePathPrefixCacheBuildCount returns how often the prefix cache was
+// rebuilt. The lock keeps the read race free.
+func excludePathPrefixCacheBuildCount() int {
+	excludePathPrefixCacheLock.Lock()
+	defer excludePathPrefixCacheLock.Unlock()
+
+	return excludePathPrefixCacheBuilds
+}
+
+// TestExcludePathPrefixCache verifies that the matching prefixes are only
+// normalized again when the exclusion list changes, and that the cache serves
+// the prefixes of the new list afterwards.
+func TestExcludePathPrefixCache(t *testing.T) {
+	t.Parallel()
+
+	first := []string{"/opt/first"}
+	second := []string{"/opt/second"}
+	if isWindows {
+		first = []string{"C:\\First"}
+		second = []string{"C:\\Second"}
+	}
+
+	firstPrefixes := excludePathPrefixes(first)
+	builds := excludePathPrefixCacheBuildCount()
+	if len(firstPrefixes) != 1 {
+		t.Fatalf("prefixes = %#v, want one prefix", firstPrefixes)
+	}
+
+	// The same list must be served from the cache.
+	again := excludePathPrefixes(first)
+	if builds != excludePathPrefixCacheBuildCount() {
+		t.Error("the prefixes were rebuilt although the list did not change")
+	}
+	if !sameStrings(again, firstPrefixes) {
+		t.Errorf("cached prefixes = %#v, want %#v", again, firstPrefixes)
+	}
+
+	// A changed list must rebuild the cache.
+	secondPrefixes := excludePathPrefixes(second)
+	if excludePathPrefixCacheBuildCount() != builds+1 {
+		t.Error("the prefixes were not rebuilt after the list changed")
+	}
+	if len(secondPrefixes) != 1 || secondPrefixes[0] == firstPrefixes[0] {
+		t.Errorf("prefixes = %#v, want the prefix of the new list", secondPrefixes)
+	}
+}
+
+// TestValidateExcludePathsSkipsFilesystemOnLoad is the regression test for the
+// service that needed far more than the 30 seconds the service manager allows
+// to start: the exclusion list contained a folder on an unavailable share and
+// validating it blocked. While the configuration is loaded, the existence of a
+// folder must not be checked.
+func TestValidateExcludePathsSkipsFilesystemOnLoad(t *testing.T) {
+	if !isWindows {
+		t.Skip("a dead network path is only reachable on Windows")
+	}
+
+	// TEST-NET-1 is reserved for documentation and routed into nowhere, so
+	// accessing it waits for a timeout instead of answering.
+	deadNetworkPath := "\\\\192.0.2.1\\share\\games"
+
+	start := time.Now()
+	var loadErr error
+	if err := config.WithConfigLoading(func() error {
+		loadErr = validateExcludePaths([]string{deadNetworkPath})
+		return nil
+	}); err != nil {
+		t.Fatalf("WithConfigLoading returned an error: %v", err)
+	}
+	if elapsed := time.Since(start); elapsed > 100*time.Millisecond {
+		t.Fatalf("validating the list took %s while the config was loading, the filesystem must not be touched", elapsed)
+	}
+	if loadErr != nil {
+		t.Fatalf("a structurally valid network path was rejected while loading: %v", loadErr)
+	}
+
+	// Structural problems are still reported while loading.
+	var rootErr error
+	if err := config.WithConfigLoading(func() error {
+		rootErr = validateExcludePaths([]string{"C:\\"})
+		return nil
+	}); err != nil {
+		t.Fatalf("WithConfigLoading returned an error: %v", err)
+	}
+	if rootErr == nil {
+		t.Error("a filesystem root must still be rejected while loading")
+	}
+
+	// Saving the list from the API or the user interface still checks that the
+	// folder exists.
+	missing := filepath.Join(t.TempDir(), "missing")
+	if err := validateExcludePaths([]string{missing}); err == nil {
+		t.Error("a folder that does not exist must be rejected when the list is saved")
+	}
+}
+
+// TestStartupRepairDoesNotTouchFilesystem verifies that the startup repair is
+// purely structural: a folder on an unavailable network share must not delay the
+// service start, the entry simply stays in the list and never matches.
+func TestStartupRepairDoesNotTouchFilesystem(t *testing.T) {
+	if !isWindows {
+		t.Skip("a dead network path is only reachable on Windows")
+	}
+
+	deadNetworkPath := "\\\\192.0.2.1\\share\\games"
+	root := "C:\\"
+
+	start := time.Now()
+	kept, dropped := survivingExcludePaths([]string{root, deadNetworkPath})
+	if elapsed := time.Since(start); elapsed > 100*time.Millisecond {
+		t.Fatalf("repairing the list took %s, the filesystem must not be touched", elapsed)
+	}
+
+	if !sameStrings(kept, []string{deadNetworkPath}) {
+		t.Errorf("kept = %#v, want the network path to survive", kept)
+	}
+	if !sameStrings(dropped, []string{root}) {
+		t.Errorf("dropped = %#v, want the filesystem root", dropped)
+	}
 }

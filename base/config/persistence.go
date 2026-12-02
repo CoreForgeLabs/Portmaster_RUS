@@ -45,7 +45,24 @@ func loadConfig(requireValidConfig bool) error {
 		return err
 	}
 
-	validationErrors, _ := ReplaceConfig(newValues)
+	// Apply the loaded values while the loading flag is set. Validation
+	// functions use it to skip checks that may block on external resources, for
+	// example stat-ing a folder on an unavailable network share: the service
+	// must be able to report that it is running before the service manager
+	// times the start out.
+	var validationErrors []*ValidationError
+	err = WithConfigLoading(func() error {
+		var requiresRestart bool
+
+		validationErrors, requiresRestart = ReplaceConfig(newValues)
+		_ = requiresRestart
+
+		return nil
+	})
+	if err != nil {
+		return err
+	}
+
 	if requireValidConfig && len(validationErrors) > 0 {
 		return fmt.Errorf("encountered %d validation errors during config loading", len(validationErrors))
 	}

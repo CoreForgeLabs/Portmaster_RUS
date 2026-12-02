@@ -8,6 +8,7 @@ import (
 	"runtime"
 	"strings"
 	"sync"
+	"unicode/utf8"
 
 	"github.com/safing/portmaster/base/config"
 	"github.com/safing/portmaster/base/log"
@@ -68,6 +69,24 @@ var (
 )
 
 var (
+	// excludePathPrefixCacheLock protects the prefix cache below.
+	excludePathPrefixCacheLock sync.Mutex
+
+	// excludePathPrefixCacheSource is a copy of the list the cached prefixes
+	// were built from.
+	excludePathPrefixCacheSource []string
+
+	// excludePathPrefixCachePrefixes holds the matching prefixes of
+	// excludePathPrefixCacheSource.
+	excludePathPrefixCachePrefixes []string
+
+	// excludePathPrefixCacheBuilds counts how often the cache was rebuilt. It is
+	// only read by tests to verify that the prefixes are rebuilt when the list
+	// changes, but not on every lookup.
+	excludePathPrefixCacheBuilds int
+)
+
+var (
 	// capturedPathsLock protects capturedExcludePaths.
 	capturedPathsLock sync.Mutex
 
@@ -95,8 +114,8 @@ func registerExcludePathsOption() error {
 			"are therefore handled by the regular rules.\n\n" +
 			"Paths are matched against the binary path of the process. A folder always " +
 			"includes all of its subfolders. Paths must be absolute and must point to " +
-			"an existing folder; relative paths, empty entries and paths that are too " +
-			"long are rejected. At most " + fmt.Sprint(maxExcludePathsEntries) + " folders " +
+			"an existing folder when the list is saved; relative paths, empty entries " +
+			"and paths that are too long are rejected. At most " + fmt.Sprint(maxExcludePathsEntries) + " folders " +
 			"may be excluded. Trailing separators are removed, duplicates are dropped " +
 			"and empty entries are ignored. On Windows, matching is case-insensitive. " +
 			"Filesystem roots (for example C:\\ or /) cannot be excluded, because " +
@@ -209,17 +228,31 @@ func normalizeExcludedPath(path string) (string, error) {
 		return "", errors.New("path contains a NUL character")
 	}
 
-	// Remove the long path prefix, so that "\\?\C:\Games" and "C:\Games"
-	// are treated as the same folder.
-	trimmed = stripLongPathPrefix(trimmed)
-
+	// Long path prefixed paths are absolute, too; the check has to happen before
+	// the prefix is removed, so that a device path is not mistaken for a
+	// relative path.
 	if !filepath.IsAbs(trimmed) {
 		return "", errExcludePathNotAbs
 	}
 
+	// Clean before removing the long path prefix: filepath.Clean treats a device
+	// path differently than a regular one, therefore the prefix must still be in
+	// place when ".." elements are resolved.
+	havingLongPathPrefix := hasLongPathPrefix(trimmed)
 	cleaned := filepath.Clean(trimmed)
+	cleaned = stripLongPathPrefix(cleaned)
 	if cleaned == "" || cleaned == "." {
 		return "", errExcludePathEmpty
+	}
+
+	// Without the long path prefix the Win32 API silently drops trailing dots
+	// and spaces of every path element, so "C:\Games." and "C:\Games" are the
+	// same folder. With the prefix such names are literal and must be kept.
+	if !havingLongPathPrefix {
+		cleaned = trimWindowsTrailingDotsAndSpaces(cleaned)
+		if cleaned == "" || cleaned == "." {
+			return "", errExcludePathEmpty
+		}
 	}
 
 	// Clean keeps a trailing separator only for filesystem roots. Strip it
@@ -231,11 +264,32 @@ func normalizeExcludedPath(path string) (string, error) {
 		}
 	}
 
-	if len(cleaned) > maxExcludePathLength {
+	// The limit is expressed in characters, which is what the user sees and what
+	// the error message promises; a byte limit would reject long Cyrillic or CJK
+	// paths that Windows handles without a problem.
+	if utf8.RuneCountInString(cleaned) > maxExcludePathLength {
 		return "", errExcludePathTooLong
 	}
 
 	return cleaned, nil
+}
+
+const (
+	// longPathPrefix is the Windows long path prefix.
+	longPathPrefix = `\\?\`
+	// longUNCPrefix is the Windows long path prefix for UNC paths.
+	longUNCPrefix = `\\?\UNC\`
+)
+
+// hasLongPathPrefix reports whether the given path carries a Windows long path
+// prefix. The prefix is not case sensitive: Windows accepts "\\?\unc\" as
+// well as "\\?\UNC\".
+func hasLongPathPrefix(path string) bool {
+	if runtime.GOOS != "windows" {
+		return false
+	}
+
+	return hasPrefixFold(path, longUNCPrefix) || hasPrefixFold(path, longPathPrefix)
 }
 
 // stripLongPathPrefix removes the Windows long path prefix ("\\?\" and
@@ -246,23 +300,58 @@ func stripLongPathPrefix(path string) string {
 		return path
 	}
 
-	const (
-		longPathPrefix = `\\?\`
-		longUNCPrefix  = `\\?\UNC\`
-	)
 	switch {
-	case strings.HasPrefix(path, longUNCPrefix):
+	case hasPrefixFold(path, longUNCPrefix):
 		return `\\` + path[len(longUNCPrefix):]
-	case strings.HasPrefix(path, longPathPrefix):
+	case hasPrefixFold(path, longPathPrefix):
 		return path[len(longPathPrefix):]
 	default:
 		return path
 	}
 }
 
+// hasPrefixFold reports whether s begins with prefix, ignoring case.
+func hasPrefixFold(s, prefix string) bool {
+	return len(s) >= len(prefix) && strings.EqualFold(s[:len(prefix)], prefix)
+}
+
+// trimWindowsTrailingDotsAndSpaces removes trailing dots and spaces from every
+// element of the given path, which is how the Win32 API canonicalizes paths
+// without a long path prefix. On other platforms the path is returned unchanged.
+func trimWindowsTrailingDotsAndSpaces(path string) string {
+	if runtime.GOOS != "windows" {
+		return path
+	}
+
+	volume := filepath.VolumeName(path)
+	rest := path[len(volume):]
+	separator := string(filepath.Separator)
+
+	elements := strings.Split(rest, separator)
+	for pos, element := range elements {
+		elements[pos] = strings.TrimRight(element, ". ")
+	}
+
+	trimmed := volume + strings.Join(elements, separator)
+	if trimmed == "" {
+		return path
+	}
+
+	// Trimming may leave empty elements behind (for example for "C:\Games\..."),
+	// so clean the result once more.
+	return filepath.Clean(trimmed)
+}
+
 // validateExcludePaths checks the configured list of excluded folders. Every
 // non-empty entry must be an absolute path that points to an existing folder,
 // the number of entries and the length of a single entry are limited.
+//
+// Checking that a folder exists touches the disk and, for a path on an
+// unavailable network share, may block for many seconds. This function is
+// called while the configuration is loaded at service startup, so the existence
+// check is skipped there: the service must report that it is running before the
+// service manager times the start out. Every value that comes from the user
+// (API, user interface) is checked in full.
 func validateExcludePaths(value interface{}) error {
 	paths, ok := value.([]string)
 	if !ok {
@@ -290,6 +379,12 @@ func validateExcludePaths(value interface{}) error {
 		// Filesystem roots may be excluded, but only if this is enabled.
 		if !allowRootExclusions && isExcludedPathRoot(normalized) {
 			return fmt.Errorf("entry #%d (%q): filesystem roots cannot be excluded, please use a directory instead", pos+1, entry)
+		}
+
+		// Never touch the filesystem while the configuration is loaded: an
+		// unavailable network path would block the service start.
+		if config.IsConfigLoading() {
+			continue
 		}
 
 		info, statErr := os.Stat(normalized)
@@ -349,21 +444,29 @@ func repairExcludePathsOnStartup() {
 	}
 }
 
-// persistExcludedPaths stores the given list, which must already be valid. It is
-// used by the startup repair to write the surviving entries back to the
-// configuration.
+// persistExcludedPaths stores the given list, which must already be normalized
+// and structurally valid. It is used by the startup repair to write the
+// surviving entries back to the configuration.
+//
+// It must not use config.SetConfigOption: that would run the full validation
+// again - including the filesystem check that may block on an unavailable
+// network path - and it would rewrite the whole configuration file from the
+// active values, which silently drops every value that failed to load and every
+// key this version does not know. ApplyRepairedConfigValue patches only the node
+// of this option and leaves the rest of the file alone.
 func persistExcludedPaths(paths []string) error {
-	// Pass the list as a list of interface values, just like the JSON API does.
-	// The config package compares the migrated value with the original one (see
-	// migrateValue) and that comparison panics if both values have the same
-	// uncomparable type, which is the case for two string slices. Changing the
-	// type makes the comparison safe.
-	rawPaths := make([]interface{}, len(paths))
-	for pos, path := range paths {
-		rawPaths[pos] = path
+	repaired := make([]string, len(paths))
+	copy(repaired, paths)
+
+	if err := config.ApplyRepairedConfigValue(CfgOptionExcludePathsKey, repaired); err != nil {
+		return err
 	}
 
-	return config.SetConfigOption(CfgOptionExcludePathsKey, rawPaths)
+	// Remember the repaired list as the last known value of the option, so that
+	// a repeated repair does not write the same value again.
+	captureExcludePaths(repaired)
+
+	return nil
 }
 
 // repairExcludePaths decides which excluded folders to keep and persists the
@@ -446,8 +549,14 @@ func hasExcludePathsLoadError(loadErrors []*config.ValidationError) bool {
 	return false
 }
 
-// survivingExcludePaths splits the given list into the entries that still point
-// to an existing folder and the entries that have to be dropped.
+// survivingExcludePaths splits the given list into the entries that can be
+// stored again and the entries that have to be dropped.
+//
+// It only checks the structure of the entries - normalization, filesystem roots
+// and the entry limit - and deliberately never touches the filesystem: it runs
+// on the startup path, where a single unavailable network share must not delay
+// the service start. Folders that vanished from disk are harmless, they simply
+// never match a process path, and a stale entry is not worth a start timeout.
 func survivingExcludePaths(rawPaths []string) (kept, dropped []string) {
 	kept = make([]string, 0, len(rawPaths))
 
@@ -467,17 +576,20 @@ func survivingExcludePaths(rawPaths []string) (kept, dropped []string) {
 			continue
 		}
 
-		info, statErr := os.Stat(normalized)
-		if statErr != nil || !info.IsDir() {
-			dropped = append(dropped, normalized)
-			continue
-		}
-
 		kept = append(kept, normalized)
 	}
 
 	// Deduplicate the survivors, so that the stored list is already clean.
 	kept = normalizeExcludePaths(kept)
+
+	// Enforce the entry limit. A list that is longer than the limit is rejected
+	// as a whole while loading the configuration, so the repair has to cut it
+	// down: otherwise the repaired value would be rejected again and could never
+	// be stored.
+	if len(kept) > maxExcludePathsEntries {
+		dropped = append(dropped, kept[maxExcludePathsEntries:]...)
+		kept = kept[:maxExcludePathsEntries]
+	}
 
 	return kept, dropped
 }
@@ -555,18 +667,61 @@ func isExcludedProcessPath(path string) bool {
 		return false
 	}
 
-	for _, excludedPath := range excludedPaths {
-		prefix, ok := excludePathPrefix(excludedPath)
-		if !ok {
-			continue
-		}
-
+	for _, prefix := range excludePathPrefixes(excludedPaths) {
 		if strings.HasPrefix(processPath, prefix) {
 			return true
 		}
 	}
 
 	return false
+}
+
+// excludePathPrefixes returns the matching prefixes of the given exclusion list.
+//
+// Normalizing up to 64 paths for every new connection is avoidable work, so the
+// result is cached until the configuration list changes. The comparison of the
+// cached list with the current one does not allocate.
+func excludePathPrefixes(excludedPaths []string) []string {
+	excludePathPrefixCacheLock.Lock()
+	if sameStringSlices(excludePathPrefixCacheSource, excludedPaths) {
+		prefixes := excludePathPrefixCachePrefixes
+		excludePathPrefixCacheLock.Unlock()
+		return prefixes
+	}
+	excludePathPrefixCacheLock.Unlock()
+
+	prefixes := make([]string, 0, len(excludedPaths))
+	for _, excludedPath := range excludedPaths {
+		if prefix, ok := excludePathPrefix(excludedPath); ok {
+			prefixes = append(prefixes, prefix)
+		}
+	}
+
+	source := make([]string, len(excludedPaths))
+	copy(source, excludedPaths)
+
+	excludePathPrefixCacheLock.Lock()
+	excludePathPrefixCacheSource = source
+	excludePathPrefixCachePrefixes = prefixes
+	excludePathPrefixCacheBuilds++
+	excludePathPrefixCacheLock.Unlock()
+
+	return prefixes
+}
+
+// sameStringSlices reports whether both slices contain the same strings in the
+// same order. It does not allocate memory.
+func sameStringSlices(a, b []string) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for pos := range a {
+		if a[pos] != b[pos] {
+			return false
+		}
+	}
+
+	return true
 }
 
 // excludePathPrefix normalizes an excluded folder and turns it into a matching

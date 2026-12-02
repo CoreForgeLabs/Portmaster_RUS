@@ -128,19 +128,19 @@ func TestNormalizeLanguageRegionCodes(t *testing.T) {
 	}
 
 	cases := map[string]string{
-		"ru":            "ru",
-		"ru-RU":         "ru",
-		"ru_RU.UTF-8":   "ru",
-		"RU":            "ru",
-		"zh-CN":         "zh-CN",
-		"zh-cn":         "zh-CN",
-		"pt-BR":         "pt-BR",
-		"pt_br":         "pt-BR",
-		"zh-Hans":       "zh-CN",
-		"en-GB":         "en",
-		"":              "en",
-		"tlh":           "en",
-		"  de-DE  ":     "de",
+		"ru":          "ru",
+		"ru-RU":       "ru",
+		"ru_RU.UTF-8": "ru",
+		"RU":          "ru",
+		"zh-CN":       "zh-CN",
+		"zh-cn":       "zh-CN",
+		"pt-BR":       "pt-BR",
+		"pt_br":       "pt-BR",
+		"zh-Hans":     "zh-CN",
+		"en-GB":       "en",
+		"":            "en",
+		"tlh":         "en",
+		"  de-DE  ":   "de",
 	}
 
 	for in, want := range cases {

@@ -20,6 +20,11 @@ type Translation struct {
 	Name        string `json:"name"`
 	Description string `json:"description"`
 	Category    string `json:"category,omitempty"`
+
+	// Help is the translated long help text of a configuration option. It is
+	// optional: options that do not have a translated help text fall back to the
+	// English help text of the option itself.
+	Help string `json:"help,omitempty"`
 }
 
 // Translations holds all translations for a language.
@@ -207,6 +212,11 @@ func GetConfigCategory(key, fallback string) string {
 	return GetConfigCategoryFor(GetLanguage(), key, fallback)
 }
 
+// GetConfigHelp returns the translated help text for a config key.
+func GetConfigHelp(key, fallback string) string {
+	return GetConfigHelpFor(GetLanguage(), key, fallback)
+}
+
 // NormalizeLanguage returns a supported language code for the given language
 // tag and falls back to English. It accepts region and encoding suffixes, for
 // example "ru", "ru-RU", "ru_RU.UTF-8" or "RU". It never changes any state.
@@ -320,6 +330,17 @@ func GetConfigDescriptionFor(lang, key, fallback string) string {
 func GetConfigCategoryFor(lang, key, fallback string) string {
 	if t := GetConfigTranslationFor(lang, key); t != nil && t.Category != "" {
 		return t.Category
+	}
+	return fallback
+}
+
+// GetConfigHelpFor returns the translated help text for a config key in the
+// given language, without changing the globally selected language. If the
+// language has no translated help text, the given fallback is returned, which
+// is the English help text of the option.
+func GetConfigHelpFor(lang, key, fallback string) string {
+	if t := GetConfigTranslationFor(lang, key); t != nil && t.Help != "" {
+		return t.Help
 	}
 	return fallback
 }

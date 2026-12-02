@@ -80,7 +80,25 @@ func migrateValue(option *Option, value any) any {
 
 // validateValue ensures that value matches the expected type of option.
 // It does not create a copy of the value!
-func validateValue(option *Option, value interface{}) (*valueCache, *ValidationError) { //nolint:gocyclo
+func validateValue(option *Option, value interface{}) (*valueCache, *ValidationError) {
+	return validateValueWithOptions(option, value, true)
+}
+
+// validateValueWithoutValidationFunc validates the type (and the allowed
+// possible values) of the given value, but does not call option.ValidationFunc.
+//
+// It is used for values that were produced by a startup repair and have already
+// been checked by their owner, where calling ValidationFunc again could touch a
+// network share and block the service start. It does not create a copy of the
+// value either.
+func validateValueWithoutValidationFunc(option *Option, value interface{}) (*valueCache, *ValidationError) {
+	return validateValueWithOptions(option, value, false)
+}
+
+// validateValueWithOptions implements the value validation. The
+// runValidationFunc flag controls whether the additional ValidationFunc of the
+// option is called.
+func validateValueWithOptions(option *Option, value interface{}, runValidationFunc bool) (*valueCache, *ValidationError) { //nolint:gocyclo
 	if option.OptType != OptTypeStringArray {
 		if err := isAllowedPossibleValue(option, value); err != nil {
 			return nil, &ValidationError{
@@ -113,7 +131,7 @@ func validateValue(option *Option, value interface{}) (*valueCache, *ValidationE
 		}
 		// Call validation function again with converted value.
 		var vErr *ValidationError
-		validated, vErr = validateValue(option, vConverted)
+		validated, vErr = validateValueWithOptions(option, vConverted, runValidationFunc)
 		if vErr != nil {
 			return nil, vErr
 		}
@@ -190,7 +208,7 @@ func validateValue(option *Option, value interface{}) (*valueCache, *ValidationE
 	}
 
 	// Check if there is an additional function to validate the value.
-	if option.ValidationFunc != nil {
+	if runValidationFunc && option.ValidationFunc != nil {
 		var err error
 		switch option.OptType {
 		case optTypeAny:
