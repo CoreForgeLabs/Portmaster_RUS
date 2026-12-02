@@ -632,3 +632,97 @@ func TestParseManifestRequiresManifestVersion(t *testing.T) {
 		t.Errorf("manifest without a RUS block was refused: %s", err)
 	}
 }
+
+// --- cross-process guard: the OS lock is part of the installation path ---
+
+// TestInstallRefusesWhileAnotherProcessHoldsTheLock covers the cross-process case
+// of BLOCKER-1: the lock is held by "another process" (a second handle on the
+// same lock file of the same data directory), and the installer has to refuse
+// before it touches the network or the binary directory. The lock file must
+// live in the data directory, not in the binary or working directory.
+func TestInstallRefusesWhileAnotherProcessHoldsTheLock(t *testing.T) {
+	binDir, before := prepareBinDir(t)
+	dataDir := t.TempDir()
+
+	api := &hardeningAPI{tag: "v2.2.9-r3"}
+	cfg := testConfig(api.client(t), binDir)
+	// The layout core/update_config.go configures: both paths are built from the
+	// data directory of the core.
+	cfg.BackupDir = filepath.Join(dataDir, DefaultBackupDirName)
+	cfg.CacheFile = filepath.Join(dataDir, "ru-update-cache.json")
+	cfg.CurrentVersion = "2.2.9"
+	configureTest(t, cfg)
+
+	lockPath, err := installLockPath(cfg)
+	if err != nil {
+		t.Fatalf("no installation lock path: %s", err)
+	}
+	if want := filepath.Join(dataDir, installLockFileName); lockPath != want {
+		t.Fatalf("the installation lock is at %q, want %q in the data directory", lockPath, want)
+	}
+
+	holder := &installFileLock{}
+	if err := holder.acquire(lockPath); err != nil {
+		t.Fatalf("failed to take the installation lock: %s", err)
+	}
+
+	result, err := Install(context.Background(), ChannelCommunity, InstallOptions{Confirm: true})
+	if !errors.Is(err, ErrInstallInProgress) {
+		holder.release()
+		t.Fatalf("Install with a held installation lock = %v, want ErrInstallInProgress", err)
+	}
+	if result != nil {
+		holder.release()
+		t.Fatalf("the refused installation reported a result: %+v", result)
+	}
+	if api.requests != 0 {
+		t.Errorf("the refused installation queried the release API %d times, want 0", api.requests)
+	}
+	assertUnchanged(t, binDir, before)
+
+	// With the lock released the very same call goes through: the guard must not
+	// leave a stale lock behind.
+	holder.release()
+
+	if _, err := Install(context.Background(), ChannelCommunity, InstallOptions{Confirm: true}); err != nil {
+		t.Fatalf("installation after the lock was released failed: %s", err)
+	}
+	assertFileContent(t, filepath.Join(binDir, TargetPortmasterZip), "new-zip")
+	assertFileContent(t, filepath.Join(binDir, TargetPortmasterCore), "new-core")
+}
+
+// TestInstallReleasesTheFileLock covers every exit of the critical section: after
+// a refused and after a successful installation the OS lock has to be free again
+// and the lock file has to sit in the data directory.
+func TestInstallReleasesTheFileLock(t *testing.T) {
+	binDir, _ := prepareBinDir(t)
+	dataDir := t.TempDir()
+
+	api := &hardeningAPI{tag: "v2.2.9-r3"}
+	cfg := testConfig(api.client(t), binDir)
+	cfg.BackupDir = filepath.Join(dataDir, DefaultBackupDirName)
+	cfg.CacheFile = filepath.Join(dataDir, "ru-update-cache.json")
+	cfg.CurrentVersion = "2.2.9"
+	configureTest(t, cfg)
+
+	lockPath, err := installLockPath(cfg)
+	if err != nil {
+		t.Fatalf("no installation lock path: %s", err)
+	}
+
+	// A failed installation owns the lock as long as it runs and must hand it
+	// back when it returns.
+	if _, err := Install(context.Background(), ChannelCommunity, InstallOptions{Confirm: true, Tag: "v0.0.0"}); err == nil {
+		t.Fatal("an installation of a foreign tag succeeded")
+	}
+	assertLockIsFree(t, lockPath)
+
+	if _, err := Install(context.Background(), ChannelCommunity, InstallOptions{Confirm: true}); err != nil {
+		t.Fatalf("installation failed: %s", err)
+	}
+	assertLockIsFree(t, lockPath)
+
+	if _, err := os.Stat(lockPath); err != nil {
+		t.Errorf("no lock file in the data directory %q: %s", dataDir, err)
+	}
+}

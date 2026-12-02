@@ -454,7 +454,7 @@ func copyAndCheckSHA256Sum(src, dst, sha256sum string, filePermission utils.FSPe
 	if err != nil {
 		return fmt.Errorf("rename dst file after write: %w", err)
 	}
-	utils.SetFilePermission(dst, filePermission)
+	_ = applyFilePermission(dst, filePermission)
 
 	return nil
 }

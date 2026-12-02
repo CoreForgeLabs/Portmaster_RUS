@@ -38,9 +38,9 @@ func NewDownloader(u *Updater, indexURLs []string) *Downloader {
 
 func (d *Downloader) updateIndex(ctx context.Context) error {
 	// Make sure dir exists.
-	err := utils.EnsureDirectory(d.u.cfg.DownloadDirectory, utils.PublicReadExecPermission)
+	err := ensureDirectory(d.u.cfg.DownloadDirectory, utils.PublicReadExecPermission)
 	if err != nil {
-		return fmt.Errorf("create download directory: %s", d.u.cfg.DownloadDirectory)
+		return fmt.Errorf("create download directory: %s: %w", d.u.cfg.DownloadDirectory, err)
 	}
 
 	// Try to download the index from one of the index URLs.
@@ -109,10 +109,15 @@ func (d *Downloader) gatherExistingFiles(dir string) error {
 			return nil
 		}
 
-		// Read full file.
+		// Read full file. A file that cannot be read - for example because another
+		// process keeps it locked - is skipped instead of aborting the whole search:
+		// the artifact is then downloaded again instead of being re-used.
 		fileData, err := os.ReadFile(fullpath)
 		if err != nil {
-			log.Debugf("updates/%s: failed to read file %q while searching for existing files: %s", d.u.cfg.Name, fullpath, err)
+			if isLockedOrPermissionError(err) {
+				log.Warningf("updates/%s: cannot read %q while searching for existing files, it will not be re-used: %s", d.u.cfg.Name, fullpath, err)
+				return nil
+			}
 			return fmt.Errorf("failed to read file %s: %w", fullpath, err)
 		}
 
@@ -131,9 +136,9 @@ func (d *Downloader) gatherExistingFiles(dir string) error {
 
 func (d *Downloader) downloadArtifacts(ctx context.Context) error {
 	// Make sure dir exists.
-	err := utils.EnsureDirectory(d.u.cfg.DownloadDirectory, utils.PublicReadExecPermission)
+	err := ensureDirectory(d.u.cfg.DownloadDirectory, utils.PublicReadExecPermission)
 	if err != nil {
-		return fmt.Errorf("create download directory: %s", d.u.cfg.DownloadDirectory)
+		return fmt.Errorf("create download directory: %s: %w", d.u.cfg.DownloadDirectory, err)
 	}
 
 artifacts:
@@ -182,7 +187,7 @@ artifacts:
 			return fmt.Errorf("write %s to temp file: %w", artifact.Filename, err)
 		}
 
-		_ = utils.SetFilePermission(tmpFilename, artifact.GetFileMode())
+		_ = applyFilePermission(tmpFilename, artifact.GetFileMode())
 
 		// Rename/Move to actual location.
 		err = os.Rename(tmpFilename, dstFilePath)

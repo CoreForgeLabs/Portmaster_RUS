@@ -193,9 +193,9 @@ func New(instance instance, name string, cfg Config) (*Updater, error) {
 	}
 
 	// Make sure main dir exists.
-	err := utils.EnsureDirectory(module.cfg.Directory, utils.PublicReadExecPermission)
+	err := ensureDirectory(module.cfg.Directory, utils.PublicReadExecPermission)
 	if err != nil {
-		return nil, fmt.Errorf("create update target directory: %s", module.cfg.DownloadDirectory)
+		return nil, fmt.Errorf("create update target directory: %s: %w", module.cfg.DownloadDirectory, err)
 	}
 
 	// Create Workers.

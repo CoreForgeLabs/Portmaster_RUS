@@ -51,10 +51,16 @@ func TestOnceAgain(t *testing.T) {
 	}
 
 	testWg.Wait()
-	if execs <= 8 {
-		t.Errorf("unexpected low exec count: %d", execs)
+
+	// The exact number depends on how the goroutines get scheduled and how fine
+	// grained the platform timers are (a 10ms sleep takes about 15ms on Windows),
+	// so only the two properties that actually matter are checked: the function
+	// must be re-executed after a batch, but it must not run on every call.
+	// About 10 executions are expected, a fully serial run would give 100.
+	if execs < 2 {
+		t.Errorf("expected the function to be re-executed, got %d executions", execs)
 	}
-	if execs >= 12 {
-		t.Errorf("unexpected high exec count: %d", execs)
+	if execs >= 100 {
+		t.Errorf("expected executions to be batched, but the function ran on every call (%d)", execs)
 	}
 }

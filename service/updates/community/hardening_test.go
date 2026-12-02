@@ -963,6 +963,11 @@ func TestHardeningPackageHasNoSystemWideCalls(t *testing.T) {
 		t.Fatal("no source files were scanned")
 	}
 
+	// The OS calls of the installation guard live in the installlock subpackage.
+	// Scanning it here keeps the boundary honest instead of only moving the code
+	// out of sight of this test.
+	assertInstallLockBoundary(t)
+
 	// Every removal has to stay inside the binary directory and may only touch a
 	// staging, backup or renamed-away path built from a whitelisted name.
 	data, err := os.ReadFile("install.go")
@@ -976,6 +981,90 @@ func TestHardeningPackageHasNoSystemWideCalls(t *testing.T) {
 		if !strings.Contains(line, "Path") && !strings.Contains(line, "path") {
 			t.Errorf("unexpected removal target in install.go: %s", strings.TrimSpace(line))
 		}
+	}
+}
+
+// stripLineComments removes //-comments and blank lines, so that a scan looks at
+// code and not at the prose that describes it.
+func stripLineComments(source string) string {
+	lines := strings.Split(source, "\n")
+	kept := make([]string, 0, len(lines))
+	for _, line := range lines {
+		trimmed := strings.TrimSpace(line)
+		if trimmed == "" || strings.HasPrefix(trimmed, "//") {
+			continue
+		}
+		kept = append(kept, line)
+	}
+
+	return strings.Join(kept, "\n")
+}
+
+// assertInstallLockBoundary pins the OS boundary of the installation guard: the
+// installlock subpackage may reach the kernel, but only through platform files
+// with build constraints, so the Windows and the Unix side never compile on the
+// same platform. Everything that would have a system wide effect stays
+// forbidden there as well.
+func assertInstallLockBoundary(t *testing.T) {
+	t.Helper()
+
+	forbidden := []string{
+		"exec.Command", "os.StartProcess", "os/exec",
+		"os.RemoveAll", "filepath.Walk", "filepath.WalkDir",
+		"os.Chmod", "os.Chown", "os.Symlink",
+		"plugin.Open",
+	}
+
+	const dir = "installlock"
+
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		t.Fatalf("failed to read the %s package: %s", dir, err)
+	}
+
+	scanned := 0
+	for _, entry := range entries {
+		name := entry.Name()
+		if entry.IsDir() || !strings.HasSuffix(name, ".go") || strings.HasSuffix(name, "_test.go") {
+			continue
+		}
+		scanned++
+
+		data, err := os.ReadFile(filepath.Join(dir, name))
+		if err != nil {
+			t.Fatalf("failed to read %s/%s: %s", dir, name, err)
+		}
+		source := string(data)
+		// Comments are prose: the package documentation names the imports and the
+		// calls it deliberately keeps out of the parent package, so only code counts.
+		code := stripLineComments(source)
+
+		for _, pattern := range forbidden {
+			if strings.Contains(code, pattern) {
+				t.Errorf("%s/%s contains the forbidden call %q", dir, name, pattern)
+			}
+		}
+
+		// Only a source file with a build constraint may use the operating system,
+		// and the two platforms must stay apart.
+		windowsSys := strings.Contains(code, "\"golang.org/x/sys/windows\"")
+		unixSys := strings.Contains(code, "\"syscall\"") || strings.Contains(code, "\"golang.org/x/sys/unix\"")
+		if !windowsSys && !unixSys {
+			continue
+		}
+		if !strings.Contains(source, "//go:build") {
+			t.Errorf("%s/%s uses the operating system without a build constraint", dir, name)
+		}
+		if windowsSys && !strings.Contains(source, "//go:build windows") {
+			t.Errorf("%s/%s imports golang.org/x/sys/windows outside the windows build", dir, name)
+		}
+		if unixSys && !strings.Contains(source, "//go:build !windows") {
+			t.Errorf("%s/%s imports the Unix system call package outside the !windows build", dir, name)
+		}
+	}
+
+	if scanned == 0 {
+		t.Fatal("no source files were scanned in the installlock package")
 	}
 }
 

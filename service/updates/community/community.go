@@ -100,6 +100,10 @@ var DefaultAllowedHosts = []string{
 type Config struct {
 	// BinDir is the binary directory (C:\Program Files\Portmaster).
 	BinDir string
+	// DataDir is the data directory of the core (C:\ProgramData\Portmaster).
+	// The installation lock lives here and never in BinDir, which an installation
+	// replaces. When it is empty, it is derived from CacheFile and BackupDir.
+	DataDir string
 	// BackupDir is where previous versions are kept
 	// (C:\ProgramData\Portmaster\ru-backup).
 	BackupDir string

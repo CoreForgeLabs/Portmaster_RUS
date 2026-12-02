@@ -206,8 +206,9 @@ func communityAPIError(err error) error {
 	case errors.Is(err, community.ErrNothingToInstall):
 		return api.ErrorWithStatus(err, http.StatusConflict)
 	case errors.Is(err, community.ErrInstallInProgress):
-		// Another installation is running in this process. The caller has to
-		// wait for it instead of racing with it.
+		// Another installation is running - in this process or in another
+		// portmaster-core (the installation lock is an OS file lock in the data
+		// directory). The caller has to wait for it instead of racing with it.
 		return api.ErrorWithStatus(err, http.StatusConflict)
 	case errors.Is(err, community.ErrStaleRelease):
 		// The release could not be confirmed (GitHub rate limit, no network) and

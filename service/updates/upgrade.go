@@ -3,11 +3,15 @@ package updates
 import (
 	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strings"
+	"sync"
+	"syscall"
 
 	"github.com/safing/portmaster/base/log"
 	"github.com/safing/portmaster/base/utils"
@@ -60,8 +64,11 @@ func (u *Updater) upgradeMoveFiles(downloader *Downloader) error {
 	// In case the files are copied, they are verified in the process.
 
 	// Reset purge directory, so that we can do a clean rollback later.
-	_ = os.RemoveAll(u.cfg.PurgeDirectory)
-	err := utils.EnsureDirectory(u.cfg.PurgeDirectory, utils.PublicReadExecPermission)
+	// Leftovers that cannot be removed (because they are locked or because we are
+	// not allowed to delete them) are logged and skipped: they must not prevent
+	// the upgrade. They will be retried during a later run.
+	u.removeDirectoryTree(u.cfg.PurgeDirectory) //nolint:errcheck // Only real I/O errors are returned, and those are surfaced below.
+	err := ensureDirectory(u.cfg.PurgeDirectory, utils.PublicReadExecPermission)
 	if err != nil {
 		return fmt.Errorf("failed to create purge directory: %w", err)
 	}
@@ -75,7 +82,7 @@ func (u *Updater) upgradeMoveFiles(downloader *Downloader) error {
 		if !errors.Is(err, os.ErrNotExist) {
 			return fmt.Errorf("read current directory: %w", err)
 		}
-		err := utils.EnsureDirectory(u.cfg.PurgeDirectory, utils.PublicReadExecPermission)
+		err := ensureDirectory(u.cfg.PurgeDirectory, utils.PublicReadExecPermission)
 		if err != nil {
 			return fmt.Errorf("create current directory: %w", err)
 		}
@@ -96,6 +103,16 @@ func (u *Updater) upgradeMoveFiles(downloader *Downloader) error {
 			dst := filepath.Join(u.cfg.PurgeDirectory, file.Name())
 			err := u.moveFile(src, dst, "", utils.PublicReadPermission)
 			if err != nil {
+				// A file that cannot be moved to the purge directory - because it is
+				// locked by another process or because we are not allowed to modify
+				// it - only loses the rollback capability for itself. Moving the new
+				// version of the file into place below will report the authoritative
+				// error for it, and recovery still restores everything that was
+				// moved successfully.
+				if isLockedOrPermissionError(err) {
+					log.Warningf("updates/%s: cannot move %s to the purge directory, continuing without a rollback copy of it: %s", u.cfg.Name, file.Name(), err)
+					continue
+				}
 				return fmt.Errorf("failed to move current file %s to purge dir: %w", file.Name(), err)
 			}
 		}
@@ -116,10 +133,12 @@ func (u *Updater) upgradeMoveFiles(downloader *Downloader) error {
 		dst = filepath.Join(u.cfg.Directory, artifact.Filename)
 		err = u.moveFile(src, dst, artifact.SHA256, artifact.GetFileMode())
 		if err != nil {
+			if isLockedOrPermissionError(err) {
+				return fmt.Errorf("failed to move file %s: %w (the file is locked or cannot be replaced, is it still in use?)", artifact.Filename, err)
+			}
 			return fmt.Errorf("failed to move file %s: %w", artifact.Filename, err)
-		} else {
-			log.Debugf("updates/%s: %s moved", u.cfg.Name, artifact.Filename)
 		}
+		log.Debugf("updates/%s: %s moved", u.cfg.Name, artifact.Filename)
 	}
 
 	// Set new index on module.
@@ -135,7 +154,7 @@ func (u *Updater) moveFile(currentPath, newPath string, sha256sum string, filePe
 	err := os.Rename(currentPath, newPath)
 	if err == nil {
 		// Moving was successful, return.
-		utils.SetFilePermission(newPath, filePermission)
+		_ = applyFilePermission(newPath, filePermission)
 		return nil
 	}
 	log.Tracef("updates/%s: failed to move to %q, falling back to copy+delete: %s", u.cfg.Name, newPath, err)
@@ -172,17 +191,19 @@ func (u *Updater) recoverFromFailedUpgrade() error {
 }
 
 func (u *Updater) cleanupAfterUpgrade() error {
-	err := os.RemoveAll(u.cfg.PurgeDirectory)
-	if err != nil {
-		return fmt.Errorf("delete purge dir: %w", err)
+	var errs []error
+
+	// Leftovers that cannot be removed are logged by removeDirectoryTree; they
+	// must not fail an otherwise successful upgrade.
+	if err := u.removeDirectoryTree(u.cfg.PurgeDirectory); err != nil {
+		errs = append(errs, fmt.Errorf("delete purge dir: %w", err))
 	}
 
-	err = os.RemoveAll(u.cfg.DownloadDirectory)
-	if err != nil {
-		return fmt.Errorf("delete download dir: %w", err)
+	if err := u.removeDirectoryTree(u.cfg.DownloadDirectory); err != nil {
+		errs = append(errs, fmt.Errorf("delete download dir: %w", err))
 	}
 
-	return nil
+	return errors.Join(errs...)
 }
 
 func (u *Updater) deleteUnfinishedFiles(dir string) error {
@@ -253,4 +274,225 @@ func (u *Updater) applyPostUpgradeCommands() error {
 	}
 
 	return nil
+}
+
+// The upgrade process modifies the files and directories it manages: it moves
+// them to the purge directory, installs new versions and removes leftovers. Some
+// of these operations can fail for reasons that are not defects of the upgrade
+// itself - a file may be locked by another process (a still running binary, a
+// virus scanner) or we may not be allowed to modify it. Such conditions must not
+// fail the whole upgrade: they only mean that a rollback copy or a cleanup step
+// has to be skipped or retried later.
+//
+// The helpers below implement that policy. They classify errors and degrade
+// gracefully where the safety net is optional, while still reporting real errors.
+
+// Windows error codes used by isLockedOrPermissionError. They are spelled out
+// here because the syscall package only exports them on windows builds, while
+// this package is built for all platforms.
+const (
+	windowsErrorAccessDenied     = 5
+	windowsErrorSharingViolation = 32
+	windowsErrorLockViolation    = 33
+	windowsErrorUserMappedFile   = 1224
+)
+
+// isLockedOrPermissionError reports whether err was caused by a locked file or by
+// missing permissions, i.e. by a condition that may resolve on its own and that
+// justifies skipping the failed operation instead of failing the upgrade.
+func isLockedOrPermissionError(err error) bool {
+	if err == nil {
+		return false
+	}
+
+	// Covers ERROR_ACCESS_DENIED on Windows and EACCES/EPERM on unix.
+	if errors.Is(err, fs.ErrPermission) {
+		return true
+	}
+
+	if runtime.GOOS == "windows" {
+		var errno syscall.Errno
+		if errors.As(err, &errno) {
+			switch uintptr(errno) {
+			case windowsErrorAccessDenied,
+				windowsErrorSharingViolation,
+				windowsErrorLockViolation,
+				windowsErrorUserMappedFile:
+				return true
+			}
+		}
+	}
+
+	return false
+}
+
+// permissionTierKeepsWriteAccess reports whether applying the given permission
+// tier to a file or directory leaves the current process able to modify it.
+//
+// The tiers are enforced by replacing the whole DACL (see base/utils). On unix
+// systems the resulting mode keeps the owner's write bit, but on Windows the
+// replacement grants the "Users" group read and execute rights only. A process
+// that does not run with elevated rights and that owns the object therefore
+// loses access to the very files it has just written - and as the owner it could
+// always take the right to change the DACL back, so the hardening does not
+// protect anything in that case. It only breaks the updater, which can neither
+// write to nor delete its own files anymore.
+//
+// The answer depends solely on the privileges of the current process, so it is
+// probed once per tier on a throwaway file and cached.
+func permissionTierKeepsWriteAccess(perm utils.FSPermission) bool {
+	permProbeLock.Lock()
+	defer permProbeLock.Unlock()
+
+	if keepsAccess, ok := permProbeCache[perm]; ok {
+		return keepsAccess
+	}
+
+	keepsAccess := probePermissionTier(perm)
+	permProbeCache[perm] = keepsAccess
+
+	if !keepsAccess {
+		log.Warningf(
+			"updates: not applying permission tier %d: the updater would lose access to its own files (process is not running with elevated rights), keeping the inherited permissions instead",
+			perm,
+		)
+	}
+
+	return keepsAccess
+}
+
+var (
+	permProbeLock  sync.Mutex
+	permProbeCache = make(map[utils.FSPermission]bool)
+)
+
+// probePermissionTier applies the given permission tier to a throwaway file and
+// reports whether the current process can still write to it.
+func probePermissionTier(perm utils.FSPermission) bool {
+	probeDir, err := os.MkdirTemp("", "portmaster-perm-probe-")
+	if err != nil {
+		// We cannot probe, so keep the historic behaviour.
+		return true
+	}
+	defer func() {
+		// The probe file carries the tier that is being tested, so removing it can
+		// fail for the very reason the probe exists. Do not hide that: a leftover in
+		// the temporary directory is worth a log line, not silence.
+		if err := os.RemoveAll(probeDir); err != nil {
+			log.Debugf("updates: could not remove the permission probe %s: %s", probeDir, err)
+		}
+	}()
+
+	probeFile := filepath.Join(probeDir, "probe")
+	if err := os.WriteFile(probeFile, []byte("probe"), 0o600); err != nil {
+		return true
+	}
+	if err := utils.SetFilePermission(probeFile, perm); err != nil {
+		return true
+	}
+
+	file, err := os.OpenFile(probeFile, os.O_RDWR, 0)
+	if err != nil {
+		return false
+	}
+	_ = file.Close()
+
+	return true
+}
+
+// ensureDirectory ensures that path is a directory with the given permission
+// tier, unless applying the tier would take the updater's own write access away.
+//
+// The updater has to write into - and delete from - the directories it manages,
+// so it must never lock itself out of them. If the permission tier would do
+// that (see permissionTierKeepsWriteAccess), the directory is created and left
+// with the permissions it inherits from its parent directory, which is the level
+// of protection that can actually be enforced by an unprivileged process.
+func ensureDirectory(path string, perm utils.FSPermission) error {
+	if permissionTierKeepsWriteAccess(perm) {
+		return utils.EnsureDirectory(path, perm)
+	}
+
+	info, err := os.Stat(path)
+	switch {
+	case err == nil && info.IsDir():
+		return nil
+	case err == nil:
+		// A file is in the way, remove it (like utils.EnsureDirectory does).
+		if err := os.Remove(path); err != nil {
+			return fmt.Errorf("could not remove file %s to place dir: %w", path, err)
+		}
+	case !errors.Is(err, fs.ErrNotExist):
+		return fmt.Errorf("failed to access %s: %w", path, err)
+	}
+
+	if err := os.MkdirAll(path, 0o700); err != nil {
+		return fmt.Errorf("could not create dir %s: %w", path, err)
+	}
+
+	return nil
+}
+
+// applyFilePermission applies the given permission tier to path, unless that
+// would take the updater's own access away. See permissionTierKeepsWriteAccess.
+func applyFilePermission(path string, perm utils.FSPermission) error {
+	if !permissionTierKeepsWriteAccess(perm) {
+		return nil
+	}
+
+	return utils.SetFilePermission(path, perm)
+}
+
+// removeDirectoryTree removes dir including all of its content in a best effort
+// manner.
+//
+// Entries that are locked or that we are not allowed to delete are logged and
+// skipped: a leftover file must not fail the upgrade, it is simply retried
+// during a later run. Only real errors - like I/O errors - are returned.
+func (u *Updater) removeDirectoryTree(dir string) error {
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		if errors.Is(err, fs.ErrNotExist) {
+			return nil
+		}
+		return fmt.Errorf("read directory %s: %w", dir, err)
+	}
+
+	var realErrors []error
+	for _, entry := range entries {
+		path := filepath.Join(dir, entry.Name())
+		if entry.IsDir() {
+			if err := u.removeDirectoryTree(path); err != nil {
+				realErrors = append(realErrors, err)
+			}
+			continue
+		}
+
+		err := os.Remove(path)
+		switch {
+		case err == nil, errors.Is(err, fs.ErrNotExist):
+			// Removed (or already gone).
+		case isLockedOrPermissionError(err):
+			log.Warningf("updates/%s: keeping %s, it is locked or may not be deleted by us (will retry on the next update): %s", u.cfg.Name, path, err)
+		default:
+			realErrors = append(realErrors, fmt.Errorf("delete file %s: %w", path, err))
+		}
+	}
+
+	// Remove the directory itself, if it is empty by now.
+	err = os.Remove(dir)
+	switch {
+	case err == nil, errors.Is(err, fs.ErrNotExist):
+		// Removed (or already gone).
+	case isLockedOrPermissionError(err):
+		log.Warningf("updates/%s: keeping directory %s, it is locked or may not be deleted by us (will retry on the next update): %s", u.cfg.Name, dir, err)
+	case errors.Is(err, fs.ErrExist):
+		// Not empty: it still contains entries that we could not delete, which
+		// were already logged above.
+		log.Debugf("updates/%s: keeping directory %s, it still contains entries that cannot be removed", u.cfg.Name, dir)
+	default:
+		realErrors = append(realErrors, fmt.Errorf("remove directory %s: %w", dir, err))
+	}
+
+	return errors.Join(realErrors...)
 }

@@ -69,6 +69,13 @@ const (
 // swap also runs under it.
 var installLock sync.Mutex
 
+// crossProcessInstallLock is the OS-level half of the guard: it keeps a second
+// core process - the Windows service and a manually started portmaster-core.exe,
+// say - out of the installation, which the mutex above cannot see. The kernel
+// drops the lock with the process that holds it, so a crash cannot block
+// installations for good.
+var crossProcessInstallLock installFileLock
+
 type stagedFile struct {
 	file InstallFile
 
@@ -113,6 +120,21 @@ func Install(ctx context.Context, channel string, opts InstallOptions) (*Install
 		return nil, ErrInstallInProgress
 	}
 	defer installLock.Unlock()
+
+	// The mutex only covers this process. Another portmaster-core would stage
+	// into the same binary directory and swap the same targets, so the critical
+	// section is additionally guarded by an OS file lock in the data directory.
+	// Both locks are held for everything that follows - the download, the backup,
+	// the swap and the rollback - and both are released on every exit, including
+	// a panic.
+	lockPath, err := installLockPath(cfg)
+	if err != nil {
+		return nil, err
+	}
+	if err := crossProcessInstallLock.acquire(lockPath); err != nil {
+		return nil, err
+	}
+	defer crossProcessInstallLock.release()
 
 	// Remove the staging files of a crashed earlier run before anything else:
 	// they are not part of this run and must not be mistaken for its downloads.
@@ -317,9 +339,9 @@ func (m *Manifest) matchesRelease(status *Status) error {
 // its checksum.
 //
 // The staging file name is created with os.CreateTemp, so it is unique in the
-// binary directory: even if two installations ever run at once (another process
-// of the same package cannot see this process' mutex), they cannot write, verify
-// or clean up each other's bytes.
+// binary directory: should two installations ever run at once (a process that
+// does not share this process' data directory, or a staging file left behind by
+// the lock), they cannot write, verify or clean up each other's bytes.
 func (s *stagedFile) download(ctx context.Context, cfg Config) error {
 	tmpFile, err := os.CreateTemp(filepath.Dir(s.targetPath), s.file.Name+"-*"+stagedSuffix)
 	if err != nil {
