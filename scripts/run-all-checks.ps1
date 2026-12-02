@@ -270,7 +270,7 @@ function Add-CheckStep {
   })
 }
 
-Add-CheckStep -Name 'go-vet' -Group 'go' -Title 'go vet: base/... + service/... (пакеты ebpf исключены)' -Plan {
+Add-CheckStep -Name 'go-vet' -Group 'go' -Title 'go vet: base/... + service/... (все пакеты)' -Plan {
   if (-not $goExe) { throw 'go не найден (ни в PATH, ни в C:\Program Files\Go\bin)' }
   $global:LASTEXITCODE = 0
   $listOut = @(& $goExe 'list' './base/...' './service/...' 2>&1 | ForEach-Object { [string]$_ })
@@ -281,13 +281,11 @@ Add-CheckStep -Name 'go-vet' -Group 'go' -Title 'go vet: base/... + service/... 
   }
   $pkgs = @($listOut | Where-Object { $_ -match '^[A-Za-z0-9\._\-/]+$' })
   if ($pkgs.Count -eq 0) { throw 'go list не вернул ни одного пакета' }
-  # Пакеты ebpf-перехвата не собираются на этом стенде (undefined link.AttachTracing /
-  # AttachCgroup / Tracepoint) - это существующая особенность репозитория на
-  # Windows-тулчейне, а не следствие правок, поэтому vet по ним не гоняем.
-  $kept = @($pkgs | Where-Object { $_ -notmatch '/interception/ebpf' })
-  $dropped = $pkgs.Count - $kept.Count
-  Write-LogLines @('-- пакетов всего: ' + $pkgs.Count + ', исключено ebpf: ' + $dropped + ', в vet: ' + $kept.Count)
-  New-Command -Exe $goExe -Arguments (@('vet') + $kept)
+  # Пакеты ebpf-перехвата с r13 помечены //go:build linux: на Windows в них нет
+  # собираемых файлов и go vet по ним - no-op (exit 0), на Linux они проверяются
+  # как обычно. Поэтому фильтр больше не нужен - vet идёт по всем пакетам.
+  Write-LogLines @('-- пакетов в vet: ' + $pkgs.Count)
+  New-Command -Exe $goExe -Arguments (@('vet') + $pkgs)
 }
 
 Add-CheckStep -Name 'go-fmt' -Group 'go' -Title 'gofmt -l: файлы, которые ведёт форк' -Plan {
@@ -299,8 +297,9 @@ Add-CheckStep -Name 'go-fmt' -Group 'go' -Title 'gofmt -l: файлы, кото�
   if (-not $gofmtExe) { throw 'gofmt не найден (ни в PATH, ни в C:\Program Files\Go\bin)' }
   $relPaths = @(
     'base\api', 'base\i18n', 'base\config', 'base\notifications',
-    'service\updates\community', 'service\core',
-    'service\firewall\filter-exclusions.go', 'service\firewall\filter-exclusions_test.go'
+    'service\updates\community', 'service\updates\community\installlock', 'service\core',
+    'service\firewall\filter-exclusions.go', 'service\firewall\filter-exclusions_test.go',
+    'service\firewall\interception\ebpf'
   )
   $targets = @($relPaths | ForEach-Object { Join-Path $repo $_ } | Where-Object { Test-Path -LiteralPath $_ })
   if ($targets.Count -eq 0) { throw 'не найдено ни одного каталога/файла форка для gofmt' }
@@ -313,9 +312,14 @@ Add-CheckStep -Name 'go-fmt' -Group 'go' -Title 'gofmt -l: файлы, кото�
   New-Command -Exe $gofmtExe -Arguments (@('-l') + $targets)
 }
 
-Add-CheckStep -Name 'go-test-core' -Group 'go' -Title 'go test: updates/community, service/core, service/firewall' -Plan {
+Add-CheckStep -Name 'go-test-core' -Group 'go' -Title 'go test: base/{api,config,utils}, updates (+community, installlock), core, firewall' -Plan {
   if (-not $goExe) { throw 'go не найден (ни в PATH, ни в C:\Program Files\Go\bin)' }
-  New-Command -Exe $goExe -Arguments @('test', './service/updates/community/', './service/core/', './service/firewall/', '-count=1')
+  # community/... — с подпакетом installlock: лок установки живёт там, его тесты должны
+  # попадать в общий светофор, а не только в ручной прогон.
+  # base/config — аддитивное сохранение и коды ошибок валидации; base/utils — тиры прав
+  # доступа (применённый тир не должен отбирать доступ у вызывающего процесса);
+  # base/api — коды ошибок в GET /v1/fs/dirs.
+  New-Command -Exe $goExe -Arguments @('test', './base/api/', './base/config/', './base/utils/', './service/updates/', './service/updates/community/...', './service/core/', './service/firewall/', '-count=1')
 }
 
 Add-CheckStep -Name 'go-test-i18n' -Group 'go' -Title 'go test: base/i18n' -Plan {

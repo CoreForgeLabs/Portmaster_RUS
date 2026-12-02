@@ -265,23 +265,42 @@ node scripts\verify-core-i18n.mjs             # настройки ядра: к�
 ### Тесты ядра
 
 ```powershell
-go test ./base/api/ ./base/i18n/ ./base/config/ ./service/core/ ./service/updates/community/
-go vet  ./base/i18n/ ./service/core/ ./service/updates/community/
+go test ./base/api/ ./base/config/ ./base/utils/ ./service/updates/ ./service/updates/community/... ./service/core/ ./service/firewall/ -count=1
+go vet  ./base/... ./service/...
 ```
 
-Проверено 01.12.2026: все пять пакетов `ok`, `go vet` без замечаний. Пакет
-`service/updates/community` содержит тесты самого канала: разбор версий и манифеста, белый
-список целей установки, лимиты загрузки и таймауты, поведение при недоступном сервере,
-отсутствие системных вызовов.
+Проверено 02.12.2026 перед r13: восемь пакетов `ok`, `go vet` по всем `base/...` и `service/...` без
+замечаний. Что прикрыто:
 
-**Известное падение:** `go test ./service/updates/` (штатный апдейтер апстрима, не наш) на Windows валит `TestPerformUpdate` и `TestPerformUpdateRepairsCorruptedResourcesAtSameVersion` с `Access is denied` при попытке перенести файл в purge-каталог (блокировка файла в Windows).
+| пакет | что проверяют тесты |
+|---|---|
+| `base/config` | аддитивное сохранение (несколько ключей подряд не затирают друг друга), коды ошибок валидации |
+| `base/utils` | тир прав доступа не отбирает доступ у вызывающего процесса, DACL возвращается байт-в-байт |
+| `service/updates` | установка и откат, purge-каталоги, права на файлы, чистка `.ru-update` / `.ru-old` |
+| `service/updates/community` | канал форка: версии, манифест, белый список целей, лимиты загрузки, отсутствие системных вызовов; подпакет `installlock` — блокировка установки на уровне ОС |
+| `service/firewall` | нормализация исключений и коды ошибок путей |
+| `base/api` | `GET /v1/fs/dirs` отдаёт `code`/`params` вместе с текстом |
 
-Это не регрессия форка: в чистом чекауте тега `v2.2.9` те же два теста падают так же. Проверить можно в любой копии апстрима:
+Пакеты `service/firewall/interception/ebpf/*` с r13 помечены `//go:build linux`. До этого на
+Windows-тулчейне они не собирались (24 ошибки `./...`, `undefined: link.AttachTracing` и т. п.),
+и `go vet` шёл с исключением этих пакетов. Теперь на Windows в них нет собираемых файлов, `go vet`
+по ним — no-op, на Linux они проверяются как обычно, поэтому исключение из скрипта убрано.
 
-```powershell
-cd ..\upstream-v2.2.9
-go test ./service/updates/ -run TestPerformUpdate -count=1
-```
+**Исправлено в r13 (было «известное падение»):** `go test ./service/updates/` на Windows валил
+`TestPerformUpdate` и `TestPerformUpdateRepairsCorruptedResourcesAtSameVersion` с
+`... write temp dst file: ...: Access is denied`. Причина не в файловой блокировке:
+`utils.EnsureDirectory` заменял DACL каталога целиком (`replace=true`, `inherit=false` плюс
+`SE_DACL_PROTECTED`), и неэлевированный процесс — portable- или пользовательский запуск — терял
+право создавать файлы в собственном каталоге. Починено в `base/utils/permissions_windows.go`:
+тир применяется только если после него у процесса остаётся доступ, иначе прежний DACL
+возвращается одним вызовом (SDDL до == после) и один раз на путь пишется `slog.Warn`; под
+администратором/SYSTEM поведение прежнее. Проверено сравнением: на чистом `HEAD` те же два теста
+падают (`Access is denied`), на текущем дереве — `PASS`.
+
+**`TestOnceAgain`** (`base/utils`) требовал точное число исполнений (9…11) и был красным даже на
+чистом `HEAD`: на быстром многоядерном стенде и при гранулярности таймера Windows (≈15 мс на
+`sleep 10ms`) выходит 13–14. Тест переписан на свойства, которые он должен стеречь: функция
+переисполняется и при этом не исполняется на каждый вызов (из 100 вызовов — меньше 100 исполнений).
 
 ### Живой тест канала обновлений (нужна сеть)
 
