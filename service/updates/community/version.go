@@ -33,6 +33,16 @@ var (
 	// ErrInvalidDownloadURL is returned when a download URL points to a host or
 	// scheme that is not allowed.
 	ErrInvalidDownloadURL = errors.New("download URL is not allowed")
+
+	// ErrInstallInProgress is returned when an installation is requested while
+	// another one is still running in this process.
+	ErrInstallInProgress = errors.New("another community update installation is already running")
+
+	// ErrStaleRelease is returned when the latest release could not be confirmed
+	// right now (GitHub rate limit, no network) and only the last known release
+	// is available. Installing that could install a version other than the one
+	// the user saw.
+	ErrStaleRelease = errors.New("the latest community release could not be confirmed")
 )
 
 // versionPattern matches the release tags of the Portmaster RUS repository:

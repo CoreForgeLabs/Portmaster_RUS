@@ -9,6 +9,8 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"strings"
+	"sync"
 
 	"github.com/safing/portmaster/base/log"
 	"github.com/safing/portmaster/base/utils"
@@ -54,6 +56,19 @@ const (
 	oldSuffix    = ".ru-old"
 )
 
+// installLock serializes installations within this process.
+//
+// Without it two concurrent Install calls (a double click in the UI, the retry
+// of a frontend request that timed out, a second client) download into the same
+// staging files, verify the bytes the other call is writing and swap the same
+// targets through the same ".ru-old" path. The result is a mixed pair of
+// portmaster.zip and portmaster-core.exe, sometimes a missing file - and the
+// call that reported success is not the one whose files are in place.
+//
+// The mutex is held for the whole installation, so the rollback of a failed
+// swap also runs under it.
+var installLock sync.Mutex
+
 type stagedFile struct {
 	file InstallFile
 
@@ -86,18 +101,42 @@ func Install(ctx context.Context, channel string, opts InstallOptions) (*Install
 	if cfg.BinDir == "" {
 		return nil, errors.New("community updates: no binary directory configured")
 	}
+	if cfg.BackupDir == "" {
+		return nil, errors.New("community updates: no backup directory configured")
+	}
 
-	installCtx, cancel := context.WithTimeout(ctx, cfg.Timeout)
-	defer cancel()
+	// Only one installation at a time. TryLock fails fast instead of queueing:
+	// the second caller gets a clear "already running" answer (HTTP 409) instead
+	// of waiting for a download it did not ask for and then racing with the
+	// first one.
+	if !installLock.TryLock() {
+		return nil, ErrInstallInProgress
+	}
+	defer installLock.Unlock()
+
+	// Remove the staging files of a crashed earlier run before anything else:
+	// they are not part of this run and must not be mistaken for its downloads.
+	cleanStaleStaging(cfg.BinDir)
 
 	// Ставим только по свежему ответу API: кэш нужен, чтобы показать обновление,
 	// но решение «что именно ставить» не должно опираться на документ, которому
 	// мог ответить 304 устаревший край CDN сразу после публикации релиза.
 	freshCfg := cfg
 	freshCfg.CacheFile = ""
-	status, err := checkWithConfig(installCtx, channel, freshCfg)
+	status, err := checkWithConfig(ctx, channel, freshCfg)
 	if err != nil {
 		return nil, err
+	}
+
+	// Никогда не ставим по устаревшему ответу. Статус помечается Stale, когда
+	// GitHub ответил 403/429 (исчерпан лимит адреса) или недоступен, и релиз
+	// описан по-старому: из кэша или из алиаса manifest.json на крае CDN.
+	// Такой документ может отставать от того, что пользователь видел в UI, а
+	// манифест приносит и тег, и суммы, поэтому согласованность внутри него
+	// ничего не доказывает. Честнее отказать: повтор сработает, когда лимит
+	// восстановится (HTTP 503).
+	if status.Stale {
+		return nil, fmt.Errorf("%w: %s", ErrStaleRelease, staleReasonText(status))
 	}
 
 	if opts.Tag != "" && status.Tag != opts.Tag {
@@ -110,7 +149,11 @@ func Install(ctx context.Context, channel string, opts InstallOptions) (*Install
 		return nil, fmt.Errorf("%w: release %s has no manifest asset", ErrInvalidManifest, status.Tag)
 	}
 
-	manifestData, err := getLimited(installCtx, cfg, status.ManifestURL, maxManifestSize, true)
+	// The manifest is a small document: it keeps the short operation budget, not
+	// the download budget of the artifacts.
+	manifestCtx, cancelManifest := context.WithTimeout(ctx, cfg.Timeout)
+	manifestData, err := getLimited(manifestCtx, cfg, status.ManifestURL, maxManifestSize, true)
+	cancelManifest()
 	if err != nil {
 		return nil, fmt.Errorf("community updates: failed to fetch manifest: %w", err)
 	}
@@ -137,15 +180,25 @@ func Install(ctx context.Context, channel string, opts InstallOptions) (*Install
 		staged = append(staged, &stagedFile{
 			file:       file,
 			targetPath: filepath.Join(cfg.BinDir, file.Name),
-			tmpPath:    filepath.Join(cfg.BinDir, file.Name+stagedSuffix),
 			backupPath: filepath.Join(backupDir, file.Name),
 		})
 	}
 
 	// Phase 1: download and verify everything. Nothing is replaced yet, so a
 	// failure here leaves the installation untouched.
+	//
+	// Every artifact gets its own download budget. A single budget for the whole
+	// installation used to cap ~46 MB at two minutes, which needs a sustained
+	// ~3 Mbit/s: on a slower line the update could not be installed at all.
+	downloadTimeout := cfg.DownloadTimeout
+	if downloadTimeout <= 0 {
+		downloadTimeout = DefaultDownloadTimeout
+	}
 	for _, stagedFile := range staged {
-		if err := stagedFile.download(installCtx, cfg); err != nil {
+		downloadCtx, cancelDownload := context.WithTimeout(ctx, downloadTimeout)
+		err := stagedFile.download(downloadCtx, cfg)
+		cancelDownload()
+		if err != nil {
 			cleanupStaged(staged)
 			return nil, err
 		}
@@ -163,7 +216,16 @@ func Install(ctx context.Context, channel string, opts InstallOptions) (*Install
 	// restored.
 	for _, stagedFile := range staged {
 		if err := stagedFile.swap(); err != nil {
-			rollbackStaged(staged)
+			rollbackErr := rollbackStaged(staged)
+			if rollbackErr != nil {
+				return nil, errors.Join(
+					err,
+					fmt.Errorf(
+						"community updates: the rollback failed too, the binary directory may be inconsistent: %w",
+						rollbackErr,
+					),
+				)
+			}
 			return nil, err
 		}
 	}
@@ -251,23 +313,36 @@ func (m *Manifest) matchesRelease(status *Status) error {
 	return nil
 }
 
-// download fetches the file to a temporary file next to the target and verifies
+// download fetches the file to a staging file next to the target and verifies
 // its checksum.
+//
+// The staging file name is created with os.CreateTemp, so it is unique in the
+// binary directory: even if two installations ever run at once (another process
+// of the same package cannot see this process' mutex), they cannot write, verify
+// or clean up each other's bytes.
 func (s *stagedFile) download(ctx context.Context, cfg Config) error {
-	_ = os.Remove(s.tmpPath)
+	tmpFile, err := os.CreateTemp(filepath.Dir(s.targetPath), s.file.Name+"-*"+stagedSuffix)
+	if err != nil {
+		return fmt.Errorf("community updates: failed to create a staging file for %s: %w", s.file.Name, err)
+	}
+	s.tmpPath = tmpFile.Name()
+	if closeErr := tmpFile.Close(); closeErr != nil {
+		s.discardStaging()
+		return fmt.Errorf("community updates: failed to create a staging file for %s: %w", s.file.Name, closeErr)
+	}
 
-	if err := downloadFile(ctx, cfg, s.file.URL, s.tmpPath, maxArtifactSize); err != nil {
-		_ = os.Remove(s.tmpPath)
+	if err := downloadFile(ctx, cfg, s.file, s.tmpPath, maxArtifactSize); err != nil {
+		s.discardStaging()
 		return fmt.Errorf("community updates: failed to download %s: %w", s.file.Name, err)
 	}
 
 	info, err := os.Stat(s.tmpPath)
 	if err != nil {
-		_ = os.Remove(s.tmpPath)
+		s.discardStaging()
 		return fmt.Errorf("community updates: failed to stat %s: %w", s.file.Name, err)
 	}
 	if s.file.Size > 0 && info.Size() != s.file.Size {
-		_ = os.Remove(s.tmpPath)
+		s.discardStaging()
 		return fmt.Errorf(
 			"community updates: %s has size %d, expected %d",
 			s.file.Name, info.Size(), s.file.Size,
@@ -275,11 +350,20 @@ func (s *stagedFile) download(ctx context.Context, cfg Config) error {
 	}
 
 	if err := updates.CheckSHA256SumFile(s.tmpPath, s.file.SHA256); err != nil {
-		_ = os.Remove(s.tmpPath)
+		s.discardStaging()
 		return fmt.Errorf("community updates: %s failed verification: %w", s.file.Name, err)
 	}
 
 	return nil
+}
+
+// discardStaging removes the staging file of this run, if there is one.
+func (s *stagedFile) discardStaging() {
+	if s.tmpPath == "" {
+		return
+	}
+	_ = os.Remove(s.tmpPath)
+	s.tmpPath = ""
 }
 
 // backup copies the current file to the backup directory.
@@ -328,6 +412,10 @@ func (s *stagedFile) backup() error {
 // rename-based swap the upstream updater uses.
 func (s *stagedFile) swap() error {
 	if s.hadOriginal {
+		// The previous file is renamed to a sibling path. The name is derived
+		// from the target, so the restore of a previous run can find it - and the
+		// install lock guarantees that no other installation of this process is
+		// using it at the same time.
 		s.oldPath = s.targetPath + oldSuffix
 		_ = os.Remove(s.oldPath)
 
@@ -341,86 +429,220 @@ func (s *stagedFile) swap() error {
 	}
 
 	if err := os.Rename(s.tmpPath, s.targetPath); err != nil {
+		activateErr := fmt.Errorf("community updates: failed to activate %s: %w", s.file.Name, err)
 		if s.movedAside {
 			if restoreErr := os.Rename(s.oldPath, s.targetPath); restoreErr != nil {
-				log.Errorf("community updates: failed to restore %s: %s", s.file.Name, restoreErr)
+				// Both renames failed. This is not a log line: the caller has to
+				// know that the previous file is now at oldPath instead of the
+				// target path.
+				return errors.Join(
+					activateErr,
+					fmt.Errorf("community updates: failed to restore the previous %s: %w", s.file.Name, restoreErr),
+				)
 			}
+			// The previous file is back where it belongs; the rollback must not
+			// rename a path that no longer exists.
+			s.movedAside = false
 		}
-		return fmt.Errorf("community updates: failed to activate %s: %w", s.file.Name, err)
+		return activateErr
 	}
 
+	// The staging file became the target file: there is nothing left to clean up
+	// under the staging name.
+	s.tmpPath = ""
 	s.swapped = true
 	return nil
 }
 
 func cleanupStaged(staged []*stagedFile) {
 	for _, stagedFile := range staged {
-		_ = os.Remove(stagedFile.tmpPath)
+		stagedFile.discardStaging()
 	}
 }
 
-func rollbackStaged(staged []*stagedFile) {
+// rollbackStaged restores the files that were already replaced.
+//
+// It runs with the install lock held and returns everything that went wrong
+// instead of logging it: a rollback that failed leaves the binary directory in a
+// mixed state, and the caller has to report that instead of a plain "swap
+// failed".
+func rollbackStaged(staged []*stagedFile) error {
 	// Restore in reverse order.
 	//
 	// Only paths that this installation created are touched: if the swap failed
 	// before the rename, oldPath does not belong to this run and may hold an
 	// unrelated leftover from an earlier run. Renaming that over the installed
 	// file would replace a verified binary with an unverified one.
+	var rollbackErrs []error
 	for i := len(staged) - 1; i >= 0; i-- {
 		stagedFile := staged[i]
 		if stagedFile.swapped {
-			_ = os.Remove(stagedFile.targetPath)
+			if err := os.Remove(stagedFile.targetPath); err != nil && !errors.Is(err, fs.ErrNotExist) {
+				rollbackErrs = append(rollbackErrs, fmt.Errorf(
+					"failed to remove the freshly installed %s: %w", stagedFile.file.Name, err,
+				))
+			}
+			stagedFile.swapped = false
 		}
 		if stagedFile.movedAside {
 			if err := os.Rename(stagedFile.oldPath, stagedFile.targetPath); err != nil {
-				log.Errorf("community updates: failed to restore %s: %s", stagedFile.file.Name, err)
+				rollbackErrs = append(rollbackErrs, fmt.Errorf(
+					"failed to restore the previous %s from %s: %w",
+					stagedFile.file.Name, stagedFile.oldPath, err,
+				))
 			}
+			stagedFile.movedAside = false
 		}
-		_ = os.Remove(stagedFile.tmpPath)
+		stagedFile.discardStaging()
 	}
+
+	return errors.Join(rollbackErrs...)
 }
 
-// downloadFile downloads rawURL to path with a size limit.
-func downloadFile(ctx context.Context, cfg Config, rawURL, path string, limit int64) error {
+// downloadFile downloads file to path with a size limit.
+//
+// The URLs of the manifest are mirrors: 3.2 of docs/UPDATE-CHANNEL.md allows
+// more than one, and a host that is unreachable must not fail the installation
+// while a working mirror is announced right behind it. The last error is
+// returned when no URL works.
+func downloadFile(ctx context.Context, cfg Config, file InstallFile, path string, limit int64) error {
+	urls := file.URLs
+	if len(urls) == 0 && file.URL != "" {
+		urls = []string{file.URL}
+	}
+	if len(urls) == 0 {
+		return fmt.Errorf("%w: %s has no download URL", ErrInvalidDownloadURL, file.Name)
+	}
+
+	var lastErr error
+	for _, rawURL := range urls {
+		lastErr = downloadFromURL(ctx, cfg, file, rawURL, path, limit)
+		if lastErr == nil {
+			return nil
+		}
+		// A deadline or a cancelled request will not get better with the next
+		// mirror; only a transport or status error may.
+		if ctx.Err() != nil {
+			break
+		}
+	}
+
+	return lastErr
+}
+
+// downloadFromURL downloads a single URL, truncating path first.
+func downloadFromURL(ctx context.Context, cfg Config, file InstallFile, rawURL, path string, limit int64) error {
 	if err := validateDownloadURL(rawURL, cfg.AllowedHosts); err != nil {
 		return err
 	}
 
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, rawURL, http.NoBody)
 	if err != nil {
-		return fmt.Errorf("failed to create request: %w", err)
+		return fmt.Errorf("%s: failed to create request: %w", file.Name, err)
 	}
 	req.Header.Set("User-Agent", cfg.UserAgent)
 	req.Header.Set("Accept", "application/octet-stream")
 
 	resp, err := cfg.client().Do(req)
 	if err != nil {
-		return fmt.Errorf("request failed: %w", err)
+		return fmt.Errorf("%s: request failed: %w", file.Name, err)
 	}
 	defer func() { _ = resp.Body.Close() }()
 
 	if resp.StatusCode != http.StatusOK {
-		return fmt.Errorf("unexpected status code %d: %s", resp.StatusCode, readErrorBody(resp.Body))
+		return fmt.Errorf(
+			"%s: %s answered %d: %s",
+			file.Name, req.URL.Host, resp.StatusCode, readErrorBody(resp.Body),
+		)
 	}
 	if resp.ContentLength > limit {
-		return fmt.Errorf("file is larger than the limit of %d bytes", limit)
+		return fmt.Errorf(
+			"%s: the download announces %d bytes, which is above the limit of %d bytes",
+			file.Name, resp.ContentLength, limit,
+		)
 	}
 
-	file, err := os.OpenFile(path, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o644) //nolint:gosec
+	tmpFile, err := os.OpenFile(path, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o644) //nolint:gosec
 	if err != nil {
-		return fmt.Errorf("failed to create file: %w", err)
+		return fmt.Errorf("%s: failed to create the staging file: %w", file.Name, err)
 	}
 
-	written, copyErr := io.Copy(file, io.LimitReader(resp.Body, limit+1))
-	closeErr := file.Close()
+	written, copyErr := io.Copy(tmpFile, io.LimitReader(resp.Body, limit+1))
+	closeErr := tmpFile.Close()
 	switch {
 	case copyErr != nil:
-		return fmt.Errorf("failed to write file: %w", copyErr)
+		// The message has to say what happened to the transfer: a slow line that
+		// ran out of its budget and a server that broke off look the same
+		// otherwise, and the user cannot tell whether to retry or to complain.
+		if ctxErr := ctx.Err(); ctxErr != nil {
+			return fmt.Errorf(
+				"%s: download stopped after %d of at most %d bytes (%s): %w",
+				file.Name, written, limit, describeContextTimeout(ctxErr, cfg), ctxErr,
+			)
+		}
+		return fmt.Errorf(
+			"%s: transfer failed after %d of at most %d bytes: %w",
+			file.Name, written, limit, copyErr,
+		)
 	case closeErr != nil:
-		return fmt.Errorf("failed to write file: %w", closeErr)
+		return fmt.Errorf("%s: failed to write the staging file: %w", file.Name, closeErr)
 	case written > limit:
-		return fmt.Errorf("file is larger than the limit of %d bytes", limit)
+		return fmt.Errorf(
+			"%s: the file is larger than the limit of %d bytes (read %d bytes)",
+			file.Name, limit, written,
+		)
 	}
 
 	return nil
+}
+
+// describeContextTimeout names the budget that ran out, so the error text says
+// which limit to raise or how fast the line has to be.
+func describeContextTimeout(ctxErr error, cfg Config) string {
+	switch {
+	case errors.Is(ctxErr, context.DeadlineExceeded):
+		budget := cfg.DownloadTimeout
+		if budget <= 0 {
+			budget = DefaultDownloadTimeout
+		}
+		return fmt.Sprintf(
+			"the download budget of %s ran out",
+			budget,
+		)
+	case errors.Is(ctxErr, context.Canceled):
+		return "the request was cancelled"
+	default:
+		return "the context ended"
+	}
+}
+
+// cleanStaleStaging removes the staging files of a crashed earlier run.
+//
+// It only touches this package's own staging suffix; every other file of the
+// binary directory is left alone. Failures are not fatal: a stale file that
+// cannot be removed only costs a few bytes, and a locked one is reported by the
+// installation itself.
+func cleanStaleStaging(dir string) {
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		log.Debugf("community updates: failed to look for stale staging files in %s: %s", dir, err)
+		return
+	}
+	for _, entry := range entries {
+		if entry.IsDir() || !strings.HasSuffix(entry.Name(), stagedSuffix) {
+			continue
+		}
+		path := filepath.Join(dir, entry.Name())
+		if err := os.Remove(path); err != nil && !errors.Is(err, fs.ErrNotExist) {
+			log.Debugf("community updates: failed to remove the stale staging file %s: %s", path, err)
+		}
+	}
+}
+
+// staleReasonText explains why the release could not be confirmed.
+func staleReasonText(status *Status) string {
+	if status.LastError != "" {
+		return status.LastError
+	}
+	return "the latest release could not be confirmed right now"
 }

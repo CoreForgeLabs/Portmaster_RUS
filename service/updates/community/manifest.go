@@ -89,6 +89,12 @@ func ParseManifest(data []byte) (*Manifest, error) {
 	if manifest.Version == "" {
 		return nil, fmt.Errorf("%w: missing version", ErrInvalidManifest)
 	}
+	// The RUS block is only useful when it says which schema it follows: a
+	// missing manifestVersion is a manifest of unknown shape, not version 0.
+	rusBlockPresent := manifest.RusManifest.Tag != "" || len(manifest.RusManifest.Artifacts) > 0
+	if rusBlockPresent && manifest.RusManifest.ManifestVersion < 1 {
+		return nil, fmt.Errorf("%w: missing manifest version", ErrInvalidManifest)
+	}
 	if manifest.RusManifest.ManifestVersion > MaxManifestVersion {
 		return nil, fmt.Errorf(
 			"%w: manifest version %d is not supported (max %d)",
@@ -165,8 +171,12 @@ type InstallFile struct {
 	Name string
 	// SHA256 is the expected checksum of the file.
 	SHA256 string
-	// URL is the download URL.
+	// URL is the first (and usually only) download URL.
 	URL string
+	// URLs are all download URLs of the manifest that passed validation, in the
+	// order of the manifest. They are mirrors of the same file: the installer
+	// tries them one after the other.
+	URLs []string
 	// Size is the expected size, zero if unknown.
 	Size int64
 }
@@ -179,24 +189,30 @@ func newInstallFile(name, sha256sum string, size int64, urls []string, allowedHo
 		return InstallFile{}, fmt.Errorf("%w: %s: negative size", ErrInvalidManifest, name)
 	}
 
+	valid := make([]string, 0, len(urls))
 	var lastErr error
 	for _, rawURL := range urls {
 		if err := validateDownloadURL(rawURL, allowedHosts); err != nil {
 			lastErr = err
 			continue
 		}
-		return InstallFile{
-			Name:   name,
-			SHA256: strings.ToLower(sha256sum),
-			URL:    rawURL,
-			Size:   size,
-		}, nil
+		valid = append(valid, rawURL)
 	}
 
-	if lastErr == nil {
-		lastErr = ErrInvalidDownloadURL
+	if len(valid) == 0 {
+		if lastErr == nil {
+			lastErr = ErrInvalidDownloadURL
+		}
+		return InstallFile{}, fmt.Errorf("%w: %s: %s", ErrInvalidDownloadURL, name, lastErr)
 	}
-	return InstallFile{}, fmt.Errorf("%w: %s: %s", ErrInvalidDownloadURL, name, lastErr)
+
+	return InstallFile{
+		Name:   name,
+		SHA256: strings.ToLower(sha256sum),
+		URL:    valid[0],
+		URLs:   valid,
+		Size:   size,
+	}, nil
 }
 
 func validateSHA256(sha256sum string) error {

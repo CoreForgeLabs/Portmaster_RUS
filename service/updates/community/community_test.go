@@ -76,6 +76,27 @@ func sha256Hex(data string) string {
 	return hex.EncodeToString(sum[:])
 }
 
+// upstreamVersion returns the upstream version of a release tag: the tag without
+// the "v" prefix and without the RUS revision ("v2.2.9-r11" -> "2.2.9").
+//
+// scripts/publish-release.ps1 names the manifest asset after this version, not
+// after the tag, so the test fixtures have to do the same - naming the asset
+// after the tag hid the fact that the installer could not find it.
+func upstreamVersion(tag string) string {
+	if version, err := ParseVersion(tag); err == nil && version.Number != nil {
+		return version.Number.String()
+	}
+	return strings.TrimPrefix(tag, "v")
+}
+
+// revisionOf returns the RUS revision of a release tag, zero if there is none.
+func revisionOf(tag string) int {
+	if version, err := ParseVersion(tag); err == nil {
+		return version.Revision
+	}
+	return 0
+}
+
 // Tests that use configureTest must not call t.Parallel(): the configuration
 // and the cached status of the package are global, and two concurrent tests
 // would otherwise run Install() with the HTTP client of the other test.
@@ -456,8 +477,8 @@ func TestCheckLatestRelease(t *testing.T) {
 	if status.ReleaseURL == "" || status.Notes == "" {
 		t.Error("release URL or notes are empty")
 	}
-	if !strings.HasSuffix(status.ManifestURL, "manifest-2.2.9-r3.json") {
-		t.Errorf("manifest URL = %q, want the versioned manifest", status.ManifestURL)
+	if !strings.HasSuffix(status.ManifestURL, "manifest-2.2.9.json") {
+		t.Errorf("manifest URL = %q, want the upstream versioned manifest", status.ManifestURL)
 	}
 	if len(status.Assets) != 3 {
 		t.Errorf("assets = %d, want 3", len(status.Assets))
@@ -768,7 +789,10 @@ func buildManifest(
 			ManifestVersion: 1,
 			Channel:         "stable",
 			Tag:             tag,
-			Revision:        3,
+			// Derived from the tag: a manifest that announces a revision which
+			// does not match its own tag is refused by matchesRelease, and the
+			// fixtures must not paper over that.
+			Revision: revisionOf(tag),
 			Artifacts: []RusArtifact{
 				{
 					Filename:    "portmaster-ru-" + version + ".zip",
@@ -852,8 +876,10 @@ func newTestAPI(t *testing.T, requests *int, opts serverOptions) *http.Client {
 				{Name: TargetPortmasterZip, URL: testReleaseBase + "/" + tag + "/portmaster.zip", Size: int64(len(zipData))},
 				{Name: TargetPortmasterCore, URL: testReleaseBase + "/" + tag + "/portmaster-core.exe", Size: int64(len(coreData))},
 				{
-					Name: "manifest-" + version + ".json",
-					URL:  testReleaseBase + "/" + tag + "/manifest-" + version + ".json",
+					// The publisher names the manifest after the upstream version
+					// ("manifest-2.2.9.json"), not after the tag.
+					Name: "manifest-" + upstreamVersion(tag) + ".json",
+					URL:  testReleaseBase + "/" + tag + "/manifest-" + upstreamVersion(tag) + ".json",
 				},
 			}
 			release := Release{
@@ -867,7 +893,7 @@ func newTestAPI(t *testing.T, requests *int, opts serverOptions) *http.Client {
 			w.Header().Set("Content-Type", "application/json")
 			_ = json.NewEncoder(w).Encode(release)
 
-		case "/CoreForgeLabs/Portmaster_RUS/releases/download/" + tag + "/manifest-" + version + ".json":
+		case "/CoreForgeLabs/Portmaster_RUS/releases/download/" + tag + "/manifest-" + upstreamVersion(tag) + ".json":
 			manifest := buildManifest(t, manifestVersion, tag, zipData, coreData, true, true)
 			if opts.coreSHA != "" {
 				manifest.RusManifest.Artifacts[1].SHA256 = opts.coreSHA

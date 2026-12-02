@@ -62,7 +62,7 @@ func releaseDocument(t *testing.T, tag string) []byte {
 		PublishedAt: time.Date(2026, 12, 1, 10, 0, 0, 0, time.UTC),
 		Assets: []ReleaseAsset{
 			{Name: TargetPortmasterZip, URL: testReleaseBase + "/" + tag + "/portmaster.zip"},
-			{Name: "manifest-" + tag[1:] + ".json", URL: testReleaseBase + "/" + tag + "/manifest.json"},
+			{Name: "manifest-" + upstreamVersion(tag) + ".json", URL: testReleaseBase + "/" + tag + "/manifest.json"},
 		},
 	}
 

@@ -93,7 +93,6 @@ func (api *hardeningAPI) client(t *testing.T) *http.Client {
 		api.coreData = "new-core"
 	}
 
-	version := api.version()
 	base := testReleaseBase + "/" + api.tag
 
 	handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -122,8 +121,10 @@ func (api *hardeningAPI) client(t *testing.T) *http.Client {
 			}
 			if !api.noManifest {
 				assets = append(assets, ReleaseAsset{
-					Name: "manifest-" + version + ".json",
-					URL:  base + "/manifest-" + version + ".json",
+					// The publisher names the manifest after the upstream version
+					// ("manifest-2.2.9.json"), not after the tag.
+					Name: "manifest-" + upstreamVersion(api.tag) + ".json",
+					URL:  base + "/manifest-" + upstreamVersion(api.tag) + ".json",
 				})
 			}
 			release := Release{
@@ -135,7 +136,7 @@ func (api *hardeningAPI) client(t *testing.T) *http.Client {
 			w.Header().Set("Content-Type", "application/json")
 			_ = json.NewEncoder(w).Encode(release)
 
-		case "/CoreForgeLabs/Portmaster_RUS/releases/download/" + api.tag + "/manifest-" + version + ".json":
+		case "/CoreForgeLabs/Portmaster_RUS/releases/download/" + api.tag + "/manifest-" + upstreamVersion(api.tag) + ".json":
 			if api.manifestStatus != 0 {
 				http.Error(w, "manifest unavailable", api.manifestStatus)
 				return
@@ -793,7 +794,10 @@ func TestHardeningDownloadLimitsAndTimeouts(t *testing.T) {
 		cfg := testConfig(api.client(t), t.TempDir())
 
 		target := filepath.Join(t.TempDir(), "artifact.bin")
-		err := downloadFile(context.Background(), cfg, testReleaseBase+"/v2.2.9-r3/portmaster.zip", target, 16)
+		err := downloadFile(context.Background(), cfg, InstallFile{
+			Name: TargetPortmasterZip,
+			URLs: []string{testReleaseBase + "/v2.2.9-r3/portmaster.zip"},
+		}, target, 16)
 		if err == nil {
 			t.Fatal("downloadFile accepted a body above the limit")
 		}
@@ -807,7 +811,10 @@ func TestHardeningDownloadLimitsAndTimeouts(t *testing.T) {
 		cfg := testConfig(api.client(t), t.TempDir())
 
 		target := filepath.Join(t.TempDir(), "artifact.bin")
-		if err := downloadFile(context.Background(), cfg, testReleaseBase+"/v2.2.9-r3/portmaster.zip", target, maxArtifactSize); err == nil {
+		if err := downloadFile(context.Background(), cfg, InstallFile{
+			Name: TargetPortmasterZip,
+			URLs: []string{testReleaseBase + "/v2.2.9-r3/portmaster.zip"},
+		}, target, maxArtifactSize); err == nil {
 			t.Fatal("downloadFile ignored the announced content length")
 		}
 	})
@@ -839,7 +846,10 @@ func TestHardeningDownloadLimitsAndTimeouts(t *testing.T) {
 
 		target := filepath.Join(t.TempDir(), "artifact.bin")
 		start := time.Now()
-		if err := downloadFile(ctx, cfg, testReleaseBase+"/v2.2.9-r3/portmaster.zip", target, maxArtifactSize); err == nil {
+		if err := downloadFile(ctx, cfg, InstallFile{
+			Name: TargetPortmasterZip,
+			URLs: []string{testReleaseBase + "/v2.2.9-r3/portmaster.zip"},
+		}, target, maxArtifactSize); err == nil {
 			t.Fatal("downloadFile succeeded although the context expired")
 		}
 		if elapsed := time.Since(start); elapsed > 2*time.Second {

@@ -3,6 +3,7 @@ package core
 import (
 	"errors"
 	"net/http"
+	"strings"
 	"testing"
 
 	"github.com/safing/portmaster/base/api"
@@ -149,6 +150,8 @@ func TestCommunityAPIErrorMapping(t *testing.T) {
 		{name: "broken manifest", err: community.ErrInvalidManifest, want: http.StatusBadRequest},
 		{name: "forbidden URL", err: community.ErrInvalidDownloadURL, want: http.StatusBadRequest},
 		{name: "nothing to install", err: community.ErrNothingToInstall, want: http.StatusConflict},
+		{name: "installation in progress", err: community.ErrInstallInProgress, want: http.StatusConflict},
+		{name: "stale release", err: community.ErrStaleRelease, want: http.StatusServiceUnavailable},
 	} {
 		wrapped := communityAPIError(tc.err)
 		if !errors.Is(wrapped, tc.err) {
@@ -170,5 +173,40 @@ func TestCommunityAPIErrorMapping(t *testing.T) {
 	other := errors.New("boom")
 	if got := communityAPIError(other); got != other {
 		t.Errorf("unknown errors are wrapped: %v", got)
+	}
+}
+
+// TestStaleCheckMessageUsesTheTypedReason verifies that the reason of a stale
+// check comes from the status field, not from a substring of the error text:
+// otherwise rewording the message would silently turn the hint into "check
+// failed".
+func TestStaleCheckMessageUsesTheTypedReason(t *testing.T) {
+	status := &community.Status{
+		Channel:          community.ChannelCommunity,
+		CurrentVersion:   "2.2.9-r3",
+		AvailableVersion: "2.2.9-r4",
+		Tag:              "v2.2.9-r4",
+		IsNewer:          true,
+		Stale:            true,
+		StaleRateLimited: true,
+		// Deliberately does not contain the words "rate limit".
+		LastError: "GitHub answered 403 (quota exhausted for this address)",
+	}
+
+	message := staleCheckMessage(status)
+	if !strings.Contains(message, "github rate limit") {
+		t.Errorf("message = %q, want the github rate limit hint", message)
+	}
+	if !strings.Contains(message, status.Tag) {
+		t.Errorf("message = %q, want the shown release %q", message, status.Tag)
+	}
+	if !strings.Contains(message, status.LastError) {
+		t.Errorf("message = %q, want the reason %q", message, status.LastError)
+	}
+
+	// Without the flag the check is reported as a plain failed check.
+	status.StaleRateLimited = false
+	if message := staleCheckMessage(status); strings.Contains(message, "github rate limit") {
+		t.Errorf("message = %q, wants no rate limit hint without the flag", message)
 	}
 }

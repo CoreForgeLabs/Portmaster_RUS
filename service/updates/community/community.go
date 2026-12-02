@@ -23,7 +23,6 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
-	"runtime"
 	"strings"
 	"sync"
 	"time"
@@ -66,8 +65,19 @@ const (
 	maxManifestSize    = 2 << 20   // 2 MiB
 	maxArtifactSize    = 256 << 20 // 256 MiB
 
-	// DefaultTimeout is the default timeout of a single operation.
+	// DefaultTimeout is the default budget of the short operations: the release
+	// check and the manifest. It must never cover an artifact download.
 	DefaultTimeout = 2 * time.Minute
+
+	// DefaultDownloadTimeout is the default budget of a single artifact
+	// download. The artifacts of a release are ~46 MB (44 MB core + 1.7 MB
+	// zip), which needs a sustained ~3 Mbit/s within two minutes - slower lines
+	// could not install an update at all. Twenty minutes cover ~0.3 Mbit/s.
+	DefaultDownloadTimeout = 20 * time.Minute
+
+	// maxRedirects is the number of redirects a download may follow. GitHub
+	// answers a release asset with a redirect to release-assets.githubusercontent.com.
+	maxRedirects = 10
 
 	// DefaultFallbackManifestURL is the stable manifest alias of the latest
 	// release. It is a plain asset download, not an API call, so it does not
@@ -110,8 +120,13 @@ type Config struct {
 	UserAgent string
 	// AllowedHosts limits the hosts update files may be downloaded from.
 	AllowedHosts []string
-	// Timeout is the timeout of a single operation.
+	// Timeout is the budget of a short operation: the release check and the
+	// manifest download.
 	Timeout time.Duration
+	// DownloadTimeout is the budget of a single artifact download. It is
+	// separate from Timeout, because an artifact is tens of megabytes and a slow
+	// line must still be able to install the update.
+	DownloadTimeout time.Duration
 	// HTTPClient may be set to use a custom HTTP client.
 	HTTPClient *http.Client
 }
@@ -120,16 +135,11 @@ var (
 	configLock sync.Mutex
 	config     Config
 
-	// httpClient is the shared client used when Config.HTTPClient is not set.
-	httpClient = &http.Client{
-		Timeout: DefaultTimeout,
-		CheckRedirect: func(req *http.Request, via []*http.Request) error {
-			if len(via) >= 10 {
-				return errors.New("stopped after 10 redirects")
-			}
-			return nil
-		},
-	}
+	// sharedTransport is the transport of the default clients. It carries no
+	// overall timeout: every request has a deadline in its context, and an
+	// http.Client.Timeout would also cover the body - which is exactly how a
+	// slow but working download used to fail.
+	sharedTransport = newSharedTransport()
 
 	statusLock sync.Mutex
 	lastStatus *Status
@@ -156,12 +166,13 @@ func Configure(cfg Config) error {
 	if cfg.Timeout <= 0 {
 		cfg.Timeout = DefaultTimeout
 	}
-	if cfg.BackupDir == "" {
-		cfg.BackupDir = defaultBackupDir()
+	if cfg.DownloadTimeout <= 0 {
+		cfg.DownloadTimeout = DefaultDownloadTimeout
 	}
-	if cfg.BackupDir == "" {
-		return errors.New("community updates: no backup directory available")
-	}
+	// The backup directory has exactly one source: the caller. Deriving a
+	// default here as well (C:\ProgramData\Portmaster\ru-backup) would be a
+	// second source of truth about where the rollback files live, so a missing
+	// directory is reported by Install - the only operation that needs one.
 
 	configLock.Lock()
 	config = cfg
@@ -178,15 +189,6 @@ func CurrentConfig() Config {
 	cfg := config
 	cfg.AllowedHosts = append([]string(nil), cfg.AllowedHosts...)
 	return cfg
-}
-
-func defaultBackupDir() string {
-	if runtime.GOOS == "windows" {
-		if programData := os.Getenv("ProgramData"); programData != "" {
-			return filepath.Join(programData, "Portmaster", DefaultBackupDirName)
-		}
-	}
-	return filepath.Join(os.TempDir(), "portmaster-ru-backup")
 }
 
 // Release is a GitHub release.
@@ -240,6 +242,10 @@ type Status struct {
 	// LastError is the human readable reason why this answer is stale. It is
 	// empty for a fresh answer.
 	LastError string `json:"lastError,omitempty"`
+	// StaleRateLimited tells why the answer is stale: the GitHub API quota of
+	// this address is exhausted. It is a field and not a substring of LastError,
+	// so that rewording the message cannot silently change the behaviour.
+	StaleRateLimited bool `json:"staleRateLimited,omitempty"`
 }
 
 // CurrentStatus returns the last known state of the community channel without
@@ -314,6 +320,7 @@ func checkWithConfig(ctx context.Context, channel string, cfg Config) (*Status, 
 		Stale:            fetched.stale,
 		CheckedAt:        fetched.checkedAt,
 		LastError:        fetched.lastError,
+		StaleRateLimited: fetched.rateLimited,
 	}
 
 	// Compare with the running version. A build without a parseable version
@@ -350,20 +357,54 @@ func checkWithConfig(ctx context.Context, channel string, cfg Config) (*Status, 
 }
 
 // findManifestAsset returns the URL of the release manifest.
+//
+// The publisher uploads the same manifest under three names
+// (scripts/publish-release.ps1): "manifest-<upstream version>.json",
+// the stable alias "manifest.json" and "channel-<channel>.json". The version in
+// the first name is the upstream version ("2.2.9"), not the release tag with the
+// RUS revision ("v2.2.9-r11"): looking the asset up by tag never matched, which
+// made the installer depend on the alias.
+//
+// The names are tried in exactly that order. "manifest-<tag>.json" is kept as a
+// legacy fallback for releases of an older publisher, and any "manifest-*.json"
+// is the last resort before giving up.
 func findManifestAsset(release *Release) string {
-	versionedName := "manifest-" + strings.TrimPrefix(release.TagName, "v") + ".json"
-	fallback := ""
+	if release == nil {
+		return ""
+	}
 
-	for _, asset := range release.Assets {
-		switch {
-		case strings.EqualFold(asset.Name, versionedName):
-			return asset.URL
-		case fallback == "" && strings.EqualFold(asset.Name, "manifest.json"):
-			fallback = asset.URL
+	var versionName string
+	if version, err := ParseVersion(release.TagName); err == nil && version.Number != nil {
+		versionName = "manifest-" + version.Number.String() + ".json"
+	}
+	tagName := ""
+	if tag := strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(release.TagName), "v")); tag != "" {
+		tagName = "manifest-" + tag + ".json"
+	}
+
+	// First the exact names, in the documented order.
+	for _, name := range []string{versionName, "manifest.json", tagName} {
+		if name == "" {
+			continue
+		}
+		for _, asset := range release.Assets {
+			if strings.EqualFold(asset.Name, name) {
+				return asset.URL
+			}
 		}
 	}
 
-	return fallback
+	// Then the channel document of the release, then any other manifest.
+	for _, prefix := range []string{"channel-", "manifest-"} {
+		for _, asset := range release.Assets {
+			name := strings.ToLower(asset.Name)
+			if strings.HasPrefix(name, prefix) && strings.HasSuffix(name, ".json") {
+				return asset.URL
+			}
+		}
+	}
+
+	return ""
 }
 
 // fetchResult is the outcome of a release query: the release document plus the
@@ -379,6 +420,9 @@ type fetchResult struct {
 	checkedAt time.Time
 	// lastError is the human readable reason of a stale answer.
 	lastError string
+	// rateLimited reports that the answer is stale because the GitHub API quota
+	// of this address is exhausted.
+	rateLimited bool
 }
 
 // fetchRelease returns the latest release document.
@@ -426,10 +470,11 @@ func fetchRelease(ctx context.Context, cfg Config) (*fetchResult, error) {
 					statusErr.statusCode, fallback.TagName,
 				)
 				return &fetchResult{
-					release:   fallback,
-					stale:     true,
-					checkedAt: time.Now().UTC(),
-					lastError: staleReason(err),
+					release:     fallback,
+					stale:       true,
+					checkedAt:   time.Now().UTC(),
+					lastError:   staleReason(err),
+					rateLimited: true,
 				}, nil
 			} else {
 				log.Infof("community updates: fallback manifest failed too: %s", fallbackErr)
@@ -485,11 +530,19 @@ func cachedReleaseAnswer(cache *releaseCacheFile, fetchErr error) *fetchResult {
 	)
 
 	return &fetchResult{
-		release:   cached,
-		stale:     true,
-		checkedAt: fetchedAt,
-		lastError: reason,
+		release:     cached,
+		stale:       true,
+		checkedAt:   fetchedAt,
+		lastError:   reason,
+		rateLimited: isRateLimitError(fetchErr),
 	}
+}
+
+// isRateLimitError reports whether the failed check failed because of the GitHub
+// API quota of this address.
+func isRateLimitError(err error) bool {
+	var statusErr *apiStatusError
+	return errors.As(err, &statusErr) && statusErr.rateLimited
 }
 
 // staleReason turns the error of a failed check into one human readable line for
@@ -602,11 +655,44 @@ func readErrorBody(body io.Reader) string {
 	return strings.TrimSpace(string(data))
 }
 
+// client returns the HTTP client of this configuration.
+//
+// Without an explicit client every call gets a fresh http.Client over the one
+// shared transport: the redirect policy depends on the allowed hosts of the
+// configuration, and the host allow list must hold for redirect targets too -
+// otherwise one 302 from an allowed host is enough to leave the list.
 func (cfg Config) client() *http.Client {
 	if cfg.HTTPClient != nil {
 		return cfg.HTTPClient
 	}
-	return httpClient
+	return &http.Client{
+		Transport:     sharedTransport,
+		CheckRedirect: redirectPolicy(cfg.AllowedHosts),
+	}
+}
+
+// newSharedTransport builds the transport of the default client.
+func newSharedTransport() http.RoundTripper {
+	base, ok := http.DefaultTransport.(*http.Transport)
+	if !ok {
+		return http.DefaultTransport
+	}
+
+	transport := base.Clone()
+	// Bound the part that must always be fast, without bounding the body.
+	transport.ResponseHeaderTimeout = DefaultTimeout
+	return transport
+}
+
+// redirectPolicy refuses a redirect that leaves the allow list of the
+// configuration or that downgrades to plain HTTP.
+func redirectPolicy(allowedHosts []string) func(req *http.Request, via []*http.Request) error {
+	return func(req *http.Request, via []*http.Request) error {
+		if len(via) >= maxRedirects {
+			return fmt.Errorf("%w: stopped after %d redirects", ErrInvalidDownloadURL, maxRedirects)
+		}
+		return validateDownloadURL(req.URL.String(), allowedHosts)
+	}
 }
 
 func isLoopbackHost(host string) bool {

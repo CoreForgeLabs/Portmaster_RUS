@@ -5,7 +5,6 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
-	"strings"
 	"time"
 
 	"github.com/safing/portmaster/base/api"
@@ -172,8 +171,10 @@ func staleCheckMessage(status *community.Status) string {
 		checked = status.CheckedAt.UTC().Format(time.RFC3339)
 	}
 
+	// The reason is a field of the status, not a substring of the message: the
+	// wording of LastError may change without changing what this means.
 	reason := "check failed"
-	if strings.Contains(strings.ToLower(status.LastError), "rate limit") {
+	if status.StaleRateLimited {
 		reason = "github rate limit"
 	}
 
@@ -204,6 +205,15 @@ func communityAPIError(err error) error {
 		return api.ErrorWithStatus(err, http.StatusBadRequest)
 	case errors.Is(err, community.ErrNothingToInstall):
 		return api.ErrorWithStatus(err, http.StatusConflict)
+	case errors.Is(err, community.ErrInstallInProgress):
+		// Another installation is running in this process. The caller has to
+		// wait for it instead of racing with it.
+		return api.ErrorWithStatus(err, http.StatusConflict)
+	case errors.Is(err, community.ErrStaleRelease):
+		// The release could not be confirmed (GitHub rate limit, no network) and
+		// installing the last known release could install a version other than
+		// the one the UI showed. Retrying later can work, so this is 503.
+		return api.ErrorWithStatus(err, http.StatusServiceUnavailable)
 	case errors.Is(err, community.ErrRateLimited):
 		// The GitHub quota of this address is exhausted and nothing is cached to
 		// show instead. Retrying later can work, so this is 503, not 500.
