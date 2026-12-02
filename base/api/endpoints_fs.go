@@ -7,6 +7,8 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+
+	"github.com/safing/portmaster/base/config"
 )
 
 // maxDirListingEntries limits the number of directories returned per request,
@@ -25,8 +27,27 @@ type DirListing struct {
 	Parent string     `json:"parent,omitempty"`
 	Dirs   []DirEntry `json:"dirs"`
 	// Truncated is true when the directory has more entries than are returned.
-	Truncated bool   `json:"truncated,omitempty"`
-	Error     string `json:"error,omitempty"`
+	Truncated bool `json:"truncated,omitempty"`
+
+	// Error is the human readable reason of a failed listing. It is kept for
+	// older clients, which only know this field.
+	Error string `json:"error,omitempty"`
+
+	// Code is the stable, machine readable code of the error class. The user
+	// interface translates it and only falls back to Error for unknown codes,
+	// so that the English text of the core is never shown to the user.
+	Code config.ValidationErrorCode `json:"code,omitempty"`
+
+	// Params are the parameters of the code, currently the requested path.
+	Params map[string]string `json:"params,omitempty"`
+}
+
+// setError marks the listing as failed, with a human readable message and the
+// stable code of the error class.
+func (listing *DirListing) setError(code config.ValidationErrorCode, message, path string) {
+	listing.Error = message
+	listing.Code = code
+	listing.Params = map[string]string{config.ParamPath: path}
 }
 
 func registerFSEndpoints() error {
@@ -60,7 +81,7 @@ func listDirectories(w http.ResponseWriter, r *http.Request) {
 	listing.Path = clean
 
 	if !filepath.IsAbs(clean) {
-		listing.Error = "path is not absolute: " + requested
+		listing.setError(config.CodeNotAbsolute, "path is not absolute: "+requested, requested)
 		writeDirListing(w, listing)
 		return
 	}
@@ -70,19 +91,23 @@ func listDirectories(w http.ResponseWriter, r *http.Request) {
 	// every entry again would double the number of disk accesses.
 	st, err := os.Stat(clean)
 	switch {
+	case os.IsNotExist(err):
+		listing.setError(config.CodeNotExists, "cannot access path "+clean+": "+err.Error(), clean)
+		writeDirListing(w, listing)
+		return
 	case err != nil:
-		listing.Error = "cannot access path " + clean + ": " + err.Error()
+		listing.setError(config.CodeCannotAccess, "cannot access path "+clean+": "+err.Error(), clean)
 		writeDirListing(w, listing)
 		return
 	case !st.IsDir():
-		listing.Error = "path is not a directory: " + clean
+		listing.setError(config.CodeNotDir, "path is not a directory: "+clean, clean)
 		writeDirListing(w, listing)
 		return
 	}
 
 	entries, err := os.ReadDir(clean)
 	if err != nil {
-		listing.Error = "cannot read directory " + clean + ": " + err.Error()
+		listing.setError(config.CodeCannotAccess, "cannot read directory "+clean+": "+err.Error(), clean)
 		writeDirListing(w, listing)
 		return
 	}

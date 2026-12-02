@@ -1,13 +1,9 @@
 package config
 
 import (
-	"encoding/json"
-	"errors"
 	"fmt"
-	"io/fs"
 	"os"
 	"path/filepath"
-	"strings"
 )
 
 // ApplyRepairedConfigValue stores a value that was produced by a startup repair
@@ -19,10 +15,10 @@ import (
 //     normalized and checked the value, and running the full validation would
 //     touch the filesystem again, which may block for many seconds on an
 //     unavailable network path while the service is starting;
-//   - does not let SaveConfig rewrite the whole configuration file. Only the
-//     node of the given option is patched, so values that failed to load and
-//     keys that this version does not know are preserved. SaveConfig only writes
-//     the active values and would silently drop all of them.
+//   - patches only the node of the given option instead of saving the whole
+//     configuration, so values that failed to load and keys that this version
+//     does not know are preserved. SaveConfig merges its changes in the same
+//     way, but a repair must not wait for the next save.
 //
 // The value is still type checked against the option, so a repair cannot store a
 // value of the wrong type. Callers must pass an already validated value.
@@ -80,36 +76,11 @@ func patchConfigFileValue(key string, value any) error {
 		return nil
 	}
 
-	tree := make(map[string]interface{})
-
-	data, err := os.ReadFile(configFilePath)
-	switch {
-	case err == nil:
-		if len(strings.TrimSpace(string(data))) > 0 {
-			if unmarshalErr := json.Unmarshal(data, &tree); unmarshalErr != nil {
-				return fmt.Errorf("config: failed to parse %s, not patching it: %w", configFilePath, unmarshalErr)
-			}
-		}
-	case errors.Is(err, fs.ErrNotExist):
-		// The configuration file does not exist yet; write a minimal one.
-	case err != nil:
-		return fmt.Errorf("config: failed to read %s: %w", configFilePath, err)
-	}
-
-	if tree == nil {
-		tree = make(map[string]interface{})
-	}
-
-	// Set only the requested node, keeping every other key as it was read.
-	PutValueIntoHierarchicalConfig(tree, key, value)
-
-	data, err = json.MarshalIndent(tree, "", "  ")
+	err := mergeConfigFileChanges(configFileChanges{
+		values: map[string]interface{}{key: value},
+	})
 	if err != nil {
-		return fmt.Errorf("config: failed to serialize the patched configuration: %w", err)
-	}
-
-	if err := writeFileAtomically(configFilePath, data, 0o600); err != nil {
-		return fmt.Errorf("config: failed to write %s: %w", configFilePath, err)
+		return fmt.Errorf("config: failed to patch %s: %w", configFilePath, err)
 	}
 
 	return nil

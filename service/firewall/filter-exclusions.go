@@ -45,6 +45,10 @@ const pathMatchingIsCaseInsensitive = runtime.GOOS == "windows"
 
 // Errors returned by normalizeExcludedPath. They are wrapped with the position
 // of the offending entry before they are reported to the user.
+//
+// Every rejection is additionally carried by a stable, machine readable code
+// (see base/config/errcode.go), so that the user interface can show a
+// translated message instead of the English text of the core.
 var (
 	errExcludePathEmpty   = errors.New("path is empty")
 	errExcludePathNotAbs  = errors.New("path is not absolute")
@@ -222,17 +226,21 @@ func normalizeExcludePaths(paths []string) []string {
 func normalizeExcludedPath(path string) (string, error) {
 	trimmed := strings.TrimSpace(path)
 	if trimmed == "" {
-		return "", errExcludePathEmpty
+		return "", config.WrapCodedValidationError(config.CodeEmpty, nil, errExcludePathEmpty)
 	}
 	if strings.ContainsRune(trimmed, 0) {
-		return "", errors.New("path contains a NUL character")
+		// The path itself is not passed as a parameter: it contains a NUL
+		// character, which must never end up in a message that is sent over the
+		// API. The entry number is added by the caller.
+		return "", config.NewCodedValidationError(config.CodeInvalidChars, nil, "path contains a NUL character")
 	}
 
 	// Long path prefixed paths are absolute, too; the check has to happen before
 	// the prefix is removed, so that a device path is not mistaken for a
 	// relative path.
 	if !filepath.IsAbs(trimmed) {
-		return "", errExcludePathNotAbs
+		return "", config.WrapCodedValidationError(config.CodeNotAbsolute,
+			map[string]string{config.ParamPath: trimmed}, errExcludePathNotAbs)
 	}
 
 	// Clean before removing the long path prefix: filepath.Clean treats a device
@@ -242,7 +250,7 @@ func normalizeExcludedPath(path string) (string, error) {
 	cleaned := filepath.Clean(trimmed)
 	cleaned = stripLongPathPrefix(cleaned)
 	if cleaned == "" || cleaned == "." {
-		return "", errExcludePathEmpty
+		return "", config.WrapCodedValidationError(config.CodeEmpty, nil, errExcludePathEmpty)
 	}
 
 	// Without the long path prefix the Win32 API silently drops trailing dots
@@ -251,7 +259,7 @@ func normalizeExcludedPath(path string) (string, error) {
 	if !havingLongPathPrefix {
 		cleaned = trimWindowsTrailingDotsAndSpaces(cleaned)
 		if cleaned == "" || cleaned == "." {
-			return "", errExcludePathEmpty
+			return "", config.WrapCodedValidationError(config.CodeEmpty, nil, errExcludePathEmpty)
 		}
 	}
 
@@ -260,7 +268,7 @@ func normalizeExcludedPath(path string) (string, error) {
 	if !isExcludedPathRoot(cleaned) {
 		cleaned = strings.TrimRight(cleaned, "/\\")
 		if cleaned == "" {
-			return "", errExcludePathEmpty
+			return "", config.WrapCodedValidationError(config.CodeEmpty, nil, errExcludePathEmpty)
 		}
 	}
 
@@ -268,7 +276,11 @@ func normalizeExcludedPath(path string) (string, error) {
 	// the error message promises; a byte limit would reject long Cyrillic or CJK
 	// paths that Windows handles without a problem.
 	if utf8.RuneCountInString(cleaned) > maxExcludePathLength {
-		return "", errExcludePathTooLong
+		return "", config.WrapCodedValidationError(config.CodeTooLong,
+			map[string]string{
+				config.ParamPath:  cleaned,
+				config.ParamLimit: fmt.Sprint(maxExcludePathLength),
+			}, errExcludePathTooLong)
 	}
 
 	return cleaned, nil
@@ -342,6 +354,35 @@ func trimWindowsTrailingDotsAndSpaces(path string) string {
 	return filepath.Clean(trimmed)
 }
 
+// excludePathEntryError adds the number of the rejected entry to the parameters
+// of a coded error, so that the user interface can point at the offending row of
+// the list without parsing the message.
+func excludePathEntryError(pos int, err error) error {
+	code, params, ok := config.ExtractValidationCode(err)
+	if !ok {
+		// Not a coded error: there is nothing to add.
+		return err
+	}
+
+	merged := make(map[string]string, len(params)+1)
+	for name, value := range params {
+		merged[name] = value
+	}
+	merged[config.ParamEntry] = fmt.Sprint(pos + 1)
+
+	return config.WrapCodedValidationError(code, merged, err)
+}
+
+// excludePathErrorParams returns the parameters of a machine readable
+// validation error for the entry at the given position. The position is one
+// based, exactly like in the message of the error.
+func excludePathErrorParams(pos int, path string) map[string]string {
+	return map[string]string{
+		config.ParamEntry: fmt.Sprint(pos + 1),
+		config.ParamPath:  path,
+	}
+}
+
 // validateExcludePaths checks the configured list of excluded folders. Every
 // non-empty entry must be an absolute path that points to an existing folder,
 // the number of entries and the length of a single entry are limited.
@@ -368,17 +409,21 @@ func validateExcludePaths(value interface{}) error {
 		}
 		entries++
 		if entries > maxExcludePathsEntries {
-			return fmt.Errorf("too many folders: at most %d folders may be excluded", maxExcludePathsEntries)
+			return config.NewCodedValidationError(config.CodeTooMany,
+				map[string]string{config.ParamLimit: fmt.Sprint(maxExcludePathsEntries)},
+				"too many folders: at most %d folders may be excluded", maxExcludePathsEntries)
 		}
 
 		normalized, err := normalizeExcludedPath(entry)
 		if err != nil {
-			return fmt.Errorf("entry #%d (%q): %w", pos+1, entry, err)
+			return fmt.Errorf("entry #%d (%q): %w", pos+1, entry, excludePathEntryError(pos, err))
 		}
 
 		// Filesystem roots may be excluded, but only if this is enabled.
 		if !allowRootExclusions && isExcludedPathRoot(normalized) {
-			return fmt.Errorf("entry #%d (%q): filesystem roots cannot be excluded, please use a directory instead", pos+1, entry)
+			return fmt.Errorf("entry #%d (%q): %w", pos+1, entry,
+				config.NewCodedValidationError(config.CodeIsRoot, excludePathErrorParams(pos, entry),
+					"filesystem roots cannot be excluded, please use a directory instead"))
 		}
 
 		// Never touch the filesystem while the configuration is loaded: an
@@ -390,11 +435,17 @@ func validateExcludePaths(value interface{}) error {
 		info, statErr := os.Stat(normalized)
 		switch {
 		case os.IsNotExist(statErr):
-			return fmt.Errorf("entry #%d (%q): folder does not exist", pos+1, normalized)
+			return fmt.Errorf("entry #%d (%q): %w", pos+1, normalized,
+				config.NewCodedValidationError(config.CodeNotExists, excludePathErrorParams(pos, normalized),
+					"folder does not exist"))
 		case statErr != nil:
-			return fmt.Errorf("entry #%d (%q): cannot access folder: %v", pos+1, normalized, statErr)
+			return fmt.Errorf("entry #%d (%q): %w", pos+1, normalized,
+				config.NewCodedValidationError(config.CodeCannotAccess, excludePathErrorParams(pos, normalized),
+					"cannot access folder: %v", statErr))
 		case !info.IsDir():
-			return fmt.Errorf("entry #%d (%q): path is a file, not a folder", pos+1, normalized)
+			return fmt.Errorf("entry #%d (%q): %w", pos+1, normalized,
+				config.NewCodedValidationError(config.CodeNotDir, excludePathErrorParams(pos, normalized),
+					"path is a file, not a folder"))
 		}
 	}
 

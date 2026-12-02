@@ -80,6 +80,13 @@ func ReplaceConfig(newValues map[string]interface{}) (validationErrors []*Valida
 	optionsLock.RLock()
 	defer optionsLock.RUnlock()
 
+	// Values that are read from the configuration file are not a change: the file
+	// already is their source. Only changes that are made at runtime have to be
+	// written back to the file.
+	trackChanges := !IsConfigLoading()
+
+	var changedKeys, deletedKeys []string
+
 	for key, option := range options {
 		newValue, ok := newValues[key]
 
@@ -87,6 +94,7 @@ func ReplaceConfig(newValues map[string]interface{}) (validationErrors []*Valida
 			option.Lock()
 			defer option.Unlock()
 
+			previousValue := option.activeValue
 			option.activeValue = nil
 			if ok {
 				newValue = migrateValue(option, newValue)
@@ -97,12 +105,30 @@ func ReplaceConfig(newValues map[string]interface{}) (validationErrors []*Valida
 					validationErrors = append(validationErrors, err)
 				}
 			}
+
+			// Remember the keys that actually changed, so that SaveConfig only
+			// touches those nodes of the configuration file.
+			if trackChanges && !configValuesEqual(previousValue, option.activeValue) {
+				if option.activeValue == nil {
+					deletedKeys = append(deletedKeys, key)
+				} else {
+					changedKeys = append(changedKeys, key)
+				}
+			}
+
 			handleOptionUpdate(option, true)
 
 			if option.RequiresRestart {
 				requiresRestart = true
 			}
 		}()
+	}
+
+	for _, key := range changedKeys {
+		markConfigKeyChanged(key)
+	}
+	for _, key := range deletedKeys {
+		markConfigKeyDeleted(key)
 	}
 
 	signalChanges()
@@ -160,6 +186,7 @@ func setConfigOption(key string, value any, push bool) (err error) {
 	}
 
 	option.Lock()
+	isDelete := value == nil
 	if value == nil {
 		option.activeValue = nil
 	} else {
@@ -182,6 +209,14 @@ func setConfigOption(key string, value any, push bool) (err error) {
 
 	if err != nil {
 		return err
+	}
+
+	if isDelete {
+		// Remember the deletion, so that the node is removed from the file on disk
+		// instead of simply being forgotten.
+		markConfigKeyDeleted(key)
+	} else {
+		markConfigKeyChanged(key)
 	}
 
 	// finalize change, activate triggers

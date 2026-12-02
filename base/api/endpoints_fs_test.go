@@ -11,6 +11,8 @@ import (
 	"runtime"
 	"strings"
 	"testing"
+
+	"github.com/safing/portmaster/base/config"
 )
 
 // callListDirectories calls the directory listing endpoint directly, which
@@ -178,6 +180,84 @@ func TestListDirectoriesErrorsMentionPath(t *testing.T) {
 	}
 	if !strings.Contains(listing.Error, "relative/folder") {
 		t.Errorf("error = %q, want it to contain the requested path", listing.Error)
+	}
+}
+
+// TestListDirectoriesErrorCodes verifies that every error of the endpoint sends
+// the stable code of its error class, so that the user interface can translate
+// the message instead of showing the English text of the core.
+func TestListDirectoriesErrorCodes(t *testing.T) {
+	t.Parallel()
+
+	directory := t.TempDir()
+
+	file := filepath.Join(directory, "notes.txt")
+	if err := os.WriteFile(file, []byte("x"), 0o600); err != nil {
+		t.Fatalf("failed to create the test file: %v", err)
+	}
+
+	for _, test := range []struct {
+		name    string
+		path    string
+		code    config.ValidationErrorCode
+		wantErr string
+	}{
+		{
+			name:    "missing folder",
+			path:    filepath.Join(directory, "missing"),
+			code:    config.CodeNotExists,
+			wantErr: "cannot access path",
+		},
+		{
+			name:    "file instead of a folder",
+			path:    file,
+			code:    config.CodeNotDir,
+			wantErr: "not a directory",
+		},
+		{
+			name:    "relative path",
+			path:    "relative/folder",
+			code:    config.CodeNotAbsolute,
+			wantErr: "not absolute",
+		},
+	} {
+		test := test
+		t.Run(test.name, func(t *testing.T) {
+			t.Parallel()
+
+			listing := callListDirectories(t, test.path)
+			if listing.Code != test.code {
+				t.Errorf("code = %q, want %q", listing.Code, test.code)
+			}
+			if got := listing.Params[config.ParamPath]; got == "" {
+				t.Errorf("params = %v, want the requested path", listing.Params)
+			}
+			// The plain message is kept for older clients, only the code is new.
+			if !strings.Contains(listing.Error, test.wantErr) {
+				t.Errorf("error = %q, want it to contain %q", listing.Error, test.wantErr)
+			}
+		})
+	}
+}
+
+// TestListDirectoriesWithoutErrorHasNoCode verifies that a successful listing
+// does not send a code or parameters, so that the user interface does not try
+// to translate anything.
+func TestListDirectoriesWithoutErrorHasNoCode(t *testing.T) {
+	t.Parallel()
+
+	directory := t.TempDir()
+	mustMkdir(t, filepath.Join(directory, "folder"))
+
+	listing := callListDirectories(t, directory)
+	if listing.Code != "" {
+		t.Errorf("code = %q, want no code", listing.Code)
+	}
+	if len(listing.Params) != 0 {
+		t.Errorf("params = %v, want no parameters", listing.Params)
+	}
+	if listing.Error != "" {
+		t.Errorf("error = %q, want no error", listing.Error)
 	}
 }
 

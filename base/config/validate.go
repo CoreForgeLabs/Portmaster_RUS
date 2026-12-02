@@ -101,10 +101,7 @@ func validateValueWithoutValidationFunc(option *Option, value interface{}) (*val
 func validateValueWithOptions(option *Option, value interface{}, runValidationFunc bool) (*valueCache, *ValidationError) { //nolint:gocyclo
 	if option.OptType != OptTypeStringArray {
 		if err := isAllowedPossibleValue(option, value); err != nil {
-			return nil, &ValidationError{
-				Option: option.copyOrNil(),
-				Err:    err,
-			}
+			return nil, newValidationError(option, err)
 		}
 	}
 
@@ -223,10 +220,7 @@ func validateValueWithOptions(option *Option, value interface{}, runValidationFu
 			err = option.ValidationFunc(validated.boolVal)
 		}
 		if err != nil {
-			return nil, &ValidationError{
-				Option: option.copyOrNil(),
-				Err:    err,
-			}
+			return nil, newValidationError(option, err)
 		}
 	}
 
@@ -237,11 +231,52 @@ func validateValueWithOptions(option *Option, value interface{}, runValidationFu
 type ValidationError struct {
 	Option *Option
 	Err    error
+
+	// Code is the stable, machine readable code of the error class, for example
+	// "not-exists". It is empty if the validation function did not provide one,
+	// see CodedValidationError.
+	Code ValidationErrorCode `json:"code,omitempty"`
+
+	// Params are the parameters of the code, for example the rejected path.
+	Params map[string]string `json:"params,omitempty"`
 }
 
 // Error returns the formatted error.
+//
+// The message starts with the human readable reason and ends with the code tag
+// of the error, if it has a code (see EncodeValidationCodeTag). Clients that
+// only know the message keep working, clients that know the tag cut it off and
+// translate the code instead of showing the English text.
 func (ve *ValidationError) Error() string {
-	return fmt.Sprintf("validation of %s failed: %s", ve.Option.Key, ve.Err)
+	return fmt.Sprintf("validation of %s failed: %s", ve.Option.Key, ve.Err) +
+		EncodeValidationCodeTag(ve.Code, ve.Params)
+}
+
+// ValidationCode returns the machine readable code of the error class, so that
+// a ValidationError can be used wherever a ValidationCoder is expected.
+func (ve *ValidationError) ValidationCode() ValidationErrorCode {
+	return ve.Code
+}
+
+// ValidationParams returns the parameters of the code.
+func (ve *ValidationError) ValidationParams() map[string]string {
+	return copyValidationParams(ve.Params)
+}
+
+// newValidationError wraps the error of a validation function and copies the
+// machine readable code of the error, if the validation function provided one.
+func newValidationError(option *Option, err error) *ValidationError {
+	validationError := &ValidationError{
+		Option: option.copyOrNil(),
+		Err:    err,
+	}
+
+	if code, params, ok := ExtractValidationCode(err); ok {
+		validationError.Code = code
+		validationError.Params = params
+	}
+
+	return validationError
 }
 
 // Unwrap returns the wrapped error.

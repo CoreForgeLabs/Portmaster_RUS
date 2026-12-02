@@ -72,10 +72,24 @@ func loadConfig(requireValidConfig bool) error {
 	defer loadedConfigValidationErrorsLock.Unlock()
 	loadedConfigValidationErrors = validationErrors
 
+	// The file is the source of the loaded values now. Changes that were marked
+	// before the configuration was read must not be written back on top of it.
+	resetPendingConfigChanges()
+
 	return nil
 }
 
 // SaveConfig saves the current configuration to file.
+//
+// Saving is additive: the file on disk is read first and only the nodes of the
+// options whose active value changed since the last save are updated. A node that
+// is missing in the file is written as well, so that a lost or truncated file is
+// restored. Everything else stays as it is on disk, no matter whether it failed
+// to load, is unknown to this version or was added by hand. Options that were
+// explicitly deleted are removed from the file. The file is written atomically
+// (temporary file, fsync and rename), so a crash cannot leave a half written
+// configuration behind.
+//
 // It will acquire a read-lock on the global options registry
 // lock and must lock each option!
 func SaveConfig() error {
@@ -87,30 +101,73 @@ func SaveConfig() error {
 		return nil
 	}
 
-	// extract values
-	activeValues := make(map[string]interface{})
-	for key, option := range options {
-		// we cannot immedately unlock the option afger
-		// getData() because someone could lock and change it
-		// while we are marshaling the value (i.e. for string slices).
-		// We NEED to keep the option locks until we finsihed.
-		option.Lock()
-		defer option.Unlock()
+	// Serialize the read-modify-write cycle of the configuration file, so that
+	// two concurrent saves cannot drop each other's changes.
+	saveConfigFileLock.Lock()
+	defer saveConfigFileLock.Unlock()
 
-		if option.activeValue != nil {
-			activeValues[key] = option.activeValue.getData(option)
-		}
-	}
+	// Get the changes that were made in memory since the last save.
+	pendingChanges := takePendingConfigChangesSnapshot()
 
-	// convert to JSON
-	data, err := MapToJSON(activeValues)
+	// Read the file first: its content decides which nodes still have to be
+	// written and everything else is kept as it is.
+	tree, fileExists, err := loadConfigFileTree()
 	if err != nil {
 		log.Errorf("config: failed to save config: %s", err)
 		return err
 	}
 
-	// write file
-	return os.WriteFile(configFilePath, data, 0o0600)
+	// Collect the nodes that have to be written or removed.
+	changes := configFileChanges{
+		values: make(map[string]interface{}),
+	}
+	existingValues := Flatten(tree)
+	for key, option := range options {
+		change, isPending := pendingChanges[key]
+
+		if isPending && change.deleted {
+			changes.deleted = append(changes.deleted, key)
+			continue
+		}
+
+		if !isPending && fileExists {
+			// The value did not change in memory. Keep the node of the file, even
+			// if it differs from the active value, for example because it could not
+			// be loaded or because it was edited by hand.
+			if _, ok := existingValues[key]; ok {
+				continue
+			}
+		}
+
+		value, hasValue := activeConfigValue(option)
+		if !hasValue {
+			if isPending {
+				// The value was dropped in memory after it was marked for writing,
+				// so the file must not keep it either.
+				changes.deleted = append(changes.deleted, key)
+			}
+			continue
+		}
+		changes.values[key] = value
+	}
+
+	if changes.empty() && fileExists {
+		// There is nothing to do and the file is fine: leave it untouched, so that
+		// saving does not reformat the rest of the file without any need.
+		return nil
+	}
+
+	applyConfigFileChanges(tree, changes)
+
+	if err := writeConfigFileTree(tree); err != nil {
+		log.Errorf("config: failed to save config: %s", err)
+		return err
+	}
+
+	// The changes are on disk now and must not be written again.
+	dropSavedPendingConfigChanges(pendingChanges)
+
+	return nil
 }
 
 // JSONToMap parses and flattens a hierarchical json object.

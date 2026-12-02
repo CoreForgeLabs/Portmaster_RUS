@@ -279,6 +279,240 @@ func TestValidateExcludePaths(t *testing.T) {
 	}
 }
 
+// TestExcludePathsErrorCodes verifies that every rejected entry carries a
+// stable, machine readable code and its parameters, so that the user interface
+// can show a translated message instead of the English text of the core. The
+// English message itself must not change: older clients show it as it is.
+func TestExcludePathsErrorCodes(t *testing.T) {
+	tmp := t.TempDir()
+	folder := filepath.Join(tmp, "games")
+	mustMkdirAll(t, folder)
+	file := filepath.Join(tmp, "not-a-folder.exe")
+	mustWriteFile(t, file)
+
+	root := "/"
+	longPath := root + strings.Repeat("a", maxExcludePathLength)
+	if isWindows {
+		root = "C:\\"
+		longPath = "C:\\" + strings.Repeat("a", maxExcludePathLength)
+	}
+
+	tooMany := make([]string, maxExcludePathsEntries+1)
+	for i := range tooMany {
+		tooMany[i] = folder
+	}
+
+	missing := filepath.Join(tmp, "missing")
+	relative := filepath.Join("relative", "path")
+
+	for _, tc := range []struct {
+		name string
+		// value is the list that is validated.
+		value []string
+		// wantCode is the code that the error must carry.
+		wantCode config.ValidationErrorCode
+		// wantText is a part of the human readable message, which must stay.
+		wantText string
+		// wantPath is the path that the code must carry, if any.
+		wantPath string
+		// wantEntry is the entry number that the code must carry, if any.
+		wantEntry string
+		// wantLimit is the limit that the code must carry, if any.
+		wantLimit string
+	}{
+		{
+			name:      "missing folder",
+			value:     []string{missing},
+			wantCode:  config.CodeNotExists,
+			wantText:  "folder does not exist",
+			wantPath:  missing,
+			wantEntry: "1",
+		},
+		{
+			name:      "file instead of folder",
+			value:     []string{file},
+			wantCode:  config.CodeNotDir,
+			wantText:  "path is a file, not a folder",
+			wantPath:  file,
+			wantEntry: "1",
+		},
+		{
+			name:      "relative path",
+			value:     []string{relative},
+			wantCode:  config.CodeNotAbsolute,
+			wantText:  "path is not absolute",
+			wantPath:  relative,
+			wantEntry: "1",
+		},
+		{
+			name:      "filesystem root",
+			value:     []string{root},
+			wantCode:  config.CodeIsRoot,
+			wantText:  "filesystem roots cannot be excluded",
+			wantPath:  root,
+			wantEntry: "1",
+		},
+		{
+			name:      "too long path",
+			value:     []string{longPath},
+			wantCode:  config.CodeTooLong,
+			wantText:  "path is too long",
+			wantPath:  longPath,
+			wantLimit: fmt.Sprint(maxExcludePathLength),
+		},
+		{
+			name:      "too many entries",
+			value:     tooMany,
+			wantCode:  config.CodeTooMany,
+			wantText:  "too many folders",
+			wantLimit: fmt.Sprint(maxExcludePathsEntries),
+		},
+		{
+			name:      "second entry is reported",
+			value:     []string{folder, missing},
+			wantCode:  config.CodeNotExists,
+			wantText:  "folder does not exist",
+			wantPath:  missing,
+			wantEntry: "2",
+		},
+	} {
+		err := validateExcludePaths(tc.value)
+		if err == nil {
+			t.Errorf("%s: expected an error", tc.name)
+			continue
+		}
+
+		// The English message stays as it is.
+		if !strings.Contains(err.Error(), tc.wantText) {
+			t.Errorf("%s: error %q does not contain %q", tc.name, err, tc.wantText)
+		}
+
+		// The error carries the code and its parameters.
+		code, params, ok := config.ExtractValidationCode(err)
+		if !ok {
+			t.Errorf("%s: error %q has no code", tc.name, err)
+			continue
+		}
+		if code != tc.wantCode {
+			t.Errorf("%s: code = %q, want %q", tc.name, code, tc.wantCode)
+		}
+		if tc.wantPath != "" && params[config.ParamPath] != tc.wantPath {
+			t.Errorf("%s: path parameter = %q, want %q", tc.name, params[config.ParamPath], tc.wantPath)
+		}
+		if tc.wantEntry != "" && params[config.ParamEntry] != tc.wantEntry {
+			t.Errorf("%s: entry parameter = %q, want %q", tc.name, params[config.ParamEntry], tc.wantEntry)
+		}
+		if tc.wantLimit != "" && params[config.ParamLimit] != tc.wantLimit {
+			t.Errorf("%s: limit parameter = %q, want %q", tc.name, params[config.ParamLimit], tc.wantLimit)
+		}
+
+		// The code travels as a tag at the end of the message, which is the only
+		// place the WebSocket API has for it. The client cuts the tag off and
+		// translates the code, so the tag must survive a round trip.
+		tagged := err.Error() + config.EncodeValidationCodeTag(code, params)
+		text, parsedCode, parsedParams, taggedOK := config.SplitValidationCodeTag(tagged)
+		if !taggedOK {
+			t.Errorf("%s: the code tag of %q was not recognized", tc.name, tagged)
+			continue
+		}
+		if text != err.Error() {
+			t.Errorf("%s: the text without the tag = %q, want %q", tc.name, text, err.Error())
+		}
+		if parsedCode != tc.wantCode {
+			t.Errorf("%s: parsed code = %q, want %q", tc.name, parsedCode, tc.wantCode)
+		}
+		if len(parsedParams) != len(params) {
+			t.Errorf("%s: parsed parameters = %#v, want %#v", tc.name, parsedParams, params)
+		}
+	}
+
+	// Values that are not a list at all have no code: there is nothing to
+	// translate, the message stays as it was.
+	err := validateExcludePaths("not a list")
+	if err == nil {
+		t.Fatal("a string must not be accepted")
+	}
+	if _, _, ok := config.ExtractValidationCode(err); ok {
+		t.Errorf("error %q has a code, want none", err)
+	}
+}
+
+// TestNormalizeExcludedPathErrorCodes verifies the codes of the errors that are
+// returned while normalizing a single path.
+func TestNormalizeExcludedPathErrorCodes(t *testing.T) {
+	longPath := "/" + strings.Repeat("a", maxExcludePathLength)
+	if isWindows {
+		longPath = "C:\\" + strings.Repeat("a", maxExcludePathLength)
+	}
+
+	for _, tc := range []struct {
+		name      string
+		path      string
+		wantCode  config.ValidationErrorCode
+		wantText  string
+		wantLimit string
+		wantParam bool
+	}{
+		{
+			name:     "empty path",
+			path:     "   ",
+			wantCode: config.CodeEmpty,
+			wantText: "path is empty",
+		},
+		{
+			name:     "nul character",
+			path:     "/some/folder\x00",
+			wantCode: config.CodeInvalidChars,
+			wantText: "NUL",
+		},
+		{
+			name:      "relative path",
+			path:      "Games",
+			wantCode:  config.CodeNotAbsolute,
+			wantText:  "path is not absolute",
+			wantParam: true,
+		},
+		{
+			name:      "too long path",
+			path:      longPath,
+			wantCode:  config.CodeTooLong,
+			wantText:  "path is too long",
+			wantLimit: fmt.Sprint(maxExcludePathLength),
+		},
+	} {
+		_, err := normalizeExcludedPath(tc.path)
+		if err == nil {
+			t.Errorf("%s: expected an error", tc.name)
+			continue
+		}
+		if !strings.Contains(err.Error(), tc.wantText) {
+			t.Errorf("%s: error %q does not contain %q", tc.name, err, tc.wantText)
+		}
+
+		code, params, ok := config.ExtractValidationCode(err)
+		if !ok {
+			t.Errorf("%s: error %q has no code", tc.name, err)
+			continue
+		}
+		if code != tc.wantCode {
+			t.Errorf("%s: code = %q, want %q", tc.name, code, tc.wantCode)
+		}
+		if tc.wantLimit != "" && params[config.ParamLimit] != tc.wantLimit {
+			t.Errorf("%s: limit parameter = %q, want %q", tc.name, params[config.ParamLimit], tc.wantLimit)
+		}
+		if tc.wantParam && params[config.ParamPath] == "" {
+			t.Errorf("%s: the path parameter is missing: %#v", tc.name, params)
+		}
+		if tc.wantCode == config.CodeInvalidChars {
+			// A path with a NUL character must never become a parameter: it would
+			// end up in a message that is sent over the API.
+			if _, hasPath := params[config.ParamPath]; hasPath {
+				t.Errorf("%s: the invalid path was passed as a parameter: %#v", tc.name, params)
+			}
+		}
+	}
+}
+
 // TestIsExcludedProcessPath tests the matching of process paths against the
 // exclusion list, including nested folders and folders with a similar prefix.
 func TestIsExcludedProcessPath(t *testing.T) {
