@@ -2,13 +2,13 @@
 
 Русский интерфейс [Portmaster](https://github.com/safing/portmaster) (приватный фаервол / privacy suite для Windows и Linux), собранный из официальных исходников. Это не отдельное приложение: репозиторий содержит форк апстрима с наложенной локализацией UI и ядра.
 
-Актуальное состояние: 22 языка в реестре, у каждого есть словарь, многоязычный UI перенесён на **upstream v2.2.9**. Текущая опубликованная сборка — **v2.2.9-r11** ([Releases](https://github.com/CoreForgeLabs/Portmaster_RUS/releases/tag/v2.2.9-r11); тег стоит на том коммите, из которого собраны артефакты, — `ca319f13`), исходный коммит локализации `5393d7e` был сделан на **v2.1.7** и перенесён на новую версию (см. [docs/UPDATE-2.2.9.md](docs/UPDATE-2.2.9.md)).
+Актуальное состояние: 22 языка в реестре, у каждого есть словарь, многоязычный UI перенесён на **upstream v2.2.9**. Текущая опубликованная сборка — **v2.2.9-r12** ([Releases](https://github.com/CoreForgeLabs/Portmaster_RUS/releases/tag/v2.2.9-r12); тег стоит на том коммите, из которого собраны артефакты, — `599acd67`), исходный коммит локализации `5393d7e` был сделан на **v2.1.7** и перенесён на новую версию (см. [docs/UPDATE-2.2.9.md](docs/UPDATE-2.2.9.md)).
 
 ## Что переведено
 
 | Слой | Файлы | Состояние |
 |---|---|---|
-| UI (Angular) | [assets/data/i18n/ru.json](assets/data/i18n/ru.json) | 1167 ключей, 28 групп; русский — 99%. Словари остальных 21 языка лежат рядом, см. [«Языки интерфейса»](#языки-интерфейса) |
+| UI (Angular) | [assets/data/i18n/ru.json](assets/data/i18n/ru.json) | 1188 ключей, 28 групп; русский — 99%. Словари остальных 21 языка лежат рядом, см. [«Языки интерфейса»](#языки-интерфейса) |
 | Контекстные подсказки (help texts) | [desktop/angular/src/i18n/helptexts.ru.yaml](desktop/angular/src/i18n/helptexts.ru.yaml) | отдельный YAML, подключается импортом |
 | Имена/описания настроек ядра | [base/i18n/translations/ru.json](base/i18n/translations/ru.json) | 79 опций: имена и описания переведены для всех 79 (включая `core/updateChannel`), категории — 65 записей (15 категорий) |
 | Настройки фильтра | [service/firewall/config.go](service/firewall/config.go) | русский текст жёстко вписан в код (см. «Ограничения») |
@@ -17,7 +17,7 @@
 
 Интерфейс переключается между языками без пересборки и без правок кода: список языков — это сгенерированный реестр [assets/data/i18n/languages.json](assets/data/i18n/languages.json), а словари — обычные JSON в [assets/data/i18n/](assets/data/i18n/). Селектор языка — в шапке страницы настроек (и в навигации).
 
-В реестре **22 языка**, у каждого есть словарь. Покрытие ниже посчитано [scripts/verify-i18n.mjs](scripts/verify-i18n.mjs) от **1167 ключей** `en.json` (снимок на 01.12.2026):
+В реестре **22 языка**, у каждого есть словарь. Покрытие ниже посчитано [scripts/verify-i18n.mjs](scripts/verify-i18n.mjs) от **1188 ключей** `en.json` (снимок на 02.12.2026):
 
 | Код | Язык | Направление | Покрытие |
 |---|---|---|---|
@@ -122,7 +122,7 @@
 
 ### UI (Angular 16 + ngx-translate)
 
-* Словари: [assets/data/i18n/](assets/data/i18n/) — по файлу на язык (`en.json` — эталон, 1167 ключей, 28 групп; вложенные ключи вида `common.save`, `monitor.splitTunnel`).
+* Словари: [assets/data/i18n/](assets/data/i18n/) — по файлу на язык (`en.json` — эталон, 1188 ключей, 28 групп; вложенные ключи вида `common.save`, `monitor.splitTunnel`).
 * Загрузчик — `TranslateHttpLoader` в [app.module.ts](desktop/angular/src/app/app.module.ts), префикс `./assets/i18n/`, суффикс `.json`. В собранном UI это пути `assets/i18n/<код>.json` внутри `portmaster.zip` плюс `assets/i18n/languages.json` — реестр языков, который генерирует `scripts/gen-language-index.mjs` при сборке.
 * Выбор языка — [locale.service.ts](desktop/angular/src/app/services/locale.service.ts): читает реестр, сохраняет выбор в `localStorage` под ключом `portmaster-language`, иначе берёт язык браузера, иначе `en`; выставляет `document.documentElement.lang` и `dir` для языков справа налево.
 * Локали Angular (даты, числа) — [angular-locales.ts](desktop/angular/src/app/shared/i18n/angular-locales.ts): 23 статических импорта, выбор по коду языка.
@@ -225,7 +225,7 @@ go build ./cmds/portmaster-core        # из корня репозитория
 6. Проверить установленное одной командой:
 
    ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\verify-install.ps1 -ExpectVersion 2.2.9-r11
+   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\verify-install.ps1 -ExpectVersion 2.2.9-r12
    ```
 
    Скрипт только читает: сверяет SHA-256 файлов (если задан `-Manifest`), печатает версию ядра из `portmaster-core.exe version`, состояние служб и порта 817, ответ `/api/v1/updates/community` (версия и `isNewer`), наличие ключей `core/updateChannel` и `filter/excludePaths`, перевод подписей ядра на `?lang=ru`/`zh-CN`, реестр из 22 языков и словари в установленном UI, перечисление каталогов для выбора папок. Коды выхода: 0 — всё сходится, 2 — API не отвечает, 3 — расхождения. Ручная проверка по одному адресу, если нужно: `curl http://127.0.0.1:817/ui/modules/portmaster/assets/i18n/ru.json` — API слушает **HTTP** (не HTTPS) и должен вернуть JSON с 1167 ключами; `.../assets/i18n/languages.json` — реестр языков (если вместо JSON пришёл `index.html`, значит zip собран с обратными слэшами).
@@ -267,6 +267,7 @@ go build ./cmds/portmaster-core        # из корня репозитория
 | `v2.2.9-r9` | тег на собранном коммите, снятие ложного «есть обновление», черновики релизов |
 | `v2.2.9-r10` | единая терминология zh-CN (分流隧道), сверка с переводами сообщества, `verify-install.ps1` |
 | `v2.2.9-r11` | починка паники при проверке настроек (`[]string` в `migrateValue`), авторемонт списка исключённых папок, честная плашка об устаревших данных обновлений, 109 UI-тестов (было 3 падающих), `run-all-checks.ps1`, `verify-i18n-quality.mjs` |
+| `v2.2.9-r12` | установка обновлений строго по одному разу (409), лимит скачивания 20 мин вместо 2, отказ от установки по устаревшему ответу (503), ремонт исключённых папок без потери остальных настроек и без `os.Stat` в старте службы, подтверждение установки в UI с переводом причин, 171 UI-тест, 22 языка |
 
 ## Лицензия
 
