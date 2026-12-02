@@ -29,7 +29,7 @@ import { ActionIndicatorRef, ACTION_REF } from './action-indicator.service';
 
       transition('showing => void', animate('220ms cubic-bezier(0, 0, 0.2, 1)', style({
         opacity: 0,
-        transform: 'translateX(-100%)'
+        transform: 'translateX(calc(-100% * var(--dir-sign, 1)))'
       }))),
 
       transition('replace => void', animate('220ms cubic-bezier(0, 0, 0.2, 1)', style({

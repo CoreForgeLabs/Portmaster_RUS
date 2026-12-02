@@ -1349,6 +1349,18 @@
         "official": "Resmi (Safing)",
         "off": "Nonaktif"
       }
+    },
+    "errors": {
+      "not-absolute": "{{path}} bukan jalur absolut. Masukkan jalur lengkap ke folder.",
+      "is-root": "{{path}} adalah seluruh drive atau share. Pilih folder di dalamnya.",
+      "not-exists": "Folder {{path}} tidak ada.",
+      "not-dir": "{{path}} adalah berkas, bukan folder.",
+      "cannot-access": "Folder {{path}} tidak dapat diakses.",
+      "too-long": "Jalur terlalu panjang. Maksimal {{limit}} karakter diizinkan.",
+      "too-many": "Terlalu banyak folder yang dikecualikan. Maksimal {{limit}} folder diizinkan.",
+      "duplicate": "Folder {{path}} sudah dikecualikan.",
+      "invalid-chars": "Jalur berisi karakter yang tidak diizinkan.",
+      "empty": "Jalur kosong."
     }
   },
   "folderExclusions": {

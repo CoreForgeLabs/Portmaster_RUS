@@ -1349,6 +1349,18 @@
         "official": "Officieel (Safing)",
         "off": "Uit"
       }
+    },
+    "errors": {
+      "not-absolute": "{{path}} is geen absoluut pad. Geef het volledige pad naar een map op.",
+      "is-root": "{{path}} is een hele schijf of share. Kies een map erbinnen.",
+      "not-exists": "De map {{path}} bestaat niet.",
+      "not-dir": "{{path}} is een bestand, geen map.",
+      "cannot-access": "De map {{path}} is niet toegankelijk.",
+      "too-long": "Het pad is te lang. Maximaal {{limit}} tekens zijn toegestaan.",
+      "too-many": "Er zijn te veel mappen uitgesloten. Maximaal {{limit}} mappen zijn toegestaan.",
+      "duplicate": "De map {{path}} is al uitgesloten.",
+      "invalid-chars": "Het pad bevat niet-toegestane tekens.",
+      "empty": "Het pad is leeg."
     }
   },
   "folderExclusions": {

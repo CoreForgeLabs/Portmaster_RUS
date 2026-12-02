@@ -15,6 +15,7 @@ import { PORTMASTER_HTTP_API_ENDPOINT } from '@safing/portmaster-api';
 import { SFNG_DIALOG_REF, SfngDialogRef } from '@safing/ui';
 import { Observable, Subject, catchError, map, of, switchMap, takeUntil, tap } from 'rxjs';
 import { isRootPath } from 'src/app/shared/folder-exclusions/folder-exclusions.service';
+import { translateCoreValidationCode } from 'src/app/shared/config/validation-error';
 
 /** A single directory in a directory listing. */
 export interface DirEntry {
@@ -30,9 +31,21 @@ export interface DirListing {
   path?: string;
   parent?: string;
   dirs: DirEntry[];
+  /**
+   * The human readable error of the core, in English. It is only used as a
+   * fallback for a core that does not send a code.
+   */
   error?: string;
   /** True when the directory has more entries than the response contains. */
   truncated?: boolean;
+  /**
+   * The machine readable code of the error (see base/config/errcode.go). It is
+   * translated with "config.errors.<code>", so the English text of the core
+   * never reaches the user.
+   */
+  code?: string;
+  /** The parameters of the code, for example the requested path. */
+  params?: Record<string, string>;
 }
 
 /** Data passed to the folder picker dialog. */
@@ -266,14 +279,14 @@ export class DirBrowserComponent implements OnInit, OnDestroy {
         const listing = result.listing;
         if (!!listing.error && requested !== '') {
           const errorDetail = listing.error;
-          const errorMsg = this.localizedListingError(listing.error, requested);
+          const errorMsg = this.localizedListingError(listing, requested);
 
           return this.withDrivesFallback(requested, errorMsg, errorDetail);
         }
 
         return of<DirBrowserState>({
           listing,
-          errorMsg: listing.error ? this.localizedListingError(listing.error, requested) : '',
+          errorMsg: listing.error ? this.localizedListingError(listing, requested) : '',
           errorDetail: listing.error ?? '',
         });
       }),
@@ -422,6 +435,15 @@ export class DirBrowserComponent implements OnInit, OnDestroy {
 
   /** Maps a failed request to a localized message. */
   private localizedError(err: any, detail: string, requested: string): string {
+    // The error response of the core carries the code of the error class.
+    const body = err?.error;
+    if (body && typeof body === 'object' && typeof body.code === 'string') {
+      const fromCode = translateCoreValidationCode(this.translate, body.code, body.params);
+      if (fromCode !== '') {
+        return fromCode;
+      }
+    }
+
     const fromCore = this.coreErrorMessage(detail, requested);
     if (fromCore !== '') {
       return fromCore;
@@ -439,15 +461,26 @@ export class DirBrowserComponent implements OnInit, OnDestroy {
    * answers with plain English strings (see base/api/endpoints_fs.go), which
    * must never be shown in the localized UI as they are.
    */
-  private localizedListingError(message: string, requested: string): string {
-    const fromCore = this.coreErrorMessage(message, requested);
+  private localizedListingError(listing: DirListing, requested: string): string {
+    // The core sends the code of the error class, which is translated here.
+    const fromCode = translateCoreValidationCode(this.translate, listing.code, listing.params);
+    if (fromCode !== '') {
+      return fromCode;
+    }
+
+    const fromCore = this.coreErrorMessage(listing.error ?? '', requested);
 
     // the core rejected the folder without a text that is known here: the
     // generic "cannot be opened" message is still better than raw English
     return fromCore !== '' ? fromCore : this.translate.instant('folderExclusions.errorCannotAccess', { path: requested });
   }
 
-  /** Returns the localized message for a known error text of the core. */
+  /**
+   * Returns the localized message for a known error text of the core.
+   *
+   * This is the fallback for a core that does not send the code of the error
+   * (see DirListing.code); the code is always preferred.
+   */
   private coreErrorMessage(message: string, requested: string): string {
     const text = (message ?? '').toLowerCase();
     if (text === '') {

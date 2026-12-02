@@ -1349,6 +1349,18 @@
         "official": "官方 (Safing)",
         "off": "关闭"
       }
+    },
+    "errors": {
+      "not-absolute": "{{path}} 不是绝对路径。请填写文件夹的完整路径。",
+      "is-root": "{{path}} 是整个驱动器或共享。请选择其中的文件夹。",
+      "not-exists": "文件夹 {{path}} 不存在。",
+      "not-dir": "{{path}} 是文件，不是文件夹。",
+      "cannot-access": "无法访问文件夹 {{path}}。",
+      "too-long": "路径过长。最多允许 {{limit}} 个字符。",
+      "too-many": "排除的文件夹过多。最多允许 {{limit}} 个文件夹。",
+      "duplicate": "文件夹 {{path}} 已在排除列表中。",
+      "invalid-chars": "路径包含不允许的字符。",
+      "empty": "路径为空。"
     }
   },
   "folderExclusions": {

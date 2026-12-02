@@ -7,6 +7,7 @@ import { StatusService, VersionStatus } from 'src/app/services';
 import { ActionIndicatorService } from 'src/app/shared/action-indicator';
 import { fadeInAnimation } from 'src/app/shared/animations';
 import { SaveSettingEvent } from 'src/app/shared/config/generic-setting/generic-setting';
+import { translateValidationError } from 'src/app/shared/config/validation-error';
 
 @Component({
   templateUrl: './settings.html',
@@ -127,7 +128,13 @@ export class SettingsComponent implements OnInit, OnDestroy {
             event.rejected(err);
           }
 
-          this.actionIndicator.error(this.translate.instant('settings.failedSaveSetting'), err);
+          // The core answers with the English reason of the validation error,
+          // which is fine for the log. The user gets the translated message of
+          // the code that the core sends along with it.
+          this.actionIndicator.error(
+            this.translate.instant('settings.failedSaveSetting'),
+            translateValidationError(this.translate, err),
+          );
           console.error(err);
         }
       })

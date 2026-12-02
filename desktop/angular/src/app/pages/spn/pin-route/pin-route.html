@@ -25,7 +25,7 @@
       <span class="node-tag" *ngIf="last">{{ 'common.exit' | translate }}</span>
       <span *appExpertiseLevel="'expert'" class="text-tertiary"><br />{{ node.pin.Name }}
 
-        <span class="ml-2">
+        <span class="ms-2">
           {{ 'common.by' | translate }}
           <spn-node-icon [bySafing]="node.pin.VerifiedOwner === 'Safing'" isActive="true" isExit="last"></spn-node-icon>
           {{ node.pin.VerifiedOwner || ('common.community' | translate) }}

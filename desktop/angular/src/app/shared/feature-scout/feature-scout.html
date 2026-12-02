@@ -62,7 +62,7 @@
 
     <!-- </div>
       <h2 class="p-0 m-0 font-light outline-none cursor-pointer test-base" [routerLink]="['/spn']">SPN</h2>
-      <sfng-toggle [ngModel]="spnEnabled" (ngModelChange)="setSPNEnabled($event)" class="absolute top-1 right-0"></sfng-toggle>
+      <sfng-toggle [ngModel]="spnEnabled" (ngModelChange)="setSPNEnabled($event)" class="absolute top-1 end-0"></sfng-toggle>
 
       <ng-container *ngIf="spnEnabled">
         <span [ngSwitch]="spnStatus?.Status" class="-mt-1 text-xs font-medium text-secondary">
@@ -90,7 +90,7 @@
 
     <div *ngIf="packageHasHistory" class="relative mt-3">
       <h2 class="p-0 m-0 font-light outline-none cursor-pointer test-base" [routerLink]="['/monitor']">History</h2>
-      <sfng-toggle [ngModel]="historyEnabled" (ngModelChange)="setHistoryEnabled($event)" class="absolute top-1 right-0"></sfng-toggle>
+      <sfng-toggle [ngModel]="historyEnabled" (ngModelChange)="setHistoryEnabled($event)" class="absolute top-1 end-0"></sfng-toggle>
     </div> -->
 
 </div>
@@ -98,7 +98,7 @@
 
 <ng-template #spnTooltipTemplate>
   {{ 'spn.homeEntryNode' | translate }}
-  <ul class="pl-4 list-disc">
+  <ul class="ps-4 list-disc">
     <li>{{ 'spn.connectedTo' | translate }} {{ spnStatus?.ConnectedIP }}</li>
     <li>{{ 'spn.uplinkEncrypted' | translate }}</li>
     <li>{{ 'spn.builtWithTransport' | translate }} {{ spnStatus?.ConnectedTransport }}</li>

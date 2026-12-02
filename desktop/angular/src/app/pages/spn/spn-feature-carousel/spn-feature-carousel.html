@@ -259,7 +259,7 @@
 
 </div>
 
-<div class="absolute bottom-0 left-0 right-0 flex flex-row items-center justify-center gap-2">
+<div class="absolute bottom-0 start-0 end-0 flex flex-row items-center justify-center gap-2">
   <span *ngFor="let dot of carousel; let index=index"
     class="block w-3 h-3 transition-all duration-150 ease-in-out bg-opacity-50 rounded-full cursor-pointer bg-background"
     [class.bg-blue]="currentIndex === index" (click)="openTab(index)"></span>

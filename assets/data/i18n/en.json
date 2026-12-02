@@ -1349,6 +1349,18 @@
         "official": "Official",
         "off": "Off"
       }
+    },
+    "errors": {
+      "not-absolute": "{{path}} is not an absolute path. Use a full path to a folder.",
+      "is-root": "{{path}} is a whole drive or share. Choose a folder inside it instead.",
+      "not-exists": "The folder {{path}} does not exist.",
+      "not-dir": "{{path}} is a file, not a folder.",
+      "cannot-access": "The folder {{path}} cannot be accessed.",
+      "too-long": "The path is too long. At most {{limit}} characters are allowed.",
+      "too-many": "Too many folders are excluded. At most {{limit}} folders are allowed.",
+      "duplicate": "The folder {{path}} is already excluded.",
+      "invalid-chars": "The path contains characters that are not allowed.",
+      "empty": "The path is empty."
     }
   },
   "folderExclusions": {

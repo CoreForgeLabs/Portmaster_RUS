@@ -8,8 +8,8 @@
       <app-menu-item (click)="showExitConnections()">{{ 'spn.showExitConnections' | translate }}</app-menu-item>
       <app-menu-item (click)="copyNodeID()">{{ 'spn.copyNodeID' | translate }}</app-menu-item>
     </app-menu>
-    <app-menu-trigger class="mr-0 -ml-2" useContent="true" [menu]="pinUseMenu">
-      <span class="flex flex-row items-center gap-1 -ml-2 -mr-2">
+    <app-menu-trigger class="me-0 -ms-2" useContent="true" [menu]="pinUseMenu">
+      <span class="flex flex-row items-center gap-1 -ms-2 -me-2">
         <span [appCountryFlags]="mapPin.entity.Country"></span>
         <span>{{ mapPin.pin.Name }}</span>
 
@@ -32,15 +32,15 @@
     </svg>
 
     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
-      class="w-4 h-4 ml-2 opacity-75 cursor-pointer hover:opacity-100" (click)="disposeOverlay()">
+      class="w-4 h-4 ms-2 opacity-75 cursor-pointer hover:opacity-100" (click)="disposeOverlay()">
       <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
     </svg>
   </div>
-  <div class="space-x-2">
+  <div class="space-i-2">
     <span class="inline-block w-12 font-thin text-secondary">IPv4</span>
     <span>{{ mapPin.pin.EntityV4?.IP  || 'N/A' }}</span>
   </div>
-  <div class="space-x-2">
+  <div class="space-i-2">
     <span class="inline-block w-12 font-thin text-secondary">IPv6</span>
     <span>{{ mapPin.pin.EntityV6?.IP  || 'N/A' }}</span>
   </div>

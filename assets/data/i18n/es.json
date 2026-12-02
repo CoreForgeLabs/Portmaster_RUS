@@ -1349,6 +1349,18 @@
         "official": "Oficial (Safing)",
         "off": "Desactivado"
       }
+    },
+    "errors": {
+      "not-absolute": "{{path}} no es una ruta absoluta. Indica la ruta completa de una carpeta.",
+      "is-root": "{{path}} es una unidad o un recurso compartido completo. Elige una carpeta dentro de él.",
+      "not-exists": "La carpeta {{path}} no existe.",
+      "not-dir": "{{path}} es un archivo, no una carpeta.",
+      "cannot-access": "No se puede acceder a la carpeta {{path}}.",
+      "too-long": "La ruta es demasiado larga. Se permiten como máximo {{limit}} caracteres.",
+      "too-many": "Hay demasiadas carpetas excluidas. Se permiten como máximo {{limit}} carpetas.",
+      "duplicate": "La carpeta {{path}} ya está excluida.",
+      "invalid-chars": "La ruta contiene caracteres no permitidos.",
+      "empty": "La ruta está vacía."
     }
   },
   "folderExclusions": {

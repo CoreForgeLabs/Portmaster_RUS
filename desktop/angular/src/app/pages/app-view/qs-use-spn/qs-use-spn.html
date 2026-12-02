@@ -24,14 +24,14 @@
     <fa-icon icon="spinner" [spin]="true"></fa-icon>
   </ng-template>
 
-  <span class="absolute right-0 block w-2 h-2 bg-yellow-300 border border-gray-100 rounded opacity-75"
-    style="top: 2px; transform: translateX(-2px)" *ngIf="interferingSettings.length > 0"></span>
+  <span class="absolute block w-2 h-2 bg-yellow-300 border border-gray-100 rounded opacity-75"
+    style="top: 2px; inset-inline-end: 2px" *ngIf="interferingSettings.length > 0"></span>
 
 </div>
 
 <ng-template #tooltipTemplate>
   {{ 'common.interferingSettings' | translate }}:
-  <ul class="pl-4 list-disc">
+  <ul class="ps-4 list-disc">
     <ng-container *ngFor="let setting of interferingSettings">
       <li class="cursor-pointer hover:underline" [routerLink]="[]"
         [queryParams]="{setting: setting.Key, tab: 'settings'}">

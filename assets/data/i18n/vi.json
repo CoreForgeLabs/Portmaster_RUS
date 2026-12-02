@@ -1349,6 +1349,18 @@
         "official": "Chính thức (Safing)",
         "off": "Tắt"
       }
+    },
+    "errors": {
+      "not-absolute": "{{path}} không phải là đường dẫn tuyệt đối. Hãy nhập đường dẫn đầy đủ đến thư mục.",
+      "is-root": "{{path}} là toàn bộ ổ đĩa hoặc chia sẻ. Hãy chọn một thư mục bên trong.",
+      "not-exists": "Thư mục {{path}} không tồn tại.",
+      "not-dir": "{{path}} là tệp, không phải thư mục.",
+      "cannot-access": "Không thể truy cập thư mục {{path}}.",
+      "too-long": "Đường dẫn quá dài. Chỉ cho phép tối đa {{limit}} ký tự.",
+      "too-many": "Có quá nhiều thư mục bị loại trừ. Chỉ cho phép tối đa {{limit}} thư mục.",
+      "duplicate": "Thư mục {{path}} đã bị loại trừ.",
+      "invalid-chars": "Đường dẫn chứa ký tự không được phép.",
+      "empty": "Đường dẫn trống."
     }
   },
   "folderExclusions": {

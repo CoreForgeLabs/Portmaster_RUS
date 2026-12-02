@@ -1349,6 +1349,18 @@
         "official": "Oficjalny (Safing)",
         "off": "Wyłączony"
       }
+    },
+    "errors": {
+      "not-absolute": "{{path}} nie jest ścieżką bezwzględną. Podaj pełną ścieżkę do folderu.",
+      "is-root": "{{path}} to cały dysk lub udział sieciowy. Wybierz folder wewnątrz niego.",
+      "not-exists": "Folder {{path}} nie istnieje.",
+      "not-dir": "{{path}} to plik, a nie folder.",
+      "cannot-access": "Brak dostępu do folderu {{path}}.",
+      "too-long": "Ścieżka jest za długa. Dozwolone jest maksymalnie {{limit}} znaków.",
+      "too-many": "Wykluczono zbyt wiele folderów. Dozwolone jest maksymalnie {{limit}} folderów.",
+      "duplicate": "Folder {{path}} jest już wykluczony.",
+      "invalid-chars": "Ścieżka zawiera niedozwolone znaki.",
+      "empty": "Ścieżka jest pusta."
     }
   },
   "folderExclusions": {

@@ -1349,6 +1349,18 @@
         "official": "Offiziell (Safing)",
         "off": "Aus"
       }
+    },
+    "errors": {
+      "not-absolute": "{{path}} ist kein absoluter Pfad. Bitte einen vollständigen Pfad zu einem Ordner angeben.",
+      "is-root": "{{path}} ist ein ganzes Laufwerk oder eine Freigabe. Bitte einen Ordner darin auswählen.",
+      "not-exists": "Der Ordner {{path}} existiert nicht.",
+      "not-dir": "{{path}} ist eine Datei, kein Ordner.",
+      "cannot-access": "Auf den Ordner {{path}} kann nicht zugegriffen werden.",
+      "too-long": "Der Pfad ist zu lang. Erlaubt sind höchstens {{limit}} Zeichen.",
+      "too-many": "Es sind zu viele Ordner ausgeschlossen. Erlaubt sind höchstens {{limit}} Ordner.",
+      "duplicate": "Der Ordner {{path}} ist bereits ausgeschlossen.",
+      "invalid-chars": "Der Pfad enthält unzulässige Zeichen.",
+      "empty": "Der Pfad ist leer."
     }
   },
   "folderExclusions": {

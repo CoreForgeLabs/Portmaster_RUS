@@ -216,6 +216,56 @@ describe('folder exclusions helpers', () => {
         .toEqual({ code: 'tooMany' });
     });
 
+    it('reads the code that the core appends to the message', () => {
+      // the code is the api contract: the ui must not depend on the english text
+      const parsed = parseCorePathsError(
+        'validation of filter/excludePaths failed: entry #2 ("C:\\\\Gone"): folder does not exist '
+        + '[code=not-exists entry=2 path=C:\\Gone]',
+      );
+
+      expect(parsed).toEqual({
+        code: 'unavailablePath',
+        entry: 2,
+        path: 'C:\\Gone',
+        coreCode: 'not-exists',
+      });
+    });
+
+    it('reads the limit that the core reports with a limit error', () => {
+      const parsed = parseCorePathsError(
+        'validation of filter/excludePaths failed: too many folders: at most 64 folders may be excluded '
+        + '[code=too-many limit=64]',
+      );
+
+      expect(parsed).toEqual({ code: 'tooMany', coreCode: 'too-many', limit: 64 });
+    });
+
+    it('keeps a code that has no own reason of the service', () => {
+      const parsed = parseCorePathsError(
+        'validation of filter/excludePaths failed: path is too long '
+        + '[code=too-long entry=1 path=C:\\Games limit=128]',
+      );
+
+      expect(parsed).toEqual({
+        code: 'saveFailed',
+        entry: 1,
+        path: 'C:\\Games',
+        coreCode: 'too-long',
+        limit: 128,
+      });
+    });
+
+    it('prefers the code over a text that it could misread', () => {
+      // the english text says "not a folder", the code says the opposite: the
+      // code is the contract, so it wins
+      const parsed = parseCorePathsError(
+        'validation of filter/excludePaths failed: entry #1 ("C:\\\\Games"): not a folder '
+        + '[code=duplicate path=C:\\Games]',
+      );
+
+      expect(parsed).toEqual({ code: 'duplicate', path: 'C:\\Games', coreCode: 'duplicate' });
+    });
+
     it('returns null for texts that are not a known validation error', () => {
       expect(parseCorePathsError('core is not reachable')).toBeNull();
       expect(parseCorePathsError('')).toBeNull();
@@ -417,6 +467,35 @@ describe('FolderExclusionsService', () => {
       expect(error.code).toBe('tooMany');
     });
 
+
+    it('explains a rejected entry of the save with the code of the core', async () => {
+      // the code travels as a tag at the end of the message of the core
+      fake.saveError = new Error(
+        'failed to save "filter/excludePaths": entry #2 ("C:\\\\Gone"): folder does not exist '
+        + '[code=not-exists entry=2 path=C:\\Gone]',
+      );
+
+      const error = await captureError(service.add('C:\\Games'));
+
+      expect(error.code).toBe('unavailablePath');
+      expect(error.coreCode).toBe('not-exists');
+      expect(error.entry).toBe(2);
+      expect(error.path).toBe('C:\\Gone');
+      // the tag is not part of the text that the user could see
+      expect(error.message).not.toContain('[code=');
+    });
+
+    it('keeps the code of the core for a save error without own reason', async () => {
+      fake.saveError = new Error(
+        'failed to save "filter/excludePaths": path is too long [code=too-long limit=128]',
+      );
+
+      const error = await captureError(service.add('C:\\Games'));
+
+      expect(error.code).toBe('saveFailed');
+      expect(error.coreCode).toBe('too-long');
+      expect(error.limit).toBe(128);
+    });
 
   describe('remove', () => {
     it('removes an existing folder and saves the rest', async () => {

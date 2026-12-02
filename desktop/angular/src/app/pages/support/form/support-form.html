@@ -55,7 +55,7 @@
         {{ 'support.debugInfoDescription' | translate }}
       </p>
       <div class="debug-header">
-        <div class="pl-4 secondary-text">
+        <div class="ps-4 secondary-text">
           {{ 'support.portmasterVersion' | translate }}: <u>{{version}}</u>
           {{ 'support.builtOn' | translate }} <u>{{buildDate}}</u>
         </div>
@@ -66,7 +66,7 @@
 
     <div class="actions">
       <button *ngIf="!!page?.ghIssuePreset" class="primary" (click)="createOnGithub()">
-        <fa-icon [icon]="['fab', 'github']" class="mr-1"></fa-icon>
+        <fa-icon [icon]="['fab', 'github']" class="me-1"></fa-icon>
         {{ haveGhAccount ? ('support.openOnGithub' | translate) : ('support.createOnGithub' | translate)}}
       </button>
       <button *ngIf="page?.privateTicket" [class.primary]="!page?.ghIssuePreset" (click)="createPrivateTicket()">

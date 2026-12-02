@@ -111,7 +111,7 @@ interface QuickDateSetting {
   styles: [
     `
     :host {
-      @apply flex flex-col gap-3 pr-3 min-h-full;
+      @apply flex flex-col gap-3 pe-3 min-h-full;
     }
 
     .protip pre {

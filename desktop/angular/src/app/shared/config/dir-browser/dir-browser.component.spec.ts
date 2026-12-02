@@ -39,6 +39,13 @@ const EN = {
     errorUnreachable: 'The Portmaster service is not reachable.',
     errorGeneric: 'The folder could not be loaded (HTTP {{status}}).',
   },
+  // the messages of the machine readable codes of the core
+  config: {
+    errors: {
+      'not-exists': 'The folder {{path}} does not exist.',
+      'not-absolute': '{{path}} is not an absolute path.',
+    },
+  },
 };
 
 /** Stand-in for the dialog reference the picker is opened with. */

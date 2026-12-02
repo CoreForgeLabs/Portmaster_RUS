@@ -205,13 +205,17 @@ export class BasicSettingComponent<S extends BaseSetting<any, any>> implements C
     if (!!this.unit && !!this.suffixElement) {
       const input = this.suffixElement.nativeElement.previousSibling! as HTMLInputElement;
       const style = window.getComputedStyle(input);
-      let paddingleft = parseInt(style.paddingLeft.slice(0, -2))
+      // The suffix sits behind the value, so its offset is measured from the
+      // start edge of the line: left in LTR, right in RTL. inset-inline-start
+      // follows the direction of the document, padding-inline-start is the
+      // matching padding the input applies to the same edge.
+      const paddingInlineStart = parseFloat(style.paddingInlineStart || '0') || 0;
       // we need to use `input.value` instead of `value` as we need to
       // get preceding zeros of the number input as well, while still
       // using the value as a fallback.
       let value = input.value || (this._value as string);
-      const width = this.getTextWidth(value, style.font) + paddingleft;
-      this.suffixElement.nativeElement.style.left = `${width}px`;
+      const width = this.getTextWidth(value, style.font) + paddingInlineStart;
+      this.suffixElement.nativeElement.style.insetInlineStart = `${width}px`;
     }
   }
 

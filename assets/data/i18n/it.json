@@ -1349,6 +1349,18 @@
         "official": "Ufficiale (Safing)",
         "off": "Disattivato"
       }
+    },
+    "errors": {
+      "not-absolute": "{{path}} non è un percorso assoluto. Indica il percorso completo di una cartella.",
+      "is-root": "{{path}} è un'unità o una condivisione intera. Scegli una cartella al suo interno.",
+      "not-exists": "La cartella {{path}} non esiste.",
+      "not-dir": "{{path}} è un file, non una cartella.",
+      "cannot-access": "Impossibile accedere alla cartella {{path}}.",
+      "too-long": "Il percorso è troppo lungo. Sono consentiti al massimo {{limit}} caratteri.",
+      "too-many": "Sono escluse troppe cartelle. Sono consentite al massimo {{limit}} cartelle.",
+      "duplicate": "La cartella {{path}} è già esclusa.",
+      "invalid-chars": "Il percorso contiene caratteri non consentiti.",
+      "empty": "Il percorso è vuoto."
     }
   },
   "folderExclusions": {

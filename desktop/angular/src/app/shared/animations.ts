@@ -43,13 +43,16 @@ export const fadeInListAnimation = trigger(
   ]
 )
 
+// NOTE: the slide animations below move along the inline axis. The multiplier
+// --dir-sign (1 for LTR, -1 for RTL; defined in src/styles.scss) keeps the
+// motion direction correct for both writing directions.
 export const moveInOutLeftAnimation = trigger(
   'moveInOutLeft',
   [
     transition(
       ':enter',
       [
-        style({ opacity: 0, transform: 'translateX(-100%)' }),
+        style({ opacity: 0, transform: 'translateX(calc(-100% * var(--dir-sign, 1)))' }),
         animate('.1s ease-in',
           style({ opacity: 1, transform: 'translateX(0%)' }))
       ]
@@ -59,7 +62,7 @@ export const moveInOutLeftAnimation = trigger(
       [
         style({ opacity: 1, 'z-index': -100 }),
         animate('.1s ease-out',
-          style({ opacity: 0, transform: 'translateX(-100%)' }))
+          style({ opacity: 0, transform: 'translateX(calc(-100% * var(--dir-sign, 1)))' }))
       ]
     )
   ]
@@ -72,7 +75,7 @@ export const moveInOutAnimation = trigger(
     transition(
       ':enter',
       [
-        style({ opacity: 0, transform: 'translateX(100%)' }),
+        style({ opacity: 0, transform: 'translateX(calc(100% * var(--dir-sign, 1)))' }),
         animate('.2s ease-in',
           style({ opacity: 1, transform: 'translateX(0%)' }))
       ]
@@ -82,7 +85,7 @@ export const moveInOutAnimation = trigger(
       [
         style({ opacity: 1 }),
         animate('.2s ease-out',
-          style({ opacity: 0, transform: 'translateX(100%)' }))
+          style({ opacity: 0, transform: 'translateX(calc(100% * var(--dir-sign, 1)))' }))
       ]
     )
   ]
@@ -94,7 +97,7 @@ export const moveInOutListAnimation = trigger(
     transition(':enter, * => 0, * => -1', []),
     transition(':increment', [
       query(':enter', [
-        style({ opacity: 0, transform: 'translateX(100%)' }),
+        style({ opacity: 0, transform: 'translateX(calc(100% * var(--dir-sign, 1)))' }),
         stagger(50, [
           animate('200ms ease-out', style({ opacity: 1, transform: 'translateX(0%)' })),
         ]),
@@ -103,7 +106,7 @@ export const moveInOutListAnimation = trigger(
     transition(':decrement', [
       query(':leave', [
         stagger(-50, [
-          animate('200ms ease-out', style({ opacity: 0, transform: 'translateX(100%)' })),
+          animate('200ms ease-out', style({ opacity: 0, transform: 'translateX(calc(100% * var(--dir-sign, 1)))' })),
         ]),
       ], { optional: true })
     ]),

@@ -1,3 +1,9 @@
+import {
+  coreValidationErrorKey,
+  hasRequiredCoreParams,
+  stripValidationCodeTag,
+  CoreValidationErrorCode,
+} from '../config/validation-error';
 import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -358,8 +364,8 @@ export class AddFolderExclusionDialog implements OnInit, OnDestroy {
   }
 
   /**
-   * Returns the translation key that matches the error code. The technical
-   * message of the error is only shown as the detail of the notification.
+   * Returns the translation key that matches the reason of the service. This is
+   * the fallback for errors that the dialog can not translate by their code.
    */
   private errorTitleKey(err: unknown, action: ErrorAction): string {
     if (FolderExclusionError.is(err)) {
@@ -391,17 +397,71 @@ export class AddFolderExclusionDialog implements OnInit, OnDestroy {
    * errors of the core are explained with the entry they belong to.
    */
   private showError(err: unknown, action: ErrorAction): void {
-    this.errorKey = this.errorTitleKey(err, action);
-    this.errorParams = this.errorParamsFor(err);
+    const coreCode = this.coreErrorCode(err);
+    const coreParams = this.coreParamsFor(err);
+
+    // A validation error of the core carries a machine readable code, which is
+    // translated with the "config.errors." keys: the English text of the core
+    // never reaches the user. A code is only used when all parameters that its
+    // message needs are known, otherwise the reason without the code is shown.
+    let translatedByCode = false;
+    if (coreCode !== undefined && hasRequiredCoreParams(coreCode, coreParams)) {
+      translatedByCode = true;
+      this.errorKey = coreValidationErrorKey(coreCode);
+      this.errorParams = coreParams;
+    } else {
+      this.errorKey = this.errorTitleKey(err, action);
+      this.errorParams = this.errorParamsFor(err);
+    }
+
     this.cdr.markForCheck();
 
     this.actionIndicator.error(
       this.translate.instant(this.errorKey, this.errorParams),
-      this.errorDetailFor(err),
+      this.errorDetailFor(err, translatedByCode),
     );
   }
 
-  /** Returns the parameters that the translated message of the error needs. */
+  /**
+   * Returns the code of the validation error of the core, if the error has one.
+   * Only codes are used that the dialog can explain: a code without its
+   * parameters would show a placeholder instead of a message.
+   */
+  private coreErrorCode(err: unknown): CoreValidationErrorCode | undefined {
+    if (!FolderExclusionError.is(err) || err.coreCode === undefined) {
+      return undefined;
+    }
+
+    return err.coreCode;
+  }
+
+  /**
+   * Returns the parameters of the machine readable code of the core, as the core
+   * sent them (see base/config/errcode.go). "entry" and "path" are used by most
+   * codes, "limit" by the codes about a limit.
+   */
+  private coreParamsFor(err: unknown): Record<string, unknown> {
+    if (!FolderExclusionError.is(err) || err.coreCode === undefined) {
+      return {};
+    }
+
+    const params: Record<string, unknown> = {};
+    if (err.entry !== undefined) {
+      params['entry'] = err.entry;
+    }
+    if (err.path !== undefined && err.path !== '') {
+      params['path'] = err.path;
+    }
+    if (err.coreCode === 'too-many') {
+      params['limit'] = err.limit ?? MAX_EXCLUDE_PATHS;
+    } else if (err.limit !== undefined) {
+      params['limit'] = err.limit;
+    }
+
+    return params;
+  }
+
+  /** Returns the parameters that the translated reason of the service needs. */
   private errorParamsFor(err: unknown): Record<string, unknown> {
     if (!FolderExclusionError.is(err)) {
       return {};
@@ -421,15 +481,22 @@ export class AddFolderExclusionDialog implements OnInit, OnDestroy {
    * Returns the technical text of the error, or an empty string if the message
    * of the dialog already explains it.
    */
-  private errorDetailFor(err: unknown): string {
+  private errorDetailFor(err: unknown, translatedByCode: boolean): string {
     if (!FolderExclusionError.is(err)) {
+      return '';
+    }
+
+    // The translated message of a code already explains the problem, so the
+    // English text of the core is not repeated next to it.
+    if (translatedByCode) {
       return '';
     }
 
     switch (err.code) {
       case 'readFailed':
       case 'saveFailed':
-        return err.message;
+        // The code tag of the core is not part of the message that is shown.
+        return stripValidationCodeTag(err.message);
       default:
         return '';
     }

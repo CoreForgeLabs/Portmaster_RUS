@@ -41,6 +41,10 @@ const EN: Record<string, string> = {
   'folderExclusions.errorTitle': 'Cannot open folder',
   'folderExclusions.added': 'Folder added to exclusions',
   'folderExclusions.title': 'Choose a folder',
+  // the messages of the machine readable codes of the core
+  'config.errors.not-exists': 'The folder {{path}} does not exist.',
+  'config.errors.too-long': 'At most {{limit}} characters are allowed.',
+  'config.errors.duplicate': 'The folder {{path}} is already excluded.',
 };
 
 /** Minimal replacement for the real service: no configuration is read here. */
@@ -267,6 +271,65 @@ describe('AddFolderExclusionDialog', () => {
     expect(alerts()).toContain('The core rejected the entry 3 (C:\\Gone).');
     // the translated message explains the error, so no english detail is shown
     expect(indicator.error).toHaveBeenCalledWith('The core rejected the entry 3 (C:\\Gone).', '');
+  });
+
+  it('translates the code of the core instead of its english text', async () => {
+    setup();
+    component.selectedPath = GAMES;
+    exclusions.add.and.returnValue(Promise.reject(new FolderExclusionError(
+      'unavailablePath',
+      'folder does not exist',
+      GONE,
+      3,
+      { coreCode: 'not-exists' },
+    )));
+
+    await component.addCurrent();
+    fixture.detectChanges();
+
+    expect(component.errorKey).toBe('config.errors.not-exists');
+    expect(component.errorParams).toEqual({ entry: 3, path: GONE });
+    expect(alerts()).toContain('The folder ' + GONE + ' does not exist.');
+    // the translated message explains the error, so no english detail is shown
+    expect(indicator.error).toHaveBeenCalledWith('The folder ' + GONE + ' does not exist.', '');
+  });
+
+  it('uses the limit that the core reported for a limit code', async () => {
+    setup();
+    component.selectedPath = GAMES;
+    exclusions.add.and.returnValue(Promise.reject(new FolderExclusionError(
+      'saveFailed',
+      'path is too long',
+      undefined,
+      undefined,
+      { coreCode: 'too-long', limit: 128 },
+    )));
+
+    await component.addCurrent();
+    fixture.detectChanges();
+
+    expect(component.errorKey).toBe('config.errors.too-long');
+    expect(component.errorParams).toEqual({ limit: 128 });
+    expect(alerts()).toContain('At most 128 characters are allowed.');
+  });
+
+  it('falls back to the reason of the service when a parameter is missing', async () => {
+    setup();
+    component.selectedPath = GAMES;
+    exclusions.add.and.returnValue(Promise.reject(new FolderExclusionError(
+      'unavailablePath',
+      'folder does not exist',
+      undefined,
+      undefined,
+      { coreCode: 'not-exists' },
+    )));
+
+    await component.addCurrent();
+    fixture.detectChanges();
+
+    // "{{path}}" must not reach the user, so the reason without the code is used
+    expect(component.errorKey).toBe('folderExclusions.saveUnavailableEntry');
+    expect(alerts()).toContain('The core rejected the entry 1 ().');
   });
 
   it('keeps the raw text of an untranslatable error as the detail only', async () => {

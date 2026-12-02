@@ -20,14 +20,14 @@
     <fa-icon icon="spinner" [spin]="true"></fa-icon>
   </ng-template>
 
-  <span class="absolute right-0 block w-2 h-2 bg-yellow-300 border border-gray-100 rounded opacity-75"
+  <span class="absolute block w-2 h-2 bg-yellow-300 border border-gray-100 rounded opacity-75"
     [style.background-color]="spnFullOverride ? '#ef4444' : null"
-    style="top: 2px; transform: translateX(-2px)" *ngIf="interferingSettings.length > 0 || spnEnabled"></span>
+    style="top: 2px; inset-inline-end: 2px" *ngIf="interferingSettings.length > 0 || spnEnabled"></span>
 </div>
 
 <ng-template #tooltipTemplate>
   {{ 'apps.splittunInterfering' | translate }}
-  <ul class="pl-4 list-disc">
+  <ul class="ps-4 list-disc">
     <li *ngIf="spnEnabled && spnFullOverride">{{ 'apps.splittunSpnFullOverride' | translate }}</li>
     <li *ngIf="spnEnabled && !spnFullOverride">{{ 'apps.splittunSpnPartialOverride' | translate }}</li>
     <ng-container *ngFor="let setting of interferingSettings">

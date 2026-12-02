@@ -1349,6 +1349,18 @@
         "official": "Officiel (Safing)",
         "off": "Désactivé"
       }
+    },
+    "errors": {
+      "not-absolute": "{{path}} n'est pas un chemin absolu. Indiquez le chemin complet d'un dossier.",
+      "is-root": "{{path}} est un disque ou un partage entier. Choisissez un dossier à l'intérieur.",
+      "not-exists": "Le dossier {{path}} n'existe pas.",
+      "not-dir": "{{path}} est un fichier, pas un dossier.",
+      "cannot-access": "Impossible d'accéder au dossier {{path}}.",
+      "too-long": "Le chemin est trop long. {{limit}} caractères maximum sont autorisés.",
+      "too-many": "Trop de dossiers sont exclus. {{limit}} dossiers maximum sont autorisés.",
+      "duplicate": "Le dossier {{path}} est déjà exclu.",
+      "invalid-chars": "Le chemin contient des caractères non autorisés.",
+      "empty": "Le chemin est vide."
     }
   },
   "folderExclusions": {

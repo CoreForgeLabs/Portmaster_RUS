@@ -1,11 +1,11 @@
 <div class="sticky top-0 z-50 flex flex-row items-center w-full mb-2 bg-background" *ngIf="tagbarValues?.length">
 
   <sfng-netquery-tagbar [(ngModel)]="tagbarValues" (ngModelChange)="onTagbarChange($event)" [labels]="keyTranslation"
-    class="p-2 bg-gray-300 rounded-l-sm">
+    class="p-2 bg-gray-300 rounded-s-sm">
   </sfng-netquery-tagbar>
 
   <div
-    class="flex items-center justify-center h-full px-3 py-2 bg-gray-200 rounded-r-sm cursor-pointer hover:text-primary text-tertiary"
+    class="flex items-center justify-center h-full px-3 py-2 bg-gray-200 rounded-e-sm cursor-pointer hover:text-primary text-tertiary"
     (click)="copyQuery()" [sfng-tooltip]="'monitor.copyQueryToClipboard' | translate" snfgTooltipPosition="left">
     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
       stroke-width="2">
@@ -14,7 +14,7 @@
     </svg>
   </div>
 
-  <button class="bg-transparent hover:bg-transparent ml-2 cursor-pointer text-tertiary text-xxs hover:text-primary p-2" (click)="clearQuery()" (keyup.enter)="clearQuery()">
+  <button class="bg-transparent hover:bg-transparent ms-2 cursor-pointer text-tertiary text-xxs hover:text-primary p-2" (click)="clearQuery()" (keyup.enter)="clearQuery()">
     {{ 'common.clearAll' | translate }}
   </button>
 </div>
@@ -22,7 +22,7 @@
 <div class="flex flex-row items-center w-full gap-2">
   <sfng-netquery-searchbar [(ngModel)]="textSearch" (ngModelChange)="performSearch()" class="block w-full"
     [labels]="keyTranslation" (fieldsParsed)="onFieldsParsed($event)"></sfng-netquery-searchbar>
-  <button type="button" class="h-full rounded-r-sm btn" (click)="performSearch()">{{ 'common.reload' | translate }}</button>
+  <button type="button" class="h-full rounded-e-sm btn" (click)="performSearch()">{{ 'common.reload' | translate }}</button>
 </div>
 
 <div class="flex flex-row flex-wrap items-center w-full gap-3">
@@ -52,7 +52,7 @@
                 {{ value.Name || 'N/A' }}
               </span>
             </span>
-            <span class="pr-3 text-xxs text-tertiary whitespace-nowrap">
+            <span class="pe-3 text-xxs text-tertiary whitespace-nowrap">
               #{{ value.count }} {{ 'monitor.connections' | translate }}
             </span>
           </sfng-select-item>
@@ -91,7 +91,7 @@
 
   <sfng-dropdown #customDropdown [triggerTemplate]="selectTemplate" overlayClass="grid grid-cols-4">
     <ng-container *ngFor="let model of (models | keyvalue | combinedMenu); let last=last">
-      <div class="border-gray-400 sfng-select-dropdown" [class.border-r]="!last">
+      <div class="border-gray-400 sfng-select-dropdown" [class.border-e]="!last">
         <h3 class="flex items-center gap-2 px-3 py-0.5 mb-0 border-b border-gray-300 text-xxs text-secondary">
           <span>{{ 'search.filterBy' | translate }} {{ model.value!.menuTitle || model.key }}</span>
           <sfng-tipup [key]="model.value!.tipupKey" *ngIf="!!model.value!.tipupKey"></sfng-tipup>
@@ -180,7 +180,7 @@
     </div>
   </div>
 
-  <div class="absolute top-0 bottom-0 left-0 right-0 flex items-center justify-center text-secondary"
+  <div class="absolute top-0 bottom-0 start-0 end-0 flex items-center justify-center text-secondary"
     *ngIf="loading || connectionChartData.length === 0">
     {{ 'monitor.loadingChart' | translate }}
   </div>
@@ -254,7 +254,7 @@
 
       <ng-container *ngIf="(data._chart | async) as chartData" class="relative">
         <sfng-netquery-line-chart [data]="$any(chartData)" showAxis="false" margin="0"
-          class="absolute top-0 bottom-0 right-0 w-64 bg-gray-100 bg-opacity-25 border border-gray-400 border-opacity-25 rounded-r opacity-75 shadow-inner-xs">
+          class="absolute top-0 bottom-0 end-0 w-64 bg-gray-100 bg-opacity-25 border border-gray-400 border-opacity-25 rounded-e opacity-75 shadow-inner-xs">
         </sfng-netquery-line-chart>
       </ng-container>
       <!-- placeholder for the chart -->
@@ -285,7 +285,7 @@
         >
         <div class="flex flex-row items-center">
           <!-- Auto-Reload Interval countdown--->
-          <span *ngIf="!!autoReloadIntervalName" class="pr-3 text-xxs text-secondary" style="opacity: 0.5;" >
+          <span *ngIf="!!autoReloadIntervalName" class="pe-3 text-xxs text-secondary" style="opacity: 0.5;" >
             {{autoReloadIntervalName}} 
             
             <span *ngIf="(autoReloadInterval$ | async) as interval">
@@ -296,7 +296,7 @@
           </span>
 
           <!-- Last Reload Time -->
-          <span class="pr-3 text-xxs text-secondary" [ngClass]="{
+          <span class="pe-3 text-xxs text-secondary" [ngClass]="{
             'text-yellow-300': ((lastReloadTicker|async)||0) > 60,
             'text-red-300': ((lastReloadTicker|async)||0) > 600
           }">
@@ -324,7 +324,7 @@
 
 <sfng-pagination *ngIf="!loading; else: loadingTemplate" [source]="paginator" class="flex flex-col">
   <ng-template [sfngPageContent]>
-    <sfng-accordion-group class="flex flex-col gap-2 pr-4"
+    <sfng-accordion-group class="flex flex-col gap-2 pe-4"
       *ngIf="(paginator.pageLoading$ | async) === false; else: loadingTemplate" [headerTemplate]="headerTemplate"
       singleMode="false">
 
@@ -335,7 +335,7 @@
 
           <!-- nested accordion for connections inside a group -->
           <ng-container *ngIf="result._group !== null; else: connectionDetails">
-            <sfng-accordion-group class="flex flex-col gap-2 ml-4"
+            <sfng-accordion-group class="flex flex-col gap-2 ms-4"
               *ngIf="(result._group | async) as connsPaginator; else: loadingTemplate" [headerTemplate]="headerTemplate"
               singleMode="false">
 

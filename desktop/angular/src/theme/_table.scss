@@ -8,7 +8,7 @@ table:not(.custom) {
   }
 
   th {
-    text-align: left;
+    text-align: start;
     @apply text-secondary;
     z-index: 1;
   }

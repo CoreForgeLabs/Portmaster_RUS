@@ -66,7 +66,7 @@
     <span sfngAddToFilter="direction" [sfngAddToFilterValue]="conn.direction">
       <span>{{ 'monitor.direction' | translate }}:</span>
       <span>
-        <fa-icon class="inline-block mr-1 transform rotate-45" [ngClass]="{'text-gray-600': !!conn.ended}"
+        <fa-icon class="inline-block me-1 transform rotate-45" [ngClass]="{'text-gray-600': !!conn.ended}"
           [icon]="conn.direction === 'inbound' ? 'arrow-down' : 'arrow-up'">
         </fa-icon>
         {{ (conn.direction === 'inbound' ? 'monitor.incoming' : 'monitor.outgoing') | translate }}
@@ -214,7 +214,7 @@
       <span>{{ 'monitor.appliedSetting' | translate }}:</span>
       <span>
         <span>{{ helper.settings[option] || '' }}&nbsp;</span>
-        <span class="de-emphasize" style="display: inline-block; text-align: left">{{ (!!conn.extra_data?.reason?.Profile ? 'monitor.fromAppSettings' : 'monitor.fromGlobalSettings') | translate }}</span>
+        <span class="de-emphasize" style="display: inline-block; text-align: start">{{ (!!conn.extra_data?.reason?.Profile ? 'monitor.fromAppSettings' : 'monitor.fromGlobalSettings') | translate }}</span>
       </span>
     </span>
   </div>

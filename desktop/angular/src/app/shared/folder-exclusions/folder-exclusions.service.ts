@@ -5,7 +5,14 @@ import {
   FOLDER_EXCLUSIONS_SETTING_KEY,
   MAX_EXCLUDE_PATHS,
   FolderExclusionError,
+  FolderExclusionErrorCode,
 } from './folder-exclusions.types';
+import {
+  CoreValidationErrorCode,
+  parseValidationError,
+  stripValidationCodeTag,
+  unquoteGoString,
+} from '../config/validation-error';
 
 /**
  * Matches a windows drive root, for example "C:", "C:\" or the long path form
@@ -169,72 +176,88 @@ function isSamePath(a: string, b: string): boolean {
 /** One rejected entry as it was reported by the core. */
 export interface CorePathsError {
   /** The reason in the terms of the service. */
-  code: 'tooMany' | 'unavailablePath' | 'rootPath';
+  code: FolderExclusionErrorCode;
 
   /** The number of the rejected entry, starting at 1. */
   entry?: number;
 
   /** The path of the rejected entry, if the core reported one. */
   path?: string;
+
+  /**
+   * The machine readable code of the core. It is only set when the core sent
+   * one - older versions only send the English message.
+   */
+  coreCode?: CoreValidationErrorCode;
+
+  /** The limit of the core, if the error is about a limit. */
+  limit?: number;
 }
 
 /**
- * Undoes the Go quoting of a path in an error message. The core uses %q, so a
- * windows path arrives with doubled separators (see strconv.Quote).
+ * Maps a machine readable validation error code of the core to the reason of
+ * the service. Returns undefined for codes that have no own reason: those are
+ * explained by the translated message of the code only.
  */
-function unquoteGoString(raw: string): string {
-  if (raw.length < 2) {
-    return raw;
+export function folderExclusionCodeFor(coreCode: CoreValidationErrorCode): FolderExclusionErrorCode | undefined {
+  switch (coreCode) {
+    case 'too-many':
+      return 'tooMany';
+    case 'is-root':
+      return 'rootPath';
+    case 'not-absolute':
+      return 'notAbsolute';
+    case 'empty':
+      return 'emptyPath';
+    case 'duplicate':
+      return 'duplicate';
+    case 'not-exists':
+    case 'not-dir':
+    case 'cannot-access':
+      return 'unavailablePath';
+    case 'too-long':
+    case 'invalid-chars':
+      return undefined;
   }
-
-  const inner = raw.slice(1, -1);
-  let result = '';
-
-  for (let i = 0; i < inner.length; i++) {
-    const char = inner[i];
-    if (char !== '\\') {
-      result += char;
-      continue;
-    }
-
-    const next = inner[++i] ?? '';
-    switch (next) {
-      case 'x':
-        result += String.fromCharCode(parseInt(inner.slice(i + 1, i + 3), 16));
-        i += 2;
-        break;
-      case 'u':
-        result += String.fromCharCode(parseInt(inner.slice(i + 1, i + 5), 16));
-        i += 4;
-        break;
-      case 'n':
-        result += '\n';
-        break;
-      case 't':
-        result += '\t';
-        break;
-      case 'r':
-        result += '\r';
-        break;
-      default:
-        result += next;
-    }
-  }
-
-  return result;
 }
 
 /**
  * Parses the error text that the core returns when "filter/excludePaths" is
- * rejected. The core answers with plain English messages (see
- * service/firewall/filter-exclusions.go), so the entry number and the path are
- * extracted here to be rendered in the language of the user.
+ * rejected.
+ *
+ * The core appends a machine readable code and its parameters to the message
+ * (see base/config/errcode.go); that code is used whenever it is there. Older
+ * cores only send a plain English message, so the entry number and the path are
+ * additionally extracted from the text as a fallback.
  *
  * Returns null if the text is not a known validation error.
  */
 export function parseCorePathsError(message: string | null | undefined): CorePathsError | null {
   const text = message ?? '';
+  const parsed = parseValidationError(text);
 
+  // The core sent a code: the message does not have to be parsed.
+  if (parsed.code !== undefined) {
+    // Only the parameters that the core really sent are part of the result, so
+    // that a caller can compare the error with a plain object.
+    const coded: CorePathsError = {
+      code: folderExclusionCodeFor(parsed.code) ?? 'saveFailed',
+      coreCode: parsed.code,
+    };
+    if (parsed.entry !== undefined) {
+      coded.entry = parsed.entry;
+    }
+    if (parsed.path !== undefined) {
+      coded.path = parsed.path;
+    }
+    if (parsed.limit !== undefined) {
+      coded.limit = parsed.limit;
+    }
+
+    return coded;
+  }
+
+  // Older cores only send the English text of the error.
   if (text.includes('too many folders')) {
     return { code: 'tooMany' };
   }
@@ -453,17 +476,24 @@ export class FolderExclusionsService {
   /**
    * Maps a failed write to a typed error. The core validates the whole list, so
    * a rejection usually names the entry that is wrong: the entry number and the
-   * path are extracted to explain the problem in the language of the user.
+   * path are extracted to explain the problem in the language of the user. The
+   * machine readable code of the core is kept, so the UI can translate it.
    */
   private saveFailed(err: unknown): FolderExclusionError {
     const message = errorMessage(err);
     const parsed = parseCorePathsError(message);
 
     if (parsed !== null) {
-      return new FolderExclusionError(parsed.code, message, parsed.path, parsed.entry);
+      return new FolderExclusionError(
+        parsed.code,
+        stripValidationCodeTag(message),
+        parsed.path,
+        parsed.entry,
+        { coreCode: parsed.coreCode, limit: parsed.limit },
+      );
     }
 
-    return new FolderExclusionError('saveFailed', message);
+    return new FolderExclusionError('saveFailed', stripValidationCodeTag(message));
   }
 
 }

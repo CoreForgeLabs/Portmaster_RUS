@@ -1349,6 +1349,18 @@
         "official": "Officiell (Safing)",
         "off": "Av"
       }
+    },
+    "errors": {
+      "not-absolute": "{{path}} är inte en absolut sökväg. Ange den fullständiga sökvägen till en mapp.",
+      "is-root": "{{path}} är en hel disk eller nätverksresurs. Välj en mapp inuti den.",
+      "not-exists": "Mappen {{path}} finns inte.",
+      "not-dir": "{{path}} är en fil, inte en mapp.",
+      "cannot-access": "Mappen {{path}} kan inte öppnas.",
+      "too-long": "Sökvägen är för lång. Högst {{limit}} tecken tillåts.",
+      "too-many": "För många mappar är undantagna. Högst {{limit}} mappar tillåts.",
+      "duplicate": "Mappen {{path}} är redan undantagen.",
+      "invalid-chars": "Sökvägen innehåller otillåtna tecken.",
+      "empty": "Sökvägen är tom."
     }
   },
   "folderExclusions": {

@@ -1349,6 +1349,18 @@
         "official": "Oficial (Safing)",
         "off": "Dezactivat"
       }
+    },
+    "errors": {
+      "not-absolute": "{{path}} nu este o cale absolută. Indică calea completă către un dosar.",
+      "is-root": "{{path}} este un disc sau o partajare întreagă. Alege un dosar din interior.",
+      "not-exists": "Dosarul {{path}} nu există.",
+      "not-dir": "{{path}} este un fișier, nu un dosar.",
+      "cannot-access": "Dosarul {{path}} nu poate fi accesat.",
+      "too-long": "Calea este prea lungă. Sunt permise cel mult {{limit}} caractere.",
+      "too-many": "Sunt prea multe dosare excluse. Sunt permise cel mult {{limit}} dosare.",
+      "duplicate": "Dosarul {{path}} este deja exclus.",
+      "invalid-chars": "Calea conține caractere nepermise.",
+      "empty": "Calea este goală."
     }
   },
   "folderExclusions": {

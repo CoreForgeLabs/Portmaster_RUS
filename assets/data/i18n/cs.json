@@ -1349,6 +1349,18 @@
         "official": "Oficiální (Safing)",
         "off": "Vypnuto"
       }
+    },
+    "errors": {
+      "not-absolute": "{{path}} není absolutní cesta. Zadejte úplnou cestu ke složce.",
+      "is-root": "{{path}} je celý disk nebo síťové sdílení. Vyberte složku uvnitř.",
+      "not-exists": "Složka {{path}} neexistuje.",
+      "not-dir": "{{path}} je soubor, ne složka.",
+      "cannot-access": "Ke složce {{path}} nelze přistoupit.",
+      "too-long": "Cesta je příliš dlouhá. Povoleno je nejvýše {{limit}} znaků.",
+      "too-many": "Je vyloučeno příliš mnoho složek. Povoleno je nejvýše {{limit}} složek.",
+      "duplicate": "Složka {{path}} je již vyloučena.",
+      "invalid-chars": "Cesta obsahuje nepovolené znaky.",
+      "empty": "Cesta je prázdná."
     }
   },
   "folderExclusions": {

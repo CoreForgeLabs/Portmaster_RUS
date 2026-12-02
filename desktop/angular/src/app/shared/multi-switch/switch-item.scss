@@ -26,10 +26,10 @@
   }
 
   &:first-of-type {
-    @apply rounded-tl;
+    @apply rounded-ss;
   }
 
   &:last-of-type {
-    @apply rounded-tr;
+    @apply rounded-se;
   }
 }

@@ -1349,6 +1349,18 @@
         "official": "Oficial (Safing)",
         "off": "Desligado"
       }
+    },
+    "errors": {
+      "not-absolute": "{{path}} não é um caminho absoluto. Informe o caminho completo de uma pasta.",
+      "is-root": "{{path}} é uma unidade ou um compartilhamento inteiro. Escolha uma pasta dentro dele.",
+      "not-exists": "A pasta {{path}} não existe.",
+      "not-dir": "{{path}} é um arquivo, não uma pasta.",
+      "cannot-access": "Não é possível acessar a pasta {{path}}.",
+      "too-long": "O caminho é muito longo. São permitidos no máximo {{limit}} caracteres.",
+      "too-many": "Há pastas demais excluídas. São permitidas no máximo {{limit}} pastas.",
+      "duplicate": "A pasta {{path}} já está excluída.",
+      "invalid-chars": "O caminho contém caracteres não permitidos.",
+      "empty": "O caminho está vazio."
     }
   },
   "folderExclusions": {

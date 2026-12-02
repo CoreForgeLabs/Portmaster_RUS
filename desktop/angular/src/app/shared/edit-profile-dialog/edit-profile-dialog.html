@@ -68,7 +68,7 @@
                   {{ 'dialogs.resetIcon' | translate }}
                 </button>
               </div>
-              <span class="pl-2 break-normal text-tertiary"
+              <span class="ps-2 break-normal text-tertiary"
                 >{{ 'dialogs.iconRequirements' | translate }}</span
               >
             </div>
@@ -78,7 +78,7 @@
               type="file"
               (change)="fileChangeEvent($event)"
             />
-            <span *ngIf="imageError !== null" class="pl-2 text-red-300 text-xxs"
+            <span *ngIf="imageError !== null" class="ps-2 text-red-300 text-xxs"
               >{{ imageError }}</span
             >
           </div>
@@ -103,21 +103,21 @@
         </div>
         <div class="flex overflow-auto flex-col flex-grow gap-2 px-1">
           <div
-            class="flex relative flex-row gap-2 justify-evenly items-center p-2 bg-gray-200 border-r border-l border-gray-500"
+            class="flex relative flex-row gap-2 justify-evenly items-center p-2 bg-gray-200 border-e border-s border-gray-500"
             *ngFor="let fp of profile.Fingerprints; let index=index"
           >
             <span
-              class="block absolute top-0 left-0 w-2 border-b border-gray-500"
+              class="block absolute top-0 start-0 w-2 border-b border-gray-500"
             ></span>
             <span
-              class="block absolute bottom-0 left-0 w-2 border-b border-gray-500"
+              class="block absolute bottom-0 start-0 w-2 border-b border-gray-500"
             ></span>
 
             <span
-              class="block absolute top-0 right-0 w-2 border-b border-gray-500"
+              class="block absolute top-0 end-0 w-2 border-b border-gray-500"
             ></span>
             <span
-              class="block absolute right-0 bottom-0 w-2 border-b border-gray-500"
+              class="block absolute end-0 bottom-0 w-2 border-b border-gray-500"
             ></span>
 
             <sfng-select
@@ -259,7 +259,7 @@
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              class="mr-2 w-5 h-5 cursor-move text-secondary"
+              class="me-2 w-5 h-5 cursor-move text-secondary"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"

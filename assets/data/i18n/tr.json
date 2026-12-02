@@ -1349,6 +1349,18 @@
         "official": "Resmî (Safing)",
         "off": "Kapalı"
       }
+    },
+    "errors": {
+      "not-absolute": "{{path}} mutlak bir yol değil. Bir klasörün tam yolunu girin.",
+      "is-root": "{{path}} bir sürücünün veya paylaşımın tamamı. Bunun içinden bir klasör seçin.",
+      "not-exists": "{{path}} klasörü mevcut değil.",
+      "not-dir": "{{path}} bir dosya, klasör değil.",
+      "cannot-access": "{{path}} klasörüne erişilemiyor.",
+      "too-long": "Yol çok uzun. En fazla {{limit}} karaktere izin verilir.",
+      "too-many": "Çok fazla klasör hariç tutuldu. En fazla {{limit}} klasöre izin verilir.",
+      "duplicate": "{{path}} klasörü zaten hariç tutuluyor.",
+      "invalid-chars": "Yol, izin verilmeyen karakterler içeriyor.",
+      "empty": "Yol boş."
     }
   },
   "folderExclusions": {

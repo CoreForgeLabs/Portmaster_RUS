@@ -25,7 +25,7 @@
           <div class="flex-grow"></div>
 
           <div *ngIf="!!feature?.Beta && !disabled"
-            class="absolute top-0 right-0 flex flex-col items-center justify-center gap-0 text-yellow-200">
+            class="absolute top-0 end-0 flex flex-col items-center justify-center gap-0 text-yellow-200">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
               stroke="currentColor" class="relative z-10 w-4 h-4">
               <path stroke-linecap="round" stroke-linejoin="round"
@@ -36,18 +36,18 @@
         </div>
       </header>
       <div>
-        <span class="font-normal ml-7 text-xxs text-secondary">
+        <span class="font-normal ms-7 text-xxs text-secondary">
           <ng-container *ngIf="disabled">{{ 'common.availableIn' | translate }} </ng-container>Portmaster {{ packageName }}
           <ng-container *ngIf="comingSoon"> - {{ 'common.comingSoon' | translate }}</ng-container>
           {{ feature?.Comment }}
         </span>
       </div>
 
-      <div *ngIf="!comingSoon && !disabled && configValue !== undefined" class="absolute right-4 bottom-4">
+      <div *ngIf="!comingSoon && !disabled && configValue !== undefined" class="absolute end-4 bottom-4">
         <sfng-toggle [ngModel]="configValue" (ngModelChange)="updateSettingsValue($event)"
           (click)="$event.cancelBubble = true"></sfng-toggle>
       </div>
-      <div *ngIf="!comingSoon && !disabled && configValue === undefined" class="absolute right-4 bottom-4">
+      <div *ngIf="!comingSoon && !disabled && configValue === undefined" class="absolute end-4 bottom-4">
         <span class="text-light text-green text-opacity-80">
           {{ 'common.active' | translate }}
         </span>

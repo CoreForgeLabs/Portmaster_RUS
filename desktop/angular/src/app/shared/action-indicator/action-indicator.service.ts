@@ -109,14 +109,21 @@ export class ActionIndicatorService {
       await this._activeIndicatorRef.onClose.toPromise();
     }
 
+    // Anchor the indicator to the inline-start edge of the viewport so that it
+    // follows the document direction (bottom-left for LTR, bottom-right for RTL).
+    const position = this.overlay
+      .position()
+      .global()
+      .bottom('2rem');
+    if (document.documentElement.dir === 'rtl') {
+      position.right('5rem');
+    } else {
+      position.left('5rem');
+    }
     const cfg = new OverlayConfig({
       scrollStrategy: this.overlay
         .scrollStrategies.noop(),
-      positionStrategy: this.overlay
-        .position()
-        .global()
-        .bottom('2rem')
-        .left('5rem'),
+      positionStrategy: position,
     });
     const overlayRef = this.overlay.create(cfg);
 
