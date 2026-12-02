@@ -44,6 +44,12 @@ if (-not (Test-Path -LiteralPath $WorkRoot)) {
   Write-Host ('не найден каталог work: ' + $WorkRoot)
   exit 2
 }
+# Полный путь без хвостового слэша — чтобы короткие пути в отчёте считались от корня
+# work, а не от строки, которую передали в -WorkRoot (раньше Replace($WorkRoot + '\')
+# зависел от того, есть ли слэш на конце, и давал пути вида "\build\r11").
+# Корень диска (C:\) не трогаем: "C:" — уже не абсолютный путь.
+$WorkRootFull = [System.IO.Path]::GetFullPath($WorkRoot)
+if ($WorkRootFull.Length -gt 3) { $WorkRootFull = $WorkRootFull.TrimEnd([char[]]@('\', '/')) }
 
 function Get-DirSize([string]$Path) {
   if (-not (Test-Path -LiteralPath $Path)) { return 0 }
@@ -86,7 +92,9 @@ if (Test-Path -LiteralPath $bkRoot) {
 if ($PurgeScratch) {
   $scratchPatterns = @('cdp-*', 'bprof*', 'final-profiles', 'ziptmp-*', 'repo-scratch', 'test-*', 'drill-*')
   foreach ($p in $scratchPatterns) {
-    foreach ($d in @(Get-ChildItem -LiteralPath $WorkRoot -Path $p -Directory -Force -ErrorAction SilentlyContinue)) {
+    # -Filter, а не -Path: -Path нельзя совмещать с -LiteralPath (параметр-сет
+    # не разрешается, и при $ErrorActionPreference='Stop' падал весь -PurgeScratch).
+    foreach ($d in @(Get-ChildItem -LiteralPath $WorkRoot -Filter $p -Directory -Force -ErrorAction SilentlyContinue)) {
       Add-PlanItem $d.FullName (Get-DirSize $d.FullName) 'черновик прогона (профили браузера, дампы CDP)'
     }
   }
@@ -122,7 +130,10 @@ if ($plan.Count -eq 0) {
 } else {
   Write-Host ('  {0,10}  {1}' -f 'размер', 'что удаляется')
   foreach ($item in ($plan | Sort-Object -Property Size -Descending)) {
-    $short = $item.Path.Replace($WorkRoot + '', '')
+    $short = $item.Path
+    if ($short.StartsWith($WorkRootFull, [System.StringComparison]::OrdinalIgnoreCase)) { $short = $short.Substring($WorkRootFull.Length) }
+    $short = $short.TrimStart([char[]]@('\', '/'))
+    if (-not $short) { $short = $item.Path }
     Write-Host ('  {0,8:N1} МБ  {1}  [{2}]' -f ($item.Size / 1MB), $short, $item.Reason)
   }
   Write-Host ''

@@ -10,20 +10,65 @@
   переводит ли ядро подписи настроек на ?lang=<код>, не считает ли установленную версию
   обновлением.
 
+  ЧТО ИМЕННО НЕ ПРОВЕРЯЕТСЯ НА ОБЫЧНОЙ МАШИНЕ (core/devMode = false):
+    Эндпоинты канала обновлений и перечисления каталогов зарегистрированы в ядре с
+    PermitUser: их читает приложение, авторизованное в API. Анонимный запрос (этот
+    скрипт, curl) получает 403, пока core/devMode выключен. Поэтому два пункта честно
+    печатают WARN, а не FAIL, и вот что при этом остаётся непроверенным:
+      - "4) канал обновлений": channel, currentVersion, availableVersion, isNewer не
+        сверяются с ожидаемой версией; в частности НЕ проверяется правило "установленная
+        сборка не должна считаться обновлением" (isNewer);
+      - "8) выбор папок": эндпоинт /api/v1/fs/dirs не вызывается вообще - ни список
+        томов, ни подпапки для диалога исключённых папок не проверяются.
+    Прогнать эти два пункта по-настоящему можно, включив core/devMode=true в
+    C:\ProgramData\Portmaster\config.json и перезапустив службу PortmasterCore
+    (для этого и существует шаг live-install в scripts\run-all-checks.ps1 -Live).
+    Остальные пункты (файлы и SHA-256, версия ядра, службы и порт, ключи конфигурации,
+    переводы подписей, реестр языков и словари установленного UI) от devMode не зависят.
+
+   ОГРАНИЧЕНИЕ КАНАЛА: авто-проверки на канале community НЕТ. В ядре
+   service/core/update_config.go:219-220 (autoCheck := enableSoftwareUpdates() && officialChannel)
+   гасит её, а единственный вызов community.Check - HTTP-эндпоинт
+   service/core/community_api.go:96. Поэтому пункт 4 проверяет только РУЧНОЙ путь
+   (GET /api/v1/updates/community и POST .../check): "канал сам сообщит о новой версии"
+   этим скриптом не проверяется и пока не работает (docs/UPDATE-CHANNEL.md, §3.1.1).
+
 .PARAMETER ExpectVersion
-  Ожидаемая версия ядра, например 2.2.9-r11 (строка, которую печатает portmaster-core.exe version).
+  Ожидаемая версия ядра, например 2.2.9-r13 (строка, которую печатает
+  portmaster-core.exe version). По умолчанию НЕ задана: скрипт берёт текущую
+  установленную версию - сначала из "portmaster-core.exe version", затем из
+  /api/v1/updates/community. Так проверка не врёт после каждой новой ревизии
+  (прежний дефолт 2.2.9-r11 на живой r13 давал exit 3 "ожидалась 2.2.9-r11").
+  Задавайте явно, когда нужно убедиться, что стоит именно эта версия.
 
 .PARAMETER Manifest
   Манифест релиза (manifest-2.2.9.json). Если задан — SHA-256 файлов сверяются с ним.
 
+.PARAMETER Target
+  Каталог установки, по умолчанию C:\Program Files\Portmaster.
+
+.PARAMETER BaseUrl
+  Адрес API/UI ядра, по умолчанию http://127.0.0.1:817.
+
 .EXAMPLE
-  powershell -NoProfile -ExecutionPolicy Bypass -File scripts\verify-install.ps1 -ExpectVersion 2.2.9-r11
+  powershell -NoProfile -ExecutionPolicy Bypass -File scripts\verify-install.ps1
+  # ожидаемая версия определяется по установленному ядру
+
+.EXAMPLE
+  powershell -NoProfile -ExecutionPolicy Bypass -File scripts\verify-install.ps1 -ExpectVersion 2.2.9-r13 -Manifest ..\work\build\v2.2.9\manifest-2.2.9.json
+  # строгая проверка: версия задана вручную, суммы сверяются с манифестом релиза
 
 .NOTES
-  Коды выхода: 0 - всё сходится, 2 - не поднялся API, 3 - найдены расхождения.
+  Коды выхода:
+    0 - всё сходится;
+    1 - непойманная ошибка PowerShell (скрипт упал до явного exit);
+    2 - не поднялся API (порт 817 не отвечает);
+    3 - найдены расхождения (в том числе не удалось определить ожидаемую версию:
+        тогда в списке будет просьба указать -ExpectVersion).
 #>
 param(
-  [string]$ExpectVersion = '2.2.9-r11',
+  # Пусто = "текущая установленная версия": определяется в пунктах 2 и 4.
+  [string]$ExpectVersion = '',
   [string]$Manifest     = '',
   [string]$Target       = '',
   [string]$BaseUrl      = 'http://127.0.0.1:817'
@@ -51,17 +96,12 @@ $__sysPath = Join-Path $env:SystemRoot 'system32'
 if (-not $env:PATH) { $env:PATH = $__sysPath + ';' + $env:SystemRoot }
 elseif ($env:PATH -notlike ('*' + $__sysPath + '*')) { $env:PATH = $__sysPath + ';' + $env:PATH }
 
-
 try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch { }
 $ErrorActionPreference = 'Continue'
 
-# Из Планировщика и из служебного контекста окружение приходит почти пустым:
-# без ProgramFiles/ProgramData Join-Path падает на $null, поэтому недостающее
-# восстанавливаем до первого обращения к $env:.
-if (-not $env:SystemRoot)   { $env:SystemRoot = 'C:\Windows' }
-if (-not $env:SystemDrive)  { $env:SystemDrive = 'C:' }
-if (-not $env:ProgramFiles) { $env:ProgramFiles = Join-Path $env:SystemDrive 'Program Files' }
-if (-not $env:ProgramData)  { $env:ProgramData = Join-Path $env:SystemDrive 'ProgramData' }
+# Второй копии восстановления окружения здесь больше нет: правки в нижней копии
+# терялись (блок выше выполняется первым), а нужны только ProgramData (config.json)
+# и каталог установки - оба уже восстановлены выше.
 $problems = New-Object System.Collections.ArrayList
 $warnings = New-Object System.Collections.ArrayList
 $checks = 0
@@ -76,7 +116,11 @@ if (-not $Target) { $Target = Join-Path $env:ProgramFiles 'Portmaster' }
 
 Say '=== проверка установленной сборки ==='
 Say ('каталог: ' + $Target)
-Say ('ожидается версия: ' + $ExpectVersion)
+if ($ExpectVersion) {
+  Say ('ожидается версия: ' + $ExpectVersion)
+} else {
+  Say 'ожидается версия: не задана - возьму текущую установленную (или укажите -ExpectVersion)'
+}
 Say ''
 
 # --- 1. файлы -----------------------------------------------------------------
@@ -128,7 +172,13 @@ if (Test-Path -LiteralPath $core) {
     if ($line) {
       $line = $line.Trim()
       Say ('   portmaster-core.exe version -> ' + $line)
-      if ($line -match [regex]::Escape($ExpectVersion)) { Ok ('версия совпадает с ожидаемой ' + $ExpectVersion) }
+      $installed = ''
+      if ($line -match '(\d+\.\d+\.\d+(-r\d+)?)') { $installed = $Matches[1] }
+      if (-not $ExpectVersion -and $installed) {
+        $ExpectVersion = $installed
+        Say ('   -ExpectVersion не задан: ожидаю текущую установленную версию ' + $ExpectVersion)
+      }
+      if ($ExpectVersion -and $line -match [regex]::Escape($ExpectVersion)) { Ok ('версия совпадает с ожидаемой ' + $ExpectVersion) }
       elseif ($line -match '-(r\d+)$') { Fail ('стоит ' + $line + ', ожидалась ' + $ExpectVersion) }
       else { Fail ('в версии нет ревизии сборки: ' + $line + ' (ожидалась ' + $ExpectVersion + ')') }
     } else { Fail ('version не напечатал версию: ' + $out.Trim()) }
@@ -155,6 +205,12 @@ Say ''; Say '4) канал обновлений'
 try {
   $st = Invoke-RestMethod -Uri ($BaseUrl + '/api/v1/updates/community') -TimeoutSec 15
   Ok ('канал: ' + $st.channel + ', установлено ' + $st.currentVersion + ', доступно ' + $st.availableVersion)
+  if (-not $ExpectVersion -and $st.currentVersion) {
+    # Файла ядра нет или version не ответил - версию берём из API (это и есть
+    # установленная версия, ядро сообщает её само).
+    $ExpectVersion = [string]$st.currentVersion
+    Say ('   -ExpectVersion не задан: беру текущую версию из API: ' + $ExpectVersion)
+  }
   if ($st.currentVersion -eq $ExpectVersion) { Ok ('API сообщает ожидаемую версию ' + $ExpectVersion) }
   else { Fail ('API сообщает версию ' + $st.currentVersion + ', ожидалась ' + $ExpectVersion) }
   if ($st.availableVersion -eq $ExpectVersion -and $st.isNewer -eq $true) { Fail 'установленная сборка считается обновлением (isNewer=true): будет предлагаться снова' }
@@ -170,6 +226,12 @@ try {
   if ($_.Exception.Message -match '\(403\)') {
     Warn 'статус канала не прочитан: эндпоинт требует авторизации приложения (анонимно доступен только при включённом core/devMode)'
   } else { Fail ('не прочитался статус канала: ' + $_.Exception.Message) }
+}
+if (-not $ExpectVersion) {
+  # Ни ядро, ни API версию не отдали (нет файла, 403 из-за devMode=false): сравнение
+  # с "текущей установленной" невозможно, поэтому просим версию явно, а не печатаем
+  # пустое "ожидалась ".
+  Fail 'не удалось определить ожидаемую версию (ни portmaster-core.exe version, ни API): укажите -ExpectVersion явно'
 }
 
 # --- 5. конфигурация: канал, исключённые папки --------------------------------

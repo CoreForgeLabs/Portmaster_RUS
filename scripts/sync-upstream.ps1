@@ -567,9 +567,13 @@ if (-not $NoBuild) {
   if (-not (Test-Path $buildScript)) { Fail 13 ("нет " + $buildScript) }
   Write-Step "сборка UI и ядра (scripts\build-all.ps1)"
   $ps51 = Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\powershell.exe"
-  [void](Invoke-Tool $ps51 @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $buildScript, "-OutDir", $artifacts, "-Revision", ("" + $rev)) "build-all.ps1" 13)
+  # -Version передаём явно: build-all.ps1 берёт версию из последнего тега репозитория,
+  # а нам нужна версия АПСТРИМНОГО тега, с которым сливаемся (при переходе на 2.3.0
+  # последний наш тег ещё 2.2.9-rN, и имена артефактов разъехались бы).
+  [void](Invoke-Tool $ps51 @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $buildScript, "-OutDir", $artifacts, "-Version", $upVersion, "-Revision", ("" + $rev)) "build-all.ps1" 13)
 
-  # build-all.ps1 зашивает версию 2.2.9 в имена файлов - переименовываем в нашу версию.
+  # Переименовываем артефакты в нашу версию с ревизией (portmaster-ui-2.2.9-r13.zip и
+  # portmaster-core-2.2.9-r13.exe): build-all.ps1 кладёт их под базовой версией.
   $uiSrc   = Join-Path $artifacts ("portmaster-ru-" + $upVersion + ".zip")
   $coreSrc = Join-Path $artifacts ("portmaster-core-" + $upVersion + "-ru.exe")
   $uiDst   = Join-Path $artifacts ("portmaster-ui-" + $ourVersion + ".zip")

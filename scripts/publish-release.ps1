@@ -23,10 +23,36 @@
 
   ПРИМЕЧАНИЕ ПРО ПРАВА: публикация релиза не требует администратора и UAC - это обычный HTTPS-запрос.
 
+  ФЛАГИ ПРОВЕРОК (что чем отключается):
+    -SkipVerify        выключает ТОЛЬКО встроенный вызов scripts/verify-release.mjs.
+                       Проверки "тег на origin == собранный коммит" и "релиз находится
+                       по тегу и не черновик" выполняются всегда: без них публикатор
+                       вернул бы 0 при уехавшем теге и невидимом для канала релизе.
+    -WhatIf            печатает план и ничего не меняет (релиз не создаётся, тег не
+                       отправляется). Отказ по занятому номеру версии в этом режиме
+                       только печатается как WHATIF, код возврата 0; реальный запуск
+                       вернул бы 2.
+    -ReplacePublished  разрешает публикацию поверх уже занятого номера версии, когда
+                       тег или релиз указывают на ДРУГОЙ коммит. Без флага такой
+                       запуск отказывается (код 2): тег пересоздаётся и уезжает в
+                       origin с --force, ассеты перезаписываются - это подмена
+                       сборки под тем же номером, а не обновление. Повторная
+                       публикация ТОГО ЖЕ коммита (дозаливка после сбоя) разрешена
+                       без флага: она идемпотентна.
+
+   ЧЕГО ЖДАТЬ ПОСЛЕ ПУБЛИКАЦИИ. На канале community авто-проверки нет:
+   service/core/update_config.go:219-220 (autoCheck := enableSoftwareUpdates() && officialChannel)
+   гасит её, а community.Check вызывается только HTTP-эндпоинтом
+   service/core/community_api.go:96. Публикация в GitHub сама по себе НЕ означает, что
+   установки узнают о релизе - пользователь увидит его, только нажав "Проверить обновления"
+   в настройках. Подробно: docs/UPDATE-CHANNEL.md, §3.1.1.
+
   Коды выхода:
-    0  - успех (релиз опубликован и прошёл проверку verify-release.mjs);
+    0  - успех (релиз опубликован, тег и релиз сверены по факту; с -SkipVerify -
+         без вызова verify-release.mjs);
     2  - ошибка параметров/подготовки, до публикации дело не дошло (нет каталога,
-         в каталоге нет артефактов .zip/.exe, манифест не сериализуется);
+         в каталоге нет артефактов .zip/.exe, нет токена, манифест не сериализуется,
+         тег или релиз заняты другим коммитом и не передан -ReplacePublished);
     1  - необработанная ошибка на любом шаге публикации (throw: сеть, 4xx/5xx GitHub,
          тег не на том коммите, релиз не находится по тегу);
     15 - релиз опубликован, но проверка verify-release.mjs не прошла (см. FAIL в логе).
@@ -54,6 +80,7 @@ param(
   [switch]$Prerelease,
   [switch]$StoreToken,
   [switch]$SkipVerify,
+  [switch]$ReplacePublished,
   [switch]$WhatIf
 )
 
@@ -303,7 +330,27 @@ if ($NotesFile -and (Test-Path $NotesFile)) {
 
 if (-not $UpstreamVersion) { $UpstreamVersion = (($Version -split "-r")[0]) }
 
-# ---- тег ----------------------------------------------------------------------
+# ---- что уже опубликовано под этим номером версии ----------------------------
+# Раньше тег удалялся локально, пересоздавался и уезжал в origin с --force ДО того,
+# как скрипт смотрел на существующий релиз. При повторной публикации того же номера
+# версии тег молча переезжал на другой коммит, а ассеты релиза перезаписывались:
+# получалась "та же версия" с другим содержимым. Поэтому сначала читаем, что есть,
+# и только потом что-то меняем.
+function Format-Sha([string]$Sha) {
+  if (-not $Sha) { return "?" }
+  return $Sha.Substring(0, [Math]::Min(7, $Sha.Length))
+}
+function Test-SameCommit([string]$A, [string]$B) {
+  if (-not $A -or -not $B) { return $false }
+  $a = $A.Trim().ToLowerInvariant()
+  $b = $B.Trim().ToLowerInvariant()
+  if ($a -eq $b) { return $true }
+  # Полный и сокращённый SHA - один коммит: GitHub отдаёт target_commitish в обоих
+  # видах, а git - в том, что попросили. Сравниваем по 7 символам, как в отчётах.
+  if ($a.Length -ge 7 -and $b.Length -ge 7 -and $a.Substring(0, 7) -eq $b.Substring(0, 7)) { return $true }
+  return $false
+}
+
 # GitHub при создании релиза ставит тег на target_commitish, а если его не передать —
 # на вершину ветки по умолчанию (у нас development, то есть старый коммит).
 # Поэтому тег готовим сами: аннотированный, ровно на том коммите, из которого собрано.
@@ -311,19 +358,77 @@ if (-not $Commitish) { $Commitish = (& $script:GitExe -C $Repo rev-parse HEAD 2>
 if (-not $Commitish) { throw "не удалось определить коммит для тега (git rev-parse HEAD в $Repo)" }
 $Commitish = ($Commitish -replace "\s", "")
 if ($Commitish.Length -gt 40) { $Commitish = $Commitish.Substring(0, 40) }
-Write-Log ("тег " + $Tag + " ставится на коммит " + $Commitish.Substring(0, 7))
+
+# локальный тег (если он вообще есть)
+$tagType = ""
+try { $tagType = (& $script:GitExe -C $Repo cat-file -t $Tag 2>$null) } catch { $tagType = "" }
+$localTagSha = ""
+if ($tagType) { try { $localTagSha = (& $script:GitExe -C $Repo rev-parse ($Tag + "^{commit}") 2>$null) } catch { $localTagSha = "" } }
+$localTagSha = ([string]$localTagSha).Trim()
+
+# тот же тег на origin. У аннотированного тега ls-remote отдаёт SHA объекта тега, а не
+# коммита, поэтому спрашиваем разыменованный ref, а обычный - только как запасной.
+$remotePeeled = ""
+$remoteRaw = ""
+try { $remotePeeled = (& $script:GitExe -C $Repo ls-remote origin ("refs/tags/" + $Tag + "^{}") 2>$null) } catch { $remotePeeled = "" }
+try { $remoteRaw = (& $script:GitExe -C $Repo ls-remote --tags origin ("refs/tags/" + $Tag) 2>$null) } catch { $remoteRaw = "" }
+$remoteTagSha = ""
+if ($remotePeeled) { $remoteTagSha = (([string]$remotePeeled).Trim() -split "\s+")[0] }
+elseif ($remoteRaw) { $remoteTagSha = (([string]$remoteRaw).Trim() -split "\s+")[0] }
+$remoteTagSha = ([string]$remoteTagSha).Trim()
+
+# существующий релиз по тегу: эту же выборку используем ниже при обновлении описания
+$existing = $null
+try {
+  $existing = Invoke-RestMethod -Uri ($apiBase + "/releases/tags/" + $Tag) -Headers $headers -Method Get -TimeoutSec 40
+} catch {
+  $existing = $null
+}
+
+# ---- отказ от подмены уже опубликованной сборки ------------------------------
+$conflicts = @()
+if ($remoteTagSha -and -not (Test-SameCommit $remoteTagSha $Commitish)) {
+  $conflicts += ("тег " + $Tag + " уже стоит на origin на коммите " + (Format-Sha $remoteTagSha) + ", а собираем из " + (Format-Sha $Commitish))
+}
+if ($localTagSha -and -not (Test-SameCommit $localTagSha $Commitish)) {
+  $conflicts += ("локальный тег " + $Tag + " указывает на " + (Format-Sha $localTagSha) + ", а собираем из " + (Format-Sha $Commitish))
+}
+if ($existing) {
+  $existingCommitish = [string]$existing.target_commitish
+  if ($existingCommitish -match '^[0-9a-fA-F]{7,40}$') {
+    if (-not (Test-SameCommit $existingCommitish $Commitish)) {
+      $conflicts += ("релиз " + $Tag + " уже опубликован (id " + $existing.id + ") с target_commitish " + (Format-Sha $existingCommitish) + ", а собираем из " + (Format-Sha $Commitish))
+    }
+  } else {
+    # target_commitish бывает именем ветки: сравнивать с коммитом нечего, но тег на
+    # origin уже сверен выше, поэтому этот случай отказом не считается.
+    Write-Log ("  релиз " + $Tag + " уже есть (id " + $existing.id + "), target_commitish=" + $existingCommitish + " - не коммит, сверяю по тегу на origin")
+  }
+}
+if ($conflicts.Count -gt 0) {
+  foreach ($c in $conflicts) { Write-Log ("  ОТКАЗ: " + $c) }
+  if ($ReplacePublished) {
+    Write-Log "  -ReplacePublished: продолжаю, тег будет переставлен, ассеты релиза перезаписаны"
+  } elseif ($WhatIf) {
+    Write-Log "  WHATIF: реальный запуск отказался бы здесь с кодом 2 (нужен -ReplacePublished)"
+  } else {
+    Write-Log ("  отказ: номер версии " + $Version + " уже занят другой сборкой; осознанная замена - -ReplacePublished")
+    exit 2
+  }
+} elseif ($existing -and -not $existing.draft) {
+  Write-Log ("  пере-публикация того же коммита: ассеты релиза " + $Tag + " будут перезаписаны")
+}
+
+# ---- тег ----------------------------------------------------------------------
+Write-Log ("тег " + $Tag + " ставится на коммит " + (Format-Sha $Commitish))
 if ($WhatIf) {
   Write-Log ("  WHATIF: тег " + $Tag + " не создаётся и не отправляется")
 } else {
-  $tagType = ""
-  try { $tagType = (& $script:GitExe -C $Repo cat-file -t $Tag 2>$null) } catch { $tagType = "" }
-  $localTagSha = ""
-  if ($tagType) { try { $localTagSha = (& $script:GitExe -C $Repo rev-parse ($Tag + "^{commit}") 2>$null) } catch { $localTagSha = "" } }
-  if ($tagType -and $localTagSha -eq $Commitish -and $tagType -eq "tag") {
+  if ($tagType -and $tagType -eq "tag" -and (Test-SameCommit $localTagSha $Commitish)) {
     Write-Log ("  тег уже есть и указывает на нужный коммит")
   } else {
     if ($tagType) {
-      Write-Log ("  пересоздаю тег (был " + $tagType + " на " + $localTagSha.Substring(0, [Math]::Min(7, $localTagSha.Length)) + ")")
+      Write-Log ("  пересоздаю тег (был " + $tagType + " на " + (Format-Sha $localTagSha) + ")")
       & $script:GitExe -C $Repo tag -d $Tag | Out-Null
     }
     & $script:GitExe -C $Repo tag -a $Tag $Commitish -m ("Portmaster RUS " + $Version + ": сборка из " + $Commitish) | Out-Null
@@ -336,12 +441,8 @@ if ($WhatIf) {
 }
 
 # ------------------------------------------------------- создание/обновление --
-$existing = $null
-try {
-  $existing = Invoke-RestMethod -Uri ($apiBase + "/releases/tags/" + $Tag) -Headers $headers -Method Get -TimeoutSec 40
-} catch {
-  $existing = $null
-}
+# $existing и $Commitish посчитаны выше, в блоке "что уже опубликовано": проверка
+# занятого номера версии должна пройти до пересоздания тега, а не после.
 
 if ($WhatIf) {
   Write-Log "WHATIF: релиз не создаётся, манифест не загружается"
@@ -499,14 +600,12 @@ try {
 }
 Write-Log ("манифест: " + $manifestPath)
 
-# Ветка канала: последний манифест всегда доступен по одному и тому же адресу.
-if ($Channel) {
-  try {
-    $branchName = "channel/" + $Channel
-    [void](& $script:GitExe -C $Repo rev-parse -q --verify ("refs/heads/" + $branchName) 2>$null)
-    Write-Log ("ветка канала " + $branchName + ": манифест складывается туда же (см. README, шаг про channel.json)")
-  } catch { }
-}
+# Ветки channel/<канал> в репозитории нет и не заводится: постоянные адреса канала -
+# это ассеты manifest.json и channel-<канал>.json, загруженные выше и доступные по
+# /releases/latest/download/<имя>. Здесь был мёртвый блок: он проверял ветку через
+# "git rev-parse -q --verify" в try/catch (такой вызов исключения не бросает),
+# поэтому проверка не срабатывала никогда, а в лог каждый раз писалась строка
+# "ветка канала channel/stable-ru: манифест складывается туда же".
 
 # ------------------------------------------------------- проверка релиза ------
 # API не ругался - это ещё не значит, что релиз целый. Проверяем результат по факту:
@@ -520,15 +619,11 @@ $publishViewDir = Join-Path ([System.IO.Path]::GetTempPath()) ("pmrus-verify-" +
 $null = New-Item -ItemType Directory -Force -Path $publishViewDir
 foreach ($a in $assets) {
   $dst = Join-Path $publishViewDir $a.Name
-  try {
-    if ($a.SourceName -and $a.SourceName -ne $a.Name) {
-      $null = New-Item -ItemType HardLink -Path $dst -Target $a.Path -ErrorAction Stop
-    } else {
-      $null = New-Item -ItemType HardLink -Path $dst -Target $a.Path -ErrorAction Stop
-    }
-  } catch {
-    Copy-Item -LiteralPath $a.Path -Destination $dst -Force
-  }
+  # Имя файла в каталоге сборки (portmaster-ru-2.2.9.zip) и имя ассета (portmaster.zip)
+  # не совпадают, поэтому вид собираем по каноническим именам. Жёсткая ссылка почти
+  # бесплатна; если том не тот или ФС не умеет - копия.
+  try { $null = New-Item -ItemType HardLink -Path $dst -Target $a.Path -ErrorAction Stop }
+  catch { Copy-Item -LiteralPath $a.Path -Destination $dst -Force }
 }
 
 if (-not $SkipVerify) {
@@ -568,13 +663,23 @@ if (-not $SkipVerify) {
       [Console]::OutputEncoding = $__prevOutEnc
       if ($null -ne $__prevToken) { $env:GITHUB_TOKEN = $__prevToken } else { Remove-Item Env:\GITHUB_TOKEN -ErrorAction SilentlyContinue }
     }
-    if ($publishViewDir -and (Test-Path -LiteralPath $publishViewDir)) { Remove-Item -LiteralPath $publishViewDir -Recurse -Force -ErrorAction SilentlyContinue }
     foreach ($__line in @($verifyOut)) { Write-Log ("  " + [string]$__line) }
     if ($verifyCode -ne 0) {
       Write-Log ("ОШИБКА: релиз " + $Tag + " опубликован, но проверка не прошла (код " + $verifyCode + "). Смотри FAIL выше.")
       exit 15
     }
-    # Тег на GitHub должен указывать на тот же коммит, из которого собраны артефакты.
+  }
+}
+
+# ---- тег и релиз по факту ------------------------------------------------------
+# Эти проверки НЕ отключаются -SkipVerify: флаг выключает только вызов
+# scripts/verify-release.mjs. Уехавший тег и релиз, который не находится по тегу
+# (черновик, второй релиз с тем же тегом), ломают канал обновлений независимо от
+# того, сверяли мы ассеты или нет. Раньше весь этот хвост попадал под -SkipVerify,
+# и публикатор возвращал 0 при теге, уехавшем на другой коммит.
+if ($publishViewDir -and (Test-Path -LiteralPath $publishViewDir)) { Remove-Item -LiteralPath $publishViewDir -Recurse -Force -ErrorAction SilentlyContinue }
+
+# Тег на GitHub должен указывать на тот же коммит, из которого собраны артефакты.
 # У аннотированного тега ls-remote отдаёт SHA объекта тега, а не коммита, поэтому
 # спрашиваем сразу разыменованный ref (refs/tags/<tag>^{}) и только если его нет —
 # берём обычный, чтобы сравнить хотя бы с объектом тега.
@@ -586,10 +691,10 @@ $remoteCommit = ""
 if ($remotePeeled) { $remoteCommit = (([string]$remotePeeled).Trim() -split "\s+")[0] }
 elseif ($remoteRaw) { $remoteCommit = (([string]$remoteRaw).Trim() -split "\s+")[0] }
 if (-not $remoteCommit) { throw ("тег " + $Tag + " не найден на origin") }
-if (-not $remoteCommit.StartsWith($Commitish.Substring(0,7))) {
-  throw ("тег " + $Tag + " на origin указывает на " + $remoteCommit.Substring(0,7) + ", а собран из " + $Commitish.Substring(0,7))
+if (-not (Test-SameCommit $remoteCommit $Commitish)) {
+  throw ("тег " + $Tag + " на origin указывает на " + (Format-Sha $remoteCommit) + ", а собран из " + (Format-Sha $Commitish))
 }
-Write-Log ("  тег " + $Tag + " -> коммит " + $Commitish.Substring(0,7) + " (аннотированный, на origin)")
+Write-Log ("  тег " + $Tag + " -> коммит " + (Format-Sha $Commitish) + " (на origin)")
 
 # Поиск релиза по тегу должен возвращать именно этот релиз: если тег пересоздавали,
 # GitHub какое-то время отдаёт 404 и публикатор мог создать второй релиз с тем же тегом.
@@ -600,9 +705,7 @@ if ($byTag.id -ne $rel.id) { throw ("по тегу " + $Tag + " находитс
 if ($byTag.draft) { throw ("релиз " + $Tag + " помечен черновиком") }
 Write-Log ("  релиз находится по тегу: id " + $byTag.id)
 
-Write-Log "проверка релиза: OK"
-  }
-}
+Write-Log "проверка тега и релиза по факту: OK"
 
 Write-Log ("готово. релиз: " + $rel.html_url)
 Write-Output $rel.html_url

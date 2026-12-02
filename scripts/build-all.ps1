@@ -7,18 +7,32 @@
     powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-all.ps1 -SkipUi     # только ядро
 
   Артефакты кладутся в ..\work (рядом с репозиторием):
-    work\portmaster-ru-2.2.9.zip        — UI для C:\Program Files\Portmaster\portmaster.zip
-    work\portmaster-core-2.2.9-ru.exe   — ядро для C:\Program Files\Portmaster\portmaster-core.exe
+    work\portmaster-ru-<версия>.zip        — UI для C:\Program Files\Portmaster\portmaster.zip
+    work\portmaster-core-<версия>-ru.exe   — ядро для C:\Program Files\Portmaster\portmaster-core.exe
   Лог: work\build-<дата>.log
+
+  ПАРАМЕТРЫ, ОТ КОТОРЫХ ЗАВИСИТ ВЕРСИЯ СБОРКИ:
+    -Version <X.Y.Z>  базовая версия апстрима: идёт в имена артефактов и в ldflags
+                      (info.version). По умолчанию определяется по последнему тегу
+                      репозитория (v2.2.9-r13 -> 2.2.9), иначе 2.2.9.
+    -Revision <N>     номер нашей ревизии (N из тега v<X.Y.Z>-rN). Идёт в ядро через
+                      ldflags (info.revision) и даёт строку версии "2.2.9-rN".
+                      ПО УМОЛЧАНИЮ 0 - ядро сообщит просто "2.2.9", ревизия теряется,
+                      и канал обновлений считает такую сборку тем же релизом, что и
+                      предыдущий: после установки он будет предлагать её же снова.
+                      Для релиза -Revision задавайте ВСЕГДА.
 #>
 param(
   [switch]$SkipLibs,
   [switch]$SkipUi,
   [switch]$SkipCore,
   [string]$OutDir = "",
-  # Русская ревизия сборки (8 для v2.2.9-r8). Попадает в ядро через ldflags: без неё
-  # канал обновлений считает свежую сборку «2.2.9» и предлагает установить её же.
-  [int]$Revision = 0
+  # Русская ревизия сборки: N из тега v<версия>-rN (8 для v2.2.9-r8). Попадает в ядро
+  # через ldflags: без неё канал обновлений считает свежую сборку «2.2.9» и предлагает
+  # установить её же. 0 = ядро без ревизии (для релиза так делать нельзя, см. шапку).
+  [int]$Revision = 0,
+  # Базовая версия апстрима для имён артефактов и ldflags; пусто = определить по тегу.
+  [string]$Version = ""
 )
 $ErrorActionPreference = "Stop"
 # Окружение: дочерние процессы могут получить пустой env (например при запуске из агента),
@@ -38,6 +52,18 @@ $repo = Split-Path $PSScriptRoot -Parent
 if (-not (Test-Path (Join-Path $repo "desktop\angular\package.json"))) { $repo = (Get-Location).Path }
 if (-not $OutDir) { $OutDir = Join-Path (Split-Path $repo -Parent) "work" }
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
+# Базовая версия: раньше "2.2.9" была зашита в имена артефактов и в ldflags. Берём её
+# из последнего тега репозитория (v2.2.9-r13 -> 2.2.9), а если тегов нет - 2.2.9.
+if (-not $Version) {
+  $Version = "2.2.9"
+  $__git = @(Get-Command git -CommandType Application -ErrorAction SilentlyContinue)
+  if ($__git.Count -gt 0) {
+    try {
+      $__tag = (& ([string]$__git[0].Source) -C $repo describe --tags --abbrev=0 2>$null)
+      if ($__tag -and $__tag -match '^v?(\d+\.\d+\.\d+)') { $Version = $Matches[1] }
+    } catch { }
+  }
+}
 # Get-Command может вернуть массив (несколько node.exe в PATH) - берём первый.
 $__n = @(Get-Command node -ErrorAction SilentlyContinue)
 $node = ""
@@ -99,6 +125,12 @@ function Run($exe, $argv, $cwd) {
 Log ("repo=" + $repo)
 Log ("out=" + $OutDir)
 Log ("go=" + $go)
+Log ("version=" + $Version + ", revision=" + $Revision)
+if ($Revision -le 0) {
+  Log ("  ВНИМАНИЕ: -Revision не задан (0): ядро соберётся как " + $Version + " без ревизии.")
+  Log ("  Канал обновлений сочтёт такую сборку тем же релизом и будет предлагать её же;")
+  Log ("  для релиза передавайте -Revision N из тега v" + $Version + "-rN.")
+}
 
 # 0. словари: канонический каталог -> desktop/angular/src/assets/i18n (каталог в .gitignore)
 #    Реестр языков (languages.json) генерируется по наличию словарей: положили
@@ -177,15 +209,15 @@ if (-not $SkipLibs) {
 if (-not $SkipUi) {
   if (Test-Path (Join-Path $ng "dist")) { Remove-Item (Join-Path $ng "dist") -Recurse -Force -ErrorAction Ignore }
   Run $node @((Join-Path $ng "node_modules\@angular\cli\bin\ng.js"), "build", "--configuration", "production", "--base-href", "/ui/modules/portmaster/") $ng
-  $zipOut = Join-Path $OutDir "portmaster-ru-2.2.9.zip"
+  $zipOut = Join-Path $OutDir ("portmaster-ru-" + $Version + ".zip")
   if (Test-Path $zipOut) { Remove-Item $zipOut -Force }
   Run "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", (Join-Path $repo "scripts\\pack-ui.ps1"), "-Out", $zipOut) $repo
   Log ("zip: " + $zipOut + " size=" + (Get-Item $zipOut).Length)
 }
 
 if (-not $SkipCore) {
-  $coreOut = Join-Path $OutDir "portmaster-core-2.2.9-ru.exe"
-  $coreVersion = "2.2.9"
+  $coreOut = Join-Path $OutDir ("portmaster-core-" + $Version + "-ru.exe")
+  $coreVersion = $Version
     $coreBuildSource = "Portmaster_RUS_Community_Build"
     $coreBuildTime = (Get-Date).ToUniversalTime().ToString("yyyy-MM-dd HH:mm:ss")
     # Version metadata is injected via ldflags, otherwise base/info reports "0.0.0"

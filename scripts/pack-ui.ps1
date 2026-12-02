@@ -40,10 +40,24 @@ $ErrorActionPreference = "Stop"
 $repo = Split-Path $PSScriptRoot -Parent
 $work = Join-Path (Split-Path $repo -Parent) "work"
 if (-not $Dist) { $Dist = Join-Path $repo "desktop\angular\dist" }
-if (-not $Out)  { $Out  = Join-Path $work "portmaster-ru-2.2.9.zip" }
+# Версия в имени файла — из последнего нашего тега (v2.2.9-r13 -> 2.2.9), иначе 2.2.9:
+# зашитая строка уезжала в имя артефакта при переходе на следующий апстрим.
+$ver = "2.2.9"
+$__git = @(Get-Command git -CommandType Application -ErrorAction SilentlyContinue)
+if ($__git.Count -gt 0) {
+  try {
+    $__tag = (& ([string]$__git[0].Source) -C $repo describe --tags --abbrev=0 2>$null)
+    if ($__tag -and $__tag -match '^v?(\d+\.\d+\.\d+)') { $ver = $Matches[1] }
+  } catch { }
+}
+if (-not $Out)  { $Out  = Join-Path $work ("portmaster-ru-" + $ver + ".zip") }
 function Log($m) { Write-Host ("[{0}] {1}" -f (Get-Date -Format HH:mm:ss), $m) }
 
 if (-not (Test-Path $Dist)) { throw ("нет каталога сборки: " + $Dist) }
+# Каталог без хвостового слэша: Substring($Dist.Length + 1) ниже съедал первый символ
+# имени файла, если -Dist передан с "\" на конце ("\dist\" -> "ndex.html").
+$DistRoot = [System.IO.Path]::GetFullPath($Dist)
+if ($DistRoot.Length -gt 3) { $DistRoot = $DistRoot.TrimEnd([char[]]@('\', '/')) }
 if (Test-Path $Out) { Remove-Item $Out -Force }
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -51,7 +65,7 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 $fsOut = [IO.File]::Open($Out, [IO.FileMode]::CreateNew)
 $zip = New-Object System.IO.Compression.ZipArchive($fsOut, [System.IO.Compression.ZipArchiveMode]::Create)
 foreach ($f in (Get-ChildItem -Path $Dist -Recurse -File | Sort-Object FullName)) {
-  $rel = $f.FullName.Substring($Dist.Length + 1).Replace("\", "/")
+  $rel = $f.FullName.Substring($DistRoot.Length).TrimStart([char[]]@('\', '/')).Replace("\", "/")
   $entry = $zip.CreateEntry($rel, [System.IO.Compression.CompressionLevel]::Optimal)
   $es = $entry.Open()
   $srcStream = [System.IO.File]::OpenRead($f.FullName)
