@@ -271,8 +271,8 @@
 <!-- "Total connections & LastReload info "-->
 <div class="flex flex-row items-center justify-start gap-3">
 
-  <span class="text-xxs text-primary" *ngIf="!loading">{{ totalResultCount }} {{ 'monitor.results' | translate }}
-    <span class="text-secondary">{{ 'monitor.ofTotalConnections' | translate:{count: totalConnCount} }}</span>
+  <span class="text-xxs text-primary" *ngIf="!loading">{{ 'monitor.results.' + pluralForm(totalResultCount) | translate:{count: totalResultCount} }}
+    <span class="text-secondary">{{ 'monitor.resultsOf' | translate:{count: totalConnCount} }}</span>
   </span>
   <span class="flex-grow"></span>
 

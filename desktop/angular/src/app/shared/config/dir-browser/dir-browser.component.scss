@@ -6,6 +6,20 @@
   max-width: 40rem;
 }
 
+header {
+  .close {
+    @apply p-0;
+    @apply bg-transparent;
+    @apply text-secondary;
+    line-height: 0;
+
+    &:hover,
+    &:focus-visible {
+      @apply text-primary;
+    }
+  }
+}
+
 .toolbar {
   @apply flex flex-row items-center gap-2;
 
@@ -25,7 +39,7 @@
 }
 
 .error {
-  @apply flex flex-col;
+  @apply flex flex-col gap-1;
   @apply p-2;
   @apply rounded;
   @apply bg-red;
@@ -33,11 +47,27 @@
   @apply border;
   @apply border-red;
   @apply text-sm;
-  max-height: 6rem;
+  max-height: 8rem;
   overflow-y: auto;
 
   strong {
     @apply font-medium;
+  }
+
+  details {
+    @apply text-xs;
+    @apply text-tertiary;
+
+    summary {
+      cursor: pointer;
+    }
+  }
+
+  .technical {
+    @apply block;
+    @apply mt-1;
+    @apply break-all;
+    @apply select-all;
   }
 }
 
@@ -62,11 +92,12 @@
     @apply p-1;
     @apply px-2;
     @apply rounded;
-    @apply text-left;
+    @apply text-start;
     @apply bg-transparent;
     @apply text-secondary;
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       @apply bg-gray-400;
       @apply text-primary;
     }
@@ -95,7 +126,7 @@
 }
 
 .actions {
-  @apply flex flex-row justify-end;
+  @apply flex flex-row items-center justify-end gap-2;
 
   .primary {
     @apply bg-blue;

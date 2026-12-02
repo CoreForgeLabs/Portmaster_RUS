@@ -19,7 +19,8 @@
 
   <code class="chosen" *ngIf="selectedPath !== ''">{{ selectedPath }}</code>
 
-  <button type="button" class="primary" [disabled]="selectedPath === '' || rootSelected || busy" (click)="addCurrent()">
+  <button type="button" class="primary" [disabled]="selectedPath === '' || rootSelected || busy || limitReached"
+    (click)="addCurrent()">
     {{ 'folderExclusions.addCurrent' | translate }}
   </button>
 </div>
@@ -37,6 +38,9 @@
 
 <!-- a whole drive can never be excluded, say why instead of only disabling the button -->
 <div class="error" role="alert" *ngIf="rootSelected">{{ rootErrorKey | translate }}</div>
+
+<!-- the core accepts only a limited number of folders, say so before it fails -->
+<div class="error" role="alert" *ngIf="limitReached">{{ 'folderExclusions.tooMany' | translate:{ max: maxPaths } }}</div>
 
 <!-- already excluded folders -->
 <div class="list">
@@ -57,7 +61,7 @@
   </ul>
 </div>
 
-<div class="error" *ngIf="errorKey !== ''">{{ errorKey | translate }}</div>
+<div class="error" role="alert" *ngIf="errorKey !== ''">{{ errorKey | translate:errorParams }}</div>
 
 <footer class="actions">
   <button type="button" class="link" (click)="openSettings()">

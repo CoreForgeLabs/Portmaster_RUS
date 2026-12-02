@@ -64,7 +64,9 @@
     {{ 'updates.staleData' | translate }}
     <ng-container *ngIf="checkedAt">· {{ checkedAt | date: 'medium' }}</ng-container>
   </span>
-  <span *ngIf="staleReason" class="text-xs break-normal opacity-80">{{ staleReason }}</span>
+  <!-- the reason of the core is a technical English text, so only the
+       translated hint is shown here -->
+  <span class="text-xs break-normal opacity-80">{{ 'updates.staleHint' | translate }}</span>
 </div>
 
 <!-- State of the last check. -->
@@ -74,11 +76,11 @@
   <span *ngIf="!loading && !!status && !status?.isNewer && !isStale && !!status?.availableVersion" class="text-secondary">{{ 'updates.upToDate' | translate }}</span>
 </div>
 
-<div *ngIf="errorMsg" class="text-xs break-normal text-red-300">{{ errorMsg }}</div>
+<div *ngIf="errorMsg" class="text-xs break-normal text-red-300" role="alert">{{ errorMsg }}</div>
 
 <!-- Release notes of the available release. -->
 <div *ngIf="isCommunityChannel" class="flex flex-col gap-1">
-  <span class="relative left-1.5 text-xxs uppercase text-secondary">{{ 'updates.releaseNotes' | translate }}</span>
+  <span class="relative start-1.5 text-xxs uppercase text-secondary">{{ 'updates.releaseNotes' | translate }}</span>
   <div *ngIf="!!notes"
     class="p-3 overflow-y-auto text-xs whitespace-pre-wrap rounded-md bg-gray-200 max-h-64 text-primary">
     {{ notes }}
@@ -87,11 +89,11 @@
 </div>
 
 <div class="flex flex-row gap-2 justify-end items-center">
-  <button (click)="close()">{{ 'common.close' | translate }}</button>
-  <button *ngIf="isCommunityChannel" (click)="checkForUpdates()" [disabled]="loading || installing">
+  <button type="button" (click)="close()">{{ 'common.close' | translate }}</button>
+  <button type="button" *ngIf="isCommunityChannel" (click)="checkForUpdates()" [disabled]="loading || installing">
     {{ (loading ? 'updates.checking' : 'updates.check') | translate }}
   </button>
-  <button *ngIf="showInstall" (click)="installUpdate()" [disabled]="installing"
+  <button type="button" *ngIf="showInstall" (click)="installUpdate()" [disabled]="installing"
     class="bg-opacity-80 bg-blue hover:bg-blue">
     {{ (installing ? 'updates.installing' : 'updates.install') | translate }}
   </button>

@@ -9,9 +9,14 @@ import {
   isAbsolutePath,
   isRootPath,
   normalizeExclusionPath,
+  parseCorePathsError,
   toExclusionPath,
 } from './folder-exclusions.service';
-import { FOLDER_EXCLUSIONS_SETTING_KEY, FolderExclusionError } from './folder-exclusions.types';
+import {
+  FOLDER_EXCLUSIONS_SETTING_KEY,
+  FolderExclusionError,
+  MAX_EXCLUDE_PATHS,
+} from './folder-exclusions.types';
 
 /**
  * Replaces ConfigService: it emulates the "filter/excludePaths" option of the
@@ -127,7 +132,8 @@ describe('folder exclusions helpers', () => {
 
     it('keeps the roots intact', () => {
       expect(normalizeExclusionPath('/')).toBe('/');
-      // a bare double separator is not a root for the core, it is reduced to one
+      // a longer run of separators is reduced to a single one: the result is
+      // still a root, which is exactly what the core rejects
       expect(normalizeExclusionPath('\\\\')).toBe('\\');
       expect(normalizeExclusionPath('C:')).toBe('C:');
     });
@@ -150,6 +156,10 @@ describe('folder exclusions helpers', () => {
         '   ',
         'D:\\Work',
       ])).toEqual(['C:\\Games', 'D:\\Work']);
+    });
+
+    it('treats both separators of a windows path as the same folder', () => {
+      expect(dedupePaths(['C:\\Games', 'c:/games'])).toEqual(['C:\\Games']);
     });
 
     it('keeps the first occurrence of a duplicate', () => {
@@ -176,6 +186,44 @@ describe('folder exclusions helpers', () => {
       expect(toExclusionPath(null)).toBe('');
     });
   });
+
+  describe('parseCorePathsError', () => {
+    it('reads the entry number and the path of a missing folder', () => {
+      // %q doubles the separators of a windows path, the ui must not show that
+      const parsed = parseCorePathsError('entry #2 ("C:\\\\Games"): folder does not exist');
+
+      expect(parsed).toEqual({ code: 'unavailablePath', entry: 2, path: 'C:\\Games' });
+    });
+
+    it('reads a folder that can not be accessed', () => {
+      const parsed = parseCorePathsError(
+        'validation failed: entry #1 ("D:\\\\Locked"): cannot access folder: permission denied',
+      );
+
+      expect(parsed).toEqual({ code: 'unavailablePath', entry: 1, path: 'D:\\Locked' });
+    });
+
+    it('recognizes a rejected root', () => {
+      const parsed = parseCorePathsError(
+        'entry #3 ("C:\\\\"): filesystem roots cannot be excluded, please use a directory instead',
+      );
+
+      expect(parsed).toEqual({ code: 'rootPath', entry: 3, path: 'C:\\' });
+    });
+
+    it('recognizes the entry limit', () => {
+      expect(parseCorePathsError('too many folders: at most 64 folders may be excluded'))
+        .toEqual({ code: 'tooMany' });
+    });
+
+    it('returns null for texts that are not a known validation error', () => {
+      expect(parseCorePathsError('core is not reachable')).toBeNull();
+      expect(parseCorePathsError('')).toBeNull();
+      expect(parseCorePathsError(null)).toBeNull();
+      expect(parseCorePathsError('entry #1 ("C:\\\\Games"): something else')).toBeNull();
+    });
+  });
+
 
   describe('directoryOfPath', () => {
     it('returns the folder of a binary', () => {
@@ -230,7 +278,7 @@ describe('FolderExclusionsService', () => {
     let emitted: string[] | undefined;
     const subscription = service.paths$.subscribe(paths => (emitted = paths));
 
-    expect(emitted!).toEqual(['C:\\Games', 'D:\\Work']);
+    expect(emitted).toEqual(['C:\\Games', 'D:\\Work']);
     subscription.unsubscribe();
   });
 
@@ -328,6 +376,48 @@ describe('FolderExclusionsService', () => {
     });
   });
 
+    it('rejects the folder that exceeds the limit of the core', async () => {
+      const full = Array.from({ length: MAX_EXCLUDE_PATHS }, (_, i) => 'C:\\Folder' + i);
+      setPaths(full);
+
+      const error = await captureError(service.add('C:\\OneTooMany'));
+
+      expect(error.code).toBe('tooMany');
+      expect(fake.saved.length).toBe(0);
+    });
+
+    it('accepts the last folder that still fits into the limit', async () => {
+      const almostFull = Array.from({ length: MAX_EXCLUDE_PATHS - 1 }, (_, i) => 'C:\\Folder' + i);
+      setPaths(almostFull);
+
+      await service.add('C:\\Last');
+
+      expect(fake.saved[0].value.length).toBe(MAX_EXCLUDE_PATHS);
+    });
+
+    it('explains a rejected entry of the save with the entry number and the path', async () => {
+      // the core validates the whole list again, so a folder that vanished
+      // after it was excluded makes the save fail with the entry that is wrong
+      fake.saveError = new Error(
+        'failed to save "filter/excludePaths": entry #2 ("C:\\\\Gone"): folder does not exist',
+      );
+
+      const error = await captureError(service.add('C:\\Games'));
+
+      expect(error.code).toBe('unavailablePath');
+      expect(error.entry).toBe(2);
+      expect(error.path).toBe('C:\\Gone');
+    });
+
+    it('reports the entry limit of the core as "tooMany"', async () => {
+      fake.saveError = new Error('too many folders: at most 64 folders may be excluded');
+
+      const error = await captureError(service.add('C:\\Games'));
+
+      expect(error.code).toBe('tooMany');
+    });
+
+
   describe('remove', () => {
     it('removes an existing folder and saves the rest', async () => {
       setPaths(['C:\\A', 'C:\\B']);
@@ -339,10 +429,11 @@ describe('FolderExclusionsService', () => {
       expect(fake.saved[0].value).toEqual(['C:\\B']);
     });
 
-    it('compares case-insensitively and ignores separators', async () => {
+    it('compares case-insensitively and ignores the separator style', async () => {
       setPaths(['C:\\Games']);
 
-      await service.remove('c:\\games\\');
+      // windows accepts both separators, so the two paths denote one folder
+      await service.remove('c:/games/');
 
       expect(fake.saved[0].value).toEqual([]);
     });
@@ -367,16 +458,17 @@ describe('FolderExclusionsService', () => {
       });
       service = TestBed.inject(FolderExclusionsService);
 
-      let error: FolderExclusionError | null = null;
-      service.add('C:\\Games').catch(err => (error = err as FolderExclusionError));
+      const codes: string[] = [];
+      service.add('C:\\Games').catch((err: FolderExclusionError) => {
+        codes.push(err.code);
+      });
 
       flushMicrotasks();
       // READ_TIMEOUT_MS is 10s, see folder-exclusions.service.ts
       tick(10001);
       flushMicrotasks();
 
-      expect(error!).not.toBeNull();
-      expect(error!.code).toBe('readFailed');
+      expect(codes).toEqual(['readFailed']);
       expect(fake.saved.length).toBe(0);
     }));
   });

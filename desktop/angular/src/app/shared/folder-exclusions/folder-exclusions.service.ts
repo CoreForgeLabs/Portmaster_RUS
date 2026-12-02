@@ -3,20 +3,24 @@ import { ConfigService, StringArraySetting } from '@safing/portmaster-api';
 import { Observable, firstValueFrom, map, shareReplay, take, timeout } from 'rxjs';
 import {
   FOLDER_EXCLUSIONS_SETTING_KEY,
+  MAX_EXCLUDE_PATHS,
   FolderExclusionError,
 } from './folder-exclusions.types';
 
-/** Matches a windows drive root, for example "C:" or the long path form "\\?\C:". */
-const DriveRoot = /^(?:\\\\\?\\)?[a-zA-Z]:$/;
+/**
+ * Matches a windows drive root, for example "C:", "C:\" or the long path form
+ * "\\?\C:". A trailing separator does not make a root selectable.
+ */
+const DriveRoot = /^(?:\\\\\?\\)?[a-zA-Z]:[\\/]*$/;
 
 /** Matches the unix root and paths that only consist of separators. */
 const UnixRoot = /^[\\/]+$/;
 
 /** Matches the root of a UNC share, for example "\\server\share". */
-const UncRoot = /^\\\\[^\\]+\\[^\\]+$/;
+const UncRoot = /^\\\\[^\\/]+[\\/][^\\/]+[\\/]*$/;
 
 /** Matches the root of a long path UNC share, for example "\\?\UNC\server\share". */
-const LongUncRoot = /^\\\\\?\\UNC\\[^\\]+\\[^\\]+$/i;
+const LongUncRoot = /^\\\\\?\\UNC\\[^\\/]+[\\/][^\\/]+[\\/]*$/i;
 
 /** Matches an absolute windows drive path, for example "C:\Users" or "\\?\C:\Users". */
 const DriveAbsolute = /^(?:\\\\\?\\)?[a-zA-Z]:[\\/]/;
@@ -95,7 +99,7 @@ export function dedupePaths(paths: readonly string[] | null | undefined): string
       continue;
     }
 
-    const key = normalized.toLowerCase();
+    const key = comparisonKey(normalized);
     if (seen.has(key)) {
       continue;
     }
@@ -142,10 +146,124 @@ export function directoryOfPath(path: string | null | undefined): string {
   return toExclusionPath(p.slice(0, separator));
 }
 
+/**
+ * Returns the key that is used to compare two exclusion paths.
+ *
+ * Paths are compared case-insensitively and windows paths ignore the separator
+ * that was used for them, so "C:/Games" and "c:\games" are the same folder.
+ */
+function comparisonKey(path: string | null | undefined): string {
+  const normalized = normalizeExclusionPath(path);
+
+  const isWindowsPath = /^[a-zA-Z]:/.test(normalized) || normalized.startsWith('\\\\');
+  const unified = isWindowsPath ? normalized.replace(/\//g, '\\') : normalized;
+
+  return unified.toLowerCase();
+}
+
 /** Case-insensitive comparison of two exclusion paths. */
 function isSamePath(a: string, b: string): boolean {
-  return normalizeExclusionPath(a).toLowerCase() === normalizeExclusionPath(b).toLowerCase();
+  return comparisonKey(a) === comparisonKey(b);
 }
+
+/** One rejected entry as it was reported by the core. */
+export interface CorePathsError {
+  /** The reason in the terms of the service. */
+  code: 'tooMany' | 'unavailablePath' | 'rootPath';
+
+  /** The number of the rejected entry, starting at 1. */
+  entry?: number;
+
+  /** The path of the rejected entry, if the core reported one. */
+  path?: string;
+}
+
+/**
+ * Undoes the Go quoting of a path in an error message. The core uses %q, so a
+ * windows path arrives with doubled separators (see strconv.Quote).
+ */
+function unquoteGoString(raw: string): string {
+  if (raw.length < 2) {
+    return raw;
+  }
+
+  const inner = raw.slice(1, -1);
+  let result = '';
+
+  for (let i = 0; i < inner.length; i++) {
+    const char = inner[i];
+    if (char !== '\\') {
+      result += char;
+      continue;
+    }
+
+    const next = inner[++i] ?? '';
+    switch (next) {
+      case 'x':
+        result += String.fromCharCode(parseInt(inner.slice(i + 1, i + 3), 16));
+        i += 2;
+        break;
+      case 'u':
+        result += String.fromCharCode(parseInt(inner.slice(i + 1, i + 5), 16));
+        i += 4;
+        break;
+      case 'n':
+        result += '\n';
+        break;
+      case 't':
+        result += '\t';
+        break;
+      case 'r':
+        result += '\r';
+        break;
+      default:
+        result += next;
+    }
+  }
+
+  return result;
+}
+
+/**
+ * Parses the error text that the core returns when "filter/excludePaths" is
+ * rejected. The core answers with plain English messages (see
+ * service/firewall/filter-exclusions.go), so the entry number and the path are
+ * extracted here to be rendered in the language of the user.
+ *
+ * Returns null if the text is not a known validation error.
+ */
+export function parseCorePathsError(message: string | null | undefined): CorePathsError | null {
+  const text = message ?? '';
+
+  if (text.includes('too many folders')) {
+    return { code: 'tooMany' };
+  }
+
+  const match = /entry #(\d+) \(("(?:[^"\\]|\\.)*")\):\s*(.*)/.exec(text);
+  if (match === null) {
+    return null;
+  }
+
+  const entry = Number(match[1]);
+  const path = unquoteGoString(match[2]);
+  const reason = match[3].toLowerCase();
+
+  if (reason.includes('filesystem roots cannot be excluded')) {
+    return { code: 'rootPath', entry, path };
+  }
+
+  if (
+    reason.includes('folder does not exist')
+    || reason.includes('cannot access folder')
+    || reason.includes('not a folder')
+    || reason.includes('not a directory')
+  ) {
+    return { code: 'unavailablePath', entry, path };
+  }
+
+  return null;
+}
+
 
 /** Returns a printable message for an unknown error value. */
 export function errorMessage(err: unknown): string {
@@ -271,6 +389,14 @@ export class FolderExclusionsService {
       );
     }
 
+    if (paths.length >= MAX_EXCLUDE_PATHS) {
+      throw new FolderExclusionError(
+        'tooMany',
+        'at most ' + MAX_EXCLUDE_PATHS + ' folders may be excluded',
+        normalized,
+      );
+    }
+
     await this.savePaths([...paths, normalized]);
   }
 
@@ -314,7 +440,7 @@ export class FolderExclusionsService {
     try {
       await firstValueFrom(this.configService.save(FOLDER_EXCLUSIONS_SETTING_KEY, paths));
     } catch (err) {
-      throw new FolderExclusionError('saveFailed', errorMessage(err));
+      throw this.saveFailed(err);
     }
 
     // The value we have just saved is the current one. The echo of the watcher
@@ -323,4 +449,21 @@ export class FolderExclusionsService {
     // the change.
     this.knownPaths = [...paths];
   }
+
+  /**
+   * Maps a failed write to a typed error. The core validates the whole list, so
+   * a rejection usually names the entry that is wrong: the entry number and the
+   * path are extracted to explain the problem in the language of the user.
+   */
+  private saveFailed(err: unknown): FolderExclusionError {
+    const message = errorMessage(err);
+    const parsed = parseCorePathsError(message);
+
+    if (parsed !== null) {
+      return new FolderExclusionError(parsed.code, message, parsed.path, parsed.entry);
+    }
+
+    return new FolderExclusionError('saveFailed', message);
+  }
+
 }

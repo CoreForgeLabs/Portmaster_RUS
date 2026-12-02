@@ -5,12 +5,21 @@
 export const FOLDER_EXCLUSIONS_SETTING_KEY = 'filter/excludePaths';
 
 /**
+ * The maximum number of folders that the core accepts in "filter/excludePaths"
+ * (see maxExcludePathsEntries in service/firewall/filter-exclusions.go). The
+ * list is checked for every new connection, so it must stay small.
+ */
+export const MAX_EXCLUDE_PATHS = 64;
+
+/**
  * Reasons why a folder can not be added to the exclusions.
  *
  * - "emptyPath": no folder was given.
  * - "notAbsolute": the folder is not an absolute path.
  * - "rootPath": a whole drive (or the unix/UNC root) can not be excluded.
  * - "duplicate": the folder is already excluded.
+ * - "tooMany": the limit of excluded folders is reached.
+ * - "unavailablePath": a folder of the list does not exist (any more).
  * - "readFailed": the current value could not be read from the core.
  * - "saveFailed": the value could not be written to the core.
  */
@@ -19,6 +28,8 @@ export type FolderExclusionErrorCode =
   | 'notAbsolute'
   | 'rootPath'
   | 'duplicate'
+  | 'tooMany'
+  | 'unavailablePath'
   | 'readFailed'
   | 'saveFailed';
 
@@ -32,12 +43,16 @@ export class FolderExclusionError extends Error {
   /** The path the error belongs to, if it is known. */
   readonly path?: string;
 
-  constructor(code: FolderExclusionErrorCode, message: string, path?: string) {
+  /** The number of the list entry that was rejected, starting at 1. */
+  readonly entry?: number;
+
+  constructor(code: FolderExclusionErrorCode, message: string, path?: string, entry?: number) {
     super(message);
 
     this.name = 'FolderExclusionError';
     this.code = code;
     this.path = path;
+    this.entry = entry;
 
     // keep "instanceof" working when the class is transpiled
     Object.setPrototypeOf(this, FolderExclusionError.prototype);

@@ -19,6 +19,7 @@ import { connectionFieldTranslation, mergeConditions, translateConnectionFields 
 import { DefaultBandwidthChartConfig } from "./line-chart/line-chart";
 import { TranslateService } from "@ngx-translate/core";
 import { translateOrDefault } from "../config/i18n-label";
+import { pluralForm } from "../i18n/plural-form";
 import { INTEGRATION_SERVICE } from "src/app/integration";
 
 interface Suggestion<T = any> extends PossilbeValue<T> {
@@ -145,6 +146,9 @@ export class SfngNetqueryViewer implements OnInit, OnDestroy, AfterViewInit {
 
   private integration = inject(INTEGRATION_SERVICE);
   private translate = inject(TranslateService);
+
+  /** Plural category of a count in the active interface language. */
+  readonly pluralForm = (count: number) => pluralForm(count, this.translate.currentLang);
 
   /** @private the date format for the nz-range-picker */
   dateFormat = getLocaleDateFormat(getLocaleId(this.localeId), FormatWidth.Medium)

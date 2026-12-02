@@ -1,6 +1,6 @@
 import { Component, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { Subject, takeUntil } from 'rxjs';
 import { LocaleService, Language } from '../../services';
 
@@ -29,7 +29,6 @@ import { LocaleService, Language } from '../../services';
         <option
           *ngFor="let lang of languages"
           [value]="lang.code"
-          [title]="lang.englishName"
           [selected]="lang.code === currentLang"
         >
           {{ optionLabel(lang) }}
@@ -43,7 +42,7 @@ import { LocaleService, Language } from '../../services';
         [title]="'common.reloadToApplyLanguage' | translate"
         class="px-2 py-1 text-xs rounded-md bg-gray-300 text-secondary hover:bg-gray-400 focus:outline-none focus:ring-1 focus:ring-blue"
       >
-        <span aria-hidden="true" class="mr-1">&#8635;</span>
+        <span aria-hidden="true" class="me-1">&#8635;</span>
         {{ 'common.reload' | translate }}
       </button>
     </div>
@@ -54,7 +53,11 @@ import { LocaleService, Language } from '../../services';
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%239ca3af' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 0.5rem center;
-      padding-right: 1.75rem;
+      padding-inline-end: 1.75rem;
+    }
+
+    :host-context([dir='rtl']) .language-selector select {
+      background-position: left 0.5rem center;
     }
   `]
 })
@@ -66,7 +69,10 @@ export class LanguageSelectorComponent implements OnDestroy {
 
   private readonly destroy$ = new Subject<void>();
 
-  constructor(private readonly localeService: LocaleService) {
+  constructor(
+    private readonly localeService: LocaleService,
+    private readonly translate: TranslateService,
+  ) {
     this.languages = this.localeService.languages;
     this.currentLang = this.localeService.getCurrentLanguage();
     this.currentTitle = this.titleFor(this.currentLang);
@@ -133,7 +139,7 @@ export class LanguageSelectorComponent implements OnDestroy {
       parts.push(language.englishName);
     }
     if (typeof language.coverage === 'number' && language.coverage < 95) {
-      parts.push(language.coverage + '% translated');
+      parts.push(this.translate.instant('nav.translationCoverage', { percent: language.coverage }));
     }
     return parts.join(' — ');
   }

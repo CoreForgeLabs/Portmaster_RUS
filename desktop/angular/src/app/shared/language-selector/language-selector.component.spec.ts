@@ -79,6 +79,12 @@ describe('LanguageSelectorComponent', () => {
 
     const translate = TestBed.inject(TranslateService);
     translate.setDefaultLang('en');
+    translate.setTranslation('en', {
+      'nav.language': 'Language',
+      'nav.translationCoverage': '{{percent}}% translated',
+      'common.reload': 'Reload',
+      'common.reloadToApplyLanguage': 'Reload to apply the new language',
+    });
     translate.use('en');
 
     fixture = TestBed.createComponent(LanguageSelectorComponent);
@@ -178,7 +184,7 @@ describe('LanguageSelectorComponent', () => {
 
     expect(reloadButton()).not.toBeNull();
 
-    reloadButton()!.click();
+    reloadButton()?.click();
     expect(fake.reloadUi).toHaveBeenCalledTimes(1);
 
     fake.needsReload.next(false);
@@ -188,8 +194,14 @@ describe('LanguageSelectorComponent', () => {
   });
 
   it('labels the options so that every writing system is recognizable', () => {
-    const byCode = (code: string): Language =>
-      component.languages.find(language => language.code === code)!;
+    const byCode = (code: string): Language => {
+      const language = component.languages.find(candidate => candidate.code === code);
+      if (language === undefined) {
+        throw new Error('the language ' + code + ' is missing');
+      }
+
+      return language;
+    };
 
     // latin and cyrillic names are shown as they are
     expect(component.optionLabel(byCode('en'))).toBe('English');
@@ -218,6 +230,21 @@ describe('LanguageSelectorComponent', () => {
     fixture.detectChanges();
 
     expect(component.currentTitle).toBe('Testish — 42% translated');
+  });
+
+  it('shows the translation coverage of the current language in the interface language', () => {
+    const translate = TestBed.inject(TranslateService);
+    translate.setTranslation('en', { 'nav.translationCoverage': '{{percent}} % translated' });
+
+    fake.availableLanguages$.next([
+      ...REGISTRY,
+      { code: 'xx', nativeName: 'Testish', englishName: 'Testish', dir: 'ltr', coverage: 42 },
+    ]);
+    fake.currentLanguage$.next('xx');
+    fixture.detectChanges();
+
+    // the number and the wording come from the dictionary, not from the component
+    expect(component.currentTitle).toBe('Testish — 42 % translated');
   });
 
   it('stops following the service when it is destroyed', () => {

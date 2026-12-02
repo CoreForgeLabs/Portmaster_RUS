@@ -17,12 +17,12 @@ import { ActionIndicatorService } from 'src/app/shared/action-indicator';
 import { DirBrowserComponent } from 'src/app/shared/config/dir-browser/dir-browser.component';
 import {
   AddFolderExclusionDialogData,
+  MAX_EXCLUDE_PATHS,
   FOLDER_EXCLUSIONS_SETTING_KEY,
   FolderExclusionError,
 } from './folder-exclusions.types';
 import {
   FolderExclusionsService,
-  errorMessage,
   isRootPath,
   normalizeExclusionPath,
 } from './folder-exclusions.service';
@@ -86,6 +86,12 @@ export class AddFolderExclusionDialog implements OnInit, OnDestroy {
   /** Translation key of the last failed request, empty if there is none. */
   errorKey = '';
 
+  /** Parameters for the translation of the error message. */
+  errorParams: Record<string, unknown> = {};
+
+  /** The maximum number of folders that the core accepts. */
+  readonly maxPaths = MAX_EXCLUDE_PATHS;
+
   /** The path typed into the manual input of this dialog. */
   manualPath = '';
 
@@ -98,6 +104,14 @@ export class AddFolderExclusionDialog implements OnInit, OnDestroy {
    */
   get rootSelected(): boolean {
     return this.selectedPath !== '' && isRootPath(this.selectedPath);
+  }
+
+  /**
+   * Whether the list is full. The core rejects every further folder, so the
+   * dialog explains the limit instead of letting the request fail.
+   */
+  get limitReached(): boolean {
+    return this.paths.length >= MAX_EXCLUDE_PATHS;
   }
 
   /** Whether the nested folder picker is currently open. */
@@ -128,6 +142,7 @@ export class AddFolderExclusionDialog implements OnInit, OnDestroy {
           // do not leave the dialog in its loading state if the core is gone
           this.loading = false;
           this.errorKey = 'folderExclusions.errorTitle';
+          this.errorParams = {};
           this.cdr.markForCheck();
         },
       });
@@ -225,6 +240,7 @@ export class AddFolderExclusionDialog implements OnInit, OnDestroy {
     this.selectedPath = path;
     this.manualPath = path;
     this.errorKey = '';
+    this.errorParams = {};
     this.cdr.markForCheck();
   }
 
@@ -241,8 +257,16 @@ export class AddFolderExclusionDialog implements OnInit, OnDestroy {
       return;
     }
 
+    if (this.limitReached) {
+      this.errorKey = 'folderExclusions.tooMany';
+      this.errorParams = { max: MAX_EXCLUDE_PATHS };
+      this.cdr.markForCheck();
+      return;
+    }
+
     this.busy = true;
     this.errorKey = '';
+    this.errorParams = {};
     this.cdr.markForCheck();
 
     try {
@@ -256,11 +280,7 @@ export class AddFolderExclusionDialog implements OnInit, OnDestroy {
       // the folder is selected for adding, not for browsing again
       this.selectedPath = '';
     } catch (err) {
-      this.errorKey = this.errorTitleKey(err, 'add');
-      this.actionIndicator.error(
-        this.translate.instant(this.errorKey),
-        errorMessage(err),
-      );
+      this.showError(err, 'add');
     } finally {
       this.busy = false;
       this.cdr.markForCheck();
@@ -315,16 +335,13 @@ export class AddFolderExclusionDialog implements OnInit, OnDestroy {
 
     this.busy = true;
     this.errorKey = '';
+    this.errorParams = {};
     this.cdr.markForCheck();
 
     try {
       await this.exclusions.remove(path);
     } catch (err) {
-      this.errorKey = this.errorTitleKey(err, 'remove');
-      this.actionIndicator.error(
-        this.translate.instant(this.errorKey),
-        errorMessage(err),
-      );
+      this.showError(err, 'remove');
     } finally {
       this.busy = false;
       this.cdr.markForCheck();
@@ -354,6 +371,10 @@ export class AddFolderExclusionDialog implements OnInit, OnDestroy {
           return 'folderExclusions.rootForbidden';
         case 'duplicate':
           return 'folderExclusions.alreadyExcluded';
+        case 'tooMany':
+          return 'folderExclusions.tooMany';
+        case 'unavailablePath':
+          return 'folderExclusions.saveUnavailableEntry';
         default:
           break;
       }
@@ -363,4 +384,55 @@ export class AddFolderExclusionDialog implements OnInit, OnDestroy {
       ? 'folderExclusions.removeFailed'
       : 'folderExclusions.addFailed';
   }
+
+  /**
+   * Shows the localized message of the given error. The raw text of the core is
+   * only used for errors that the dialog can not translate: the validation
+   * errors of the core are explained with the entry they belong to.
+   */
+  private showError(err: unknown, action: ErrorAction): void {
+    this.errorKey = this.errorTitleKey(err, action);
+    this.errorParams = this.errorParamsFor(err);
+    this.cdr.markForCheck();
+
+    this.actionIndicator.error(
+      this.translate.instant(this.errorKey, this.errorParams),
+      this.errorDetailFor(err),
+    );
+  }
+
+  /** Returns the parameters that the translated message of the error needs. */
+  private errorParamsFor(err: unknown): Record<string, unknown> {
+    if (!FolderExclusionError.is(err)) {
+      return {};
+    }
+
+    switch (err.code) {
+      case 'tooMany':
+        return { max: MAX_EXCLUDE_PATHS };
+      case 'unavailablePath':
+        return { entry: err.entry ?? 1, path: err.path ?? '' };
+      default:
+        return {};
+    }
+  }
+
+  /**
+   * Returns the technical text of the error, or an empty string if the message
+   * of the dialog already explains it.
+   */
+  private errorDetailFor(err: unknown): string {
+    if (!FolderExclusionError.is(err)) {
+      return '';
+    }
+
+    switch (err.code) {
+      case 'readFailed':
+      case 'saveFailed':
+        return err.message;
+      default:
+        return '';
+    }
+  }
+
 }

@@ -10,8 +10,8 @@ import {
 } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ConfigService } from '@safing/portmaster-api';
-import { SfngDialogRef, SFNG_DIALOG_REF } from '@safing/ui';
-import { Subject, takeUntil } from 'rxjs';
+import { SfngDialogRef, SfngDialogService, SFNG_DIALOG_REF } from '@safing/ui';
+import { Subject, take, takeUntil } from 'rxjs';
 import { ActionIndicatorService } from 'src/app/shared/action-indicator';
 import { CommunityUpdatesService } from './community-updates.service';
 import { CommunityUpdateStatus, CommunityUpdatesDialogData, UpdateChannel } from './community-updates.types';
@@ -35,6 +35,7 @@ export class CommunityUpdatesDialog implements OnInit, OnDestroy {
   private readonly updates = inject(CommunityUpdatesService);
   private readonly dialogRef = inject<SfngDialogRef<CommunityUpdatesDialog>>(SFNG_DIALOG_REF);
   private readonly actionIndicator = inject(ActionIndicatorService);
+  private readonly dialog = inject(SfngDialogService);
   private readonly translate = inject(TranslateService);
   private readonly configService = inject(ConfigService);
   private readonly cdr = inject(ChangeDetectorRef);
@@ -76,6 +77,9 @@ export class CommunityUpdatesDialog implements OnInit, OnDestroy {
   /** Non-empty if the last request failed. */
   errorMsg = '';
 
+  /** Whether the confirmation of the installation is currently open. */
+  private confirmOpen = false;
+
   ngOnInit() {
     this.updates.channel$
       .pipe(takeUntil(this.destroy$))
@@ -89,6 +93,10 @@ export class CommunityUpdatesDialog implements OnInit, OnDestroy {
           return;
         }
 
+        // the community endpoints do not exist on the other channels: a status
+        // that was loaded before must not be shown (or acted upon) any more
+        this.status = null;
+        this.errorMsg = '';
         this.loading = false;
         this.cdr.markForCheck();
       });
@@ -129,9 +137,14 @@ export class CommunityUpdatesDialog implements OnInit, OnDestroy {
     return this.channel === 'off';
   }
 
-  /** Whether a newer release is available and nothing is running right now. */
+  /**
+   * Whether a newer release is available and nothing is running right now.
+   *
+   * The install endpoint only exists on the community channel, so a release
+   * that is left over from a previous channel can never be installed.
+   */
   get canInstall(): boolean {
-    return !!this.status?.isNewer && !this.loading && !this.installing;
+    return this.isCommunityChannel && !!this.status?.isNewer && !this.loading && !this.installing;
   }
 
   /**
@@ -139,7 +152,7 @@ export class CommunityUpdatesDialog implements OnInit, OnDestroy {
    * installation runs, so that the button can report its progress.
    */
   get showInstall(): boolean {
-    return this.installing || !!this.status?.isNewer;
+    return this.isCommunityChannel && (this.installing || !!this.status?.isNewer);
   }
 
   /** The release notes of the available release, if there are any. */
@@ -243,11 +256,8 @@ export class CommunityUpdatesDialog implements OnInit, OnDestroy {
     this.updates.check()
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: msg => {
-          this.actionIndicator.success(
-            this.translate.instant('updates.checked'),
-            msg.trim(),
-          );
+        next: () => {
+          this.actionIndicator.success(this.translate.instant('updates.checked'));
           this.loadStatus();
         },
         error: (err: unknown) => {
@@ -283,6 +293,13 @@ export class CommunityUpdatesDialog implements OnInit, OnDestroy {
       .subscribe({
         next: () => {
           this.channelSaving = false;
+
+          if (value !== 'community') {
+            this.status = null;
+            this.errorMsg = '';
+            this.loading = false;
+          }
+
           this.actionIndicator.success(
             this.translate.instant('config.core/updateChannel.name'),
             this.translate.instant('configValues.' + value),
@@ -300,12 +317,55 @@ export class CommunityUpdatesDialog implements OnInit, OnDestroy {
       });
   }
 
-  /** Installs the available community release. */
+  /**
+   * Asks for confirmation and then installs the available community release.
+   *
+   * The installation restarts the core, which interrupts every connection of
+   * the system, so it must never run from a single click.
+   */
   installUpdate() {
-    if (!this.canInstall) {
+    if (!this.canInstall || this.confirmOpen) {
       return;
     }
 
+    this.confirmOpen = true;
+
+    const version = this.status?.availableVersion || this.status?.tag || '';
+
+    const ref = this.dialog.confirm({
+      header: this.translate.instant('updates.installConfirmTitle', { version }),
+      caption: this.translate.instant('common.caution'),
+      message: this.translate.instant('updates.installConfirmText', { version }),
+      canCancel: true,
+      buttons: [
+        {
+          id: 'no',
+          text: this.translate.instant('common.cancel'),
+          class: 'outline',
+        },
+        {
+          id: 'yes',
+          text: this.translate.instant('updates.install'),
+          class: 'danger',
+        },
+      ],
+    });
+
+    ref.onClose
+      .pipe(take(1), takeUntil(this.destroy$))
+      .subscribe(action => {
+        this.confirmOpen = false;
+
+        if (action !== 'yes') {
+          return;
+        }
+
+        this.startInstall();
+      });
+  }
+
+  /** Installs the release that the user confirmed. */
+  private startInstall() {
     this.installing = true;
     this.errorMsg = '';
     this.cdr.markForCheck();
@@ -313,12 +373,14 @@ export class CommunityUpdatesDialog implements OnInit, OnDestroy {
     this.updates.install(this.status?.tag)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: msg => {
+        next: () => {
           this.installing = false;
+
+          const installed = this.status?.availableVersion || this.status?.tag || '';
 
           // The core restarts right after the response, so the new version is
           // only shown once the UI reconnected. Hide the install button now.
-          if (!!this.status) {
+          if (this.status) {
             this.status = {
               ...this.status,
               isNewer: false,
@@ -328,7 +390,7 @@ export class CommunityUpdatesDialog implements OnInit, OnDestroy {
 
           this.actionIndicator.success(
             this.translate.instant('updates.installed'),
-            msg.trim(),
+            this.translate.instant('updates.installedDetail', { version: installed }),
           );
           this.cdr.markForCheck();
         },
@@ -345,30 +407,61 @@ export class CommunityUpdatesDialog implements OnInit, OnDestroy {
   }
 
   /**
-   * Returns a human readable message for a failed request. The API answers
-   * errors with a plain text body, so it is preferable to the HTTP status text.
+   * Returns a localized message for a failed request.
+   *
+   * The API answers errors with a plain English text. It is only used to tell
+   * the known cases apart: the text that is shown is always translated.
    */
   private describeError(err: unknown): string {
+    const status = err instanceof HttpErrorResponse ? err.status : 0;
+
+    if (status === 0) {
+      return this.translate.instant('updates.errorUnreachable');
+    }
+
+    const text = this.technicalDetail(err).toLowerCase();
+
+    if (text.includes('channel') || text.includes('disabled')) {
+      return this.translate.instant('updates.errorChannelDisabled');
+    }
+
+    if (text.includes('rate limit') || text.includes('too many requests')) {
+      return this.translate.instant('updates.errorRateLimited');
+    }
+
+    if (status >= 400) {
+      return this.translate.instant('updates.errorGeneric', { status });
+    }
+
+    return this.translate.instant('updates.unknownError');
+  }
+
+  /**
+   * Returns the technical text of a failed request, or an empty string if the
+   * request did not deliver one (a request that never reached the core only
+   * carries the URL of the endpoint).
+   */
+  private technicalDetail(err: unknown): string {
     if (typeof err === 'string') {
       return err.trim();
     }
 
     if (err instanceof HttpErrorResponse) {
-      if (typeof err.error === 'string' && err.error.trim() !== '') {
+      if (typeof err.error === 'string') {
         return err.error.trim();
       }
 
       if (!!err.error && typeof err.error === 'object' && 'message' in err.error) {
-        return String((err.error as { message: unknown }).message);
+        return String((err.error as { message: unknown }).message).trim();
       }
 
-      return err.message;
+      return err.status === 0 ? '' : err.message;
     }
 
     if (err instanceof Error) {
       return err.message;
     }
 
-    return this.translate.instant('updates.unknownError');
+    return '';
   }
 }
