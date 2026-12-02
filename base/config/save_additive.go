@@ -22,8 +22,10 @@ import (
 // SaveConfig used to do - silently dropped all of them as soon as any other
 // setting was changed.
 //
-// Only the changed options are written, so a save does not reformat the rest of
-// the file and edits of untouched keys are not overwritten.
+// Only the nodes of the changed options are replaced, so edits of untouched keys
+// are never overwritten. The file as a whole is still serialized again, though:
+// a hand written indentation or a comment-like ordering of the untouched section
+// does not survive a save, only its values do.
 
 // pendingConfigChange is the change of a single option that still has to reach
 // the configuration file.
@@ -32,11 +34,21 @@ type pendingConfigChange struct {
 	// to be removed from the file instead of being written to it. Values that
 	// merely failed to load are never marked, so they are kept in the file.
 	deleted bool
+
+	// generation counts the recordings of the change, so that a change that was
+	// recorded again while a save was running is not dropped as saved. A save
+	// compares the whole record, therefore only the exact recording it saw in its
+	// snapshot is forgotten.
+	generation uint64
 }
 
 var (
 	pendingConfigChanges     = make(map[string]pendingConfigChange)
 	pendingConfigChangesLock sync.Mutex
+
+	// pendingConfigChangeGeneration is the counter behind the generation of a
+	// pending change. It is guarded by pendingConfigChangesLock.
+	pendingConfigChangeGeneration uint64
 )
 
 // markConfigKeyChanged records that the active value of key changed and has to be
@@ -45,7 +57,8 @@ func markConfigKeyChanged(key string) {
 	pendingConfigChangesLock.Lock()
 	defer pendingConfigChangesLock.Unlock()
 
-	pendingConfigChanges[key] = pendingConfigChange{}
+	pendingConfigChangeGeneration++
+	pendingConfigChanges[key] = pendingConfigChange{generation: pendingConfigChangeGeneration}
 }
 
 // markConfigKeyDeleted records that key was explicitly deleted and has to be
@@ -54,7 +67,11 @@ func markConfigKeyDeleted(key string) {
 	pendingConfigChangesLock.Lock()
 	defer pendingConfigChangesLock.Unlock()
 
-	pendingConfigChanges[key] = pendingConfigChange{deleted: true}
+	pendingConfigChangeGeneration++
+	pendingConfigChanges[key] = pendingConfigChange{
+		deleted:    true,
+		generation: pendingConfigChangeGeneration,
+	}
 }
 
 // takePendingConfigChangesSnapshot returns a copy of the changes that are waiting
@@ -72,7 +89,9 @@ func takePendingConfigChangesSnapshot() map[string]pendingConfigChange {
 }
 
 // dropSavedPendingConfigChanges forgets the changes that were just written, but
-// keeps the ones that were recorded again in the meantime.
+// keeps the ones that were recorded again in the meantime: the record of a change
+// carries the number of its recording, so a change that was recorded a second time
+// while the save was running differs from the one in the snapshot and stays.
 func dropSavedPendingConfigChanges(saved map[string]pendingConfigChange) {
 	pendingConfigChangesLock.Lock()
 	defer pendingConfigChangesLock.Unlock()
@@ -167,6 +186,11 @@ func loadConfigFileTree() (tree map[string]interface{}, fileExists bool, err err
 	default:
 		return nil, false, fmt.Errorf("failed to read %s: %w", configFilePath, readErr)
 	}
+
+	// A configuration file that was edited with an editor that writes a byte order
+	// mark (Notepad does) must still load and save: the mark is not part of the
+	// JSON document.
+	data = TrimUTF8BOM(data)
 
 	tree = make(map[string]interface{})
 	if len(bytes.TrimSpace(data)) == 0 {

@@ -4,8 +4,10 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strconv"
 	"strings"
 
+	"github.com/safing/portmaster/base/config"
 	"github.com/safing/portmaster/service/intel"
 )
 
@@ -79,7 +81,21 @@ func ValidateEndpointListConfigOption(value interface{}) error {
 	}
 
 	_, err := ParseEndpoints(list)
-	return err
+	if err == nil {
+		return nil
+	}
+
+	// Find the entry that could not be parsed, so that the user interface can
+	// point at it. The message of the whole list stays the same.
+	params := map[string]string{}
+	for pos, entry := range list {
+		if _, entryErr := ParseEndpoints([]string{entry}); entryErr != nil {
+			params[config.ParamEntry] = strconv.Itoa(pos + 1)
+			break
+		}
+	}
+
+	return config.WrapCodedValidationError(config.CodeInvalidFormat, params, err)
 }
 
 // IsSet returns whether the Endpoints object is "set".

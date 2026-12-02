@@ -171,6 +171,14 @@ func TestEndpointFormat(t *testing.T) {
 }
 
 func TestEndpointMatching(t *testing.T) { //nolint:maintidx // TODO
+	// The test matches against the country and ASN data of the GeoIP database. The
+	// database is downloaded at runtime and is not part of the repository, so the
+	// test can not run without it; TestEndpointMatchingWithoutGeoIPData covers the
+	// matching that does not need it.
+	if !geoip.IsInitialized(false, false) && !geoip.IsInitialized(true, false) {
+		t.Skip("the geoip database is not available, the matching of countries and ASNs can not be tested")
+	}
+
 	t.Parallel()
 
 	// ANY

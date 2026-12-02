@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"math"
 	"reflect"
+	"strconv"
 
 	"github.com/safing/portmaster/base/log"
 )
@@ -63,7 +64,7 @@ func isAllowedPossibleValue(opt *Option, value interface{}) error {
 		}
 	}
 
-	return errors.New("value is not allowed")
+	return NewCodedValidationError(CodeNotAllowed, nil, "value is not allowed")
 }
 
 // migrateValue runs all value migrations.
@@ -113,7 +114,7 @@ func validateValueWithOptions(option *Option, value interface{}, runValidationFu
 		}
 		if option.compiledRegex != nil {
 			if !option.compiledRegex.MatchString(v) {
-				return nil, invalid(option, "did not match validation regex")
+				return nil, invalidCoded(option, CodeInvalidFormat, nil, "did not match validation regex")
 			}
 		}
 		validated = &valueCache{stringVal: v}
@@ -122,7 +123,9 @@ func validateValueWithOptions(option *Option, value interface{}, runValidationFu
 		for pos, entry := range v {
 			s, ok := entry.(string)
 			if !ok {
-				return nil, invalid(option, "entry #%d is not a string", pos+1)
+				return nil, invalidCoded(option, CodeInvalidFormat,
+					map[string]string{ParamEntry: strconv.Itoa(pos + 1)},
+					"entry #%d is not a string", pos+1)
 			}
 			vConverted[pos] = s
 		}
@@ -139,11 +142,15 @@ func validateValueWithOptions(option *Option, value interface{}, runValidationFu
 		if option.compiledRegex != nil {
 			for pos, entry := range v {
 				if !option.compiledRegex.MatchString(entry) {
-					return nil, invalid(option, "entry #%d did not match validation regex", pos+1)
+					return nil, invalidCoded(option, CodeInvalidFormat,
+						map[string]string{ParamEntry: strconv.Itoa(pos + 1)},
+						"entry #%d did not match validation regex", pos+1)
 				}
 
 				if err := isAllowedPossibleValue(option, entry); err != nil {
-					return nil, invalid(option, "entry #%d is not allowed", pos+1)
+					return nil, invalidCoded(option, CodeNotAllowed,
+						map[string]string{ParamEntry: strconv.Itoa(pos + 1)},
+						"entry #%d is not allowed", pos+1)
 				}
 			}
 		}
@@ -156,7 +163,7 @@ func validateValueWithOptions(option *Option, value interface{}, runValidationFu
 		if option.compiledRegex != nil {
 			// we need to use %v here so we handle float and int correctly.
 			if !option.compiledRegex.MatchString(fmt.Sprintf("%v", v)) {
-				return nil, invalid(option, "did not match validation regex")
+				return nil, invalidCoded(option, CodeInvalidFormat, nil, "did not match validation regex")
 			}
 		}
 		switch v := value.(type) {
@@ -285,8 +292,17 @@ func (ve *ValidationError) Unwrap() error {
 }
 
 func invalid(option *Option, format string, a ...interface{}) *ValidationError {
+	return invalidCoded(option, "", nil, format, a...)
+}
+
+// invalidCoded returns a validation error that carries the machine readable
+// code of the error class on top of the formatted message. The message itself
+// stays the same as it was before the code was introduced.
+func invalidCoded(option *Option, code ValidationErrorCode, params map[string]string, format string, a ...interface{}) *ValidationError {
 	return &ValidationError{
 		Option: option.copyOrNil(),
-		Err:    fmt.Errorf(format, a...),
+		Err:    NewCodedValidationError(code, params, format, a...),
+		Code:   code,
+		Params: copyValidationParams(params),
 	}
 }

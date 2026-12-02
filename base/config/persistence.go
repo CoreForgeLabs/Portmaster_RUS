@@ -1,6 +1,7 @@
 package config
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -170,15 +171,25 @@ func SaveConfig() error {
 	return nil
 }
 
-// JSONToMap parses and flattens a hierarchical json object.
+// JSONToMap parses and flattens a hierarchical json object. A leading byte order
+// mark is ignored, so a file that was written by an editor like Notepad loads.
 func JSONToMap(jsonData []byte) (map[string]interface{}, error) {
 	loaded := make(map[string]interface{})
-	err := json.Unmarshal(jsonData, &loaded)
+	err := json.Unmarshal(TrimUTF8BOM(jsonData), &loaded)
 	if err != nil {
 		return nil, err
 	}
 
 	return Flatten(loaded), nil
+}
+
+// utf8BOM is the byte order mark that some editors put in front of a UTF-8 file.
+var utf8BOM = []byte{0xEF, 0xBB, 0xBF}
+
+// TrimUTF8BOM returns data without a leading UTF-8 byte order mark. The JSON
+// decoder rejects the mark, so it has to be removed before parsing.
+func TrimUTF8BOM(data []byte) []byte {
+	return bytes.TrimPrefix(data, utf8BOM)
 }
 
 // Flatten returns a flattened copy of the given hierarchical config.

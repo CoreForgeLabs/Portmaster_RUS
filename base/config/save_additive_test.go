@@ -209,13 +209,15 @@ func TestSaveConfigKeepsUnknownAndUnloadableValues(t *testing.T) {
 }
 
 // TestSaveConfigKeepsUntouchedNodesUnchanged verifies that a save only rewrites
-// the node it was asked to write: the rest of the file keeps its values, its
-// structure and its exact formatting.
+// the node it was asked to write: the rest of the file keeps its values and its
+// structure. The file as a whole is serialized again, so its formatting is the
+// canonical one - see TestSaveConfigNormalizesTheFormatting.
 func TestSaveConfigKeepsUntouchedNodesUnchanged(t *testing.T) {
 	useAdditiveTestOptions(t)
 
-	// The initial file is formatted the way the config package writes it, so a
-	// save that touches a single node has to reproduce it byte for byte.
+	// The initial file is formatted the way the config package writes it, so the
+	// file is byte for byte the same after a save. A file with another formatting
+	// is normalized instead: its values survive, its layout does not.
 	const initial = `{
   "custom": {
     "keep": "me"
@@ -552,5 +554,34 @@ func TestSaveConfigRejectedValueLeavesFileAlone(t *testing.T) {
 
 	if got := readAdditiveConfigFile(t, path); got != initial {
 		t.Errorf("the rejected value modified the config file: %q", got)
+	}
+}
+
+// TestSaveConfigNormalizesTheFormatting documents the actual behavior of a save:
+// the values of the untouched nodes survive, but the file is written with the
+// canonical formatting, so a hand written indentation does not.
+func TestSaveConfigNormalizesTheFormatting(t *testing.T) {
+	useAdditiveTestOptions(t)
+
+	// Tabs and CRLF line endings, in a format the config package does not write.
+	const initial = "{\r\n\t\"custom\": {\r\n\t\t\"keep\": \"me\"\r\n\t},\r\n\t\"test\": {\r\n\t\t\"name\": \"alpha\"\r\n\t}\r\n}"
+	path := useAdditiveConfigFile(t, initial)
+
+	if err := SetConfigOption("test/name", "beta"); err != nil {
+		t.Fatalf("failed to set the value: %v", err)
+	}
+	if err := SaveConfig(); err != nil {
+		t.Fatalf("failed to save the configuration: %v", err)
+	}
+
+	saved := readAdditiveConfigFile(t, path)
+	if strings.Contains(saved, "\t") || strings.Contains(saved, "\r\n") {
+		t.Fatalf("the file was expected to be written with the canonical formatting, got %q", saved)
+	}
+	if !strings.Contains(saved, "\"keep\": \"me\"") {
+		t.Fatalf("the untouched node was lost: %q", saved)
+	}
+	if !strings.Contains(saved, "\"name\": \"beta\"") {
+		t.Fatalf("the change was not written: %q", saved)
 	}
 }

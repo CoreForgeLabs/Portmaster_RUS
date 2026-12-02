@@ -3,6 +3,7 @@ package resolver
 import (
 	"errors"
 	"fmt"
+	"strconv"
 	"strings"
 
 	"github.com/safing/portmaster/base/config"
@@ -314,7 +315,11 @@ func validateNameservers(value interface{}) error {
 	for i, entry := range list {
 		_, _, err := createResolver(entry, ServerSourceConfigured)
 		if err != nil {
-			return fmt.Errorf("failed to parse DNS server \"%s\" (#%d): %w", entry, i+1, err)
+			// The message stays the same, the code names the entry that could not
+			// be parsed so that the user interface can translate the reason.
+			return config.WrapCodedValidationError(config.CodeInvalidFormat,
+				map[string]string{config.ParamEntry: strconv.Itoa(i + 1)},
+				fmt.Errorf("failed to parse DNS server \"%s\" (#%d): %w", entry, i+1, err))
 		}
 	}
 

@@ -48,21 +48,31 @@ const (
 	CodeInvalidChars ValidationErrorCode = "invalid-chars"
 	// CodeEmpty is used for an empty value where a value is required.
 	CodeEmpty ValidationErrorCode = "empty"
+	// CodeInvalidFormat is used for a value that does not match the required
+	// format of the option: a value that does not match the validation regex of
+	// the option, a list entry of the wrong type or a DNS server that can not be
+	// parsed.
+	CodeInvalidFormat ValidationErrorCode = "invalid-format"
+	// CodeNotAllowed is used for a value that is not one of the allowed values of
+	// the option (its list of possible values).
+	CodeNotAllowed ValidationErrorCode = "not-allowed"
 )
 
 // validationErrorCodes holds all known codes. Codes are only added, never
 // removed or renamed.
 var validationErrorCodes = map[ValidationErrorCode]struct{}{
-	CodeNotAbsolute:  {},
-	CodeIsRoot:       {},
-	CodeNotExists:    {},
-	CodeNotDir:       {},
-	CodeCannotAccess: {},
-	CodeTooLong:      {},
-	CodeTooMany:      {},
-	CodeDuplicate:    {},
-	CodeInvalidChars: {},
-	CodeEmpty:        {},
+	CodeNotAbsolute:   {},
+	CodeIsRoot:        {},
+	CodeNotExists:     {},
+	CodeNotDir:        {},
+	CodeCannotAccess:  {},
+	CodeTooLong:       {},
+	CodeTooMany:       {},
+	CodeDuplicate:     {},
+	CodeInvalidChars:  {},
+	CodeEmpty:         {},
+	CodeInvalidFormat: {},
+	CodeNotAllowed:    {},
 }
 
 // Known reports whether the code is one of the defined validation error codes.
@@ -269,25 +279,40 @@ func SplitValidationCodeTag(message string) (text string, code ValidationErrorCo
 		return message, "", nil, false
 	}
 
-	// The tag starts at the last opening of a code tag. A message that contains
-	// this sequence as normal text would be malformed, but it is treated as a
-	// message without a code instead of being cut off.
-	start := strings.LastIndex(message, codeTagOpen)
-	if start < 0 {
-		return message, "", nil, false
+	// A value of the tag - a path, for example - may itself contain the opening
+	// sequence of a tag. The last opening sequence is therefore not necessarily
+	// the start of the tag: every candidate is parsed and only accepted if it
+	// encodes back to exactly the suffix that was found. A candidate from inside a
+	// value does not encode back to itself, so it is skipped and the search
+	// continues with the next one to the left.
+	for start := strings.LastIndex(message, codeTagOpen); start >= 0; start = strings.LastIndex(message[:start], codeTagOpen) {
+		candidateCode, candidateParams, parsed := parseCodeTag(message[start+len(codeTagOpen) : len(message)-len(codeTagClose)])
+		if !parsed {
+			continue
+		}
+		if message[start:] != EncodeValidationCodeTag(candidateCode, candidateParams) {
+			continue
+		}
+
+		return message[:start], candidateCode, candidateParams, true
 	}
 
-	inner := message[start+len(codeTagOpen) : len(message)-len(codeTagClose)]
+	return message, "", nil, false
+}
+
+// parseCodeTag parses the inside of a code tag: the code followed by its
+// parameters as "key=value" tokens. The parameters may be nil.
+func parseCodeTag(inner string) (code ValidationErrorCode, params map[string]string, ok bool) {
 	tokens := splitCodeTagTokens(inner)
 	if len(tokens) == 0 || tokens[0] == "" {
-		return message, "", nil, false
+		return "", nil, false
 	}
 
 	code = ValidationErrorCode(tokens[0])
 	for _, token := range tokens[1:] {
 		key, rawValue, found := strings.Cut(token, "=")
 		if !found || key == "" {
-			return message, "", nil, false
+			return "", nil, false
 		}
 		if params == nil {
 			params = make(map[string]string, len(tokens)-1)
@@ -295,7 +320,7 @@ func SplitValidationCodeTag(message string) (text string, code ValidationErrorCo
 		params[key] = decodeCodeTagValue(rawValue)
 	}
 
-	return message[:start], code, params, true
+	return code, params, true
 }
 
 // StripValidationCodeTag returns the message without the code tag.
