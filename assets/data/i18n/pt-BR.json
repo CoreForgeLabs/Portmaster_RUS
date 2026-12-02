@@ -192,7 +192,8 @@
     "shutdownWarning": "Desligar o Portmaster interromperá todos os componentes do Portmaster e deixará seu sistema desprotegido!",
     "shutDownPortmaster": "Desligar o Portmaster",
     "shuttingDown": "Desligando ...",
-    "failedShutDown": "Falha ao desligar"
+    "failedShutDown": "Falha ao desligar",
+    "translationCoverage": "{{percent}}% traduzido"
   },
   "dashboard": {
     "title": "Painel",
@@ -267,7 +268,13 @@
     "lanPeerToPeer": "LAN ponto a ponto",
     "lanMulticast": "Multicast LAN",
     "spnTunnel": "Túnel SPN",
-    "results": "Resultados",
+    "results": {
+      "one": "{{count}} resultado",
+      "few": "{{count}} resultados",
+      "many": "{{count}} resultados",
+      "other": "{{count}} resultados"
+    },
+    "resultsOf": "de {{count}} conexões no total",
     "ofTotalConnections": "de {{count}} conexões no total",
     "useAsFilter": "Usar como filtro",
     "copyQueryToClipboard": "Copiar consulta para a área de transferência",
@@ -1351,7 +1358,7 @@
     "refresh": "Atualizar",
     "manualPath": "Ou informe o caminho manualmente",
     "add": "Adicionar",
-    "empty": "Nenhuma subpasta",
+    "empty": "Nenhuma pasta foi excluída ainda.",
     "emptyFolder": "Esta pasta não tem subpastas.",
     "loading": "Carregando…",
     "errorTitle": "Não é possível abrir a pasta",
@@ -1373,7 +1380,15 @@
     "alreadyExcluded": "Esta pasta já está excluída",
     "rootForbidden": "Unidades inteiras não podem ser excluídas",
     "fromApp": "Adicionar a pasta do aplicativo às exclusões",
-    "appFolderUnknown": "A pasta deste aplicativo é desconhecida"
+    "appFolderUnknown": "A pasta deste aplicativo é desconhecida",
+    "currentPath": "Caminho atual",
+    "errorDetails": "Detalhes técnicos",
+    "errorCannotAccess": "Não é possível abrir {{path}}.",
+    "errorNotDirectory": "{{path}} não é uma pasta.",
+    "errorUnreachable": "O serviço do Portmaster não está acessível.",
+    "errorGeneric": "A solicitação falhou (HTTP {{status}}).",
+    "tooMany": "No máximo {{max}} pastas podem ser excluídas.",
+    "saveUnavailableEntry": "O núcleo recusou a entrada {{entry}} ({{path}})."
   },
   "ui": {
     "tipup": {
@@ -1482,6 +1497,14 @@
     "failedCheck": "Falha ao verificar atualizações",
     "failedInstall": "Falha ao instalar a atualização",
     "unknownError": "Erro desconhecido",
-    "staleData": "Exibindo a última versão conhecida: não foi possível confirmar esta verificação."
+    "staleData": "Exibindo a última versão conhecida: não foi possível confirmar esta verificação.",
+    "installConfirmTitle": "Instalar a versão {{version}}?",
+    "installConfirmText": "O núcleo do Portmaster reinicia para aplicar a atualização. A versão {{version}} é instalada.",
+    "installedDetail": "A versão {{version}} está sendo instalada.",
+    "errorUnreachable": "O serviço do Portmaster não está acessível.",
+    "errorChannelDisabled": "As atualizações da comunidade estão disponíveis apenas no canal da comunidade.",
+    "errorRateLimited": "O servidor de versões está ocupado. Tente novamente mais tarde.",
+    "errorGeneric": "A solicitação falhou (HTTP {{status}}).",
+    "staleHint": "A última verificação não foi concluída, então estes dados podem estar desatualizados."
   }
 }

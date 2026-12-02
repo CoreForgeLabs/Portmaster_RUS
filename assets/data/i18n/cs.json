@@ -192,7 +192,8 @@
     "shutdownWarning": "Vypnutím Portmasteru zastavíte všechny jeho komponenty a váš systém zůstane nechráněný!",
     "shutDownPortmaster": "Vypnout Portmaster",
     "shuttingDown": "Vypínání ...",
-    "failedShutDown": "Vypnutí se nezdařilo"
+    "failedShutDown": "Vypnutí se nezdařilo",
+    "translationCoverage": "Přeloženo z {{percent}} %"
   },
   "dashboard": {
     "title": "Přehled",
@@ -267,7 +268,13 @@
     "lanPeerToPeer": "LAN peer-to-peer",
     "lanMulticast": "LAN multicast",
     "spnTunnel": "Tunel SPN",
-    "results": "Výsledky",
+    "results": {
+      "one": "{{count}} výsledek",
+      "few": "{{count}} výsledky",
+      "many": "{{count}} výsledků",
+      "other": "{{count}} výsledku"
+    },
+    "resultsOf": "z {{count}} celkových připojení",
     "ofTotalConnections": "z {{count}} celkových připojení",
     "useAsFilter": "Použít jako filtr",
     "copyQueryToClipboard": "Kopírovat dotaz do schránky",
@@ -1351,7 +1358,7 @@
     "refresh": "Obnovit",
     "manualPath": "Nebo zadejte cestu ručně",
     "add": "Přidat",
-    "empty": "Žádné podsložky",
+    "empty": "Zatím nejsou vyloučeny žádné složky.",
     "emptyFolder": "Tato složka nemá žádné podsložky.",
     "loading": "Načítání…",
     "errorTitle": "Složku nelze otevřít",
@@ -1373,7 +1380,15 @@
     "alreadyExcluded": "Tato složka je již vyloučena",
     "rootForbidden": "Celé disky nelze vyloučit",
     "fromApp": "Přidat složku aplikace do vyloučení",
-    "appFolderUnknown": "Složka této aplikace není známa"
+    "appFolderUnknown": "Složka této aplikace není známa",
+    "currentPath": "Aktuální cesta",
+    "errorDetails": "Technické podrobnosti",
+    "errorCannotAccess": "Složku {{path}} nelze otevřít.",
+    "errorNotDirectory": "{{path}} není složka.",
+    "errorUnreachable": "Služba Portmaster není dostupná.",
+    "errorGeneric": "Požadavek se nezdařil (HTTP {{status}}).",
+    "tooMany": "Vyloučit lze nejvýše {{max}} složek.",
+    "saveUnavailableEntry": "Jádro odmítlo položku {{entry}} ({{path}})."
   },
   "ui": {
     "tipup": {
@@ -1482,6 +1497,14 @@
     "failedCheck": "Kontrola aktualizací se nezdařila",
     "failedInstall": "Instalace aktualizace se nezdařila",
     "unknownError": "Neznámá chyba",
-    "staleData": "Zobrazeno poslední známé vydání: toto ověření se nepodařilo potvrdit."
+    "staleData": "Zobrazeno poslední známé vydání: toto ověření se nepodařilo potvrdit.",
+    "installConfirmTitle": "Nainstalovat verzi {{version}}?",
+    "installConfirmText": "Jádro Portmasteru se restartuje, aby se aktualizace projevila. Nainstaluje se verze {{version}}.",
+    "installedDetail": "Instaluje se verze {{version}}.",
+    "errorUnreachable": "Služba Portmaster není dostupná.",
+    "errorChannelDisabled": "Komunitní aktualizace jsou dostupné jen v komunitním kanálu aktualizací.",
+    "errorRateLimited": "Server vydání je zaneprázdněn. Zkuste to později.",
+    "errorGeneric": "Požadavek se nezdařil (HTTP {{status}}).",
+    "staleHint": "Poslední kontrola se nezdařila, proto mohou být tato data zastaralá."
   }
 }

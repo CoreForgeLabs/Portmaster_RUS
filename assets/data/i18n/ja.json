@@ -192,7 +192,8 @@
     "shutdownWarning": "Portmaster をシャットダウンするとすべてのコンポーネントが停止し、システムが保護されなくなります！",
     "shutDownPortmaster": "Portmaster をシャットダウン",
     "shuttingDown": "シャットダウン中...",
-    "failedShutDown": "シャットダウンに失敗"
+    "failedShutDown": "シャットダウンに失敗",
+    "translationCoverage": "{{percent}}% 翻訳済み"
   },
   "dashboard": {
     "title": "ダッシュボード",
@@ -267,7 +268,13 @@
     "lanPeerToPeer": "LAN P2P",
     "lanMulticast": "LAN マルチキャスト",
     "spnTunnel": "SPN トンネル",
-    "results": "結果",
+    "results": {
+      "one": "{{count}} 件の結果",
+      "few": "{{count}} 件の結果",
+      "many": "{{count}} 件の結果",
+      "other": "{{count}} 件の結果"
+    },
+    "resultsOf": "全 {{count}} 接続中",
     "ofTotalConnections": "全 {{count}} 接続中",
     "useAsFilter": "フィルターとして使用",
     "copyQueryToClipboard": "クエリをクリップボードにコピー",
@@ -1351,7 +1358,7 @@
     "refresh": "更新",
     "manualPath": "またはパスを手動で入力",
     "add": "追加",
-    "empty": "サブフォルダがありません",
+    "empty": "除外されたフォルダはまだありません。",
     "emptyFolder": "このフォルダにはサブフォルダがありません。",
     "loading": "読み込み中…",
     "errorTitle": "フォルダを開けません",
@@ -1373,7 +1380,15 @@
     "alreadyExcluded": "このフォルダはすでに除外されています",
     "rootForbidden": "ドライブ全体は除外できません",
     "fromApp": "アプリのフォルダを除外に追加",
-    "appFolderUnknown": "このアプリのフォルダは不明です"
+    "appFolderUnknown": "このアプリのフォルダは不明です",
+    "currentPath": "現在のパス",
+    "errorDetails": "技術的な詳細",
+    "errorCannotAccess": "{{path}} を開けません。",
+    "errorNotDirectory": "{{path}} はフォルダではありません。",
+    "errorUnreachable": "Portmaster サービスに接続できません。",
+    "errorGeneric": "リクエストに失敗しました (HTTP {{status}})。",
+    "tooMany": "除外できるフォルダは最大 {{max}} 個です。",
+    "saveUnavailableEntry": "コアがエントリ {{entry}} ({{path}}) を拒否しました。"
   },
   "ui": {
     "tipup": {
@@ -1482,6 +1497,14 @@
     "failedCheck": "アップデートの確認に失敗しました",
     "failedInstall": "アップデートのインストールに失敗しました",
     "unknownError": "不明なエラー",
-    "staleData": "最後に判明したリリースを表示しています：この確認は完了できませんでした。"
+    "staleData": "最後に判明したリリースを表示しています：この確認は完了できませんでした。",
+    "installConfirmTitle": "バージョン {{version}} をインストールしますか？",
+    "installConfirmText": "更新を適用するため Portmaster コアが再起動します。バージョン {{version}} がインストールされます。",
+    "installedDetail": "バージョン {{version}} をインストールしています。",
+    "errorUnreachable": "Portmaster サービスに接続できません。",
+    "errorChannelDisabled": "コミュニティ更新はコミュニティ更新チャネルでのみ利用できます。",
+    "errorRateLimited": "リリースサーバーが混み合っています。しばらくしてから再試行してください。",
+    "errorGeneric": "リクエストに失敗しました (HTTP {{status}})。",
+    "staleHint": "前回の確認が成功しなかったため、このデータは古い可能性があります。"
   }
 }

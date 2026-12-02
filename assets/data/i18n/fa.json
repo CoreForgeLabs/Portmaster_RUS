@@ -192,7 +192,8 @@
     "shutdownWarning": "خاموش کردن Portmaster همهٔ اجزای آن را متوقف می‌کند و سیستم شما را بدون محافظت رها می‌کند!",
     "shutDownPortmaster": "خاموش کردن Portmaster",
     "shuttingDown": "در حال خاموش کردن ...",
-    "failedShutDown": "خاموش کردن ناموفق بود"
+    "failedShutDown": "خاموش کردن ناموفق بود",
+    "translationCoverage": "{{percent}}٪ ترجمه شده"
   },
   "dashboard": {
     "title": "داشبورد",
@@ -267,7 +268,13 @@
     "lanPeerToPeer": "همتا به همتای LAN",
     "lanMulticast": "چندنشانی LAN",
     "spnTunnel": "تونل SPN",
-    "results": "نتایج",
+    "results": {
+      "one": "{{count}} نتیجه",
+      "few": "{{count}} نتیجه",
+      "many": "{{count}} نتیجه",
+      "other": "{{count}} نتیجه"
+    },
+    "resultsOf": "از {{count}} اتصال در کل",
     "ofTotalConnections": "از {{count}} اتصال در کل",
     "useAsFilter": "استفاده به‌عنوان فیلتر",
     "copyQueryToClipboard": "کپی پرس‌وجو در کلیپ‌بورد",
@@ -1351,7 +1358,7 @@
     "refresh": "بازخوانی",
     "manualPath": "یا مسیر را دستی وارد کنید",
     "add": "افزودن",
-    "empty": "زیرپوشه‌ای وجود ندارد",
+    "empty": "هنوز هیچ پوشه‌ای مستثنی نشده است.",
     "emptyFolder": "این پوشه هیچ زیرپوشه‌ای ندارد.",
     "loading": "در حال بارگذاری…",
     "errorTitle": "پوشه باز نمی‌شود",
@@ -1373,7 +1380,15 @@
     "alreadyExcluded": "این پوشه از قبل مستثنا شده است",
     "rootForbidden": "کل درایوها را نمی‌توان مستثنا کرد",
     "fromApp": "افزودن پوشه‌ی برنامه به استثناها",
-    "appFolderUnknown": "پوشه‌ی این برنامه نامشخص است"
+    "appFolderUnknown": "پوشه‌ی این برنامه نامشخص است",
+    "currentPath": "مسیر فعلی",
+    "errorDetails": "جزئیات فنی",
+    "errorCannotAccess": "{{path}} باز نمی‌شود.",
+    "errorNotDirectory": "{{path}} پوشه نیست.",
+    "errorUnreachable": "سرویس Portmaster در دسترس نیست.",
+    "errorGeneric": "درخواست ناموفق بود (HTTP {{status}}).",
+    "tooMany": "حداکثر {{max}} پوشه را می‌توان مستثنی کرد.",
+    "saveUnavailableEntry": "هسته ورودی {{entry}} ({{path}}) را رد کرد."
   },
   "ui": {
     "tipup": {
@@ -1482,6 +1497,14 @@
     "failedCheck": "بررسی به‌روزرسانی‌ها ناموفق بود",
     "failedInstall": "نصب به‌روزرسانی ناموفق بود",
     "unknownError": "خطای ناشناخته",
-    "staleData": "آخرین نسخهٔ شناختهشده نمایش داده می‌شود: این بررسی تأیید نشد."
+    "staleData": "آخرین نسخهٔ شناختهشده نمایش داده می‌شود: این بررسی تأیید نشد.",
+    "installConfirmTitle": "نسخهٔ {{version}} نصب شود؟",
+    "installConfirmText": "هستهٔ Portmaster برای اعمال به‌روزرسانی دوباره راه‌اندازی می‌شود. نسخهٔ {{version}} نصب می‌شود.",
+    "installedDetail": "نسخهٔ {{version}} در حال نصب است.",
+    "errorUnreachable": "سرویس Portmaster در دسترس نیست.",
+    "errorChannelDisabled": "به‌روزرسانی‌های اجتماعی فقط در کانال به‌روزرسانی اجتماعی در دسترس‌اند.",
+    "errorRateLimited": "سرور انتشار مشغول است. لطفاً بعداً دوباره تلاش کنید.",
+    "errorGeneric": "درخواست ناموفق بود (HTTP {{status}}).",
+    "staleHint": "آخرین بررسی موفق نبود، بنابراین این داده‌ها ممکن است قدیمی باشند."
   }
 }

@@ -192,7 +192,8 @@
     "shutdownWarning": "Mematikan Portmaster akan menghentikan semua komponen Portmaster dan membuat sistem Anda tidak terlindungi!",
     "shutDownPortmaster": "Matikan Portmaster",
     "shuttingDown": "Mematikan ...",
-    "failedShutDown": "Gagal Mematikan"
+    "failedShutDown": "Gagal Mematikan",
+    "translationCoverage": "{{percent}}% diterjemahkan"
   },
   "dashboard": {
     "title": "Dasbor",
@@ -267,7 +268,13 @@
     "lanPeerToPeer": "Peer-to-Peer LAN",
     "lanMulticast": "Multicast LAN",
     "spnTunnel": "Tunnel SPN",
-    "results": "Hasil",
+    "results": {
+      "one": "{{count}} hasil",
+      "few": "{{count}} hasil",
+      "many": "{{count}} hasil",
+      "other": "{{count}} hasil"
+    },
+    "resultsOf": "dari {{count}} total koneksi",
     "ofTotalConnections": "dari {{count}} total koneksi",
     "useAsFilter": "Gunakan sebagai filter",
     "copyQueryToClipboard": "Salin kueri ke clipboard",
@@ -1351,7 +1358,7 @@
     "refresh": "Segarkan",
     "manualPath": "Atau masukkan jalur secara manual",
     "add": "Tambah",
-    "empty": "Tidak ada subfolder",
+    "empty": "Belum ada folder yang dikecualikan.",
     "emptyFolder": "Folder ini tidak memiliki subfolder.",
     "loading": "Memuat…",
     "errorTitle": "Tidak dapat membuka folder",
@@ -1373,7 +1380,15 @@
     "alreadyExcluded": "Folder ini sudah dikecualikan",
     "rootForbidden": "Seluruh drive tidak dapat dikecualikan",
     "fromApp": "Tambahkan folder aplikasi ke pengecualian",
-    "appFolderUnknown": "Folder aplikasi ini tidak diketahui"
+    "appFolderUnknown": "Folder aplikasi ini tidak diketahui",
+    "currentPath": "Jalur saat ini",
+    "errorDetails": "Detail teknis",
+    "errorCannotAccess": "Tidak dapat membuka {{path}}.",
+    "errorNotDirectory": "{{path}} bukan folder.",
+    "errorUnreachable": "Layanan Portmaster tidak dapat dijangkau.",
+    "errorGeneric": "Permintaan gagal (HTTP {{status}}).",
+    "tooMany": "Maksimal {{max}} folder dapat dikecualikan.",
+    "saveUnavailableEntry": "Inti menolak entri {{entry}} ({{path}})."
   },
   "ui": {
     "tipup": {
@@ -1482,6 +1497,14 @@
     "failedCheck": "Gagal memeriksa pembaruan",
     "failedInstall": "Gagal memasang pembaruan",
     "unknownError": "Kesalahan tidak diketahui",
-    "staleData": "Menampilkan rilis terakhir yang diketahui: pemeriksaan ini tidak dapat dikonfirmasi."
+    "staleData": "Menampilkan rilis terakhir yang diketahui: pemeriksaan ini tidak dapat dikonfirmasi.",
+    "installConfirmTitle": "Pasang versi {{version}}?",
+    "installConfirmText": "Inti Portmaster akan dimulai ulang untuk menerapkan pembaruan. Versi {{version}} dipasang.",
+    "installedDetail": "Versi {{version}} sedang dipasang.",
+    "errorUnreachable": "Layanan Portmaster tidak dapat dijangkau.",
+    "errorChannelDisabled": "Pembaruan komunitas hanya tersedia di kanal pembaruan komunitas.",
+    "errorRateLimited": "Server rilis sedang sibuk. Coba lagi nanti.",
+    "errorGeneric": "Permintaan gagal (HTTP {{status}}).",
+    "staleHint": "Pemeriksaan terakhir tidak berhasil, jadi data ini mungkin sudah usang."
   }
 }

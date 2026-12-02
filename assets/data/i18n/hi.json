@@ -192,7 +192,8 @@
     "shutdownWarning": "Portmaster बंद करने पर Portmaster के सभी घटक रुक जाएँगे और आपका सिस्टम असुरक्षित रहेगा!",
     "shutDownPortmaster": "Portmaster बंद करें",
     "shuttingDown": "बंद हो रहा है ...",
-    "failedShutDown": "बंद करने में विफल"
+    "failedShutDown": "बंद करने में विफल",
+    "translationCoverage": "{{percent}}% अनुवादित"
   },
   "dashboard": {
     "title": "डैशबोर्ड",
@@ -267,7 +268,13 @@
     "lanPeerToPeer": "LAN पीयर-टू-पीयर",
     "lanMulticast": "LAN मल्टीकास्ट",
     "spnTunnel": "SPN टनल",
-    "results": "परिणाम",
+    "results": {
+      "one": "{{count}} परिणाम",
+      "few": "{{count}} परिणाम",
+      "many": "{{count}} परिणाम",
+      "other": "{{count}} परिणाम"
+    },
+    "resultsOf": "कुल {{count}} कनेक्शन में से",
     "ofTotalConnections": "कुल {{count}} कनेक्शन में से",
     "useAsFilter": "फ़िल्टर के रूप में उपयोग करें",
     "copyQueryToClipboard": "क्वेरी क्लिपबोर्ड पर कॉपी करें",
@@ -1351,7 +1358,7 @@
     "refresh": "रीफ़्रेश करें",
     "manualPath": "या मैन्युअली पथ दर्ज करें",
     "add": "जोड़ें",
-    "empty": "कोई उपफ़ोल्डर नहीं",
+    "empty": "अभी तक कोई फ़ोल्डर बहिष्कृत नहीं किया गया है।",
     "emptyFolder": "इस फ़ोल्डर में कोई उपफ़ोल्डर नहीं है।",
     "loading": "लोड हो रहा है…",
     "errorTitle": "फ़ोल्डर खोल नहीं सका",
@@ -1373,7 +1380,15 @@
     "alreadyExcluded": "यह फ़ोल्डर पहले से बहिष्कृत है",
     "rootForbidden": "पूरी ड्राइव को बहिष्कृत नहीं किया जा सकता",
     "fromApp": "ऐप फ़ोल्डर को बहिष्करण में जोड़ें",
-    "appFolderUnknown": "इस ऐप का फ़ोल्डर अज्ञात है"
+    "appFolderUnknown": "इस ऐप का फ़ोल्डर अज्ञात है",
+    "currentPath": "वर्तमान पथ",
+    "errorDetails": "तकनीकी विवरण",
+    "errorCannotAccess": "{{path}} खोला नहीं जा सका।",
+    "errorNotDirectory": "{{path}} कोई फ़ोल्डर नहीं है।",
+    "errorUnreachable": "Portmaster सेवा उपलब्ध नहीं है।",
+    "errorGeneric": "अनुरोध विफल रहा (HTTP {{status}})।",
+    "tooMany": "अधिकतम {{max}} फ़ोल्डर बहिष्कृत किए जा सकते हैं।",
+    "saveUnavailableEntry": "कोर ने प्रविष्टि {{entry}} ({{path}}) अस्वीकार कर दी।"
   },
   "ui": {
     "tipup": {
@@ -1482,6 +1497,14 @@
     "failedCheck": "अपडेट जाँचने में विफल",
     "failedInstall": "अपडेट इंस्टॉल करने में विफल",
     "unknownError": "अज्ञात त्रुटि",
-    "staleData": "अंतिम ज्ञात रिलीज़ दिखाया जा रहा है: इस जाँच की पुष्टि नहीं हो सकी।"
+    "staleData": "अंतिम ज्ञात रिलीज़ दिखाया जा रहा है: इस जाँच की पुष्टि नहीं हो सकी।",
+    "installConfirmTitle": "संस्करण {{version}} इंस्टॉल करें?",
+    "installConfirmText": "अपडेट लागू करने के लिए Portmaster कोर पुनः प्रारंभ होगा। संस्करण {{version}} इंस्टॉल किया जाएगा।",
+    "installedDetail": "संस्करण {{version}} इंस्टॉल हो रहा है।",
+    "errorUnreachable": "Portmaster सेवा उपलब्ध नहीं है।",
+    "errorChannelDisabled": "कम्युनिटी अपडेट केवल कम्युनिटी अपडेट चैनल पर उपलब्ध हैं।",
+    "errorRateLimited": "रिलीज़ सर्वर व्यस्त है। कृपया बाद में पुनः प्रयास करें।",
+    "errorGeneric": "अनुरोध विफल रहा (HTTP {{status}})।",
+    "staleHint": "पिछली जाँच सफल नहीं हुई, इसलिए यह डेटा पुराना हो सकता है।"
   }
 }

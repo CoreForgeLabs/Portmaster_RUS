@@ -192,7 +192,8 @@
     "shutdownWarning": "سيؤدي إيقاف تشغيل Portmaster إلى إيقاف جميع مكوناته وترك نظامك دون حماية!",
     "shutDownPortmaster": "إيقاف تشغيل Portmaster",
     "shuttingDown": "جارٍ إيقاف التشغيل ...",
-    "failedShutDown": "تعذر إيقاف التشغيل"
+    "failedShutDown": "تعذر إيقاف التشغيل",
+    "translationCoverage": "تمت ترجمة {{percent}}%"
   },
   "dashboard": {
     "title": "لوحة التحكم",
@@ -267,7 +268,13 @@
     "lanPeerToPeer": "ند للند في الشبكة المحلية",
     "lanMulticast": "بث متعدد في الشبكة المحلية",
     "spnTunnel": "نفق SPN",
-    "results": "النتائج",
+    "results": {
+      "one": "{{count}} نتيجة",
+      "few": "{{count}} نتائج",
+      "many": "{{count}} نتيجة",
+      "other": "{{count}} نتيجة"
+    },
+    "resultsOf": "من إجمالي {{count}} اتصال",
     "ofTotalConnections": "من إجمالي {{count}} اتصال",
     "useAsFilter": "استخدام كعامل تصفية",
     "copyQueryToClipboard": "نسخ الاستعلام إلى الحافظة",
@@ -1351,7 +1358,7 @@
     "refresh": "تحديث",
     "manualPath": "أو أدخل المسار يدويًا",
     "add": "إضافة",
-    "empty": "لا توجد مجلدات فرعية",
+    "empty": "لم تُستبعَد أي مجلدات بعد.",
     "emptyFolder": "لا يحتوي هذا المجلد على مجلدات فرعية.",
     "loading": "جارٍ التحميل…",
     "errorTitle": "تعذر فتح المجلد",
@@ -1373,7 +1380,15 @@
     "alreadyExcluded": "هذا المجلد مستثنى بالفعل",
     "rootForbidden": "لا يمكن استثناء أقراص كاملة",
     "fromApp": "إضافة مجلد التطبيق إلى الاستثناءات",
-    "appFolderUnknown": "مجلد هذا التطبيق غير معروف"
+    "appFolderUnknown": "مجلد هذا التطبيق غير معروف",
+    "currentPath": "المسار الحالي",
+    "errorDetails": "تفاصيل تقنية",
+    "errorCannotAccess": "تعذّر فتح {{path}}.",
+    "errorNotDirectory": "{{path}} ليس مجلدًا.",
+    "errorUnreachable": "لا يمكن الوصول إلى خدمة Portmaster.",
+    "errorGeneric": "فشل الطلب (HTTP {{status}}).",
+    "tooMany": "يمكن استبعاد {{max}} مجلدًا كحد أقصى.",
+    "saveUnavailableEntry": "رفض النواة الإدخال {{entry}} ({{path}})."
   },
   "ui": {
     "tipup": {
@@ -1482,6 +1497,14 @@
     "failedCheck": "تعذّر التحقق من التحديثات",
     "failedInstall": "تعذّر تثبيت التحديث",
     "unknownError": "خطأ غير معروف",
-    "staleData": "يتم عرض آخر إصدار معروف: تعذّر تأكيد هذا الفحص."
+    "staleData": "يتم عرض آخر إصدار معروف: تعذّر تأكيد هذا الفحص.",
+    "installConfirmTitle": "تثبيت الإصدار {{version}}؟",
+    "installConfirmText": "تُعاد نواة Portmaster للتشغيل لتطبيق التحديث. سيتم تثبيت الإصدار {{version}}.",
+    "installedDetail": "جارٍ تثبيت الإصدار {{version}}.",
+    "errorUnreachable": "لا يمكن الوصول إلى خدمة Portmaster.",
+    "errorChannelDisabled": "التحديثات المجتمعية متاحة في قناة التحديث المجتمعية فقط.",
+    "errorRateLimited": "خادم الإصدارات مشغول. يُرجى المحاولة لاحقًا.",
+    "errorGeneric": "فشل الطلب (HTTP {{status}}).",
+    "staleHint": "لم تنجح آخر عملية فحص، لذا قد تكون هذه البيانات قديمة."
   }
 }

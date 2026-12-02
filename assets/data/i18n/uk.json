@@ -192,7 +192,8 @@
     "shutdownWarning": "Завершення роботи Portmaster зупинить усі компоненти Portmaster і залишить систему незахищеною!",
     "shutDownPortmaster": "Завершити роботу Portmaster",
     "shuttingDown": "Завершення роботи ...",
-    "failedShutDown": "Не вдалося завершити роботу"
+    "failedShutDown": "Не вдалося завершити роботу",
+    "translationCoverage": "Перекладено {{percent}}%"
   },
   "dashboard": {
     "title": "Панель",
@@ -267,7 +268,13 @@
     "lanPeerToPeer": "LAN, однорангова мережа",
     "lanMulticast": "LAN-мультикаст",
     "spnTunnel": "Тунель SPN",
-    "results": "Результати",
+    "results": {
+      "one": "{{count}} результат",
+      "few": "{{count}} результати",
+      "many": "{{count}} результатів",
+      "other": "{{count}} результату"
+    },
+    "resultsOf": "із {{count}} з’єднань загалом",
     "ofTotalConnections": "із {{count}} з’єднань загалом",
     "useAsFilter": "Використати як фільтр",
     "copyQueryToClipboard": "Копіювати запит до буфера обміну",
@@ -1351,7 +1358,7 @@
     "refresh": "Оновити",
     "manualPath": "Або введіть шлях вручну",
     "add": "Додати",
-    "empty": "Немає підтек",
+    "empty": "Поки немає виключених тек.",
     "emptyFolder": "У цій теці немає підтек.",
     "loading": "Завантаження…",
     "errorTitle": "Не вдалося відкрити теку",
@@ -1373,7 +1380,15 @@
     "alreadyExcluded": "Ця тека вже виключена",
     "rootForbidden": "Цілі диски не можна виключати",
     "fromApp": "Додати теку застосунку до виключень",
-    "appFolderUnknown": "Тека цього застосунку невідома"
+    "appFolderUnknown": "Тека цього застосунку невідома",
+    "currentPath": "Поточний шлях",
+    "errorDetails": "Технічні подробиці",
+    "errorCannotAccess": "Не вдалося відкрити {{path}}.",
+    "errorNotDirectory": "{{path}} — це не тека.",
+    "errorUnreachable": "Служба Portmaster недоступна.",
+    "errorGeneric": "Запит не вдався (HTTP {{status}}).",
+    "tooMany": "Виключити можна не більше {{max}} тек.",
+    "saveUnavailableEntry": "Ядро відхилило запис {{entry}} ({{path}})."
   },
   "ui": {
     "tipup": {
@@ -1482,6 +1497,14 @@
     "failedCheck": "Не вдалося перевірити оновлення",
     "failedInstall": "Не вдалося встановити оновлення",
     "unknownError": "Невідома помилка",
-    "staleData": "Показано останній відомий випуск: цю перевірку не вдалося підтвердити."
+    "staleData": "Показано останній відомий випуск: цю перевірку не вдалося підтвердити.",
+    "installConfirmTitle": "Установити версію {{version}}?",
+    "installConfirmText": "Ядро Portmaster перезапуститься, щоб застосувати оновлення. Буде встановлено версію {{version}}.",
+    "installedDetail": "Встановлюється версія {{version}}.",
+    "errorUnreachable": "Служба Portmaster недоступна.",
+    "errorChannelDisabled": "Оновлення спільноти доступні лише в каналі оновлень спільноти.",
+    "errorRateLimited": "Сервер випусків зайнятий. Спробуйте пізніше.",
+    "errorGeneric": "Запит не вдався (HTTP {{status}}).",
+    "staleHint": "Остання перевірка не вдалася, тому дані можуть бути застарілими."
   }
 }

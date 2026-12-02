@@ -192,7 +192,8 @@
     "shutdownWarning": "Apagar Portmaster detendrá todos sus componentes y dejará el sistema desprotegido.",
     "shutDownPortmaster": "Apagar Portmaster",
     "shuttingDown": "Apagando ...",
-    "failedShutDown": "No se pudo apagar"
+    "failedShutDown": "No se pudo apagar",
+    "translationCoverage": "{{percent}} % traducido"
   },
   "dashboard": {
     "title": "Panel",
@@ -267,7 +268,13 @@
     "lanPeerToPeer": "Entre pares LAN",
     "lanMulticast": "Multidifusión LAN",
     "spnTunnel": "Túnel SPN",
-    "results": "Resultados",
+    "results": {
+      "one": "{{count}} resultado",
+      "few": "{{count}} resultados",
+      "many": "{{count}} resultados",
+      "other": "{{count}} resultados"
+    },
+    "resultsOf": "de {{count}} conexiones en total",
     "ofTotalConnections": "de {{count}} conexiones en total",
     "useAsFilter": "Usar como filtro",
     "copyQueryToClipboard": "Copiar consulta al portapapeles",
@@ -1351,7 +1358,7 @@
     "refresh": "Actualizar",
     "manualPath": "O introducir la ruta manualmente",
     "add": "Añadir",
-    "empty": "Sin subcarpetas",
+    "empty": "Aún no hay carpetas excluidas.",
     "emptyFolder": "Esta carpeta no tiene subcarpetas.",
     "loading": "Cargando…",
     "errorTitle": "No se puede abrir la carpeta",
@@ -1373,7 +1380,15 @@
     "alreadyExcluded": "Esta carpeta ya está excluida",
     "rootForbidden": "No se pueden excluir unidades completas",
     "fromApp": "Añadir la carpeta de la aplicación a las exclusiones",
-    "appFolderUnknown": "La carpeta de esta aplicación es desconocida"
+    "appFolderUnknown": "La carpeta de esta aplicación es desconocida",
+    "currentPath": "Ruta actual",
+    "errorDetails": "Detalles técnicos",
+    "errorCannotAccess": "No se puede abrir {{path}}.",
+    "errorNotDirectory": "{{path}} no es una carpeta.",
+    "errorUnreachable": "El servicio de Portmaster no está disponible.",
+    "errorGeneric": "La solicitud falló (HTTP {{status}}).",
+    "tooMany": "Se pueden excluir como máximo {{max}} carpetas.",
+    "saveUnavailableEntry": "El núcleo rechazó la entrada {{entry}} ({{path}})."
   },
   "ui": {
     "tipup": {
@@ -1482,6 +1497,14 @@
     "failedCheck": "No se pudieron buscar actualizaciones",
     "failedInstall": "No se pudo instalar la actualización",
     "unknownError": "Error desconocido",
-    "staleData": "Se muestra la última versión conocida: no se pudo confirmar esta comprobación."
+    "staleData": "Se muestra la última versión conocida: no se pudo confirmar esta comprobación.",
+    "installConfirmTitle": "¿Instalar la versión {{version}}?",
+    "installConfirmText": "El núcleo de Portmaster se reinicia para aplicar la actualización. Se instalará la versión {{version}}.",
+    "installedDetail": "Se está instalando la versión {{version}}.",
+    "errorUnreachable": "El servicio de Portmaster no está disponible.",
+    "errorChannelDisabled": "Las actualizaciones comunitarias solo están disponibles en el canal comunitario.",
+    "errorRateLimited": "El servidor de versiones está ocupado. Inténtalo de nuevo más tarde.",
+    "errorGeneric": "La solicitud falló (HTTP {{status}}).",
+    "staleHint": "La última comprobación no se completó, por lo que estos datos pueden estar desactualizados."
   }
 }

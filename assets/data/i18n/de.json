@@ -56,7 +56,7 @@
     "exit": "Beenden",
     "noLocation": "Kein Standort",
     "community": "Community",
-    "prompting": "Abfrage",
+    "prompting": "Nachfragen",
     "destination": "Ziel",
     "interferingSettings": "Die folgenden aktivierten Einstellungen können sich störend auswirken",
     "groupBy": "Gruppieren nach",
@@ -192,7 +192,8 @@
     "shutdownWarning": "Beim Herunterfahren des Portmaster werden alle Portmaster-Komponenten gestoppt und das System bleibt ungeschützt!",
     "shutDownPortmaster": "Portmaster herunterfahren",
     "shuttingDown": "Herunterfahren läuft ...",
-    "failedShutDown": "Herunterfahren fehlgeschlagen"
+    "failedShutDown": "Herunterfahren fehlgeschlagen",
+    "translationCoverage": "{{percent}} % übersetzt"
   },
   "dashboard": {
     "title": "Übersicht",
@@ -267,7 +268,13 @@
     "lanPeerToPeer": "LAN-Peer-to-Peer",
     "lanMulticast": "LAN-Multicast",
     "spnTunnel": "SPN-Tunnel",
-    "results": "Ergebnisse",
+    "results": {
+      "one": "{{count}} Ergebnis",
+      "few": "{{count}} Ergebnisse",
+      "many": "{{count}} Ergebnisse",
+      "other": "{{count}} Ergebnisse"
+    },
+    "resultsOf": "von insgesamt {{count}} Verbindungen",
     "ofTotalConnections": "von insgesamt {{count}} Verbindungen",
     "useAsFilter": "Als Filter verwenden",
     "copyQueryToClipboard": "Abfrage in die Zwischenablage kopieren",
@@ -1351,7 +1358,7 @@
     "refresh": "Aktualisieren",
     "manualPath": "Oder den Pfad manuell eingeben",
     "add": "Hinzufügen",
-    "empty": "Keine Unterordner",
+    "empty": "Es sind noch keine Ordner ausgeschlossen.",
     "emptyFolder": "Dieser Ordner hat keine Unterordner.",
     "loading": "Wird geladen…",
     "errorTitle": "Ordner kann nicht geöffnet werden",
@@ -1373,7 +1380,15 @@
     "alreadyExcluded": "Dieser Ordner ist bereits ausgeschlossen",
     "rootForbidden": "Ganze Laufwerke können nicht ausgeschlossen werden",
     "fromApp": "App-Ordner zu Ausschlüssen hinzufügen",
-    "appFolderUnknown": "Der Ordner dieser App ist unbekannt"
+    "appFolderUnknown": "Der Ordner dieser App ist unbekannt",
+    "currentPath": "Aktueller Pfad",
+    "errorDetails": "Technische Details",
+    "errorCannotAccess": "{{path}} kann nicht geöffnet werden.",
+    "errorNotDirectory": "{{path}} ist kein Ordner.",
+    "errorUnreachable": "Der Portmaster-Dienst ist nicht erreichbar.",
+    "errorGeneric": "Die Anfrage ist fehlgeschlagen (HTTP {{status}}).",
+    "tooMany": "Es können höchstens {{max}} Ordner ausgeschlossen werden.",
+    "saveUnavailableEntry": "Der Core hat den Eintrag {{entry}} ({{path}}) abgelehnt."
   },
   "ui": {
     "tipup": {
@@ -1482,6 +1497,14 @@
     "failedCheck": "Update-Suche fehlgeschlagen",
     "failedInstall": "Update-Installation fehlgeschlagen",
     "unknownError": "Unbekannter Fehler",
-    "staleData": "Angezeigt wird das zuletzt bekannte Release: Diese Prüfung konnte nicht bestätigt werden."
+    "staleData": "Angezeigt wird das zuletzt bekannte Release: Diese Prüfung konnte nicht bestätigt werden.",
+    "installConfirmTitle": "Version {{version}} installieren?",
+    "installConfirmText": "Der Portmaster-Core startet neu, um das Update anzuwenden. Version {{version}} wird installiert.",
+    "installedDetail": "Version {{version}} wird installiert.",
+    "errorUnreachable": "Der Portmaster-Dienst ist nicht erreichbar.",
+    "errorChannelDisabled": "Community-Updates sind nur im Community-Update-Kanal verfügbar.",
+    "errorRateLimited": "Der Release-Server ist ausgelastet. Bitte später erneut versuchen.",
+    "errorGeneric": "Die Anfrage ist fehlgeschlagen (HTTP {{status}}).",
+    "staleHint": "Die letzte Prüfung war nicht erfolgreich, daher können diese Daten veraltet sein."
   }
 }

@@ -192,7 +192,8 @@
     "shutdownWarning": "Oprirea Portmaster va opri toate componentele Portmaster și va lăsa sistemul neprotejat!",
     "shutDownPortmaster": "Oprește Portmaster",
     "shuttingDown": "Se oprește ...",
-    "failedShutDown": "Oprirea a eșuat"
+    "failedShutDown": "Oprirea a eșuat",
+    "translationCoverage": "{{percent}}% tradus"
   },
   "dashboard": {
     "title": "Panou de control",
@@ -267,7 +268,13 @@
     "lanPeerToPeer": "Peer-to-peer în LAN",
     "lanMulticast": "Multicast în LAN",
     "spnTunnel": "Tunel SPN",
-    "results": "Rezultate",
+    "results": {
+      "one": "{{count}} rezultat",
+      "few": "{{count}} rezultate",
+      "many": "{{count}} rezultate",
+      "other": "{{count}} de rezultate"
+    },
+    "resultsOf": "din {{count}} conexiuni totale",
     "ofTotalConnections": "din {{count}} conexiuni totale",
     "useAsFilter": "Folosește ca filtru",
     "copyQueryToClipboard": "Copiază interogarea în clipboard",
@@ -1351,7 +1358,7 @@
     "refresh": "Reîmprospătează",
     "manualPath": "Sau introdu calea manual",
     "add": "Adaugă",
-    "empty": "Niciun subfolder",
+    "empty": "Niciun folder nu este încă exclus.",
     "emptyFolder": "Acest folder nu are subfoldere.",
     "loading": "Se încarcă…",
     "errorTitle": "Folderul nu poate fi deschis",
@@ -1373,7 +1380,15 @@
     "alreadyExcluded": "Acest folder este deja exclus",
     "rootForbidden": "Unitățile întregi nu pot fi excluse",
     "fromApp": "Adaugă folderul aplicației la excluderi",
-    "appFolderUnknown": "Folderul acestei aplicații este necunoscut"
+    "appFolderUnknown": "Folderul acestei aplicații este necunoscut",
+    "currentPath": "Calea curentă",
+    "errorDetails": "Detalii tehnice",
+    "errorCannotAccess": "Folderul {{path}} nu poate fi deschis.",
+    "errorNotDirectory": "{{path}} nu este un folder.",
+    "errorUnreachable": "Serviciul Portmaster nu este disponibil.",
+    "errorGeneric": "Cererea a eșuat (HTTP {{status}}).",
+    "tooMany": "Pot fi excluse cel mult {{max}} foldere.",
+    "saveUnavailableEntry": "Nucleul a respins intrarea {{entry}} ({{path}})."
   },
   "ui": {
     "tipup": {
@@ -1482,6 +1497,14 @@
     "failedCheck": "Verificarea actualizărilor a eșuat",
     "failedInstall": "Instalarea actualizării a eșuat",
     "unknownError": "Eroare necunoscută",
-    "staleData": "Se afișează ultima versiune cunoscută: această verificare nu a putut fi confirmată."
+    "staleData": "Se afișează ultima versiune cunoscută: această verificare nu a putut fi confirmată.",
+    "installConfirmTitle": "Instalezi versiunea {{version}}?",
+    "installConfirmText": "Nucleul Portmaster repornește pentru a aplica actualizarea. Se instalează versiunea {{version}}.",
+    "installedDetail": "Se instalează versiunea {{version}}.",
+    "errorUnreachable": "Serviciul Portmaster nu este disponibil.",
+    "errorChannelDisabled": "Actualizările comunității sunt disponibile doar în canalul comunității.",
+    "errorRateLimited": "Serverul de versiuni este ocupat. Încearcă din nou mai târziu.",
+    "errorGeneric": "Cererea a eșuat (HTTP {{status}}).",
+    "staleHint": "Ultima verificare nu a reușit, așa că aceste date pot fi vechi."
   }
 }

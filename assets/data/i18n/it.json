@@ -192,7 +192,8 @@
     "shutdownWarning": "Arrestare Portmaster fermerà tutti i componenti di Portmaster e lascerà il sistema senza protezione!",
     "shutDownPortmaster": "Arresta Portmaster",
     "shuttingDown": "Arresto ...",
-    "failedShutDown": "Arresto non riuscito"
+    "failedShutDown": "Arresto non riuscito",
+    "translationCoverage": "{{percent}}% tradotto"
   },
   "dashboard": {
     "title": "Panoramica",
@@ -267,7 +268,13 @@
     "lanPeerToPeer": "Peer-to-peer LAN",
     "lanMulticast": "Multicast LAN",
     "spnTunnel": "Tunnel SPN",
-    "results": "Risultati",
+    "results": {
+      "one": "{{count}} risultato",
+      "few": "{{count}} risultati",
+      "many": "{{count}} risultati",
+      "other": "{{count}} risultati"
+    },
+    "resultsOf": "su {{count}} connessioni totali",
     "ofTotalConnections": "su {{count}} connessioni totali",
     "useAsFilter": "Usa come filtro",
     "copyQueryToClipboard": "Copia la query negli appunti",
@@ -1351,7 +1358,7 @@
     "refresh": "Aggiorna",
     "manualPath": "Oppure inserisci il percorso manualmente",
     "add": "Aggiungi",
-    "empty": "Nessuna sottocartella",
+    "empty": "Nessuna cartella è ancora esclusa.",
     "emptyFolder": "Questa cartella non contiene sottocartelle.",
     "loading": "Caricamento…",
     "errorTitle": "Impossibile aprire la cartella",
@@ -1373,7 +1380,15 @@
     "alreadyExcluded": "Questa cartella è già esclusa",
     "rootForbidden": "Non è possibile escludere intere unità",
     "fromApp": "Aggiungi la cartella dell'app alle esclusioni",
-    "appFolderUnknown": "La cartella di questa app è sconosciuta"
+    "appFolderUnknown": "La cartella di questa app è sconosciuta",
+    "currentPath": "Percorso attuale",
+    "errorDetails": "Dettagli tecnici",
+    "errorCannotAccess": "Impossibile aprire {{path}}.",
+    "errorNotDirectory": "{{path}} non è una cartella.",
+    "errorUnreachable": "Il servizio Portmaster non è raggiungibile.",
+    "errorGeneric": "La richiesta non è riuscita (HTTP {{status}}).",
+    "tooMany": "Si possono escludere al massimo {{max}} cartelle.",
+    "saveUnavailableEntry": "Il core ha rifiutato la voce {{entry}} ({{path}})."
   },
   "ui": {
     "tipup": {
@@ -1482,6 +1497,14 @@
     "failedCheck": "Verifica degli aggiornamenti non riuscita",
     "failedInstall": "Installazione dell'aggiornamento non riuscita",
     "unknownError": "Errore sconosciuto",
-    "staleData": "Mostrata l'ultima versione nota: non è stato possibile confermare questa verifica."
+    "staleData": "Mostrata l'ultima versione nota: non è stato possibile confermare questa verifica.",
+    "installConfirmTitle": "Installare la versione {{version}}?",
+    "installConfirmText": "Il core di Portmaster si riavvia per applicare l'aggiornamento. Viene installata la versione {{version}}.",
+    "installedDetail": "Installazione della versione {{version}} in corso.",
+    "errorUnreachable": "Il servizio Portmaster non è raggiungibile.",
+    "errorChannelDisabled": "Gli aggiornamenti della community sono disponibili solo sul canale della community.",
+    "errorRateLimited": "Il server delle release è occupato. Riprova più tardi.",
+    "errorGeneric": "La richiesta non è riuscita (HTTP {{status}}).",
+    "staleHint": "L'ultimo controllo non è riuscito, quindi questi dati potrebbero essere obsoleti."
   }
 }

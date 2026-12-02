@@ -192,7 +192,8 @@
     "shutdownWarning": "Shutting down the Portmaster will stop all Portmaster components and will leave your system unprotected!",
     "shutDownPortmaster": "Shut Down Portmaster",
     "shuttingDown": "Shutting Down ...",
-    "failedShutDown": "Failed to Shut Down"
+    "failedShutDown": "Failed to Shut Down",
+    "translationCoverage": "{{percent}}% translated"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -267,7 +268,13 @@
     "lanPeerToPeer": "LAN Peer-to-Peer",
     "lanMulticast": "LAN Multicast",
     "spnTunnel": "SPN Tunnel",
-    "results": "Results",
+    "results": {
+      "one": "{{count}} result",
+      "few": "{{count}} results",
+      "many": "{{count}} results",
+      "other": "{{count}} results"
+    },
+    "resultsOf": "of {{count}} total connections",
     "ofTotalConnections": "of {{count}} total connections",
     "useAsFilter": "Use as filter",
     "copyQueryToClipboard": "Copy query to clipboard",
@@ -1373,7 +1380,15 @@
     "alreadyExcluded": "This folder is already excluded",
     "rootForbidden": "Whole drives cannot be excluded",
     "fromApp": "Add app folder to exclusions",
-    "appFolderUnknown": "The folder of this app is unknown"
+    "appFolderUnknown": "The folder of this app is unknown",
+    "currentPath": "Current path",
+    "errorDetails": "Technical details",
+    "errorCannotAccess": "Cannot open {{path}}.",
+    "errorNotDirectory": "{{path}} is not a folder.",
+    "errorUnreachable": "The Portmaster service is not reachable.",
+    "errorGeneric": "The request failed (HTTP {{status}}).",
+    "tooMany": "At most {{max}} folders can be excluded.",
+    "saveUnavailableEntry": "The core rejected the entry {{entry}} ({{path}})."
   },
   "ui": {
     "tipup": {
@@ -1482,6 +1497,14 @@
     "failedCheck": "Failed to check for updates",
     "failedInstall": "Failed to install the update",
     "unknownError": "Unknown error",
-    "staleData": "Showing the last known release: this check could not be confirmed."
+    "staleData": "Showing the last known release: this check could not be confirmed.",
+    "installConfirmTitle": "Install version {{version}}?",
+    "installConfirmText": "The Portmaster core restarts to apply the update. Version {{version}} is installed.",
+    "installedDetail": "Version {{version}} is being installed.",
+    "errorUnreachable": "The Portmaster service is not reachable.",
+    "errorChannelDisabled": "Community updates are available on the community update channel only.",
+    "errorRateLimited": "The release server is busy. Please try again later.",
+    "errorGeneric": "The request failed (HTTP {{status}}).",
+    "staleHint": "The last check did not succeed, so this data may be outdated."
   }
 }

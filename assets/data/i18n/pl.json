@@ -192,7 +192,8 @@
     "shutdownWarning": "Wyłączenie Portmaster zatrzyma wszystkie jego komponenty i pozostawi system bez ochrony!",
     "shutDownPortmaster": "Wyłącz Portmaster",
     "shuttingDown": "Wyłączanie ...",
-    "failedShutDown": "Nie udało się wyłączyć"
+    "failedShutDown": "Nie udało się wyłączyć",
+    "translationCoverage": "Przetłumaczono {{percent}}%"
   },
   "dashboard": {
     "title": "Pulpit",
@@ -267,7 +268,13 @@
     "lanPeerToPeer": "Sieć LAN peer-to-peer",
     "lanMulticast": "Multicast w sieci LAN",
     "spnTunnel": "Tunel SPN",
-    "results": "Wyniki",
+    "results": {
+      "one": "{{count}} wynik",
+      "few": "{{count}} wyniki",
+      "many": "{{count}} wyników",
+      "other": "{{count}} wyniku"
+    },
+    "resultsOf": "z {{count}} wszystkich połączeń",
     "ofTotalConnections": "z {{count}} wszystkich połączeń",
     "useAsFilter": "Użyj jako filtra",
     "copyQueryToClipboard": "Kopiuj zapytanie do schowka",
@@ -395,7 +402,7 @@
     "networkHistoryTooltip": "Funkcja historii sieci jest dostępna w Portmaster Plus",
     "internal": "Wewnętrzne",
     "source": "Źródło",
-    "revision": "Wersja",
+    "revision": "Rewizja",
     "layers": "Warstwy",
     "description": "Opis",
     "fingerprints": "Sygnatury",
@@ -1351,7 +1358,7 @@
     "refresh": "Odśwież",
     "manualPath": "Lub wpisz ścieżkę ręcznie",
     "add": "Dodaj",
-    "empty": "Brak podfolderów",
+    "empty": "Nie wykluczono jeszcze żadnych folderów.",
     "emptyFolder": "Ten folder nie ma podfolderów.",
     "loading": "Ładowanie…",
     "errorTitle": "Nie można otworzyć folderu",
@@ -1373,7 +1380,15 @@
     "alreadyExcluded": "Ten folder jest już wykluczony",
     "rootForbidden": "Nie można wykluczyć całych dysków",
     "fromApp": "Dodaj folder aplikacji do wykluczeń",
-    "appFolderUnknown": "Folder tej aplikacji jest nieznany"
+    "appFolderUnknown": "Folder tej aplikacji jest nieznany",
+    "currentPath": "Bieżąca ścieżka",
+    "errorDetails": "Szczegóły techniczne",
+    "errorCannotAccess": "Nie można otworzyć {{path}}.",
+    "errorNotDirectory": "{{path}} nie jest folderem.",
+    "errorUnreachable": "Usługa Portmaster jest nieosiągalna.",
+    "errorGeneric": "Żądanie nie powiodło się (HTTP {{status}}).",
+    "tooMany": "Można wykluczyć najwyżej {{max}} folderów.",
+    "saveUnavailableEntry": "Rdzeń odrzucił wpis {{entry}} ({{path}})."
   },
   "ui": {
     "tipup": {
@@ -1482,6 +1497,14 @@
     "failedCheck": "Nie udało się sprawdzić aktualizacji",
     "failedInstall": "Nie udało się zainstalować aktualizacji",
     "unknownError": "Nieznany błąd",
-    "staleData": "Pokazano ostatnie znane wydanie: nie udało się potwierdzić tego sprawdzenia."
+    "staleData": "Pokazano ostatnie znane wydanie: nie udało się potwierdzić tego sprawdzenia.",
+    "installConfirmTitle": "Zainstalować wersję {{version}}?",
+    "installConfirmText": "Rdzeń Portmastera uruchomi się ponownie, aby zastosować aktualizację. Zostanie zainstalowana wersja {{version}}.",
+    "installedDetail": "Trwa instalacja wersji {{version}}.",
+    "errorUnreachable": "Usługa Portmaster jest nieosiągalna.",
+    "errorChannelDisabled": "Aktualizacje społeczności są dostępne tylko w kanale społeczności.",
+    "errorRateLimited": "Serwer wydań jest zajęty. Spróbuj ponownie później.",
+    "errorGeneric": "Żądanie nie powiodło się (HTTP {{status}}).",
+    "staleHint": "Ostatnie sprawdzenie nie powiodło się, więc te dane mogą być nieaktualne."
   }
 }

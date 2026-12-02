@@ -56,7 +56,7 @@
     "exit": "Çıkış",
     "noLocation": "Konum yok",
     "community": "Topluluk",
-    "prompting": "Sorgu",
+    "prompting": "Sorma",
     "destination": "Hedef",
     "interferingSettings": "Aşağıdaki etkin ayarlar çakışabilir",
     "groupBy": "Grupla",
@@ -192,7 +192,8 @@
     "shutdownWarning": "Portmaster'ı kapatmak tüm Portmaster bileşenlerini durdurur ve sisteminizi korumasız bırakır!",
     "shutDownPortmaster": "Portmaster'ı kapat",
     "shuttingDown": "Kapatılıyor ...",
-    "failedShutDown": "Kapatılamadı"
+    "failedShutDown": "Kapatılamadı",
+    "translationCoverage": "%{{percent}} çevrildi"
   },
   "dashboard": {
     "title": "Kontrol paneli",
@@ -267,7 +268,13 @@
     "lanPeerToPeer": "LAN eşler arası",
     "lanMulticast": "LAN çoklu yayın",
     "spnTunnel": "SPN tüneli",
-    "results": "Sonuçlar",
+    "results": {
+      "one": "{{count}} sonuç",
+      "few": "{{count}} sonuç",
+      "many": "{{count}} sonuç",
+      "other": "{{count}} sonuç"
+    },
+    "resultsOf": "{{count}} toplam bağlantıdan",
     "ofTotalConnections": "{{count}} toplam bağlantıdan",
     "useAsFilter": "Filtre olarak kullan",
     "copyQueryToClipboard": "Sorguyu panoya kopyala",
@@ -1351,7 +1358,7 @@
     "refresh": "Yenile",
     "manualPath": "Veya yolu el ile girin",
     "add": "Ekle",
-    "empty": "Alt klasör yok",
+    "empty": "Henüz hariç tutulan klasör yok.",
     "emptyFolder": "Bu klasörde alt klasör yok.",
     "loading": "Yükleniyor…",
     "errorTitle": "Klasör açılamıyor",
@@ -1373,7 +1380,15 @@
     "alreadyExcluded": "Bu klasör zaten hariç tutuluyor",
     "rootForbidden": "Tüm sürücüler hariç tutulamaz",
     "fromApp": "Uygulama klasörünü hariç tutmaya ekle",
-    "appFolderUnknown": "Bu uygulamanın klasörü bilinmiyor"
+    "appFolderUnknown": "Bu uygulamanın klasörü bilinmiyor",
+    "currentPath": "Geçerli yol",
+    "errorDetails": "Teknik ayrıntılar",
+    "errorCannotAccess": "{{path}} açılamıyor.",
+    "errorNotDirectory": "{{path}} bir klasör değil.",
+    "errorUnreachable": "Portmaster hizmetine ulaşılamıyor.",
+    "errorGeneric": "İstek başarısız oldu (HTTP {{status}}).",
+    "tooMany": "En fazla {{max}} klasör hariç tutulabilir.",
+    "saveUnavailableEntry": "Çekirdek {{entry}} ({{path}}) girdisini reddetti."
   },
   "ui": {
     "tipup": {
@@ -1482,6 +1497,14 @@
     "failedCheck": "Güncellemeler denetlenemedi",
     "failedInstall": "Güncelleme yüklenemedi",
     "unknownError": "Bilinmeyen hata",
-    "staleData": "Son bilinen sürüm gösteriliyor: bu denetim doğrulanamadı."
+    "staleData": "Son bilinen sürüm gösteriliyor: bu denetim doğrulanamadı.",
+    "installConfirmTitle": "{{version}} sürümü yüklensin mi?",
+    "installConfirmText": "Güncellemeyi uygulamak için Portmaster çekirdeği yeniden başlar. {{version}} sürümü yüklenir.",
+    "installedDetail": "{{version}} sürümü yükleniyor.",
+    "errorUnreachable": "Portmaster hizmetine ulaşılamıyor.",
+    "errorChannelDisabled": "Topluluk güncellemeleri yalnızca topluluk güncelleme kanalında kullanılabilir.",
+    "errorRateLimited": "Sürüm sunucusu meşgul. Lütfen daha sonra tekrar deneyin.",
+    "errorGeneric": "İstek başarısız oldu (HTTP {{status}}).",
+    "staleHint": "Son denetim başarısız olduğu için bu veriler eski olabilir."
   }
 }

@@ -192,7 +192,8 @@
     "shutdownWarning": "L'arrêt de Portmaster arrêtera tous ses composants et laissera votre système sans protection !",
     "shutDownPortmaster": "Arrêter Portmaster",
     "shuttingDown": "Arrêt en cours...",
-    "failedShutDown": "Échec de l'arrêt"
+    "failedShutDown": "Échec de l'arrêt",
+    "translationCoverage": "{{percent}} % traduit"
   },
   "dashboard": {
     "title": "Tableau de bord",
@@ -267,7 +268,13 @@
     "lanPeerToPeer": "LAN pair-à-pair",
     "lanMulticast": "Multidiffusion LAN",
     "spnTunnel": "Tunnel SPN",
-    "results": "Résultats",
+    "results": {
+      "one": "{{count}} résultat",
+      "few": "{{count}} résultats",
+      "many": "{{count}} résultats",
+      "other": "{{count}} résultats"
+    },
+    "resultsOf": "sur {{count}} connexions au total",
     "ofTotalConnections": "sur {{count}} connexions au total",
     "useAsFilter": "Utiliser comme filtre",
     "copyQueryToClipboard": "Copier la requête dans le presse-papiers",
@@ -1351,7 +1358,7 @@
     "refresh": "Actualiser",
     "manualPath": "Ou saisir le chemin manuellement",
     "add": "Ajouter",
-    "empty": "Aucun sous-dossier",
+    "empty": "Aucun dossier n'est encore exclu.",
     "emptyFolder": "Ce dossier ne contient aucun sous-dossier.",
     "loading": "Chargement…",
     "errorTitle": "Impossible d'ouvrir le dossier",
@@ -1373,7 +1380,15 @@
     "alreadyExcluded": "Ce dossier est déjà exclu",
     "rootForbidden": "Les lecteurs entiers ne peuvent pas être exclus",
     "fromApp": "Ajouter le dossier de l'application aux exclusions",
-    "appFolderUnknown": "Le dossier de cette application est inconnu"
+    "appFolderUnknown": "Le dossier de cette application est inconnu",
+    "currentPath": "Chemin actuel",
+    "errorDetails": "Détails techniques",
+    "errorCannotAccess": "Impossible d'ouvrir {{path}}.",
+    "errorNotDirectory": "{{path}} n'est pas un dossier.",
+    "errorUnreachable": "Le service Portmaster est injoignable.",
+    "errorGeneric": "La requête a échoué (HTTP {{status}}).",
+    "tooMany": "Au maximum {{max}} dossiers peuvent être exclus.",
+    "saveUnavailableEntry": "Le cœur a refusé l'entrée {{entry}} ({{path}})."
   },
   "ui": {
     "tipup": {
@@ -1482,6 +1497,14 @@
     "failedCheck": "Échec de la recherche de mises à jour",
     "failedInstall": "Échec de l'installation de la mise à jour",
     "unknownError": "Erreur inconnue",
-    "staleData": "Affichage de la dernière version connue : cette vérification n'a pas pu être confirmée."
+    "staleData": "Affichage de la dernière version connue : cette vérification n'a pas pu être confirmée.",
+    "installConfirmTitle": "Installer la version {{version}} ?",
+    "installConfirmText": "Le cœur de Portmaster redémarre pour appliquer la mise à jour. La version {{version}} est installée.",
+    "installedDetail": "La version {{version}} est en cours d'installation.",
+    "errorUnreachable": "Le service Portmaster est injoignable.",
+    "errorChannelDisabled": "Les mises à jour communautaires ne sont disponibles que sur le canal communautaire.",
+    "errorRateLimited": "Le serveur de versions est occupé. Veuillez réessayer plus tard.",
+    "errorGeneric": "La requête a échoué (HTTP {{status}}).",
+    "staleHint": "La dernière vérification a échoué, ces données peuvent donc être obsolètes."
   }
 }

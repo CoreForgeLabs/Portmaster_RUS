@@ -192,7 +192,8 @@
     "shutdownWarning": "Остановка Portmaster выключит все компоненты Portmaster и оставит вашу систему без защиты!",
     "shutDownPortmaster": "Остановить Portmaster",
     "shuttingDown": "Остановка ...",
-    "failedShutDown": "Не удалось остановить Portmaster"
+    "failedShutDown": "Не удалось остановить Portmaster",
+    "translationCoverage": "Переведено {{percent}}%"
   },
   "dashboard": {
     "title": "Панель управления",
@@ -267,7 +268,13 @@
     "lanPeerToPeer": "LAN (P2P)",
     "lanMulticast": "LAN (мультикаст)",
     "spnTunnel": "SPN туннель",
-    "results": "Результатов",
+    "results": {
+      "one": "{{count}} результат",
+      "few": "{{count}} результата",
+      "many": "{{count}} результатов",
+      "other": "{{count}} результата"
+    },
+    "resultsOf": "из {{count}} соединений",
     "ofTotalConnections": "из {{count}} всего соединений",
     "useAsFilter": "Использовать как фильтр",
     "copyQueryToClipboard": "Копировать запрос в буфер",
@@ -1373,7 +1380,15 @@
     "alreadyExcluded": "Эта папка уже исключена",
     "rootForbidden": "Целый диск исключить нельзя",
     "fromApp": "Добавить папку приложения в исключения",
-    "appFolderUnknown": "Папка этого приложения неизвестна"
+    "appFolderUnknown": "Папка этого приложения неизвестна",
+    "currentPath": "Текущий путь",
+    "errorDetails": "Технические подробности",
+    "errorCannotAccess": "Не удалось открыть {{path}}.",
+    "errorNotDirectory": "{{path}} — это не папка.",
+    "errorUnreachable": "Служба Portmaster недоступна.",
+    "errorGeneric": "Запрос не удался (HTTP {{status}}).",
+    "tooMany": "Исключить можно не более {{max}} папок.",
+    "saveUnavailableEntry": "Ядро отклонило запись {{entry}} ({{path}})."
   },
   "ui": {
     "tipup": {
@@ -1482,6 +1497,14 @@
     "failedCheck": "Не удалось проверить обновления",
     "failedInstall": "Не удалось установить обновление",
     "unknownError": "Неизвестная ошибка",
-    "staleData": "Показан последний известный релиз: эту проверку не удалось подтвердить."
+    "staleData": "Показан последний известный релиз: эту проверку не удалось подтвердить.",
+    "installConfirmTitle": "Установить версию {{version}}?",
+    "installConfirmText": "Ядро Portmaster перезапустится, чтобы применить обновление. Будет установлена версия {{version}}.",
+    "installedDetail": "Устанавливается версия {{version}}.",
+    "errorUnreachable": "Служба Portmaster недоступна.",
+    "errorChannelDisabled": "Обновления сообщества доступны только в канале обновлений сообщества.",
+    "errorRateLimited": "Сервер релизов занят. Повторите попытку позже.",
+    "errorGeneric": "Запрос не удался (HTTP {{status}}).",
+    "staleHint": "Последняя проверка не удалась, поэтому данные могут быть устаревшими."
   }
 }

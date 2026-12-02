@@ -192,7 +192,8 @@
     "shutdownWarning": "Om du stänger av Portmaster stoppas alla Portmaster-komponenter och systemet lämnas oskyddat!",
     "shutDownPortmaster": "Stäng av Portmaster",
     "shuttingDown": "Stänger av ...",
-    "failedShutDown": "Kunde inte stänga av"
+    "failedShutDown": "Kunde inte stänga av",
+    "translationCoverage": "{{percent}} % översatt"
   },
   "dashboard": {
     "title": "Översikt",
@@ -267,7 +268,13 @@
     "lanPeerToPeer": "Peer-to-peer i LAN",
     "lanMulticast": "Multicast i LAN",
     "spnTunnel": "SPN-tunnel",
-    "results": "Resultat",
+    "results": {
+      "one": "{{count}} resultat",
+      "few": "{{count}} resultat",
+      "many": "{{count}} resultat",
+      "other": "{{count}} resultat"
+    },
+    "resultsOf": "av {{count}} anslutningar totalt",
     "ofTotalConnections": "av {{count}} anslutningar totalt",
     "useAsFilter": "Använd som filter",
     "copyQueryToClipboard": "Kopiera frågan till urklipp",
@@ -1351,7 +1358,7 @@
     "refresh": "Uppdatera",
     "manualPath": "Eller ange sökvägen manuellt",
     "add": "Lägg till",
-    "empty": "Inga undermappar",
+    "empty": "Inga mappar är undantagna ännu.",
     "emptyFolder": "Den här mappen har inga undermappar.",
     "loading": "Läser in…",
     "errorTitle": "Kan inte öppna mappen",
@@ -1373,7 +1380,15 @@
     "alreadyExcluded": "Denna mapp är redan undantagen",
     "rootForbidden": "Hela enheter kan inte undantas",
     "fromApp": "Lägg till appens mapp i undantagen",
-    "appFolderUnknown": "Mappen för denna app är okänd"
+    "appFolderUnknown": "Mappen för denna app är okänd",
+    "currentPath": "Aktuell sökväg",
+    "errorDetails": "Tekniska detaljer",
+    "errorCannotAccess": "Det gick inte att öppna {{path}}.",
+    "errorNotDirectory": "{{path}} är inte en mapp.",
+    "errorUnreachable": "Portmaster-tjänsten är inte nåbar.",
+    "errorGeneric": "Begäran misslyckades (HTTP {{status}}).",
+    "tooMany": "Högst {{max}} mappar kan undantas.",
+    "saveUnavailableEntry": "Kärnan avvisade posten {{entry}} ({{path}})."
   },
   "ui": {
     "tipup": {
@@ -1482,6 +1497,14 @@
     "failedCheck": "Kunde inte söka efter uppdateringar",
     "failedInstall": "Kunde inte installera uppdateringen",
     "unknownError": "Okänt fel",
-    "staleData": "Visar den senast kända utgåvan: kontrollen kunde inte bekräftas."
+    "staleData": "Visar den senast kända utgåvan: kontrollen kunde inte bekräftas.",
+    "installConfirmTitle": "Installera version {{version}}?",
+    "installConfirmText": "Portmaster-kärnan startar om för att tillämpa uppdateringen. Version {{version}} installeras.",
+    "installedDetail": "Version {{version}} installeras.",
+    "errorUnreachable": "Portmaster-tjänsten är inte nåbar.",
+    "errorChannelDisabled": "Community-uppdateringar finns bara i community-uppdateringskanalen.",
+    "errorRateLimited": "Releaseservern är upptagen. Försök igen senare.",
+    "errorGeneric": "Begäran misslyckades (HTTP {{status}}).",
+    "staleHint": "Den senaste kontrollen lyckades inte, så dessa data kan vara inaktuella."
   }
 }

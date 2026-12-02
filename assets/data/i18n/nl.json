@@ -192,7 +192,8 @@
     "shutdownWarning": "Als u Portmaster afsluit, stoppen alle Portmaster-onderdelen en blijft uw systeem onbeschermd!",
     "shutDownPortmaster": "Portmaster afsluiten",
     "shuttingDown": "Afsluiten ...",
-    "failedShutDown": "Afsluiten mislukt"
+    "failedShutDown": "Afsluiten mislukt",
+    "translationCoverage": "{{percent}}% vertaald"
   },
   "dashboard": {
     "title": "Overzicht",
@@ -267,7 +268,13 @@
     "lanPeerToPeer": "LAN peer-to-peer",
     "lanMulticast": "LAN-multicast",
     "spnTunnel": "SPN-tunnel",
-    "results": "Resultaten",
+    "results": {
+      "one": "{{count}} resultaat",
+      "few": "{{count}} resultaten",
+      "many": "{{count}} resultaten",
+      "other": "{{count}} resultaten"
+    },
+    "resultsOf": "van {{count}} verbindingen in totaal",
     "ofTotalConnections": "van {{count}} verbindingen in totaal",
     "useAsFilter": "Als filter gebruiken",
     "copyQueryToClipboard": "Zoekopdracht naar klembord kopiëren",
@@ -1351,7 +1358,7 @@
     "refresh": "Vernieuwen",
     "manualPath": "Of voer het pad handmatig in",
     "add": "Toevoegen",
-    "empty": "Geen submappen",
+    "empty": "Er zijn nog geen mappen uitgesloten.",
     "emptyFolder": "Deze map bevat geen submappen.",
     "loading": "Laden…",
     "errorTitle": "Kan de map niet openen",
@@ -1373,7 +1380,15 @@
     "alreadyExcluded": "Deze map is al uitgesloten",
     "rootForbidden": "Hele stations kunnen niet worden uitgesloten",
     "fromApp": "App-map aan uitsluitingen toevoegen",
-    "appFolderUnknown": "De map van deze app is onbekend"
+    "appFolderUnknown": "De map van deze app is onbekend",
+    "currentPath": "Huidig pad",
+    "errorDetails": "Technische details",
+    "errorCannotAccess": "Kan {{path}} niet openen.",
+    "errorNotDirectory": "{{path}} is geen map.",
+    "errorUnreachable": "De Portmaster-service is niet bereikbaar.",
+    "errorGeneric": "Het verzoek is mislukt (HTTP {{status}}).",
+    "tooMany": "Er kunnen maximaal {{max}} mappen worden uitgesloten.",
+    "saveUnavailableEntry": "De core heeft item {{entry}} ({{path}}) geweigerd."
   },
   "ui": {
     "tipup": {
@@ -1482,6 +1497,14 @@
     "failedCheck": "Controleren op updates mislukt",
     "failedInstall": "Update installeren mislukt",
     "unknownError": "Onbekende fout",
-    "staleData": "Laatst bekende release wordt getoond: deze controle kon niet worden bevestigd."
+    "staleData": "Laatst bekende release wordt getoond: deze controle kon niet worden bevestigd.",
+    "installConfirmTitle": "Versie {{version}} installeren?",
+    "installConfirmText": "De Portmaster-core start opnieuw op om de update toe te passen. Versie {{version}} wordt geïnstalleerd.",
+    "installedDetail": "Versie {{version}} wordt geïnstalleerd.",
+    "errorUnreachable": "De Portmaster-service is niet bereikbaar.",
+    "errorChannelDisabled": "Community-updates zijn alleen beschikbaar in het community-updatekanaal.",
+    "errorRateLimited": "De releaseserver is bezet. Probeer het later opnieuw.",
+    "errorGeneric": "Het verzoek is mislukt (HTTP {{status}}).",
+    "staleHint": "De laatste controle is niet gelukt, dus deze gegevens kunnen verouderd zijn."
   }
 }

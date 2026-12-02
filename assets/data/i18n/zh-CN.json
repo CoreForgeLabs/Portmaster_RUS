@@ -192,7 +192,8 @@
     "shutdownWarning": "关闭 Portmaster 将停止其全部组件，并使系统失去 Portmaster 的保护！",
     "shutDownPortmaster": "关闭 Portmaster",
     "shuttingDown": "正在关闭",
-    "failedShutDown": "关闭失败"
+    "failedShutDown": "关闭失败",
+    "translationCoverage": "已翻译 {{percent}}%"
   },
   "dashboard": {
     "title": "仪表盘",
@@ -267,7 +268,13 @@
     "lanPeerToPeer": "局域网点对点",
     "lanMulticast": "局域网组播",
     "spnTunnel": "SPN 隧道",
-    "results": "结果",
+    "results": {
+      "one": "{{count}} 个结果",
+      "few": "{{count}} 个结果",
+      "many": "{{count}} 个结果",
+      "other": "{{count}} 个结果"
+    },
+    "resultsOf": "共 {{count}} 个连接中的",
     "ofTotalConnections": "共 {{count}} 个连接中的",
     "useAsFilter": "用作筛选条件",
     "copyQueryToClipboard": "复制查询到剪贴板",
@@ -1351,7 +1358,7 @@
     "refresh": "刷新",
     "manualPath": "或手动输入路径",
     "add": "添加",
-    "empty": "没有子文件夹",
+    "empty": "尚未排除任何文件夹。",
     "emptyFolder": "此文件夹没有子文件夹。",
     "loading": "加载中…",
     "errorTitle": "无法打开文件夹",
@@ -1373,7 +1380,15 @@
     "alreadyExcluded": "此文件夹已被排除",
     "rootForbidden": "无法排除整个驱动器",
     "fromApp": "将应用文件夹添加到排除列表",
-    "appFolderUnknown": "此应用的文件夹未知"
+    "appFolderUnknown": "此应用的文件夹未知",
+    "currentPath": "当前路径",
+    "errorDetails": "技术详情",
+    "errorCannotAccess": "无法打开 {{path}}。",
+    "errorNotDirectory": "{{path}} 不是文件夹。",
+    "errorUnreachable": "Portmaster 服务无法访问。",
+    "errorGeneric": "请求失败（HTTP {{status}}）。",
+    "tooMany": "最多可排除 {{max}} 个文件夹。",
+    "saveUnavailableEntry": "内核拒绝了条目 {{entry}}（{{path}}）。"
   },
   "ui": {
     "tipup": {
@@ -1482,6 +1497,14 @@
     "failedCheck": "检查更新失败",
     "failedInstall": "安装更新失败",
     "unknownError": "未知错误",
-    "staleData": "正在显示最后已知的版本：本次检查未能确认。"
+    "staleData": "正在显示最后已知的版本：本次检查未能确认。",
+    "installConfirmTitle": "要安装版本 {{version}} 吗？",
+    "installConfirmText": "Portmaster 内核将重启以应用更新。将安装版本 {{version}}。",
+    "installedDetail": "正在安装版本 {{version}}。",
+    "errorUnreachable": "Portmaster 服务无法访问。",
+    "errorChannelDisabled": "社区更新仅在社区更新通道中可用。",
+    "errorRateLimited": "发布服务器繁忙，请稍后重试。",
+    "errorGeneric": "请求失败（HTTP {{status}}）。",
+    "staleHint": "上次检查未成功，因此这些数据可能已过时。"
   }
 }

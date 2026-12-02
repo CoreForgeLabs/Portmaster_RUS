@@ -77,7 +77,7 @@
     "lastReload": "Lần tải lại cuối",
     "showMore": "Hiện thêm danh tính",
     "showLess": "Ẩn bớt danh tính",
-    "more": "Thêm",
+    "more": "Thêm nữa",
     "comingSoon": "sắp ra mắt",
     "availableIn": "Có trong",
     "upgrade": "Nâng cấp",
@@ -192,7 +192,8 @@
     "shutdownWarning": "Tắt Portmaster sẽ dừng toàn bộ thành phần của Portmaster và khiến hệ thống của bạn không còn được bảo vệ!",
     "shutDownPortmaster": "Tắt Portmaster",
     "shuttingDown": "Đang tắt ...",
-    "failedShutDown": "Tắt thất bại"
+    "failedShutDown": "Tắt thất bại",
+    "translationCoverage": "Đã dịch {{percent}}%"
   },
   "dashboard": {
     "title": "Bảng điều khiển",
@@ -267,7 +268,13 @@
     "lanPeerToPeer": "LAN ngang hàng",
     "lanMulticast": "LAN đa điểm",
     "spnTunnel": "Đường hầm SPN",
-    "results": "Kết quả",
+    "results": {
+      "one": "{{count}} kết quả",
+      "few": "{{count}} kết quả",
+      "many": "{{count}} kết quả",
+      "other": "{{count}} kết quả"
+    },
+    "resultsOf": "trong tổng số {{count}} kết nối",
     "ofTotalConnections": "trong tổng số {{count}} kết nối",
     "useAsFilter": "Dùng làm bộ lọc",
     "copyQueryToClipboard": "Sao chép truy vấn vào clipboard",
@@ -1351,7 +1358,7 @@
     "refresh": "Làm mới",
     "manualPath": "Hoặc nhập đường dẫn thủ công",
     "add": "Thêm",
-    "empty": "Không có thư mục con",
+    "empty": "Chưa có thư mục nào bị loại trừ.",
     "emptyFolder": "Thư mục này không có thư mục con.",
     "loading": "Đang tải…",
     "errorTitle": "Không thể mở thư mục",
@@ -1373,7 +1380,15 @@
     "alreadyExcluded": "Thư mục này đã bị loại trừ",
     "rootForbidden": "Không thể loại trừ toàn bộ ổ đĩa",
     "fromApp": "Thêm thư mục ứng dụng vào loại trừ",
-    "appFolderUnknown": "Không rõ thư mục của ứng dụng này"
+    "appFolderUnknown": "Không rõ thư mục của ứng dụng này",
+    "currentPath": "Đường dẫn hiện tại",
+    "errorDetails": "Chi tiết kỹ thuật",
+    "errorCannotAccess": "Không thể mở {{path}}.",
+    "errorNotDirectory": "{{path}} không phải là thư mục.",
+    "errorUnreachable": "Không thể kết nối tới dịch vụ Portmaster.",
+    "errorGeneric": "Yêu cầu thất bại (HTTP {{status}}).",
+    "tooMany": "Chỉ có thể loại trừ tối đa {{max}} thư mục.",
+    "saveUnavailableEntry": "Lõi đã từ chối mục {{entry}} ({{path}})."
   },
   "ui": {
     "tipup": {
@@ -1482,6 +1497,14 @@
     "failedCheck": "Kiểm tra cập nhật thất bại",
     "failedInstall": "Cài đặt cập nhật thất bại",
     "unknownError": "Lỗi không xác định",
-    "staleData": "Đang hiển thị bản phát hành đã biết gần nhất: không thể xác nhận lần kiểm tra này."
+    "staleData": "Đang hiển thị bản phát hành đã biết gần nhất: không thể xác nhận lần kiểm tra này.",
+    "installConfirmTitle": "Cài đặt phiên bản {{version}}?",
+    "installConfirmText": "Lõi Portmaster sẽ khởi động lại để áp dụng bản cập nhật. Phiên bản {{version}} sẽ được cài đặt.",
+    "installedDetail": "Đang cài đặt phiên bản {{version}}.",
+    "errorUnreachable": "Không thể kết nối tới dịch vụ Portmaster.",
+    "errorChannelDisabled": "Bản cập nhật cộng đồng chỉ có trong kênh cập nhật cộng đồng.",
+    "errorRateLimited": "Máy chủ phát hành đang bận. Vui lòng thử lại sau.",
+    "errorGeneric": "Yêu cầu thất bại (HTTP {{status}}).",
+    "staleHint": "Lần kiểm tra cuối không thành công nên dữ liệu này có thể đã cũ."
   }
 }
