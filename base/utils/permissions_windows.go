@@ -58,6 +58,11 @@ func init() {
 // once per path. An elevated process (a service running as SYSTEM or as an
 // administrator) keeps its access and therefore gets the tier applied exactly as
 // before.
+//
+// An object that had no DACL at all - a NULL DACL, which grants everyone full
+// access - is restored to exactly that NULL DACL. The tier is not enforced on such
+// an object either, and the same warning is logged: the object stays reachable for
+// the calling process instead of locking it out of its own file.
 func SetFilePermission(path string, perm FSPermission) error {
 	if !permissionTierIsKnown(perm) {
 		// Unknown tier: keep the historic behaviour of doing nothing.
@@ -168,19 +173,29 @@ func applyPermissionTier(path string, perm FSPermission) error {
 
 // restorePreviousPermissions puts the DACL that was stored in sd back in place and
 // re-enables inheritance, which applying a permission tier has turned off.
+//
+// A security descriptor that was read with DACL_SECURITY_INFORMATION reports a NULL
+// DACL - the fully permissive one that grants everyone full access - as "DACL
+// present, but nil", so a nil return value from DACL is a valid previous state and
+// not an error (errors then come as ERROR_OBJECT_NOT_FOUND, see
+// windows.SECURITY_DESCRIPTOR.DACL). Such an object is restored by asking for a
+// NULL DACL again, which means passing nil as the DACL. Restoring an empty (but
+// non-nil) ACL instead would deny everyone, the exact opposite of what the object
+// had before - and failing the restore would leave the tier in place and the
+// calling process locked out of its own object.
 func restorePreviousPermissions(path string, sd *windows.SECURITY_DESCRIPTOR) error {
 	dacl, _, err := sd.DACL()
 	if err != nil {
 		return fmt.Errorf("failed to read the previous DACL: %w", err)
-	}
-	if dacl == nil {
-		return errors.New("the object had no DACL")
 	}
 
 	// Applying a tier protects the DACL, so the object does not inherit from its
 	// parent directory anymore. Restoring the previous entries and turning the
 	// protection off has to happen in a single call: turning the protection off
 	// alone demands a right that the object does not grant anymore.
+	//
+	// dacl is nil for an object that had a NULL DACL; the call below then writes a
+	// NULL DACL again, which is what grants everyone access before the tier.
 	if err := windows.SetNamedSecurityInfo(
 		path,
 		windows.SE_FILE_OBJECT,

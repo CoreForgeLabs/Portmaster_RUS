@@ -170,6 +170,90 @@ func TestSetFilePermissionRestoresInheritance(t *testing.T) {
 	}
 }
 
+// setNullDACL gives path the fully permissive NULL DACL: the object carries no
+// access control entries at all, which grants everyone full access.
+func setNullDACL(t *testing.T, path string) {
+	t.Helper()
+
+	if err := windows.SetNamedSecurityInfo(
+		path,
+		windows.SE_FILE_OBJECT,
+		windows.DACL_SECURITY_INFORMATION|windows.UNPROTECTED_DACL_SECURITY_INFORMATION,
+		nil,
+		nil,
+		nil,
+		nil,
+	); err != nil {
+		t.Fatalf("failed to set a NULL DACL on %s: %s", path, err)
+	}
+}
+
+// daclIsNull reports whether path carries a NULL DACL, which is the fully
+// permissive one.
+func daclIsNull(t *testing.T, path string) bool {
+	t.Helper()
+
+	sd, err := windows.GetNamedSecurityInfo(path, windows.SE_FILE_OBJECT, windows.DACL_SECURITY_INFORMATION)
+	if err != nil {
+		t.Fatalf("failed to read the security descriptor of %s: %s", path, err)
+	}
+	if sd == nil {
+		t.Fatalf("no security descriptor for %s", path)
+	}
+
+	dacl, _, err := sd.DACL()
+	if err != nil {
+		t.Fatalf("failed to read the DACL of %s: %s", path, err)
+	}
+
+	return dacl == nil
+}
+
+// TestSetFilePermissionKeepsAccessWithNullDacl reproduces the second half of the
+// reported bug: an object whose DACL is NULL - the fully permissive one - lost the
+// access of the process when a tier was applied, and the rollback failed with "the
+// object had no DACL" while the tier stayed in place. The file of the process was
+// locked for good: no read, no write, no delete.
+//
+// The rollback therefore has to support a NULL DACL and put exactly that NULL DACL
+// back, and the tier has to be reported as skipped instead of as an error.
+func TestSetFilePermissionKeepsAccessWithNullDacl(t *testing.T) {
+	for _, perm := range []FSPermission{AdminOnlyPermission, PublicReadPermission} {
+		perm := perm
+
+		t.Run(permName(perm), func(t *testing.T) {
+			path := filepath.Join(t.TempDir(), "null-dacl-"+permName(perm))
+			if err := os.WriteFile(path, []byte("data"), 0o600); err != nil {
+				t.Fatalf("failed to create file: %s", err)
+			}
+			setNullDACL(t, path)
+			if !daclIsNull(t, path) {
+				t.Fatalf("the test setup did not produce a NULL DACL on %s", path)
+			}
+			sddlBefore, _ := daclSDDL(t, path)
+
+			// The tier is not enforceable by this process, so it must be rolled
+			// back - and rolling back a NULL DACL is not an error.
+			if err := SetFilePermission(path, perm); err != nil {
+				t.Fatalf("SetFilePermission(%s) = %s, expected no error", permName(perm), err)
+			}
+
+			// The object must carry the NULL DACL again, byte for byte the same
+			// security descriptor as before the tier.
+			if !daclIsNull(t, path) {
+				t.Errorf("the DACL of %s is not NULL anymore after the rollback, the tier was left in place", path)
+			}
+			if sddlAfter, _ := daclSDDL(t, path); sddlAfter != sddlBefore {
+				t.Errorf("the security descriptor of %s was not restored, before: %s, after: %s", path, sddlBefore, sddlAfter)
+			}
+
+			// And the process must still be able to use its own file: write to it
+			// and delete it.
+			assertFileWritable(t, path)
+		})
+	}
+}
+
 // TestSetFilePermissionIsIdempotent verifies that applying a tier repeatedly does
 // not break the access of the process.
 func TestSetFilePermissionIsIdempotent(t *testing.T) {

@@ -9,6 +9,9 @@ import (
 	"syscall"
 	"testing"
 	"time"
+
+	"github.com/safing/portmaster/base/utils"
+	"golang.org/x/sys/windows"
 )
 
 // holdFileExclusively opens path with an exclusive sharing mode, so that every
@@ -233,4 +236,74 @@ func TestUpgradeRollsBackWhenAnArtifactCannotBeReplaced(t *testing.T) {
 
 	// Everything is still ours to delete.
 	assertDeletable(t, installedDir)
+}
+
+// TestEnsureDirectoryKeepsAccessWithNullDacl covers the directory the updater
+// creates for itself (the purge directory) when it already exists with a NULL DACL
+// - the fully permissive one that grants everyone full access, as a freshly
+// installed directory may carry it.
+//
+// Applying a tier to such a directory used to leave the tier in place and fail the
+// rollback, so the updater lost the access to the directory it had to clean up in
+// the same run. This test pins the behaviour of the consolidated policy in
+// base/utils: ensureDirectory must return without an error, the directory must stay
+// writable, and the NULL DACL must be back afterwards.
+func TestEnsureDirectoryKeepsAccessWithNullDacl(t *testing.T) {
+	t.Parallel()
+
+	dir := filepath.Join(t.TempDir(), "purge")
+	if err := os.MkdirAll(dir, 0o700); err != nil {
+		t.Fatalf("failed to prepare directory: %s", err)
+	}
+	if err := windows.SetNamedSecurityInfo(
+		dir,
+		windows.SE_FILE_OBJECT,
+		windows.DACL_SECURITY_INFORMATION|windows.UNPROTECTED_DACL_SECURITY_INFORMATION,
+		nil,
+		nil,
+		nil,
+		nil,
+	); err != nil {
+		t.Fatalf("failed to set a NULL DACL on %s: %s", dir, err)
+	}
+
+	if err := ensureDirectory(dir, utils.PublicReadExecPermission); err != nil {
+		t.Fatalf("failed to ensure a directory with a NULL DACL: %s", err)
+	}
+
+	// The updater has to be able to use the directory: write into it, and remove
+	// what it wrote.
+	probe := filepath.Join(dir, "probe")
+	if err := os.WriteFile(probe, []byte("probe"), 0o600); err != nil {
+		t.Fatalf("the directory is not writable anymore: %s", err)
+	}
+	if err := os.Remove(probe); err != nil {
+		t.Fatalf("a file in the directory cannot be removed anymore: %s", err)
+	}
+
+	// The tier is not enforceable by this process, so the NULL DACL must be back
+	// in place instead of the tier.
+	if !hasNullDacl(t, dir) {
+		t.Errorf("the DACL of %s is not NULL anymore, the tier was left in place", dir)
+	}
+}
+
+// hasNullDacl reports whether path carries a NULL DACL.
+func hasNullDacl(t *testing.T, path string) bool {
+	t.Helper()
+
+	sd, err := windows.GetNamedSecurityInfo(path, windows.SE_FILE_OBJECT, windows.DACL_SECURITY_INFORMATION)
+	if err != nil {
+		t.Fatalf("failed to read the security descriptor of %s: %s", path, err)
+	}
+	if sd == nil {
+		t.Fatalf("no security descriptor for %s", path)
+	}
+
+	dacl, _, err := sd.DACL()
+	if err != nil {
+		t.Fatalf("failed to read the DACL of %s: %s", path, err)
+	}
+
+	return dacl == nil
 }

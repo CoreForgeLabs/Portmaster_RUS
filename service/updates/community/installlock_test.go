@@ -14,6 +14,8 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"runtime"
+	"strings"
 	"testing"
 )
 
@@ -206,5 +208,84 @@ func TestInstallLockPathUsesDataDir(t *testing.T) {
 	// Nothing to derive a data directory from: report it instead of guessing.
 	if _, err := installLockPath(Config{BinDir: binDir}); err == nil {
 		t.Error("a configuration without a data directory was accepted")
+	}
+}
+
+// TestSameDirNormalizesPaths pins what "the same directory" means: the trailing
+// separator, a detour through "..", a relative path and - on Windows - the case
+// must not hide that two paths name the same directory, while two different
+// directories must stay different.
+func TestSameDirNormalizesPaths(t *testing.T) {
+	root := t.TempDir()
+	binDir := filepath.Join(root, "Program Files", "Portmaster")
+	if err := os.MkdirAll(binDir, 0o755); err != nil {
+		t.Fatalf("failed to prepare directory: %s", err)
+	}
+
+	// The trailing separator and a detour through ".." are the same directory.
+	if !sameDir(binDir+string(filepath.Separator), binDir) {
+		t.Errorf("a trailing separator made %q differ from %q", binDir, binDir)
+	}
+	if !sameDir(filepath.Join(root, "Program Files", "Portmaster", "..", "Portmaster"), binDir) {
+		t.Errorf("a path with a \"..\" detour did not compare equal to %q", binDir)
+	}
+
+	// A relative path names the same directory as its absolute form.
+	cwd, err := os.Getwd()
+	if err != nil {
+		t.Fatalf("failed to get the working directory: %s", err)
+	}
+	relPath, err := filepath.Rel(cwd, binDir)
+	if err != nil {
+		t.Logf("cannot express %q relative to %q, skipping the relative path check: %s", binDir, cwd, err)
+	} else if !sameDir(relPath, binDir) {
+		t.Errorf("the relative path %q did not compare equal to %q", relPath, binDir)
+	}
+
+	// Windows paths are case insensitive, every other platform is not.
+	upperBinDir := strings.ToUpper(binDir)
+	if runtime.GOOS == "windows" {
+		if !sameDir(upperBinDir, binDir) {
+			t.Errorf("the case insensitive spelling %q did not compare equal to %q", upperBinDir, binDir)
+		}
+	} else if sameDir(upperBinDir, binDir) {
+		t.Errorf("the different path %q compared equal to %q", upperBinDir, binDir)
+	}
+
+	// Different directories must stay different.
+	other := filepath.Join(root, "Program Files", "Portmaster-old")
+	if sameDir(other, binDir) {
+		t.Errorf("the different directory %q compared equal to %q", other, binDir)
+	}
+}
+
+// TestInstallLockPathIgnoresCaseOfBinDir covers the configuration that a second
+// instance uses to slip past the installation lock: the same binary directory, but
+// spelled with another case. The lock must not be placed in the binary directory,
+// because that directory is exactly what an installation replaces.
+func TestInstallLockPathIgnoresCaseOfBinDir(t *testing.T) {
+	if runtime.GOOS != "windows" {
+		t.Skip("case insensitive paths are a property of windows")
+	}
+
+	root := t.TempDir()
+	binDir := filepath.Join(root, "Program Files", "Portmaster")
+	if err := os.MkdirAll(binDir, 0o755); err != nil {
+		t.Fatalf("failed to prepare directory: %s", err)
+	}
+
+	// The binary directory is spelled in upper case, the backup directory (which
+	// is derived from it) in mixed case: both name the same directory.
+	cfg := Config{
+		BinDir:    strings.ToUpper(binDir),
+		BackupDir: filepath.Join(binDir, DefaultBackupDirName),
+	}
+
+	path, err := installLockPath(cfg)
+	if err != nil {
+		t.Fatalf("no lock path for a binary directory that is spelled differently: %s", err)
+	}
+	if strings.EqualFold(filepath.Dir(path), cfg.BinDir) {
+		t.Errorf("the lock file %q is placed in the binary directory %q", path, cfg.BinDir)
 	}
 }

@@ -57,13 +57,10 @@ func TestIsLockedOrPermissionError(t *testing.T) {
 	}
 }
 
-// TestPermissionTierKeepsWriteAccess verifies that the cached answer of
-// permissionTierKeepsWriteAccess matches what really happens: it must report
-// false exactly when applying the permission tier takes our write access away.
-func TestPermissionTierKeepsWriteAccess(t *testing.T) {
-	t.Parallel()
-
-	tiers := []utils.FSPermission{
+// updaterPermissionTiers returns every permission tier the updater can apply to a
+// file or a directory.
+func updaterPermissionTiers() []utils.FSPermission {
+	return []utils.FSPermission{
 		utils.AdminOnlyPermission,
 		utils.AdminOnlyExecPermission,
 		utils.PublicReadPermission,
@@ -71,57 +68,87 @@ func TestPermissionTierKeepsWriteAccess(t *testing.T) {
 		utils.PublicWritePermission,
 		utils.PublicWriteExecPermission,
 	}
+}
 
-	for _, tier := range tiers {
+// TestApplyFilePermissionKeepsAccess verifies the contract the updater depends on:
+// whatever tier it applies to a file it has just written, it must still be able to
+// write to that file and to delete it.
+//
+// The guarantee comes from utils.SetFilePermission, which probes the real object and
+// rolls the tier back when it took the access of this process away (see
+// base/utils). The updater must not add a second guard around it - that guard is
+// exactly what this test would catch, because it would report the access as kept
+// while the tier is not applied at all.
+func TestApplyFilePermissionKeepsAccess(t *testing.T) {
+	t.Parallel()
+
+	for _, tier := range updaterPermissionTiers() {
 		tier := tier
 
 		t.Run(fmt.Sprintf("tier_%d", tier), func(t *testing.T) {
 			t.Parallel()
 
-			probeFile := filepath.Join(t.TempDir(), "probe")
-			if err := os.WriteFile(probeFile, []byte("probe"), 0o600); err != nil {
-				t.Fatalf("failed to create probe file: %s", err)
-			}
-			if err := utils.SetFilePermission(probeFile, tier); err != nil {
-				t.Fatalf("failed to set permission tier %d: %s", tier, err)
+			file := filepath.Join(t.TempDir(), "artifact")
+			if err := os.WriteFile(file, []byte("artifact"), 0o600); err != nil {
+				t.Fatalf("failed to create file: %s", err)
 			}
 
-			handle, openErr := os.OpenFile(probeFile, os.O_RDWR, 0)
-			if openErr == nil {
-				_ = handle.Close()
+			if err := applyFilePermission(file, tier); err != nil {
+				t.Fatalf("failed to apply file permission %d: %s", tier, err)
 			}
-			keepsWriteAccess := openErr == nil
 
-			if got := permissionTierKeepsWriteAccess(tier); got != keepsWriteAccess {
-				t.Fatalf("permissionTierKeepsWriteAccess(%d) = %t, but writing is possible after applying the tier: %t", tier, got, keepsWriteAccess)
+			handle, err := os.OpenFile(file, os.O_RDWR, 0)
+			if err != nil {
+				t.Fatalf("file written by the updater is not writable anymore after tier %d: %s", tier, err)
+			}
+			_ = handle.Close()
+
+			if err := os.Remove(file); err != nil {
+				t.Fatalf("file written by the updater cannot be removed anymore after tier %d: %s", tier, err)
 			}
 		})
 	}
 }
 
-// TestApplyFilePermissionKeepsAccess verifies that files the updater writes are
-// still usable by the updater afterwards.
-func TestApplyFilePermissionKeepsAccess(t *testing.T) {
+// TestPermissionTiersAreNotProbedWithATemporaryDirectory pins the consolidation of
+// the policy: applying a tier must neither create a throwaway directory nor write a
+// throwaway file in the temporary directory. The old probe in this package did
+// exactly that once per tier, and its answer could only ever be "the access is
+// kept", because utils.SetFilePermission already rolls its own tier back. The
+// policy is implemented in base/utils now, on the real object.
+func TestPermissionTiersAreNotProbedWithATemporaryDirectory(t *testing.T) {
 	t.Parallel()
 
-	file := filepath.Join(t.TempDir(), "artifact")
-	if err := os.WriteFile(file, []byte("artifact"), 0o600); err != nil {
-		t.Fatalf("failed to create file: %s", err)
+	before := permissionProbeDirectories(t)
+
+	for _, tier := range updaterPermissionTiers() {
+		tier := tier
+
+		file := filepath.Join(t.TempDir(), "artifact")
+		if err := os.WriteFile(file, []byte("artifact"), 0o600); err != nil {
+			t.Fatalf("failed to create file: %s", err)
+		}
+		if err := applyFilePermission(file, tier); err != nil {
+			t.Fatalf("failed to apply file permission %d: %s", tier, err)
+		}
 	}
 
-	if err := applyFilePermission(file, utils.PublicReadPermission); err != nil {
-		t.Fatalf("failed to apply file permission: %s", err)
+	if after := permissionProbeDirectories(t); after != before {
+		t.Errorf("applying the permission tiers created %d probe director(y|ies) in %s, the policy has to be implemented in base/utils instead", after-before, os.TempDir())
 	}
+}
 
-	handle, err := os.OpenFile(file, os.O_RDWR, 0)
+// permissionProbeDirectories returns the throwaway directories a permission probe
+// leaves in the temporary directory.
+func permissionProbeDirectories(t *testing.T) int {
+	t.Helper()
+
+	probes, err := filepath.Glob(filepath.Join(os.TempDir(), "portmaster-perm-probe-*"))
 	if err != nil {
-		t.Fatalf("file written by the updater is not writable anymore: %s", err)
+		t.Fatalf("failed to list the probe directories in %s: %s", os.TempDir(), err)
 	}
-	_ = handle.Close()
 
-	if err := os.Remove(file); err != nil {
-		t.Fatalf("file written by the updater cannot be removed anymore: %s", err)
-	}
+	return len(probes)
 }
 
 // TestEnsureDirectoryKeepsDirectoryWritable verifies that the directories

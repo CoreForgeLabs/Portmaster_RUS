@@ -29,6 +29,8 @@ import (
 	"errors"
 	"fmt"
 	"path/filepath"
+	"runtime"
+	"strings"
 
 	"github.com/safing/portmaster/service/updates/community/installlock"
 )
@@ -112,7 +114,40 @@ func usableLockDir(dir, binDir string) bool {
 	return !sameDir(dir, binDir)
 }
 
-// sameDir compares two paths after cleaning them.
+// sameDir compares two paths that are meant to name the same directory.
+//
+// The comparison has to run on absolute, cleaned paths: Windows paths are case
+// insensitive, so "c:\program files\portmaster" and "C:\Program Files\Portmaster"
+// are the same directory, and a relative path is resolved against the working
+// directory of the process. A plain string comparison - or a comparison of cleaned
+// paths without making them absolute - would let a second instance pass with another
+// spelling of the binary directory, and the installation lock would not guard the
+// directory it is meant to guard.
+//
+// Only windows ignores the case, because every other platform does. The absolute
+// form is used everywhere: it also catches a relative candidate that names the
+// binary directory.
 func sameDir(a, b string) bool {
-	return filepath.Clean(a) == filepath.Clean(b)
+	absA, errA := absPath(a)
+	absB, errB := absPath(b)
+	if errA != nil || errB != nil {
+		// Without an absolute form (the working directory is gone, say) fall back
+		// to comparing the cleaned paths.
+		absA, absB = filepath.Clean(a), filepath.Clean(b)
+	}
+
+	if runtime.GOOS == "windows" {
+		return strings.EqualFold(absA, absB)
+	}
+
+	return absA == absB
+}
+
+// absPath returns the absolute, cleaned form of path.
+func absPath(path string) (string, error) {
+	if path == "" {
+		return "", errors.New("empty path")
+	}
+
+	return filepath.Abs(path)
 }

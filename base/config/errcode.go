@@ -171,7 +171,7 @@ func formatMessage(format string, args ...any) string {
 
 // Error implements the error interface. The message does not contain the code:
 // the code is only added to the message that is sent over the API, see
-// DryValidationError.Error.
+// ValidationError.Error.
 func (err *CodedValidationError) Error() string {
 	return err.message
 }

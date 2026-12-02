@@ -10,7 +10,6 @@ import (
 	"runtime"
 	"slices"
 	"strings"
-	"sync"
 	"syscall"
 
 	"github.com/safing/portmaster/base/log"
@@ -326,120 +325,37 @@ func isLockedOrPermissionError(err error) bool {
 	return false
 }
 
-// permissionTierKeepsWriteAccess reports whether applying the given permission
-// tier to a file or directory leaves the current process able to modify it.
+// The permission policy of the updater lives in exactly one place: utils.
 //
-// The tiers are enforced by replacing the whole DACL (see base/utils). On unix
-// systems the resulting mode keeps the owner's write bit, but on Windows the
-// replacement grants the "Users" group read and execute rights only. A process
-// that does not run with elevated rights and that owns the object therefore
-// loses access to the very files it has just written - and as the owner it could
-// always take the right to change the DACL back, so the hardening does not
-// protect anything in that case. It only breaks the updater, which can neither
-// write to nor delete its own files anymore.
+// utils.SetFilePermission applies a permission tier, probes whether the calling
+// process can still work with the object afterwards, and rolls the tier back when
+// it took the access away. An unprivileged process cannot enforce a tier anyway -
+// the tier only grants SYSTEM and the Administrators group - so rolling it back is
+// the right answer for the updater: it has to write into, and delete from, the
+// directories and files it manages (see base/utils/permissions_windows.go).
 //
-// The answer depends solely on the privileges of the current process, so it is
-// probed once per tier on a throwaway file and cached.
-func permissionTierKeepsWriteAccess(perm utils.FSPermission) bool {
-	permProbeLock.Lock()
-	defer permProbeLock.Unlock()
+// The updater used to duplicate that decision here: it applied the tier to a
+// throwaway file first and asked whether it could still write to it. Since
+// utils.SetFilePermission rolls its own tier back, that probe could only ever
+// answer "the access is kept", so the branch that skipped the tier was dead code
+// that cost one temporary directory and one extra write per probed tier. Both
+// helpers below are therefore thin wrappers that decide nothing themselves.
 
-	if keepsAccess, ok := permProbeCache[perm]; ok {
-		return keepsAccess
-	}
-
-	keepsAccess := probePermissionTier(perm)
-	permProbeCache[perm] = keepsAccess
-
-	if !keepsAccess {
-		log.Warningf(
-			"updates: not applying permission tier %d: the updater would lose access to its own files (process is not running with elevated rights), keeping the inherited permissions instead",
-			perm,
-		)
-	}
-
-	return keepsAccess
-}
-
-var (
-	permProbeLock  sync.Mutex
-	permProbeCache = make(map[utils.FSPermission]bool)
-)
-
-// probePermissionTier applies the given permission tier to a throwaway file and
-// reports whether the current process can still write to it.
-func probePermissionTier(perm utils.FSPermission) bool {
-	probeDir, err := os.MkdirTemp("", "portmaster-perm-probe-")
-	if err != nil {
-		// We cannot probe, so keep the historic behaviour.
-		return true
-	}
-	defer func() {
-		// The probe file carries the tier that is being tested, so removing it can
-		// fail for the very reason the probe exists. Do not hide that: a leftover in
-		// the temporary directory is worth a log line, not silence.
-		if err := os.RemoveAll(probeDir); err != nil {
-			log.Debugf("updates: could not remove the permission probe %s: %s", probeDir, err)
-		}
-	}()
-
-	probeFile := filepath.Join(probeDir, "probe")
-	if err := os.WriteFile(probeFile, []byte("probe"), 0o600); err != nil {
-		return true
-	}
-	if err := utils.SetFilePermission(probeFile, perm); err != nil {
-		return true
-	}
-
-	file, err := os.OpenFile(probeFile, os.O_RDWR, 0)
-	if err != nil {
-		return false
-	}
-	_ = file.Close()
-
-	return true
-}
-
-// ensureDirectory ensures that path is a directory with the given permission
-// tier, unless applying the tier would take the updater's own write access away.
+// ensureDirectory ensures that path is a directory with the given permission tier.
 //
-// The updater has to write into - and delete from - the directories it manages,
-// so it must never lock itself out of them. If the permission tier would do
-// that (see permissionTierKeepsWriteAccess), the directory is created and left
-// with the permissions it inherits from its parent directory, which is the level
-// of protection that can actually be enforced by an unprivileged process.
+// The updater has to write into - and delete from - the directories it manages, so
+// it must never lock itself out of them; utils.EnsureDirectory and
+// utils.SetFilePermission guarantee that (see above). A file in the way is replaced
+// by the directory.
 func ensureDirectory(path string, perm utils.FSPermission) error {
-	if permissionTierKeepsWriteAccess(perm) {
-		return utils.EnsureDirectory(path, perm)
-	}
-
-	info, err := os.Stat(path)
-	switch {
-	case err == nil && info.IsDir():
-		return nil
-	case err == nil:
-		// A file is in the way, remove it (like utils.EnsureDirectory does).
-		if err := os.Remove(path); err != nil {
-			return fmt.Errorf("could not remove file %s to place dir: %w", path, err)
-		}
-	case !errors.Is(err, fs.ErrNotExist):
-		return fmt.Errorf("failed to access %s: %w", path, err)
-	}
-
-	if err := os.MkdirAll(path, 0o700); err != nil {
-		return fmt.Errorf("could not create dir %s: %w", path, err)
-	}
-
-	return nil
+	return utils.EnsureDirectory(path, perm)
 }
 
-// applyFilePermission applies the given permission tier to path, unless that
-// would take the updater's own access away. See permissionTierKeepsWriteAccess.
+// applyFilePermission applies the given permission tier to path.
+//
+// Whether the tier is kept is decided by utils.SetFilePermission, which rolls it
+// back when it would take the access of the updater to the object away (see above).
 func applyFilePermission(path string, perm utils.FSPermission) error {
-	if !permissionTierKeepsWriteAccess(perm) {
-		return nil
-	}
-
 	return utils.SetFilePermission(path, perm)
 }
 
