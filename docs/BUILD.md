@@ -8,11 +8,13 @@
 |---|---|---|
 | Node.js | v24.15.0 | `C:\Program Files\nodejs\node.exe` |
 | npm | 11.12.1 | `C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js` |
-| Go | go1.26.3 | `C:\Program Files\Go\bin\go.exe` |
+| Go | go1.25.4 + toolchain go1.26.3 | `C:\Program Files\Go\bin\go.exe` (в `C:\Program Files\Go\VERSION` — `go1.25.4`); toolchain go1.26.3 берётся из `C:\Users\Low\go\pkg\mod\golang.org\toolchain@v0.0.1-go1.26.3.windows-amd64` |
 | Git | любая свежая | `HOME` и `USERPROFILE` должны быть заданы (см. ниже) |
 | Python | не требуется | — |
 
 Angular 16, TypeScript и `@ngx-translate/core 15` ставятся из `package.json` ([desktop/angular/package.json](../desktop/angular/package.json)) — отдельная установка CLI не нужна, используется `node_modules/@angular/cli`.
+
+`go.mod` требует `toolchain go1.26.3`, а установленный в системе Go — go1.25.4, поэтому `go` подхватывает toolchain из кеша модулей. [`scripts/build-all.ps1`](../scripts/build-all.ps1) выбирает его явно (шаг «Выбор Go»), чтобы сборка не зависела от того, какой Go окажется первым в `PATH`.
 
 ```powershell
 $env:HOME        = "C:\Users\Low"
@@ -39,14 +41,23 @@ git cherry-pick <коммит-локализации>     # для v2.2.9 это
 
 ## 2. Каталог `src/assets` (обязательный шаг на Windows)
 
-В репозитории `desktop/angular/src/assets` — симлинк на `..\assets` (git-тип `120000`). Windows-версия git с `core.symlinks=false` его не разворачивает, а коммит локализации этот симлинк удаляет. Для сборки нужна **реальная папка** ровно с двумя файлами:
+В апстриме `desktop/angular/src/assets` — симлинк на `..\assets` (git-тип `120000`). В нашем дереве этого пути **нет**: каталог перечислен в [desktop/angular/.gitignore](../desktop/angular/.gitignore) (`src/assets`) и в git не лежит, поэтому в свежем клоне на Windows его создаёт сборка.
+
+`scripts\build-all.ps1` (шаг 0) делает всё, что нужно:
+
+* прогоняет `scripts\gen-language-index.mjs` — реестр `assets/data/i18n/languages.json` пересобирается по факту наличия словарей;
+* копирует в `desktop\angular\src\assets\i18n` **все** словари `assets\data\i18n\*.json`, а не только `en` и `ru`: сейчас это 22 словаря плюс сам `languages.json`.
+
+Если собираете UI мимо `build-all.ps1`, повторите это руками:
 
 ```powershell
-$i18n = "desktop\angular\src\assets\i18n"
+node scripts\gen-language-index.mjs
+$i18n = 'desktop\angular\src\assets\i18n'
 New-Item -ItemType Directory -Force -Path $i18n | Out-Null
-Copy-Item "assets\data\i18n\en.json" $i18n -Force
-Copy-Item "assets\data\i18n\ru.json" $i18n -Force
+Copy-Item 'assets\data\i18n\*.json' $i18n -Force    # 22 словаря + languages.json
 ```
+
+Скопировать только `en.json` и `ru.json` (как требовалось до мультиязычности) теперь мало: в zip не попадёт `languages.json`, селектор языка окажется пустым, а остальные 20 языков будут откатываться на английский.
 
 `desktop/angular/src/assets` уже указан в [desktop/angular/.gitignore](../desktop/angular/.gitignore), в коммит не попадёт.
 
@@ -105,7 +116,10 @@ node scripts\verify-core-i18n.mjs --allow-missing   # новый язык без
 Проверяется: набор ключей как в `en.json` (лишние и недостающие — ошибка), непустые `name`/`description`, `category` там, где она есть в английском, доля имён, совпавших с английскими (`> 25%` — ошибка; для `--allow-missing` — предупреждение), доля нелатинских букв для `ar/fa/hi/ja/ko/ru/uk/zh-CN`. Код возврата `2` — есть проблемы.
 
 После появления нового языка апстрима порядок такой: добавить файл `base/i18n/translations/<код>.json` (шаблон — `en.json`, пример перевода — `ru.json`, порядок ключей сохранять), прогнать проверку, `go test ./base/i18n/` — тесты требуют полный набор ключей и непустые значения во всех языках из встроенного каталога.
+
 ## 6. Упаковка `portmaster.zip`
+
+В конвейере zip собирает `scripts\pack-ui.ps1` (его зовёт `build-all.ps1`, шаг 6): пути пишутся прямыми слэшами, и скрипт падает, если в архиве оказался `\`. Вручную — то же самое:
 
 ```powershell
 Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -117,27 +131,50 @@ Remove-Item "\path\to\portmaster.zip" -ErrorAction Ignore
   $false)   # $false — не включать имя каталога dist в пути
 ```
 
-Ожидаемый результат: **1164 записи** (1162 файла официальной сборки 2.2.9 + `assets/i18n/en.json` + `assets/i18n/ru.json`), размер ≈1,96 МБ.
+Ожидаемый результат (эталон — zip из релиза 2.2.9-r11): **31 запись**, размер **1 742 232 б** (≈1,66 МиБ). Внутри — 8 файлов бандла (`main`, `polyfills`, `runtime`, `scripts`, `styles`, `vendor`, `index.html`, `3rdpartylicenses`) и каталог `assets/i18n`: **22 словаря** плюс реестр `languages.json`.
 
 Обязательная проверка (сервер UI отдаёт `index.html` с кодом 200 вместо отсутствующего файла, поэтому проверять статус бесполезно):
 
 ```powershell
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $z = [IO.Compression.ZipFile]::OpenRead("\path\to\portmaster.zip")
+"записей: " + $z.Entries.Count
 $z.Entries | Where-Object { $_.FullName -like "assets/i18n/*" } | Select-Object FullName, Length
 $z.Dispose()
 ```
 
-Должны быть ровно два файла; `ru.json` ≈55 КБ, `en.json` ≈37 КБ.
+Должно быть **23 файла** в `assets/i18n/` — 22 словаря и `languages.json`; из них `ru.json` — **88 732 б**, `en.json` — **59 997 б**, `languages.json` — 3 382 б. Если словарей меньше или нет `languages.json` — вернитесь к §2: в `src/assets/i18n` скопированы не все словари.
+
+Историческое: у сборки 2.2.9 без локализации было 1164 записи и ≈1,96 МБ (внутри `assets/i18n` только `en.json` и `ru.json`) — числа из [UPDATE-2.2.9.md](UPDATE-2.2.9.md) §5 к текущему конвейеру не относятся.
 
 ## 7. Ядро (Go)
 
+Релизное ядро собирает `scripts\build-all.ps1` (шаг 7) — теми же флагами, что и опубликованные сборки:
+
 ```powershell
-cd C:\path\to\Portmaster_RUS
-go build ./cmds/portmaster-core
+go build -buildvcs=false `
+  -ldflags "-X github.com/safing/portmaster/base/info.version=2.2.9 -X github.com/safing/portmaster/base/info.buildSource=Portmaster_RUS_Community_Build -X github.com/safing/portmaster/base/info.buildTime=<UTC-время> -X github.com/safing/portmaster/base/info.revision=<N>" `
+  -o ..\work\portmaster-core-2.2.9-ru.exe ./cmds/portmaster-core
 ```
 
-Создаст `portmaster-core.exe` в корне репозитория (≈43,7 МБ). CGO не нужен. Быстрая проверка i18n-пакетов:
+`-buildvcs=false` обязателен: без него Go вшивает в бинарник VCS-отпечаток (commit/time/dirty), и пересборка из того же тега даёт другой SHA-256. Ревизия `-X ...revision=N` нужна всегда: без неё ядро сообщает `2.2.9`, считает себя новее любого релиза форка и предлагает установить уже установленную сборку.
+
+Ядро 2.2.9-r11 — **44 260 352 б** (≈44,3 МБ, 42,2 МиБ); CGO не нужен (`CGO_ENABLED=0`, `GOOS=windows`, `GOARCH=amd64`, go1.26.3).
+
+### Воспроизводимость ядра
+
+Опубликованное ядро побайтово воспроизводится из исходников тега. Проверено 02.12.2026 на 2.2.9-r11: `buildTime` берётся из вывода `go version -m` на самом бинарнике, остальное — из дерева репозитория:
+
+```powershell
+go version -m ..\work\build\r11-final\portmaster-core-2.2.9-ru.exe   # печатает вшитые -ldflags
+go build -buildvcs=false -ldflags "-X github.com/safing/portmaster/base/info.version=2.2.9 -X github.com/safing/portmaster/base/info.buildSource=Portmaster_RUS_Community_Build -X github.com/safing/portmaster/base/info.buildTime=2026-12-01_20:42:55 -X github.com/safing/portmaster/base/info.revision=11" -o ..\work\core-rebuild.exe ./cmds/portmaster-core
+(Get-FileHash ..\work\core-rebuild.exe -Algorithm SHA256).Hash   # 4052C397EC7F06A7D8D7675CBAAA38D45F4F0AA4AF3C59FBC0C79B62B33CF8CB
+(Get-Item ..\work\core-rebuild.exe).Length                      # 44260352
+```
+
+Ожидаемый SHA-256 для 2.2.9-r11 — `4052C397EC7F06A7D8D7675CBAAA38D45F4F0AA4AF3C59FBC0C79B62B33CF8CB`, размер 44 260 352 б (совпадает с дайджестом ассета в релизе). `buildTime` вшит в бинарник, поэтому побайтовое совпадение возможно только с той же отметкой времени: свежая сборка без неё даёт другой SHA-256 при тех же исходниках — это нормально, сверяйте размер и `go version -m`. А вот если хеш не совпал при сборке **без** `-buildvcs=false` — вы забыли флаг.
+
+Быстрая проверка i18n-пакетов:
 
 ```powershell
 go vet ./base/i18n ./base/api ./service/firewall
@@ -146,7 +183,16 @@ go version -m .\portmaster-core.exe | Select-Object -First 3
 
 ## 8. Установка собранного
 
-Порядок и откат описаны в [README-RU.md](../README-RU.md#установка): обновить Portmaster до 2.2.9, остановить службы, заменить `portmaster.zip` и `portmaster-core.exe` в `C:\Program Files\Portmaster`.
+Порядок и откат описаны в [README-RU.md](../README-RU.md#установка): обновить Portmaster до 2.2.9,
+остановить службы, заменить `portmaster.zip` и `portmaster-core.exe` в `C:\Program Files\Portmaster`.
+
+То же самое делает [scripts/deploy.ps1](../scripts/deploy.ps1) — **от администратора**, драйвер не
+трогает. Он копирует артефакты из `..\work` в `C:\Program Files\Portmaster`, кладёт резервные копии
+в `..\work\backup\install`, сверяет SHA-256 после копирования, поднимает службу и ждёт ответа API
+(до трёх попыток, около 90 с). Коды возврата: **0** — установлено, служба и API отвечают; **2** —
+сбой, файлы откачены из `.bak`, служба поднята; **3** — сбой и откат не удался (нужно вмешательство
+человека). Лог — `..\work\deploy-<время>.log`. Флаги: `-Zip`, `-Core`, `-Target`, `-ZipOnly`,
+`-CoreOnly`, `-NoRestart`.
 
 ## Быстрая пересборка одним скриптом
 
@@ -170,12 +216,30 @@ node scripts\verify-i18n.mjs      # проверка симметрии en/ru, �
 Ниже — минимум, который прогоняется перед каждым релизом. Все команды выполняются из корня
 репозитория; если `node`/`go` не в PATH — вызывайте по абсолютным путям.
 
+Всё перечисленное ниже одной командой: [scripts/run-all-checks.ps1](../scripts/run-all-checks.ps1).
+Шаги: `go-vet`, `go-fmt`, `go-test-core`, `go-test-i18n`, `i18n`, `i18n-gate`, `i18n-quality`,
+`core-i18n`, `helptexts`, `ui-tests` (headless-Chrome), а с `-Live` ещё `live-install` (`verify-install.ps1`) и
+`sync-dryrun` (`sync-upstream.ps1 -DryRun` — только чтение: слияние, сборка и публикация не
+запускаются, дерево не меняется). Флаги: `-SkipGo`, `-SkipUi`, `-SkipI18n`, `-SkipLive`, `-Live`,
+`-Only <имена или маски>`, `-LogDir`. Пишет сводку и лог `work\logs\checks-<время>.log`; коды
+возврата: 0 — всё зелёное, 1 — есть падения **или** не отработала ни одна проверка (все шаги в
+SKIP — это не успех, такой прогон тоже красный).
+
+Шаг `go-fmt` проверяет формат `gofmt -l` только по каталогам и файлам, которые ведёт форк:
+`base\api`, `base\i18n`, `base\config`, `base\notifications`, `service\updates\community`,
+`service\core`, `service\firewall\filter-exclusions*.go`. Апстримные файлы в него не входят
+сознательно: Windows-чекаут держит в них CRLF, и `gofmt` считает их неотформатированными, хотя
+переводу подлежит апстрим, а не форк. Поскольку `gofmt -l` выходит с кодом 0 даже когда печатает
+имена, шаг сам разбирает вывод: непустой список файлов — красный. Файлы, которые принесло слияние,
+по-прежнему проверяет `sync-upstream.ps1`.
+
 ### Словари
 
 ```powershell
-node scripts\verify-i18n.mjs --strict   # человекочитаемый отчёт; exit 1 при реальных проблемах
-node scripts\verify-i18n-gate.mjs --repo .   # гейт для автоматики; exit 0/1/2
-node scripts\verify-core-i18n.mjs           # настройки ядра: ключи, пустые значения, письменность
+node scripts\verify-i18n.mjs --strict         # человекочитаемый отчёт; exit 1 при реальных проблемах
+node scripts\verify-i18n-gate.mjs --repo .    # гейт для автоматики; exit 0/1/2
+node scripts\verify-i18n-quality.mjs          # качество: паритет, плейсхолдеры/теги, пустые, дубли, «не переведено»; exit 1 при ошибках
+node scripts\verify-core-i18n.mjs             # настройки ядра: ключи, пустые значения, письменность; exit 2 при проблемах
 ```
 
 Ожидаемо (снимок на 01.12.2026): **22 языка, по 1167 ключей**, у всех совпадает набор ключей,
@@ -193,6 +257,11 @@ node scripts\verify-core-i18n.mjs           # настройки ядра: кл�
 `подписи в словарях UI: 22 из 22 языков без пропусков`, `переключатель канала: подписи значений
 есть в 22 из 22 языков`.
 
+`verify-i18n-quality.mjs` проверяет качество данных, а не структуру: паритет ключей, плейсхолдеры
+и HTML-теги, пустые значения, дубли ключей в сыром JSON, наличие переводов для `ar`/`fa`. Снимок:
+`ошибок 0, предупреждений 20` (все — «не переведено», от 1% у `zh-CN` до 4,6% у `de`), код 0;
+предупреждения валят прогон только с `--strict`.
+
 ### Тесты ядра
 
 ```powershell
@@ -205,13 +274,18 @@ go vet  ./base/i18n/ ./service/core/ ./service/updates/community/
 список целей установки, лимиты загрузки и таймауты, поведение при недоступном сервере,
 отсутствие системных вызовов.
 
-**Известное падение:** `go test ./service/updates/` (штатный апдейтер апстрима, не наш) на
+**Известное падение:** `go test ./service/updates/` (штатный апдейтер апстрима, не наш) на Windows валит `TestPerformUpdate` и `TestPerformUpdateRepairsCorruptedResourcesAtSameVersion` с `Access is denied` при попытке перенести файл в purge-каталог (блокировка файла в Windows).
+
+Это не регрессия форка: в чистом чекауте тега `v2.2.9` те же два теста падают так же. Проверить можно в любой копии апстрима:
+
+```powershell
+cd ..\upstream-v2.2.9
+go test ./service/updates/ -run TestPerformUpdate -count=1
+```
 
 ### Живой тест канала обновлений (нужна сеть)
 
-Обычные тесты канала работают с поддельными HTTP-ответами. Отдельно есть живой тест, который
-идёт настоящим кодом ядра в GitHub и проверяет опубликованный релиз; без переменной окружения
-он пропускается, поэтому `go test ./...` в сеть не ходит.
+Обычные тесты канала работают с поддельными HTTP-ответами. Отдельно есть живой тест, который идёт настоящим кодом ядра в GitHub и проверяет опубликованный релиз; без переменной окружения он пропускается, поэтому `go test ./...` в сеть не ходит.
 
 ```powershell
 $env:PORTMASTER_RU_LIVE=1
@@ -219,86 +293,70 @@ go test -tags live -run TestLiveCommunityChannel -v ./service/updates/community/
 Remove-Item Env:PORTMASTER_RU_LIVE
 ```
 
-Проверено 01.12.2026: `PASS` за ~0.8 с — канал видит тег `v2.2.9-r7` (ассетов 5), релиз
-считается новее `2.2.9`, `manifest.json` скачивается без BOM и разбирается, `RusManifest.Tag`
-совпадает с тегом, канал в манифесте `stable-ru`, база апстрима `2.2.9`, план установки — ровно
-два файла (`portmaster.zip`, `portmaster-core.exe`) с суммами и размерами из релиза, повторная
-проверка проходит по кэшу ETag. Это доказательство того, что ядро увидит релиз **до** установки
+Проверено 02.12.2026: `PASS` за 1,9 с — канал `community` видит `availableVersion = 2.2.9-r11`, тег `v2.2.9-r11`, текущая версия `2.2.9`, в релизе **5** ассетов, ответ не из кэша. Тест разбирает `manifest.json` (скачивается без BOM), сверяет `RusManifest.Tag` с тегом, канал в манифесте `stable-ru`, базу апстрима `2.2.9`, план установки — ровно два файла (`portmaster.zip`, `portmaster-core.exe`) с суммами и размерами из релиза, и повторную проверку по кэшу `ETag`. Это доказательство того, что ядро увидит релиз **до** установки на рабочую машину.
 
-Второй живой тест проверяет саму установку — во **временный** каталог, рабочая установка
-Portmaster не затрагивается:
+Второй живой тест проверяет саму установку — во **временный** каталог, рабочая установка Portmaster не затрагивается:
 
 ```powershell
 $env:PORTMASTER_RU_LIVE=1
 go test -tags live -run TestLiveCommunityInstall -v ./service/updates/community/
 ```
 
-Он скачивает настоящие `portmaster.zip` и `portmaster-core.exe` (~46 МБ), проверяет SHA-256 и
-размеры из манифеста, бэкап старых файлов, отсутствие `.ru-update`/`.ru-old`, содержимое
-установленного zip (31 запись, словари `assets/i18n/{ru,en,ar}.json`) и отказ при
-`confirm: false`. Проверено 01.12.2026: установка `2.2.9-r7` за 2–3 с, `PASS`.
-на рабочую машину.
-Windows валит `TestPerformUpdate` и `TestPerformUpdateRepairsCorruptedResourcesAtSameVersion` с
-`Access is denied` при попытке перенести файл в purge-каталог (блокировка файла в Windows).
-Это не регрессия форка: в чистом чекауте тега `v2.2.9` те же два теста падают так же.
-Проверить можно в любой копии апстрима:
-
-```powershell
-cd ..\upstream-v2.2.9
-go test ./service/updates/ -run TestPerformUpdate -count=1
-```
+Он скачивает настоящие `portmaster.zip` и `portmaster-core.exe` (~46 МБ), проверяет SHA-256 и размеры из манифеста, бэкап старых файлов, отсутствие `.ru-update`/`.ru-old`, наличие словарей `assets/i18n/{ru,en,ar}.json` внутри установленного zip и отказ при `confirm: false`. Проверено 01.12.2026 на установке `2.2.9-r7`: 2–3 с, `PASS`.
 
 ### Сборка UI
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-all.ps1 -SkipLibs -SkipCore
+```
 
-**Ревизия сборки.** Для релиза ядро собирается с `-Revision N` (N — номер релиза в теге
-`v2.2.9-rN`):
+Ожидаемо: `exit=0`, в логе только предсуществующие предупреждения (бюджет бандла 4.91 МБ при лимите 4 МБ, CommonJS-зависимости `js-yaml-loader` и `data-urls`). Артефакт — `..\work\portmaster-ru-<версия>.zip`, записей 31, путей с обратными слэшами 0.
+
+**Ревизия сборки.** Для релиза ядро собирается с `-Revision N` (N — номер релиза в теге `v2.2.9-rN`):
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-all.ps1 -SkipLibs -Revision 8 `
   -OutDir ..\work\build\r8
 ```
 
-Ревизия уходит в ядро через `-X github.com/safing/portmaster/base/info.revision=8`, а
-`info.VersionWithRevision()` собирает из неё `2.2.9-r8` — эту строку канал обновлений берёт
-как текущую версию. Без ревизии ядро сообщает `2.2.9`, считает себя старше любого релиза
-форка и предлагает установить уже установленный `v2.2.9-rN` после каждого перезапуска.
-Команда `portmaster-core.exe version` показывает `Portmaster 2.2.9-r8`; `versionNumber` для
-кода апстрима остаётся чистым semver (`2.2.9`), сборка из грязного дерева дополнительно
-помечается `dev build`.
-```
-
-Ожидаемо: `exit=0`, в логе только предсуществующие предупреждения (бюджет бандла 4.91 МБ при
-лимите 4 МБ, CommonJS-зависимости `js-yaml-loader` и `data-urls`). Артефакт —
-`..\work\portmaster-ru-<версия>.zip`, записей 31, путей с обратными слэшами 0.
+Ревизия уходит в ядро через `-X github.com/safing/portmaster/base/info.revision=8`, а `info.VersionWithRevision()` собирает из неё `2.2.9-r8` — эту строку канал обновлений берёт как текущую версию. Без ревизии ядро сообщает `2.2.9` — ревизия текущей сборки теряется (0), а `2.2.9-rN` сравнивается как новее: канал предлагает установить уже установленный релиз после каждого перезапуска. Команда `portmaster-core.exe version` показывает `Portmaster 2.2.9-r8`; `versionNumber` для кода апстрима остаётся чистым semver (`2.2.9`), сборка из грязного дерева дополнительно помечается `dev build`.
 
 ### Релиз
 
-Публикатор проверяет себя сам: после загрузки ассетов `scripts\publish-release.ps1` вызывает
-`scripts\verify-release.mjs`, и релиз не считается выпущенным, если проверка не прошла (код 15).
+Публикатор проверяет себя сам: после загрузки ассетов `scripts\publish-release.ps1` вызывает `scripts\verify-release.mjs` и не считает релиз выпущенным, если проверка не прошла.
+
+Коды возврата `publish-release.ps1`: **0** — успех; **2** — ошибка параметров или подготовки (нет каталога артефактов, нет токена, битый манифест: до публикации дело не дошло); **15** — релиз опубликован, но `verify-release.mjs` нашёл расхождения (причина строками `FAIL` в логе); **1** — публикация прервана исключением (тег на `origin` указывает на другой коммит, релиз не находится по тегу, git недоступен).
 
 ```powershell
-# 1. публикация (или перепубликация) тега; последние строки лога - "проверка релиза: OK"
+# 1. публикация (или перепубликация) тега; последние строки лога — "проверка релиза: OK"
 powershell -ExecutionPolicy Bypass -File scripts\publish-release.ps1 -Tag v2.2.9-r3 -Version 2.2.9 `
   -Revision 3 -UpstreamTag v2.2.9 -UpstreamVersion 2.2.9 `
   -ArtifactsDir ..\work\build\v2.2.9-r3 -NotesFile ..\work\release-notes-2.2.9-r3.md
 
 # 2. та же проверка отдельно, для любого уже опубликованного релиза
-node scripts\verify-release.mjs --tag v2.2.9-r3 --dir ..\work\build\v2.2.9-r3
-node scripts\verify-release.mjs --tag v2.2.9-r3 --json   # машинный вывод для CI
+node scripts\verify-release.mjs --tag v2.2.9-r11
+node scripts\verify-release.mjs --tag v2.2.9-r11 --json                      # машинный вывод для CI
+node scripts\verify-release.mjs --tag v2.2.9-r11 --commitish ca319f13        # ещё и тег → коммит
 
 # 3. живое ядро должно увидеть новый тег
 curl -s -X POST http://127.0.0.1:817/api/v1/updates/community/check
 curl -s http://127.0.0.1:817/api/v1/updates/community
 ```
 
-Для публикации нужен GitHub-токен. Порядок поиска: `-Token`, `PORTMASTER_RU_GH_TOKEN`,
-`GITHUB_TOKEN`, DPAPI-файл `..\work\state\gh-token.dpapi`, git credential manager,
-`gh auth token`. Для запуска без человека (планировщик, служба) достаточно одного из
-постоянных источников, поэтому PATH и профиль пользователя не важны. Положить токен в
-DPAPI-файл (шифруется под текущего пользователя, на другой машине бесполезен):
+**Про `--dir`.** `verify-release.mjs` сверяет локальные файлы по именам ассетов (`portmaster.zip`, `portmaster-core.exe`), а `build-all.ps1` кладёт в `OutDir` файлы с версией в имени (`portmaster-ru-2.2.9.zip`, `portmaster-core-2.2.9-ru.exe`). Поэтому вызов `--dir ..\work\build\r11-final` даёт `exit 1` и `сверено локальных файлов: 0` с `FAIL: манифест: portmaster.zip: нет локального файла` — это не дефект сборки. Рабочих вариантов два: без `--dir` (сверка по дайджестам GitHub) или через каталог-вид с каноническими именами. Второе `publish-release.ps1` делает сам, собирая временный каталог жёстких ссылок:
+
+```powershell
+$view = Join-Path $env:TEMP "pmrus-verify-r11"
+New-Item -ItemType Directory -Force -Path $view | Out-Null
+New-Item -ItemType HardLink -Path "$view\portmaster.zip"      -Target (Resolve-Path "..\work\build\r11-final\portmaster-ru-2.2.9.zip") | Out-Null
+New-Item -ItemType HardLink -Path "$view\portmaster-core.exe" -Target (Resolve-Path "..\work\build\r11-final\portmaster-core-2.2.9-ru.exe") | Out-Null
+node scripts\verify-release.mjs --tag v2.2.9-r11 --dir $view --commitish ca319f13
+# ожидаемо: "сверено локальных файлов: 2" и "OK: тег, состав ассетов, манифест, SHA-256 и размеры сходятся", exit 0
+```
+
+**Состав релиза — пять ассетов:** `portmaster.zip`, `portmaster-core.exe`, `manifest-2.2.9.json`, `manifest.json` (побайтово равен первому) и `channel-stable-ru.json` (тоже копия манифеста — запасной адрес `releases/latest/download/channel-<канал>.json`). Первые два имени канонические в каждом релизе: публикатор переименовывает файлы сборки при загрузке (код канонизации появился в `077f1e9b`, уже после публикации r11 — при публикации из более старого коммита имена уедут версионными, и `verify-release.mjs` такой релиз не примет).
+
+Для публикации нужен GitHub-токен. Порядок поиска: `-Token`, `PORTMASTER_RU_GH_TOKEN`, `GITHUB_TOKEN`, DPAPI-файл `..\work\state\gh-token.dpapi`, `gh auth token` (если установлен `gh`), git credential manager — последний источник, на диске токен не хранится. Для запуска без человека (планировщик, служба) достаточно одного из постоянных источников, поэтому PATH и профиль пользователя не важны. Положить токен в DPAPI-файл (шифруется под текущего пользователя, на другой машине бесполезен):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\publish-release.ps1 -StoreToken `
@@ -313,11 +371,14 @@ powershell -ExecutionPolicy Bypass -File scripts\publish-release.ps1 -StoreToken
 ассетов (`portmaster.zip`, `portmaster-core.exe`, `manifest-<версия>.json`, `manifest.json`),
 их состояние и размер; что манифест скачивается, разбирается и приходит без метки BOM (с BOM его
 не прочитает Go-ядро); совпадение `Version`,
-`RusManifest.tag` и `revision` с тегом; корректность SHA-256 (64 hex) и `https`-адресов из белого
-списка хостов GitHub; совпадение SHA-256 и размеров из манифеста с дайджестами, которые посчитал
-GitHub; и с `--dir` — побайтовое совпадение с локальными файлами. Коды возврата: 0 — всё сошлось,
-1 — есть расхождения, 2 — проверить не удалось. Флаг `-SkipVerify` у публикатора отключает
-встроенную проверку (нужен только для отладки самого публикатора).
+`RusManifest.tag` и `revision` с тегом; что в манифесте не больше двух артефактов (установщик
+ставит только `portmaster.zip` и `portmaster-core.exe`); корректность SHA-256 (64 hex) и
+`https`-адресов из белого списка хостов GitHub; совпадение SHA-256 и размеров из манифеста с
+дайджестами, которые посчитал GitHub; с `--dir` — побайтовое совпадение с локальными файлами
+(имена файлов должны совпадать с именами ассетов, см. выше); с `--commitish` — что тег на GitHub
+стоит на ожидаемом коммите. Коды возврата: 0 — всё сошлось, 1 — есть расхождения, 2 — проверить
+не удалось. Флаг `-SkipVerify` у публикатора отключает встроенную проверку (нужен только для
+отладки самого публикатора).
 
 Ожидаемо: в логе `проверка релиза: OK`; `/releases/latest` отдаёт новый тег, `digest` каждого
 ассета равен локальному SHA-256, все `browser_download_url` отвечают 200; `check` возвращает
@@ -331,18 +392,25 @@ schtasks /Query /TN "\PortmasterRUS\PortmasterCoreWatchdog" /V /FO LIST
 Get-Service PortmasterCore, PortmasterKext
 ```
 
-Ожидаемо: у обеих задач `LastTaskResult = 0`, `Ready`; сторож запускается каждую минуту от
-У `\PortmasterRUS\SyncUpstream` два триггера: еженедельный (`-Weekly`, по умолчанию воскресенье
-10:00) и вход в систему — второй нужен, чтобы пропущенный запуск не ждал неделю; идемпотентность
-обеспечивает сам `sync-upstream.ps1` (если для последнего тега апстрима уже есть сборка, он выходит
+Ожидаемо: у обеих задач `LastTaskResult = 0` и состояние `Ready`; служба и драйвер — `Running`.
 
-Задача идёт от текущего пользователя (`LogonType = Interactive`), а не от SYSTEM: только так
-доступны DPAPI-файл с токеном и git credential manager. Побочное следствие — без входа в систему
-задача не запустится; `StartWhenAvailable = true` догоняет пропущенный запуск при следующем входе.
-Лимит выполнения — 2 часа, окно скрытое, вывод идёт в `..\work\logs\sync-<дата>.log`.
-с кодом 2, и планировщик считает это успехом).
-SYSTEM с `Highest`; служба и драйвер `Running`. Журнал синхронизации —
-`..\work\logs\sync-<дата>.log`, журнал сторожа — `C:\ProgramData\Portmaster\watchdog.log`.
+У `\PortmasterRUS\SyncUpstream` два триггера: еженедельный (`-Weekly`, по умолчанию воскресенье 10:00) и вход в систему — второй нужен, чтобы пропущенный запуск не ждал неделю. Идемпотентность обеспечивает сам `sync-upstream.ps1`: если для последнего тега апстрима уже есть сборка, он выходит с кодом **0**, и планировщик считает это успехом.
+
+Регистрация задач — [scripts/install-task.ps1](../scripts/install-task.ps1): задача синхронизации
+создаётся от текущего пользователя, администратор не нужен; сторож от SYSTEM — его регистрация без
+прав администратора пропускается с честным сообщением (`-SkipWatchdog` пропускает явно). Флаги:
+`-WhatIf`, `-RunNow`, `-Unregister`, `-Time`, `-Day`, `-TaskPath`, `-Repo`.
+
+Действие задачи — не сам `sync-upstream.ps1`, а короткая обёртка на PowerShell: она передаёт код
+возврата синхронизации в Планировщик **без переприсвоения**, поэтому в истории задачи видно ровно
+то, чем закончился прогон: 0 — «нечего делать» или успех, 2 — грязное рабочее дерево, 10–15 —
+остальные сбои. Код 0 у самой `install-task.ps1` означает только «задача зарегистрирована».
+
+Задача идёт от текущего пользователя (`LogonType = Interactive`), а не от SYSTEM: только так доступны DPAPI-файл с токеном и git credential manager. Побочное следствие — без входа в систему задача не запустится; `StartWhenAvailable = true` догоняет пропущенный запуск при следующем входе. Лимит выполнения — 2 часа, окно скрытое, вывод идёт в `..\work\logs\sync-<дата>.log`.
+
+Сторож `\PortmasterRUS\PortmasterCoreWatchdog` живёт от SYSTEM с уровнем `Highest` и запускается раз в минуту; его журнал — `C:\ProgramData\Portmaster\watchdog.log`.
+
+Проверять сторожевую задачу нужно от администратора: в сеансе без прав `Get-ScheduledTask` не показывает задачи SYSTEM-уровня, и это выглядит как «задача пропала», хотя она на месте.
 
 ## Типичные ошибки
 
@@ -350,12 +418,12 @@ SYSTEM с `Highest`; служба и драйвер `Running`. Журнал си
 |---|---|---|
 | `node : Имя "node" не распознано` | node не в PATH | вызывать `C:\Program Files\nodejs\node.exe` и `...\npm-cli.js` напрямую |
 | `NODE_ENV=production : не является внутренней или внешней командой` | bash-синтаксис в `package.json` | вызывать `ng.js` напрямую или через `cross-env` |
-| Сборка падает на `src/assets` / `Cannot find assets` | симлинк не развернулся (`core.symlinks=false`) | создать реальную папку по шагу 2 |
+| Сборка падает на `src/assets` / `Cannot find assets` | каталог `desktop\angular\src\assets` не создан (в git его нет) | пройти шаг 2 или собирать через `build-all.ps1` — он создаёт каталог сам |
 | `bundle initial exceeded maximum budget ... 4.87 MB` | бюджет 4 МБ в `angular.json` | **предупреждение, не ошибка**; можно поднять `budgets` или игнорировать |
 | `CommonJS ... js-yaml-loader` / `data-urls` | предупреждения webpack | игнорировать |
 | `go: module cache not found: neither GOMODCACHE nor GOPATH is set` | не задан `HOME`/`USERPROFILE` | `$env:HOME = "C:\Users\Low"` и повторить |
 | Установщик 2.2.9 в тихом режиме завис | живы служба/процесс Portmaster | `sc stop PortmasterCore`, `sc stop PortmasterKext`, `Stop-Process -Name portmaster*` перед запуском |
-| В UI вместо русского — сырые ключи `monitor.splitTunnel` | словари не попали в zip | пересобрать по шагам 2 и 6, проверить два файла внутри zip |
+| В UI вместо русского — сырые ключи `monitor.splitTunnel` | словари не попали в zip | пересобрать по шагам 2 и 6 и проверить `assets/i18n` внутри zip: 22 словаря плюс `languages.json` |
 | В UI пусто/белый экран после замены zip | битые бандлы или несовпадение версии UI и ядра | вернуть `portmaster.zip` из бэкапа, пересобрать из того же тега |
 | Повторная публикация тега: `422 Unprocessable Entity` на манифесте | GitHub не разрешает два ассета с одинаковым именем | публикатор сам удаляет старые `manifest*.json` перед загрузкой; если ошибка осталась — удалить их в релизе вручную |
 | Проверка сразу после публикации: «манифест ещё не совпадает с ассетами» / SHA-256 старого файла | ссылка `releases/download/...` минутy отдаёт прошлую копию перезаписанного ассета (CDN) | проверка качает манифест через API-эндпоинт ассета и повторяет до 8 раз; если не сошлось — это настоящая ошибка манифеста |

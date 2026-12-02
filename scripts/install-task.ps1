@@ -6,10 +6,10 @@
   пользователя (\PortmasterRUS\), запускается от него же, в его сеансе.
 
   ЗАПУСК:
-    powershell -NoProfile -ExecutionPolicy Bypass -File ci\install-task.ps1 -WhatIf
-    powershell -NoProfile -ExecutionPolicy Bypass -File ci\install-task.ps1 -Time "10:00" -Day Sunday
-    powershell -NoProfile -ExecutionPolicy Bypass -File ci\install-task.ps1 -RunNow
-    powershell -NoProfile -ExecutionPolicy Bypass -File ci\install-task.ps1 -Unregister
+    powershell -NoProfile -ExecutionPolicy Bypass -File scripts\install-task.ps1 -WhatIf
+    powershell -NoProfile -ExecutionPolicy Bypass -File scripts\install-task.ps1 -Time "10:00" -Day Sunday
+    powershell -NoProfile -ExecutionPolicy Bypass -File scripts\install-task.ps1 -RunNow
+    powershell -NoProfile -ExecutionPolicy Bypass -File scripts\install-task.ps1 -Unregister
 
   ЧТО НАСТРАИВАЕТСЯ (важно для «машина была выключена»):
     StartWhenAvailable = true   - пропущенный запуск выполнится при первой возможности;

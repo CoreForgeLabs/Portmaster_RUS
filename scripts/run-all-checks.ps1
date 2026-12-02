@@ -4,7 +4,7 @@
   run-all-checks.ps1 - единый светофор проверок Portmaster RUS.
 
 .DESCRIPTION
-  Последовательно прогоняет go vet, go-тесты ядра и i18n, проверки словарей,
+  Последовательно прогоняет go vet, gofmt, go-тесты ядра и i18n, проверки словарей,
   а по запросу - UI-тесты и живые проверки установленной сборки. Полный вывод
   каждого шага пишется в общий лог work\logs\checks-<stamp>.log, в консоль
   выводятся только короткие строки OK / FAIL / SKIP с причиной и итоговая
@@ -60,8 +60,8 @@
   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run-all-checks.ps1 -Live
 
 .NOTES
-  Имена шагов: go-vet, go-test-core, go-test-i18n, i18n, i18n-gate, core-i18n,
-  helptexts, ui-tests, live-install, sync-dryrun.
+  Имена шагов: go-vet, go-fmt, go-test-core, go-test-i18n, i18n, i18n-gate,
+  i18n-quality, core-i18n, helptexts, ui-tests, live-install, sync-dryrun.
 #>
 [CmdletBinding()]
 param(
@@ -288,6 +288,29 @@ Add-CheckStep -Name 'go-vet' -Group 'go' -Title 'go vet: base/... + service/... 
   $dropped = $pkgs.Count - $kept.Count
   Write-LogLines @('-- пакетов всего: ' + $pkgs.Count + ', исключено ebpf: ' + $dropped + ', в vet: ' + $kept.Count)
   New-Command -Exe $goExe -Arguments (@('vet') + $kept)
+}
+
+Add-CheckStep -Name 'go-fmt' -Group 'go' -Title 'gofmt -l: файлы, которые ведёт форк' -Plan {
+  # gofmt -l всегда выходит с кодом 0, даже когда печатает имена файлов, поэтому
+  # проверку делаем здесь: непустой список = шаг красный. Ограничиваемся каталогами
+  # и файлами форка: в апстримных файлах Windows-чекаута CRLF, их gofmt считает
+  # неотформатированными (переводу подлежит апстрим, а не мы).
+  $gofmtExe = Resolve-ToolPath -Name 'gofmt.exe' -Candidates @('C:\Program Files\Go\bin\gofmt.exe')
+  if (-not $gofmtExe) { throw 'gofmt не найден (ни в PATH, ни в C:\Program Files\Go\bin)' }
+  $relPaths = @(
+    'base\api', 'base\i18n', 'base\config', 'base\notifications',
+    'service\updates\community', 'service\core',
+    'service\firewall\filter-exclusions.go', 'service\firewall\filter-exclusions_test.go'
+  )
+  $targets = @($relPaths | ForEach-Object { Join-Path $repo $_ } | Where-Object { Test-Path -LiteralPath $_ })
+  if ($targets.Count -eq 0) { throw 'не найдено ни одного каталога/файла форка для gofmt' }
+  $dirty = @(& $gofmtExe '-l' @targets 2>&1 | ForEach-Object { [string]$_ } | Where-Object { $_ })
+  if ($dirty.Count -gt 0) {
+    $show = ($dirty | Select-Object -First 5) -join ', '
+    throw ('gofmt: не отформатировано файлов ' + $dirty.Count + ': ' + $show)
+  }
+  Write-LogLines @('-- gofmt: проверено путей ' + $targets.Count + ', замечаний нет')
+  New-Command -Exe $gofmtExe -Arguments (@('-l') + $targets)
 }
 
 Add-CheckStep -Name 'go-test-core' -Group 'go' -Title 'go test: updates/community, service/core, service/firewall' -Plan {

@@ -35,7 +35,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run-all-checks.ps1
 
 | Параметр | Смысл |
 | --- | --- |
-| `-SkipGo` | не запускать `go-vet`, `go-test-core`, `go-test-i18n` |
+| `-SkipGo` | не запускать `go-vet`, `go-fmt`, `go-test-core`, `go-test-i18n` |
 | `-SkipI18n` | не запускать `i18n`, `i18n-gate`, `i18n-quality`, `core-i18n`, `helptexts` |
 | `-SkipUi` | не запускать `ui-tests` |
 | `-SkipLive` | не запускать живые шаги (они и так выключены без `-Live`) |
@@ -48,16 +48,17 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run-all-checks.ps1
 | № | Имя | Команда | Условие |
 | --- | --- | --- | --- |
 | 1 | `go-vet` | `go vet` по пакетам из `go list ./base/... ./service/...`, кроме `/interception/ebpf` | не `-SkipGo` |
-| 2 | `go-test-core` | `go test ./service/updates/community/ ./service/core/ ./service/firewall/ -count=1` | не `-SkipGo` |
-| 3 | `go-test-i18n` | `go test ./base/i18n/ -count=1` | не `-SkipGo` |
-| 4 | `i18n` | `node scripts/verify-i18n.mjs --strict` | не `-SkipI18n` |
-| 5 | `i18n-gate` | `node scripts/verify-i18n-gate.mjs` | не `-SkipI18n` |
-| 6 | `i18n-quality` | `node scripts/verify-i18n-quality.mjs` (дубли ключей, пустые значения, терминология) | не `-SkipI18n` |
-| 7 | `core-i18n` | `node scripts/verify-core-i18n.mjs` | не `-SkipI18n` |
-| 8 | `helptexts` | `node scripts/verify-helptexts.mjs` + `node scripts/build-helptexts-ts.mjs --check` | не `-SkipI18n` |
-| 9 | `ui-tests` | `ng test portmaster --watch=false --browsers=ChromeHeadless` (через `node node_modules/@angular/cli/bin/ng.js`) | не `-SkipUi` и есть `node_modules`, `@angular/cli`, `karma`, Chrome/Edge |
-| 10 | `live-install` | `powershell -File scripts\verify-install.ps1 -ExpectVersion <версия из portmaster-core.exe version>` | только `-Live` |
-| 11 | `sync-dryrun` | `powershell -File scripts\sync-upstream.ps1 -DryRun` | только `-Live` |
+| 2 | `go-fmt` | `gofmt -l` по каталогам и файлам форка (base\api, base\i18n, base\config, base\notifications, service\updates\community, service\core, service\firewall\filter-exclusions*.go) | не `-SkipGo` |
+| 3 | `go-test-core` | `go test ./service/updates/community/ ./service/core/ ./service/firewall/ -count=1` | не `-SkipGo` |
+| 4 | `go-test-i18n` | `go test ./base/i18n/ -count=1` | не `-SkipGo` |
+| 5 | `i18n` | `node scripts/verify-i18n.mjs --strict` | не `-SkipI18n` |
+| 6 | `i18n-gate` | `node scripts/verify-i18n-gate.mjs` | не `-SkipI18n` |
+| 7 | `i18n-quality` | `node scripts/verify-i18n-quality.mjs` (дубли ключей, пустые значения, терминология) | не `-SkipI18n` |
+| 8 | `core-i18n` | `node scripts/verify-core-i18n.mjs` | не `-SkipI18n` |
+| 9 | `helptexts` | `node scripts/verify-helptexts.mjs` + `node scripts/build-helptexts-ts.mjs --check` | не `-SkipI18n` |
+| 10 | `ui-tests` | `ng test portmaster --watch=false --browsers=ChromeHeadless` (через `node node_modules/@angular/cli/bin/ng.js`) | не `-SkipUi` и есть `node_modules`, `@angular/cli`, `karma`, Chrome/Edge |
+| 11 | `live-install` | `powershell -File scripts\verify-install.ps1 -ExpectVersion <версия из portmaster-core.exe version>` | только `-Live` |
+| 12 | `sync-dryrun` | `powershell -File scripts\sync-upstream.ps1 -DryRun` | только `-Live` |
 
 Внутри шага команды идут по порядку и останавливаются на первой красной.
 

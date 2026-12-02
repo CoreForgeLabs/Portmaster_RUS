@@ -2,9 +2,9 @@
 <!--
   task-scheduler.xml - шаблон задачи для импорта в Планировщик Windows.
   Импорт без администратора:
-    schtasks /Create /XML "C:\...\ci\task-scheduler.xml" /TN "\PortmasterRUS\SyncUpstream"
+    schtasks /Create /XML "C:\...\scripts\task-scheduler.xml" /TN "\PortmasterRUS\SyncUpstream"
   Перед импортом подставьте свои пути в <Command> и <Arguments>.
-  Проще и безопаснее: ci\install-task.ps1 (сам подставит пути и текущего пользователя).
+  Проще и безопаснее: scripts\install-task.ps1 (сам подставит пути и текущего пользователя).
 -->
 <Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
   <RegistrationInfo>
