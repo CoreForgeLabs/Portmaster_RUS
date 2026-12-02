@@ -459,6 +459,27 @@ Get-Service PortmasterCore, PortmasterKext
 | `verify-install.ps1 -Manifest`: «манифест не разобран: Сбой операции индексирования, индекс массива вычислен как NULL» | скрипт брал из манифеста поле `name`, а в релизном манифесте оно `Filename` (`Artifacts` вместо `artifacts`) | исправлено: разбираются обе формы манифеста |
 | Публикатор завершился кодом `1`, лог оборван на строке «проверяю опубликованный релиз по факту» | `ErrorActionPreference = "Stop"` превращает запись дочернего node в stderr в terminating error, поэтому причина не попадала в лог | исправлено: на время вызова проверки stderr не валит скрипт, проверка получает токен, ошибка приводит к коду 15 с текстом `FAIL` |
 
+### Уборка рабочего каталога
+
+Все сборки, логи и доказательства лежат в `work/` рядом с репозиторием (в git не попадают).
+Раскладку и правила описывает [../work/README.md](../work/README.md). Уборка — одним скриптом:
+
+```powershell
+# план: что будет удалено, ничего не трогая
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\tidy-work.ps1
+
+# удалить: оставить 2 последние сборки и 2 последние пары бэкапов установки
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\tidy-work.ps1 -Apply
+
+# плюс черновики прогонов (профили браузера, дампы CDP, work/tmp) и кэш Angular
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\tidy-work.ps1 -Apply -PurgeScratch -PurgeCaches
+```
+
+Скрипт не удаляет `work/reports` (отчёты раундов), `work/audit` (доказательства аудита),
+`work/logs` и `work/state` (`sync-state.json`, токен). Уборка 02.12.2026 освободила 13,7 ГБ:
+профили браузера и дампы CDP — 2,6 ГБ, кэш Angular — 6,3 ГБ, старые сборки и бэкапы — 1,6 ГБ,
+распакованный установщик апстрима — 192 МБ.
+
 ## Проверка установленной сборки
 
 После копирования артефактов в `C:\Program Files\Portmaster` сборка проверяется без ручных curl-ов:
