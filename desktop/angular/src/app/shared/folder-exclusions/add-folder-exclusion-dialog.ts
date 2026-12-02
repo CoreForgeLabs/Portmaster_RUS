@@ -6,9 +6,11 @@ import {
 } from '../config/validation-error';
 import { CommonModule } from '@angular/common';
 import {
+  AfterViewInit,
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  ElementRef,
   HostListener,
   OnDestroy,
   OnInit,
@@ -58,7 +60,7 @@ type ErrorAction = 'add' | 'remove';
   styleUrls: ['./add-folder-exclusion-dialog.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AddFolderExclusionDialog implements OnInit, OnDestroy {
+export class AddFolderExclusionDialog implements OnInit, OnDestroy, AfterViewInit {
   private readonly exclusions = inject(FolderExclusionsService);
   private readonly dialog = inject(SfngDialogService);
   private readonly router = inject(Router);
@@ -66,6 +68,7 @@ export class AddFolderExclusionDialog implements OnInit, OnDestroy {
   private readonly translate = inject(TranslateService);
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly destroy$ = new Subject<void>();
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   /** Reference to the dialog so the template can close it. */
   readonly dialogRef: SfngDialogRef<AddFolderExclusionDialog, string, AddFolderExclusionDialogData> =
@@ -154,6 +157,10 @@ export class AddFolderExclusionDialog implements OnInit, OnDestroy {
       });
   }
 
+  ngAfterViewInit(): void {
+    this.focusInitialElement();
+  }
+
   ngOnDestroy(): void {
     // a nested picker is a separate overlay and would survive this dialog
     this.closePicker?.();
@@ -172,16 +179,19 @@ export class AddFolderExclusionDialog implements OnInit, OnDestroy {
    */
   @HostListener('document:keydown', ['$event'])
   onDocumentKeydown(event: KeyboardEvent): void {
-    if (event.key !== 'Escape') {
+    // A dialog on top of this one (the folder picker or a confirmation) handled
+    // the key already and keeps the focus: this dialog must not act again.
+    if (event.defaultPrevented || this.confirmOpen) {
       return;
     }
 
-    // the confirmation dialog has the focus and closes itself
-    if (this.confirmOpen) {
-      return;
-    }
-
+    // The folder picker is a dialog of its own: it traps the focus itself, so
+    // only the Escape that closes it is handled here.
     if (this.pickerOpen) {
+      if (event.key !== 'Escape') {
+        return;
+      }
+
       const closePicker = this.closePicker;
       this.pickerOpen = false;
       this.closePicker = null;
@@ -189,7 +199,75 @@ export class AddFolderExclusionDialog implements OnInit, OnDestroy {
       return;
     }
 
+    if (event.key === 'Tab') {
+      this.trapFocus(event);
+      return;
+    }
+
+    if (event.key !== 'Escape') {
+      return;
+    }
+
     this.dialogRef.close();
+  }
+
+  /**
+   * Moves the focus into the dialog: the dialog container of "@safing/ui" does
+   * not focus its content, so the keyboard would start in the page below.
+   */
+  private focusInitialElement(): void {
+    const input = this.host.nativeElement.querySelector<HTMLInputElement>('input.chosen');
+    const target = input ?? this.focusableElements()[0];
+
+    target?.focus();
+  }
+
+  /** All elements of the dialog that can receive the focus. */
+  private focusableElements(): HTMLElement[] {
+    const selector = [
+      'button:not([disabled])',
+      'input:not([disabled])',
+      'select:not([disabled])',
+      'textarea:not([disabled])',
+      'a[href]',
+      '[tabindex]:not([tabindex="-1"])',
+    ].join(',');
+
+    return Array.from(this.host.nativeElement.querySelectorAll<HTMLElement>(selector))
+      .filter(element => element.tabIndex !== -1);
+  }
+
+  /**
+   * A minimal focus trap: the dialog container of "@safing/ui" has no focus trap
+   * of its own, so Tab is kept inside the dialog here.
+   */
+  private trapFocus(event: KeyboardEvent): void {
+    const focusable = this.focusableElements();
+    if (focusable.length === 0) {
+      return;
+    }
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    const active = document.activeElement as HTMLElement | null;
+    const inside = !!active && this.host.nativeElement.contains(active);
+
+    if (!inside) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+      return;
+    }
+
+    if (event.shiftKey && active === first) {
+      event.preventDefault();
+      last.focus();
+      return;
+    }
+
+    if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 
   /** Tracks excluded folders by their path. */
@@ -283,8 +361,11 @@ export class AddFolderExclusionDialog implements OnInit, OnDestroy {
         this.selectedPath,
       );
 
-      // the folder is selected for adding, not for browsing again
+      // The folder is added already: keeping the selection would make a second
+      // "Add" fail as a duplicate, so the selection and the manual input are
+      // cleared.
       this.selectedPath = '';
+      this.manualPath = '';
     } catch (err) {
       this.showError(err, 'add');
     } finally {

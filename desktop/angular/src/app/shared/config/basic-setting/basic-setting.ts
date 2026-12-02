@@ -203,7 +203,15 @@ export class BasicSettingComponent<S extends BaseSetting<any, any>> implements C
    */
   private updateUnitSuffixPosition() {
     if (!!this.unit && !!this.suffixElement) {
-      const input = this.suffixElement.nativeElement.previousSibling! as HTMLInputElement;
+      // The previous *sibling* is not always the input: the "*ngIf" of the suffix
+      // and the comments of the template leave comment nodes in the DOM, and
+      // window.getComputedStyle() throws for anything that is not an element.
+      // Only an input has the padding that the suffix is positioned with.
+      const input = this.suffixElement.nativeElement.previousElementSibling as HTMLInputElement | null;
+      if (!input || input.tagName !== 'INPUT') {
+        return;
+      }
+
       const style = window.getComputedStyle(input);
       // The suffix sits behind the value, so its offset is measured from the
       // start edge of the line: left in LTR, right in RTL. inset-inline-start

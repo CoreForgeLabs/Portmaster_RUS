@@ -25,9 +25,9 @@
 </div>
 
 <!-- error state -->
-<div class="error" role="alert" *ngIf="errorMsg !== ''">
+<div class="error" role="alert" *ngIf="errorKey !== ''">
   <strong>{{ 'folderExclusions.errorTitle' | translate }}</strong>
-  <span>{{ errorMsg }}</span>
+  <span>{{ errorKey | translate:errorParams }}</span>
 
   <details *ngIf="errorDetail !== ''">
     <summary>{{ 'folderExclusions.errorDetails' | translate }}</summary>

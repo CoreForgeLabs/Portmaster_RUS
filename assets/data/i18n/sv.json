@@ -19,6 +19,7 @@
     "apply": "Använd",
     "back": "Tillbaka",
     "next": "Nästa",
+    "finish": "Slutför",
     "previous": "Föregående",
     "enabled": "Aktiverad",
     "enable": "Aktivera",
@@ -195,6 +196,38 @@
     "failedShutDown": "Kunde inte stänga av",
     "translationCoverage": "{{percent}} % översatt"
   },
+  "netquery": {
+    "reload": {
+      "title": "Automatisk omladdning",
+      "never": "Ladda inte om automatiskt",
+      "every10Seconds": "Ladda om var 10:e sekund",
+      "every1Minute": "Ladda om varje minut",
+      "every5Minutes": "Ladda om var 5:e minut"
+    },
+    "menuTitle": {
+      "scope": "Nätverksomfattning"
+    },
+    "quickDate": {
+      "last24Hours": "Senaste 24 timmarna",
+      "last7Days": "Senaste 7 dagarna",
+      "lastMonth": "Förra månaden"
+    }
+  },
+  "networkScout": {
+    "sort": {
+      "static": "Statisk",
+      "aToZ": "A-Z",
+      "zToA": "Z-A",
+      "totalConnections": "Totalt antal anslutningar",
+      "connectionsDenied": "Nekade anslutningar",
+      "connectionsAllowed": "Tillåtna anslutningar",
+      "spnIdentities": "SPN-identiteter",
+      "bytesSent": "Skickade byte",
+      "bytesReceived": "Mottagna byte",
+      "totalBytes": "Totalt antal byte",
+      "staticHint": "Standardordningen: nya appar läggs till längst ner"
+    }
+  },
   "dashboard": {
     "title": "Översikt",
     "welcomeBack": "Välkommen tillbaka",
@@ -213,6 +246,8 @@
     "activeApps": "Aktiva appar",
     "dataReceived": "Mottagen data",
     "dataSent": "Skickad data",
+    "bytesSent": "Skickade byte",
+    "bytesReceived": "Mottagna byte",
     "spnIdentities": "SPN-identiteter",
     "availableInPlus": "Tillgänglig i Portmaster Plus",
     "availableInPro": "Tillgänglig i Portmaster Pro",
@@ -840,7 +875,9 @@
     "protection": "Skydd",
     "enabled": "Aktiverad",
     "disabled": "Inaktiverad",
-    "paused": "Pausad"
+    "paused": "Pausad",
+    "secureSpnPaused": "Säker (SPN pausad)",
+    "insecurePaused": "Osäker: pausad"
   },
   "time": {
     "created": "Skapad",
@@ -987,7 +1024,11 @@
       "warningOverwriteProfile": "Den här exporten skriver över en befintlig profil.",
       "deleteMergedProfiles": "Och tar bort {{count}} tidigare sammanslagna profil(er)",
       "warningRestart": "Den här exporten kräver att Portmaster startas om för att träda i kraft.",
-      "chooseFile": "Välj fil"
+      "chooseFile": "Välj fil",
+      "imported": "Inställningarna har importerats",
+      "restarted": "Portmaster startas om nu.",
+      "restartNeeded": "Starta om Portmaster för att tillämpa de nya inställningarna.",
+      "importFailed": "Det gick inte att importera inställningarna"
     },
     "processDetails": {
       "title": "Processdetaljer",
@@ -1029,6 +1070,11 @@
       "searchProfiles": "Sök profiler",
       "add": "Lägg till",
       "copySettingsInfo": "Inställningar kopieras från alla angivna profiler i ordning, där inställningar från profiler högre upp har prioritet. Befintliga inställningar kan skrivas över."
+    },
+    "editProfile": {
+      "imageMaxSize": "Maximal tillåten storlek är {{size}} KB",
+      "imageMaxDimensions": "Maximalt tillåtna mått är {{width}}×{{height}}px",
+      "imageBadType": "Endast JPG-, PNG-, SVG-, GIF- eller TIFF-filer är tillåtna"
     }
   },
   "config": {
@@ -1360,7 +1406,9 @@
       "too-many": "För många mappar är undantagna. Högst {{limit}} mappar tillåts.",
       "duplicate": "Mappen {{path}} är redan undantagen.",
       "invalid-chars": "Sökvägen innehåller otillåtna tecken.",
-      "empty": "Sökvägen är tom."
+      "empty": "Sökvägen är tom.",
+      "invalid-format": "Värdet matchar inte det obligatoriska formatet.",
+      "not-allowed": "Det här värdet är inte tillåtet."
     }
   },
   "folderExclusions": {
@@ -1456,6 +1504,16 @@
     "profile": "App",
     "path": "Sökväg till binärfil",
     "scope": "Omfattning",
+    "scopeNames": {
+      "invalid": "Ogiltig",
+      "undefined": "Odefinierad",
+      "deviceLocal": "Enhetslokal",
+      "linkLocal": "Länklokal",
+      "lan": "LAN",
+      "internet": "Internet",
+      "lanMulticast": "Multicast i LAN",
+      "internetMulticast": "Multicast på internet"
+    },
     "as_owner": "Leverantör",
     "country": "Land",
     "direction": "Riktning",

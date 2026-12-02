@@ -19,6 +19,7 @@
     "apply": "Uygula",
     "back": "Geri",
     "next": "İleri",
+    "finish": "Bitir",
     "previous": "Önceki",
     "enabled": "Etkin",
     "enable": "Etkinleştir",
@@ -195,6 +196,38 @@
     "failedShutDown": "Kapatılamadı",
     "translationCoverage": "%{{percent}} çevrildi"
   },
+  "netquery": {
+    "reload": {
+      "title": "Otomatik yenileme",
+      "never": "Otomatik yenileme",
+      "every10Seconds": "Her 10 saniyede bir yenile",
+      "every1Minute": "Her dakika yenile",
+      "every5Minutes": "Her 5 dakikada bir yenile"
+    },
+    "menuTitle": {
+      "scope": "Ağ kapsamı"
+    },
+    "quickDate": {
+      "last24Hours": "Son 24 saat",
+      "last7Days": "Son 7 gün",
+      "lastMonth": "Son ay"
+    }
+  },
+  "networkScout": {
+    "sort": {
+      "static": "Statik",
+      "aToZ": "A-Z",
+      "zToA": "Z-A",
+      "totalConnections": "Toplam bağlantı",
+      "connectionsDenied": "Reddedilen bağlantılar",
+      "connectionsAllowed": "İzin verilen bağlantılar",
+      "spnIdentities": "SPN kimlikleri",
+      "bytesSent": "Gönderilen bayt",
+      "bytesReceived": "Alınan bayt",
+      "totalBytes": "Toplam bayt",
+      "staticHint": "Varsayılan sıralama: yeni uygulamalar en alta eklenir"
+    }
+  },
   "dashboard": {
     "title": "Kontrol paneli",
     "welcomeBack": "Tekrar hoş geldiniz",
@@ -213,6 +246,8 @@
     "activeApps": "Aktif uygulamalar",
     "dataReceived": "Alınan veri",
     "dataSent": "Gönderilen veri",
+    "bytesSent": "Gönderilen bayt",
+    "bytesReceived": "Alınan bayt",
     "spnIdentities": "SPN kimlikleri",
     "availableInPlus": "Portmaster Plus'ta mevcut",
     "availableInPro": "Portmaster Pro'da mevcut",
@@ -840,7 +875,9 @@
     "protection": "Koruma",
     "enabled": "Etkin",
     "disabled": "Devre dışı",
-    "paused": "Duraklatıldı"
+    "paused": "Duraklatıldı",
+    "secureSpnPaused": "Güvenli (SPN duraklatıldı)",
+    "insecurePaused": "Güvensiz: duraklatıldı"
   },
   "time": {
     "created": "Oluşturulma",
@@ -987,7 +1024,11 @@
       "warningOverwriteProfile": "Bu dışa aktarma mevcut bir profilin üzerine yazacak.",
       "deleteMergedProfiles": "Ve daha önce birleştirilmiş {{count}} profili siler",
       "warningRestart": "Bu dışa aktarmanın etkili olması için Portmaster'ın yeniden başlatılması gerekecek.",
-      "chooseFile": "Dosya seç"
+      "chooseFile": "Dosya seç",
+      "imported": "Ayarlar başarıyla içe aktarıldı",
+      "restarted": "Portmaster şimdi yeniden başlatılacak.",
+      "restartNeeded": "Yeni ayarların uygulanması için Portmaster'ı yeniden başlatın.",
+      "importFailed": "Ayarlar içe aktarılamadı"
     },
     "processDetails": {
       "title": "Süreç ayrıntıları",
@@ -1029,6 +1070,11 @@
       "searchProfiles": "Profil ara",
       "add": "Ekle",
       "copySettingsInfo": "Ayarlar, belirtilen tüm profillerden sırayla kopyalanır ve daha üstteki profillerin ayarları önceliklidir. Mevcut ayarların üzerine yazılabilir."
+    },
+    "editProfile": {
+      "imageMaxSize": "İzin verilen en büyük boyut {{size}} KB",
+      "imageMaxDimensions": "İzin verilen en büyük boyutlar {{width}}×{{height}}px",
+      "imageBadType": "Yalnızca JPG, PNG, SVG, GIF veya TIFF dosyalarına izin verilir"
     }
   },
   "config": {
@@ -1360,7 +1406,9 @@
       "too-many": "Çok fazla klasör hariç tutuldu. En fazla {{limit}} klasöre izin verilir.",
       "duplicate": "{{path}} klasörü zaten hariç tutuluyor.",
       "invalid-chars": "Yol, izin verilmeyen karakterler içeriyor.",
-      "empty": "Yol boş."
+      "empty": "Yol boş.",
+      "invalid-format": "Değer gerekli biçimle eşleşmiyor.",
+      "not-allowed": "Bu değere izin verilmiyor."
     }
   },
   "folderExclusions": {
@@ -1456,6 +1504,16 @@
     "profile": "Uygulama",
     "path": "İkili dosya yolu",
     "scope": "Kapsam",
+    "scopeNames": {
+      "invalid": "Geçersiz",
+      "undefined": "Tanımsız",
+      "deviceLocal": "Cihaz yerel",
+      "linkLocal": "Bağlantı yerel",
+      "lan": "LAN",
+      "internet": "İnternet",
+      "lanMulticast": "LAN çoklu yayın",
+      "internetMulticast": "İnternet çoklu yayın"
+    },
     "as_owner": "Sağlayıcı",
     "country": "Ülke",
     "direction": "Yön",

@@ -16,7 +16,9 @@ export type CoreValidationErrorCode =
   | 'too-many'
   | 'duplicate'
   | 'invalid-chars'
-  | 'empty';
+  | 'empty'
+  | 'invalid-format'
+  | 'not-allowed';
 
 /** All codes that the user interface knows, in the order of base/config/errcode.go. */
 export const CORE_VALIDATION_ERROR_CODES: readonly CoreValidationErrorCode[] = [
@@ -30,6 +32,8 @@ export const CORE_VALIDATION_ERROR_CODES: readonly CoreValidationErrorCode[] = [
   'duplicate',
   'invalid-chars',
   'empty',
+  'invalid-format',
+  'not-allowed',
 ];
 
 /**
@@ -48,6 +52,10 @@ const REQUIRED_PARAMS: Record<CoreValidationErrorCode, readonly string[]> = {
   'duplicate': ['path'],
   'invalid-chars': [],
   'empty': [],
+  // "invalid-format" and "not-allowed" carry no parameters, the core reports
+  // the entry index only for list options and never for these two codes.
+  'invalid-format': [],
+  'not-allowed': [],
 };
 
 /**
@@ -119,26 +127,76 @@ export function unquoteGoString(raw: string): string {
     }
 
     const next = inner[++i] ?? '';
+
+    // The escapes with a fixed meaning, exactly like strconv.Unquote of Go.
     switch (next) {
-      case 'x':
-        result += String.fromCharCode(parseInt(inner.slice(i + 1, i + 3), 16));
-        i += 2;
-        break;
-      case 'u':
-        result += String.fromCharCode(parseInt(inner.slice(i + 1, i + 5), 16));
-        i += 4;
-        break;
+      case 'a':
+        result += '\x07';
+        continue;
+      case 'b':
+        result += '\b';
+        continue;
+      case 'f':
+        result += '\f';
+        continue;
       case 'n':
         result += '\n';
-        break;
-      case 't':
-        result += '\t';
-        break;
+        continue;
       case 'r':
         result += '\r';
-        break;
+        continue;
+      case 't':
+        result += '\t';
+        continue;
+      case 'v':
+        result += '\v';
+        continue;
+      case '\\':
+        result += '\\';
+        continue;
+      case '"':
+        result += '"';
+        continue;
+      case 'x': {
+        const hex = inner.slice(i + 1, i + 3);
+        if (!/^[0-9a-fA-F]{2}$/.test(hex)) {
+          // an incomplete or invalid escape must not become a NUL character
+          result += '\\x';
+          continue;
+        }
+
+        result += String.fromCharCode(parseInt(hex, 16));
+        i += 2;
+        continue;
+      }
+      case 'u': {
+        const hex = inner.slice(i + 1, i + 5);
+        if (!/^[0-9a-fA-F]{4}$/.test(hex)) {
+          result += '\\u';
+          continue;
+        }
+
+        result += String.fromCharCode(parseInt(hex, 16));
+        i += 4;
+        continue;
+      }
+      case 'U': {
+        const hex = inner.slice(i + 1, i + 9);
+        if (!/^[0-9a-fA-F]{8}$/.test(hex)) {
+          result += '\\U';
+          continue;
+        }
+
+        const codePoint = parseInt(hex, 16);
+        result += codePoint > 0xffff
+          ? String.fromCodePoint(codePoint)
+          : String.fromCharCode(codePoint);
+        i += 8;
+        continue;
+      }
       default:
-        result += next;
+        // not an escape of Go: the backslash is kept, the character follows as is
+        result += '\\' + next;
     }
   }
 
@@ -265,7 +323,9 @@ export function parseValidationError(message: unknown): ParsedValidationError {
     message: text.slice(0, start),
     code: isCoreValidationErrorCode(code) ? code : undefined,
     params,
-    path: params['path'] !== undefined ? unquoteGoString(params['path']) : undefined,
+    // the value is already unquoted by decodeCodeTagValue: unquoting it a
+    // second time would strip the quotes of a path that has them at its ends
+    path: params['path'],
     entry: decodeNumberParam(params['entry']),
     limit: decodeNumberParam(params['limit']),
   };

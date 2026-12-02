@@ -1,10 +1,10 @@
 <div
-  class="relative flex flex-row flex-wrap items-center h-full px-5 py-5 bg-gray-200 border-l border-transparent rounded-r"
+  class="relative flex flex-row flex-wrap items-center h-full px-5 py-5 bg-gray-200 border-s border-transparent rounded-e"
   [class.pe-8]="lockDefaults" [ngClass]="{
     'border-blue': enableActiveBorder && _setting?.Value !== undefined && !rejected,
     'border-red': enableActiveBorder &&  rejected,
     'border-yellow-300': selected,
-    'rounded-l': !rejected && _setting?.Value === undefined,
+    'rounded-s': !rejected && _setting?.Value === undefined,
     'hidden': selectMode && !userConfigured
   }">
 
@@ -12,7 +12,7 @@
     (ngModelChange)="selectedChange.next($event)">
 
   <div class="flex flex-col flex-grow">
-    <div class="flex flex-row items-center justify-start space-x-2 w-fit" *ngIf="showHeader">
+    <div class="flex flex-row items-center justify-start space-i-2 w-fit" *ngIf="showHeader">
       <h3 [innerHTML]="translatedName | safe:'html'" class="mb-0 name"></h3>
       <sfng-tipup *ngIf="setting?.Description" [key]="setting!.Key" [text]="translatedDescription"
         [buttons]="sfngTipUpButtons" [title]="translatedName"></sfng-tipup>
@@ -53,7 +53,7 @@
       </span>
     </div>
 
-    <span class="flex flex-row items-center justify-start space-x-2" *ngIf="setting?.ReleaseLevel !== releaseLevel.Stable ||
+    <span class="flex flex-row items-center justify-start space-i-2" *ngIf="setting?.ReleaseLevel !== releaseLevel.Stable ||
         setting?.ExpertiseLevel !== expertise.user ||
         (expertiseLevel|async) === expertiseNames.Developer">
 

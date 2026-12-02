@@ -19,6 +19,7 @@
     "apply": "適用",
     "back": "戻る",
     "next": "次へ",
+    "finish": "完了",
     "previous": "前へ",
     "enabled": "有効",
     "enable": "有効にする",
@@ -195,6 +196,38 @@
     "failedShutDown": "シャットダウンに失敗",
     "translationCoverage": "{{percent}}% 翻訳済み"
   },
+  "netquery": {
+    "reload": {
+      "title": "自動再読み込み",
+      "never": "自動再読み込みしない",
+      "every10Seconds": "10 秒ごとに再読み込み",
+      "every1Minute": "1 分ごとに再読み込み",
+      "every5Minutes": "5 分ごとに再読み込み"
+    },
+    "menuTitle": {
+      "scope": "ネットワークスコープ"
+    },
+    "quickDate": {
+      "last24Hours": "過去24時間",
+      "last7Days": "過去7日間",
+      "lastMonth": "過去1か月"
+    }
+  },
+  "networkScout": {
+    "sort": {
+      "static": "固定",
+      "aToZ": "A-Z",
+      "zToA": "Z-A",
+      "totalConnections": "接続数の合計",
+      "connectionsDenied": "拒否された接続",
+      "connectionsAllowed": "許可された接続",
+      "spnIdentities": "SPN 識別子",
+      "bytesSent": "送信バイト",
+      "bytesReceived": "受信バイト",
+      "totalBytes": "合計バイト",
+      "staticHint": "既定の並び順: 新しいアプリは末尾に追加されます"
+    }
+  },
   "dashboard": {
     "title": "ダッシュボード",
     "welcomeBack": "おかえりなさい",
@@ -213,6 +246,8 @@
     "activeApps": "アクティブなアプリ",
     "dataReceived": "受信データ",
     "dataSent": "送信データ",
+    "bytesSent": "送信バイト",
+    "bytesReceived": "受信バイト",
     "spnIdentities": "SPN 識別子",
     "availableInPlus": "Portmaster Plus で利用可能",
     "availableInPro": "Portmaster Pro で利用可能",
@@ -840,7 +875,9 @@
     "protection": "保護",
     "enabled": "有効",
     "disabled": "無効",
-    "paused": "一時停止中"
+    "paused": "一時停止中",
+    "secureSpnPaused": "安全（SPN 一時停止中）",
+    "insecurePaused": "保護なし: 一時停止中"
   },
   "time": {
     "created": "作成日",
@@ -987,7 +1024,11 @@
       "warningOverwriteProfile": "このエクスポートは既存のプロファイルを上書きします。",
       "deleteMergedProfiles": "以前に統合された {{count}} 件のプロファイルを削除します",
       "warningRestart": "このエクスポートを反映するには Portmaster の再起動が必要です。",
-      "chooseFile": "ファイルを選択"
+      "chooseFile": "ファイルを選択",
+      "imported": "設定をインポートしました",
+      "restarted": "Portmaster を今すぐ再起動します。",
+      "restartNeeded": "新しい設定を適用するには Portmaster を再起動してください。",
+      "importFailed": "設定のインポートに失敗しました"
     },
     "processDetails": {
       "title": "プロセスの詳細",
@@ -1029,6 +1070,11 @@
       "searchProfiles": "プロファイルを検索",
       "add": "追加",
       "copySettingsInfo": "設定は指定したすべてのプロファイルから順にコピーされ、上位のプロファイルの設定が優先されます。既存の設定は上書きされる場合があります。"
+    },
+    "editProfile": {
+      "imageMaxSize": "許可される最大サイズは {{size}} KB です",
+      "imageMaxDimensions": "許可される最大サイズは {{width}}×{{height}}px です",
+      "imageBadType": "JPG、PNG、SVG、GIF、TIFF ファイルのみ使用できます"
     }
   },
   "config": {
@@ -1360,7 +1406,9 @@
       "too-many": "除外されたフォルダーが多すぎます。最大 {{limit}} 個まで使用できます。",
       "duplicate": "フォルダー {{path}} はすでに除外されています。",
       "invalid-chars": "パスに使用できない文字が含まれています。",
-      "empty": "パスが空です。"
+      "empty": "パスが空です。",
+      "invalid-format": "値が必要な形式に一致しません。",
+      "not-allowed": "この値は許可されていません。"
     }
   },
   "folderExclusions": {
@@ -1456,6 +1504,16 @@
     "profile": "アプリ",
     "path": "バイナリパス",
     "scope": "スコープ",
+    "scopeNames": {
+      "invalid": "無効",
+      "undefined": "未定義",
+      "deviceLocal": "デバイス内",
+      "linkLocal": "リンクローカル",
+      "lan": "ローカルネットワーク",
+      "internet": "インターネット",
+      "lanMulticast": "LAN マルチキャスト",
+      "internetMulticast": "インターネットマルチキャスト"
+    },
     "as_owner": "プロバイダー",
     "country": "国",
     "direction": "方向",

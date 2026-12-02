@@ -11,7 +11,7 @@ import { ActionIndicatorService } from "../action-indicator";
 import { ExpertiseService } from "../expertise";
 import { objKeys } from "../utils";
 import { fadeInAnimation } from './../animations';
-import { IPScopeNames, LocalAppProfile, NetqueryHelper } from "./connection-helper.service";
+import { IPScopeNames, ipScopeDisplayName, LocalAppProfile, NetqueryHelper } from "./connection-helper.service";
 import { SfngSearchbarFields } from "./searchbar";
 import { SfngTagbarValue } from "./tag-bar";
 import { Parser } from "./textql";
@@ -65,11 +65,15 @@ const orderByKeys: (keyof Partial<NetqueryConnection>)[] = [
   'profile',
 ]
 
+/**
+ * The auto-reload intervals, keyed by a stable id. The visible text of an
+ * interval id is the translation key "netquery.reload.<id>".
+ */
 export const reloadIntervalValues: { [key: string]: number } = {
-  "⏸\u00A0\u00A0Don't auto-reload": 0,
-  "↻\u00A0\u00A0Reload every 10 seconds": 10,
-  "↻\u00A0\u00A0Reload every 1 minute": 60,
-  "↻\u00A0\u00A0Reload every 5 minutes": 300,
+  never: 0,
+  every10Seconds: 10,
+  every1Minute: 60,
+  every5Minutes: 300,
 }
 
 interface LocalQueryResult extends QueryResult {
@@ -156,7 +160,7 @@ export class SfngNetqueryViewer implements OnInit, OnDestroy, AfterViewInit {
   /** @private A list of quick-date settings for the nz-range-picker */
   quickDateSettings: QuickDateSetting[] = [
     {
-      name: 'Today',
+      name: 'common.today',
       apply: () => {
         const now = new Date();
         return [
@@ -166,7 +170,7 @@ export class SfngNetqueryViewer implements OnInit, OnDestroy, AfterViewInit {
       }
     },
     {
-      name: 'Last 24 Hours',
+      name: 'netquery.quickDate.last24Hours',
       apply: () => {
         const now = new Date();
         return [
@@ -176,7 +180,7 @@ export class SfngNetqueryViewer implements OnInit, OnDestroy, AfterViewInit {
       }
     },
     {
-      name: 'Last 7 Days',
+      name: 'netquery.quickDate.last7Days',
       apply: () => {
         const now = new Date();
         return [
@@ -186,7 +190,7 @@ export class SfngNetqueryViewer implements OnInit, OnDestroy, AfterViewInit {
       }
     },
     {
-      name: 'Last Month',
+      name: 'netquery.quickDate.lastMonth',
       apply: () => {
         const now = new Date();
         return [
@@ -501,13 +505,13 @@ export class SfngNetqueryViewer implements OnInit, OnDestroy, AfterViewInit {
     encrypted: {},
     scope: {
       visible: 'combinedMenu',
-      menuTitle: 'Network Scope',
+      menuTitle: this.translate.instant('netquery.menuTitle.scope'),
       suggestions: objKeys(IPScopeNames)
         .sort()
         .filter(key => key !== IPScope.Undefined)
         .map(scope => {
           return {
-            Name: IPScopeNames[scope],
+            Name: ipScopeDisplayName(this.translate, scope),
             Value: scope,
             count: 0,
             Description: ''
@@ -525,7 +529,7 @@ export class SfngNetqueryViewer implements OnInit, OnDestroy, AfterViewInit {
     ip_protocol: {},
     direction: {
       visible: 'combinedMenu',
-      menuTitle: 'Direction',
+      menuTitle: this.translate.instant('connectionFields.direction'),
       suggestions: [
         {
           Name: 'Inbound',
@@ -545,12 +549,12 @@ export class SfngNetqueryViewer implements OnInit, OnDestroy, AfterViewInit {
     asn: {},
     active: {
       visible: 'combinedMenu',
-      menuTitle: 'Active',
+      menuTitle: this.translate.instant('connectionFields.active'),
       suggestions: booleanSuggestionValues(),
     },
     tunneled: {
       visible: 'combinedMenu',
-      menuTitle: 'SPN',
+      menuTitle: this.translate.instant('connectionFields.tunneled'),
       suggestions: booleanSuggestionValues(),
       tipupKey: 'spn'
     },

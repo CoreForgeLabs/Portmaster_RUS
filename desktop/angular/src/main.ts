@@ -107,11 +107,13 @@ if (location.pathname !== "/prompt") {
           // /prompt — отдельная точка входа: язык берём из того же реестра,
           // что и основной интерфейс (раньше здесь был зашит список en/ru).
           let language = 'en';
+          let dir = 'ltr';
           try {
             const file = await firstValueFrom(
-              http.get<{ languages?: { code: string }[] }>('./assets/i18n/languages.json')
+              http.get<{ languages?: { code: string; dir?: string }[] }>('./assets/i18n/languages.json')
             );
-            const codes = (file?.languages || []).map(l => l.code).filter(Boolean);
+            const entries = (file?.languages || []).filter(l => !!l.code);
+            const codes = entries.map(l => l.code);
             const pick = (candidate: string | null | undefined) => {
               if (!candidate) return undefined;
               const raw = candidate.toLowerCase();
@@ -122,6 +124,7 @@ if (location.pathname !== "/prompt") {
             const stored = localStorage.getItem('portmaster-language');
             const browser = typeof navigator !== 'undefined' ? navigator.language : undefined;
             language = pick(stored) || pick(browser) || codes.find(c => c === 'en') || codes[0] || 'en';
+            dir = entries.find(l => l.code === language)?.dir === 'rtl' ? 'rtl' : 'ltr';
           } catch (err) {
             console.warn('[prompt] failed to load the language registry', err);
             const stored = localStorage.getItem('portmaster-language');
@@ -130,6 +133,9 @@ if (location.pathname !== "/prompt") {
 
           try {
             document.documentElement.lang = language;
+            // /prompt boots on its own, so it has to apply the text direction
+            // from the language registry as well (see LocaleService).
+            document.documentElement.dir = dir;
           } catch {
             // не критично
           }

@@ -19,6 +19,7 @@
     "apply": "लागू करें",
     "back": "पीछे",
     "next": "अगला",
+    "finish": "पूर्ण करें",
     "previous": "पिछला",
     "enabled": "सक्षम",
     "enable": "सक्षम करें",
@@ -195,6 +196,38 @@
     "failedShutDown": "बंद करने में विफल",
     "translationCoverage": "{{percent}}% अनुवादित"
   },
+  "netquery": {
+    "reload": {
+      "title": "स्वचालित पुनः लोड",
+      "never": "स्वचालित रूप से पुनः लोड न करें",
+      "every10Seconds": "हर 10 सेकंड में पुनः लोड करें",
+      "every1Minute": "हर मिनट पुनः लोड करें",
+      "every5Minutes": "हर 5 मिनट में पुनः लोड करें"
+    },
+    "menuTitle": {
+      "scope": "नेटवर्क क्षेत्र"
+    },
+    "quickDate": {
+      "last24Hours": "पिछले 24 घंटे",
+      "last7Days": "पिछले 7 दिन",
+      "lastMonth": "पिछला महीना"
+    }
+  },
+  "networkScout": {
+    "sort": {
+      "static": "स्थिर",
+      "aToZ": "A-Z",
+      "zToA": "Z-A",
+      "totalConnections": "कुल कनेक्शन",
+      "connectionsDenied": "अस्वीकृत कनेक्शन",
+      "connectionsAllowed": "अनुमत कनेक्शन",
+      "spnIdentities": "SPN पहचान",
+      "bytesSent": "भेजी गई बाइट्स",
+      "bytesReceived": "प्राप्त बाइट्स",
+      "totalBytes": "कुल बाइट्स",
+      "staticHint": "डिफ़ॉल्ट क्रम: नए ऐप्स सबसे नीचे जोड़े जाते हैं"
+    }
+  },
   "dashboard": {
     "title": "डैशबोर्ड",
     "welcomeBack": "वापसी पर स्वागत है",
@@ -213,6 +246,8 @@
     "activeApps": "सक्रिय ऐप्स",
     "dataReceived": "प्राप्त डेटा",
     "dataSent": "भेजा गया डेटा",
+    "bytesSent": "भेजी गई बाइट्स",
+    "bytesReceived": "प्राप्त बाइट्स",
     "spnIdentities": "SPN पहचान",
     "availableInPlus": "Portmaster Plus में उपलब्ध",
     "availableInPro": "Portmaster Pro में उपलब्ध",
@@ -840,7 +875,9 @@
     "protection": "सुरक्षा",
     "enabled": "सक्षम",
     "disabled": "अक्षम",
-    "paused": "रोका गया"
+    "paused": "रोका गया",
+    "secureSpnPaused": "सुरक्षित (SPN रोका गया)",
+    "insecurePaused": "असुरक्षित: रोका गया"
   },
   "time": {
     "created": "बनाया गया",
@@ -987,7 +1024,11 @@
       "warningOverwriteProfile": "यह निर्यात मौजूदा प्रोफ़ाइल को अधिलेखित कर देगा।",
       "deleteMergedProfiles": "और {{count}} पहले मिलाई गई प्रोफ़ाइल(ें) हटा देता है",
       "warningRestart": "इस निर्यात के प्रभावी होने के लिए Portmaster को पुनः आरंभ करना होगा।",
-      "chooseFile": "फ़ाइल चुनें"
+      "chooseFile": "फ़ाइल चुनें",
+      "imported": "सेटिंग्स सफलतापूर्वक आयात हुईं",
+      "restarted": "Portmaster अभी पुनः आरंभ होगा।",
+      "restartNeeded": "नई सेटिंग्स लागू करने के लिए Portmaster को पुनः आरंभ करें।",
+      "importFailed": "सेटिंग्स आयात नहीं हो सकीं"
     },
     "processDetails": {
       "title": "प्रोसेस विवरण",
@@ -1029,6 +1070,11 @@
       "searchProfiles": "प्रोफ़ाइल खोजें",
       "add": "जोड़ें",
       "copySettingsInfo": "सभी निर्दिष्ट प्रोफ़ाइल से सेटिंग्स क्रम से कॉपी की जाएँगी, जिसमें ऊपर की प्रोफ़ाइल की सेटिंग्स प्राथमिकता लेंगी। मौजूदा सेटिंग्स अधिलेखित हो सकती हैं।"
+    },
+    "editProfile": {
+      "imageMaxSize": "अधिकतम अनुमत आकार {{size}} KB है",
+      "imageMaxDimensions": "अधिकतम अनुमत आयाम {{width}}×{{height}}px हैं",
+      "imageBadType": "केवल JPG, PNG, SVG, GIF या TIFF फ़ाइलें अनुमत हैं"
     }
   },
   "config": {
@@ -1360,7 +1406,9 @@
       "too-many": "बहुत अधिक फ़ोल्डर बहिष्कृत हैं। अधिकतम {{limit}} फ़ोल्डरों की अनुमति है।",
       "duplicate": "फ़ोल्डर {{path}} पहले से बहिष्कृत है।",
       "invalid-chars": "पथ में अनुमति-रहित अक्षर हैं।",
-      "empty": "पथ खाली है।"
+      "empty": "पथ खाली है।",
+      "invalid-format": "मान आवश्यक प्रारूप से मेल नहीं खाता।",
+      "not-allowed": "यह मान अनुमत नहीं है।"
     }
   },
   "folderExclusions": {
@@ -1456,6 +1504,16 @@
     "profile": "ऐप",
     "path": "बाइनरी पथ",
     "scope": "क्षेत्र",
+    "scopeNames": {
+      "invalid": "अमान्य",
+      "undefined": "अपरिभाषित",
+      "deviceLocal": "डिवाइस-स्थानीय",
+      "linkLocal": "लिंक-स्थानीय",
+      "lan": "लोकल नेटवर्क",
+      "internet": "इंटरनेट",
+      "lanMulticast": "LAN मल्टीकास्ट",
+      "internetMulticast": "इंटरनेट मल्टीकास्ट"
+    },
     "as_owner": "प्रदाता",
     "country": "देश",
     "direction": "दिशा",

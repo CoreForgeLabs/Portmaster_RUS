@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T06:21:03.954Z",
+  "generatedAt": "2026-12-02T19:30:02.851Z",
   "default": "en",
   "languages": [
     {
@@ -21,7 +21,7 @@
       "nativeName": "Українська",
       "englishName": "Ukrainian",
       "dir": "ltr",
-      "coverage": 99
+      "coverage": 98
     },
     {
       "code": "de",
@@ -70,7 +70,7 @@
       "nativeName": "Čeština",
       "englishName": "Czech",
       "dir": "ltr",
-      "coverage": 98
+      "coverage": 97
     },
     {
       "code": "nl",
@@ -84,7 +84,7 @@
       "nativeName": "Svenska",
       "englishName": "Swedish",
       "dir": "ltr",
-      "coverage": 96
+      "coverage": 95
     },
     {
       "code": "ro",
@@ -98,7 +98,7 @@
       "nativeName": "Türkçe",
       "englishName": "Turkish",
       "dir": "ltr",
-      "coverage": 99
+      "coverage": 98
     },
     {
       "code": "zh-CN",

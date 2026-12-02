@@ -19,6 +19,7 @@
     "apply": "Aplicar",
     "back": "Voltar",
     "next": "Avançar",
+    "finish": "Concluir",
     "previous": "Anterior",
     "enabled": "Ativado",
     "enable": "Ativar",
@@ -195,6 +196,38 @@
     "failedShutDown": "Falha ao desligar",
     "translationCoverage": "{{percent}}% traduzido"
   },
+  "netquery": {
+    "reload": {
+      "title": "Recarga automática",
+      "never": "Não recarregar automaticamente",
+      "every10Seconds": "Recarregar a cada 10 segundos",
+      "every1Minute": "Recarregar a cada minuto",
+      "every5Minutes": "Recarregar a cada 5 minutos"
+    },
+    "menuTitle": {
+      "scope": "Escopo de rede"
+    },
+    "quickDate": {
+      "last24Hours": "Últimas 24 horas",
+      "last7Days": "Últimos 7 dias",
+      "lastMonth": "Último mês"
+    }
+  },
+  "networkScout": {
+    "sort": {
+      "static": "Estático",
+      "aToZ": "A-Z",
+      "zToA": "Z-A",
+      "totalConnections": "Total de conexões",
+      "connectionsDenied": "Conexões negadas",
+      "connectionsAllowed": "Conexões permitidas",
+      "spnIdentities": "Identidades SPN",
+      "bytesSent": "Bytes enviados",
+      "bytesReceived": "Bytes recebidos",
+      "totalBytes": "Bytes totais",
+      "staticHint": "A ordenação padrão: novos aplicativos são adicionados ao final"
+    }
+  },
   "dashboard": {
     "title": "Painel",
     "welcomeBack": "Bem-vindo de volta",
@@ -213,6 +246,8 @@
     "activeApps": "Apps ativos",
     "dataReceived": "Dados recebidos",
     "dataSent": "Dados enviados",
+    "bytesSent": "Bytes enviados",
+    "bytesReceived": "Bytes recebidos",
     "spnIdentities": "Identidades SPN",
     "availableInPlus": "Disponível no Portmaster Plus",
     "availableInPro": "Disponível no Portmaster Pro",
@@ -840,7 +875,9 @@
     "protection": "Proteção",
     "enabled": "Ativada",
     "disabled": "Desativada",
-    "paused": "Pausada"
+    "paused": "Pausada",
+    "secureSpnPaused": "Seguro (SPN pausada)",
+    "insecurePaused": "Inseguro: pausado"
   },
   "time": {
     "created": "Criado",
@@ -987,7 +1024,11 @@
       "warningOverwriteProfile": "Esta exportação substituirá um perfil existente.",
       "deleteMergedProfiles": "E exclui {{count}} perfil(is) mesclado(s) anteriormente",
       "warningRestart": "Esta exportação exigirá a reinicialização do Portmaster para ter efeito.",
-      "chooseFile": "Escolher arquivo"
+      "chooseFile": "Escolher arquivo",
+      "imported": "Configurações importadas com sucesso",
+      "restarted": "O Portmaster será reiniciado agora.",
+      "restartNeeded": "Reinicie o Portmaster para aplicar as novas configurações.",
+      "importFailed": "Falha ao importar as configurações"
     },
     "processDetails": {
       "title": "Detalhes do processo",
@@ -1029,6 +1070,11 @@
       "searchProfiles": "Pesquisar perfis",
       "add": "Adicionar",
       "copySettingsInfo": "As configurações serão copiadas de todos os perfis especificados, em ordem, com as configurações dos perfis superiores tendo precedência. Configurações existentes podem ser substituídas."
+    },
+    "editProfile": {
+      "imageMaxSize": "O tamanho máximo permitido é {{size}} KB",
+      "imageMaxDimensions": "As dimensões máximas permitidas são {{width}}×{{height}}px",
+      "imageBadType": "Apenas arquivos JPG, PNG, SVG, GIF ou TIFF são permitidos"
     }
   },
   "config": {
@@ -1360,7 +1406,9 @@
       "too-many": "Há pastas demais excluídas. São permitidas no máximo {{limit}} pastas.",
       "duplicate": "A pasta {{path}} já está excluída.",
       "invalid-chars": "O caminho contém caracteres não permitidos.",
-      "empty": "O caminho está vazio."
+      "empty": "O caminho está vazio.",
+      "invalid-format": "O valor não corresponde ao formato exigido.",
+      "not-allowed": "Este valor não é permitido."
     }
   },
   "folderExclusions": {
@@ -1456,6 +1504,16 @@
     "profile": "App",
     "path": "Caminho do binário",
     "scope": "Escopo",
+    "scopeNames": {
+      "invalid": "Inválido",
+      "undefined": "Indefinido",
+      "deviceLocal": "Local do dispositivo",
+      "linkLocal": "Local do link",
+      "lan": "LAN",
+      "internet": "Internet",
+      "lanMulticast": "Multicast LAN",
+      "internetMulticast": "Multicast na internet"
+    },
     "as_owner": "Provedor",
     "country": "País",
     "direction": "Direção",

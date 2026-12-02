@@ -21,7 +21,7 @@
 }
 
 .cdk-drag-placeholder {
-  left: -4px;
+  inset-inline-start: -4px;
   padding: 1px;
   padding-inline-start: 4px;
 }
@@ -32,7 +32,7 @@
 }
 
 .cdk-drag-preview {
-  left: -4px;
+  inset-inline-start: -4px;
   padding: 1px;
   padding-inline-start: 4px;
 }

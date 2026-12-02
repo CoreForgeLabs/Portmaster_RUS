@@ -19,6 +19,7 @@
     "apply": "应用",
     "back": "返回",
     "next": "下一步",
+    "finish": "完成",
     "previous": "上一步",
     "enabled": "已启用",
     "enable": "启用",
@@ -195,6 +196,38 @@
     "failedShutDown": "关闭失败",
     "translationCoverage": "已翻译 {{percent}}%"
   },
+  "netquery": {
+    "reload": {
+      "title": "自动刷新",
+      "never": "不自动刷新",
+      "every10Seconds": "每 10 秒刷新",
+      "every1Minute": "每分钟刷新",
+      "every5Minutes": "每 5 分钟刷新"
+    },
+    "menuTitle": {
+      "scope": "网络范围"
+    },
+    "quickDate": {
+      "last24Hours": "最近 24 小时",
+      "last7Days": "最近 7 天",
+      "lastMonth": "上个月"
+    }
+  },
+  "networkScout": {
+    "sort": {
+      "static": "静态",
+      "aToZ": "A-Z",
+      "zToA": "Z-A",
+      "totalConnections": "连接总数",
+      "connectionsDenied": "被拒绝的连接",
+      "connectionsAllowed": "已允许的连接",
+      "spnIdentities": "SPN 身份",
+      "bytesSent": "发送字节数",
+      "bytesReceived": "接收字节数",
+      "totalBytes": "总字节数",
+      "staticHint": "默认排序方式：新应用会添加到末尾"
+    }
+  },
   "dashboard": {
     "title": "仪表盘",
     "welcomeBack": "欢迎回来！",
@@ -213,6 +246,8 @@
     "activeApps": "活动应用",
     "dataReceived": "接收数据",
     "dataSent": "发送数据",
+    "bytesSent": "发送字节数",
+    "bytesReceived": "接收字节数",
     "spnIdentities": "SPN 身份",
     "availableInPlus": "可用于 Portmaster Plus",
     "availableInPro": "可用于 Portmaster Pro",
@@ -840,7 +875,9 @@
     "protection": "保护",
     "enabled": "已启用",
     "disabled": "已禁用",
-    "paused": "已暂停"
+    "paused": "已暂停",
+    "secureSpnPaused": "安全（SPN 已暂停）",
+    "insecurePaused": "不安全：已暂停"
   },
   "time": {
     "created": "创建时间",
@@ -987,7 +1024,11 @@
       "warningOverwriteProfile": "此导出将覆盖现有配置档案。",
       "deleteMergedProfiles": "并删除 {{count}} 个先前合并的配置档案",
       "warningRestart": "导入后需要重启 Portmaster 才能生效。",
-      "chooseFile": "选择文件"
+      "chooseFile": "选择文件",
+      "imported": "设置导入成功",
+      "restarted": "Portmaster 现在将重新启动。",
+      "restartNeeded": "请重新启动 Portmaster 以应用新设置。",
+      "importFailed": "导入设置失败"
     },
     "processDetails": {
       "title": "进程详情",
@@ -1029,6 +1070,11 @@
       "searchProfiles": "搜索配置档案",
       "add": "添加",
       "copySettingsInfo": "将按顺序从所有指定的配置档案复制设置，层级较高的配置档案中的设置优先。现有设置可能会被覆盖。"
+    },
+    "editProfile": {
+      "imageMaxSize": "允许的最大大小为 {{size}} KB",
+      "imageMaxDimensions": "允许的最大尺寸为 {{width}}×{{height}}px",
+      "imageBadType": "仅允许 JPG、PNG、SVG、GIF 或 TIFF 文件"
     }
   },
   "config": {
@@ -1360,7 +1406,9 @@
       "too-many": "排除的文件夹过多。最多允许 {{limit}} 个文件夹。",
       "duplicate": "文件夹 {{path}} 已在排除列表中。",
       "invalid-chars": "路径包含不允许的字符。",
-      "empty": "路径为空。"
+      "empty": "路径为空。",
+      "invalid-format": "该值不符合要求的格式。",
+      "not-allowed": "不允许使用该值。"
     }
   },
   "folderExclusions": {
@@ -1456,6 +1504,16 @@
     "profile": "应用",
     "path": "程序文件路径",
     "scope": "范围",
+    "scopeNames": {
+      "invalid": "无效",
+      "undefined": "未定义",
+      "deviceLocal": "设备本地",
+      "linkLocal": "链路本地",
+      "lan": "局域网",
+      "internet": "互联网",
+      "lanMulticast": "局域网组播",
+      "internetMulticast": "互联网组播"
+    },
     "as_owner": "服务商",
     "country": "国家/地区",
     "direction": "方向",

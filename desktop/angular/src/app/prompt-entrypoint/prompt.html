@@ -27,7 +27,7 @@
 
                 <tr>
                   <td class="text-secondary p-1 w-16">{{ 'monitor.domain' | translate }}:</td>
-                  <td class="p-1 text-left">
+                  <td class="p-1 text-start">
                     <span [appCountryFlags]="prompt.EventData?.Entity?.Country || ''"></span>
                     <span>
                       {{ prompt.EventData?.Entity?.Domain || 'N/A' }}
@@ -43,7 +43,7 @@
 
                 <tr>
                   <td class="text-secondary p-1 w-16">IP:</td>
-                  <td class="p-1 text-left">{{ prompt.EventData?.Entity?.IP || 'N/A' }}</td>
+                  <td class="p-1 text-start">{{ prompt.EventData?.Entity?.IP || 'N/A' }}</td>
                 </tr>
 
 

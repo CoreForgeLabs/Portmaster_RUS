@@ -19,6 +19,7 @@
     "apply": "Anwenden",
     "back": "Zurück",
     "next": "Weiter",
+    "finish": "Fertig",
     "previous": "Vorherige",
     "enabled": "Aktiviert",
     "enable": "Aktivieren",
@@ -195,6 +196,38 @@
     "failedShutDown": "Herunterfahren fehlgeschlagen",
     "translationCoverage": "{{percent}} % übersetzt"
   },
+  "netquery": {
+    "reload": {
+      "title": "Automatisches Neuladen",
+      "never": "Nicht automatisch neu laden",
+      "every10Seconds": "Alle 10 Sekunden neu laden",
+      "every1Minute": "Jede Minute neu laden",
+      "every5Minutes": "Alle 5 Minuten neu laden"
+    },
+    "menuTitle": {
+      "scope": "Netzwerkbereich"
+    },
+    "quickDate": {
+      "last24Hours": "Letzte 24 Stunden",
+      "last7Days": "Letzte 7 Tage",
+      "lastMonth": "Letzter Monat"
+    }
+  },
+  "networkScout": {
+    "sort": {
+      "static": "Statisch",
+      "aToZ": "A-Z",
+      "zToA": "Z-A",
+      "totalConnections": "Alle Verbindungen",
+      "connectionsDenied": "Blockierte Verbindungen",
+      "connectionsAllowed": "Erlaubte Verbindungen",
+      "spnIdentities": "SPN-Identitäten",
+      "bytesSent": "Gesendete Bytes",
+      "bytesReceived": "Empfangene Bytes",
+      "totalBytes": "Bytes gesamt",
+      "staticHint": "Standardsortierung: neue Apps werden unten angehängt"
+    }
+  },
   "dashboard": {
     "title": "Übersicht",
     "welcomeBack": "Willkommen zurück",
@@ -213,6 +246,8 @@
     "activeApps": "Aktive Apps",
     "dataReceived": "Empfangene Daten",
     "dataSent": "Gesendete Daten",
+    "bytesSent": "Gesendete Bytes",
+    "bytesReceived": "Empfangene Bytes",
     "spnIdentities": "SPN-Identitäten",
     "availableInPlus": "Verfügbar in Portmaster Plus",
     "availableInPro": "Verfügbar in Portmaster Pro",
@@ -840,7 +875,9 @@
     "protection": "Schutz",
     "enabled": "Aktiviert",
     "disabled": "Deaktiviert",
-    "paused": "Pausiert"
+    "paused": "Pausiert",
+    "secureSpnPaused": "Sicher (SPN pausiert)",
+    "insecurePaused": "Unsicher: pausiert"
   },
   "time": {
     "created": "Erstellt",
@@ -987,7 +1024,11 @@
       "warningOverwriteProfile": "Dieser Export überschreibt ein vorhandenes Profil.",
       "deleteMergedProfiles": "Und löscht {{count}} zuvor zusammengeführte Profil(e)",
       "warningRestart": "Dieser Export erfordert einen Neustart des Portmaster, um wirksam zu werden.",
-      "chooseFile": "Datei auswählen"
+      "chooseFile": "Datei auswählen",
+      "imported": "Einstellungen erfolgreich importiert",
+      "restarted": "Portmaster wird jetzt neu gestartet.",
+      "restartNeeded": "Bitte starten Sie Portmaster neu, um die neuen Einstellungen anzuwenden.",
+      "importFailed": "Einstellungen konnten nicht importiert werden"
     },
     "processDetails": {
       "title": "Prozessdetails",
@@ -1029,6 +1070,11 @@
       "searchProfiles": "Profile durchsuchen",
       "add": "Hinzufügen",
       "copySettingsInfo": "Die Einstellungen werden in der angegebenen Reihenfolge aus allen genannten Profilen kopiert, wobei Einstellungen höherer Profile Vorrang haben. Vorhandene Einstellungen können überschrieben werden."
+    },
+    "editProfile": {
+      "imageMaxSize": "Maximal zulässige Größe: {{size}} KB",
+      "imageMaxDimensions": "Maximal zulässige Abmessungen: {{width}}×{{height}}px",
+      "imageBadType": "Nur JPG-, PNG-, SVG-, GIF- oder TIFF-Dateien sind erlaubt"
     }
   },
   "config": {
@@ -1360,7 +1406,9 @@
       "too-many": "Es sind zu viele Ordner ausgeschlossen. Erlaubt sind höchstens {{limit}} Ordner.",
       "duplicate": "Der Ordner {{path}} ist bereits ausgeschlossen.",
       "invalid-chars": "Der Pfad enthält unzulässige Zeichen.",
-      "empty": "Der Pfad ist leer."
+      "empty": "Der Pfad ist leer.",
+      "invalid-format": "Der Wert entspricht nicht dem erforderlichen Format.",
+      "not-allowed": "Dieser Wert ist nicht zulässig."
     }
   },
   "folderExclusions": {
@@ -1456,6 +1504,16 @@
     "profile": "App",
     "path": "Binärpfad",
     "scope": "Bereich",
+    "scopeNames": {
+      "invalid": "Ungültig",
+      "undefined": "Nicht definiert",
+      "deviceLocal": "Gerätelokal",
+      "linkLocal": "Link-lokal",
+      "lan": "LAN",
+      "internet": "Internet",
+      "lanMulticast": "LAN-Multicast",
+      "internetMulticast": "Internet-Multicast"
+    },
     "as_owner": "Anbieter",
     "country": "Land",
     "direction": "Richtung",

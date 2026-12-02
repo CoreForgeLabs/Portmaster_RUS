@@ -131,7 +131,7 @@
       <ul class="grid grid-flow-row grid-cols-3 py-2 text-xs">
         <li tabindex="0" *ngFor="let qds of quickDateSettings" (click)="applyQuickDateSetting(qds)" (keyup.enter)="applyQuickDateSetting(qds)"
           class="cursor-pointer text-secondary hover:text-primary px-2 py-1.5 hover:bg-gray-500 hover:bg-opacity-50 rounded-md">
-          {{ qds.name }}
+          {{ qds.name | translate }}
         </li>
       </ul>
     </ng-template>
@@ -276,7 +276,7 @@
   </span>
   <span class="flex-grow"></span>
 
-  <div class="flex flex-row items-center">
+  <div class="flex flex-row items-center" [title]="'netquery.reload.title' | translate">
     <div class="flex flex-row">
 
       <!-- Auto-Reload Interval selector -->
@@ -286,7 +286,7 @@
         <div class="flex flex-row items-center">
           <!-- Auto-Reload Interval countdown--->
           <span *ngIf="!!autoReloadIntervalName" class="pe-3 text-xxs text-secondary" style="opacity: 0.5;" >
-            {{autoReloadIntervalName}} 
+            {{ 'netquery.reload.' + autoReloadIntervalName | translate }} 
             
             <span *ngIf="(autoReloadInterval$ | async) as interval">
               <span *ngIf="interval > 0 && interval <= 30">
@@ -314,7 +314,7 @@
 
       <app-menu #autoReloadMenu>
         <app-menu-item *ngFor="let value of reloadIntervals" (click)="onAutoRefreshChange(value)">
-        {{value}}
+        {{ value === 'never' ? '⏸' : '↻' }}&nbsp;&nbsp;{{ 'netquery.reload.' + value | translate }}
         </app-menu-item>
       </app-menu>
     </div>

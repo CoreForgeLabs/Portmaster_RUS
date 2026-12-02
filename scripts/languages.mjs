@@ -42,7 +42,7 @@ export const KNOWN_LANGUAGES = [
   { code: 'vi',    nativeName: 'Tiếng Việt',           englishName: 'Vietnamese',           dir: 'ltr', angularLocale: 'vi',      nzLocale: 'vi_VN', plural: ['other'],                                         status: 'ready' },
   { code: 'hi',    nativeName: 'हिन्दी',                  englishName: 'Hindi',                dir: 'ltr', angularLocale: 'hi',      nzLocale: 'hi_IN', plural: ['one', 'other'],                                  status: 'ready' },
   { code: 'ar',    nativeName: 'العربية',              englishName: 'Arabic',               dir: 'rtl', angularLocale: 'ar',      nzLocale: 'ar_EG', plural: ['zero', 'one', 'two', 'few', 'many', 'other'],     status: 'ready' },
-  { code: 'fa',    nativeName: 'فارسی',                englishName: 'Persian',              dir: 'rtl', angularLocale: 'fa',      nzLocale: 'fa_IR', plural: ['one', 'other'],                                  status: 'planned' },
+  { code: 'fa',    nativeName: 'فارسی',                englishName: 'Persian',              dir: 'rtl', angularLocale: 'fa',      nzLocale: 'fa_IR', plural: ['one', 'other'],                                  status: 'ready' },
 ];
 
 export function languageByCode(code) {

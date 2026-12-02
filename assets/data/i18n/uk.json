@@ -19,6 +19,7 @@
     "apply": "Застосувати",
     "back": "Назад",
     "next": "Далі",
+    "finish": "Готово",
     "previous": "Попередня",
     "enabled": "Увімкнено",
     "enable": "Увімкнути",
@@ -195,6 +196,38 @@
     "failedShutDown": "Не вдалося завершити роботу",
     "translationCoverage": "Перекладено {{percent}}%"
   },
+  "netquery": {
+    "reload": {
+      "title": "Автооновлення",
+      "never": "Не оновлювати автоматично",
+      "every10Seconds": "Оновлювати кожні 10 секунд",
+      "every1Minute": "Оновлювати щохвилини",
+      "every5Minutes": "Оновлювати кожні 5 хвилин"
+    },
+    "menuTitle": {
+      "scope": "Обсяг мережі"
+    },
+    "quickDate": {
+      "last24Hours": "Останні 24 години",
+      "last7Days": "Останні 7 днів",
+      "lastMonth": "Останній місяць"
+    }
+  },
+  "networkScout": {
+    "sort": {
+      "static": "Статичне",
+      "aToZ": "A-Z",
+      "zToA": "Z-A",
+      "totalConnections": "Усього з’єднань",
+      "connectionsDenied": "Відхилені з’єднання",
+      "connectionsAllowed": "Дозволені з’єднання",
+      "spnIdentities": "Ідентичності SPN",
+      "bytesSent": "Надіслано байтів",
+      "bytesReceived": "Отримано байтів",
+      "totalBytes": "Усього байтів",
+      "staticHint": "Порядок за замовчуванням: нові застосунки додаються в кінець"
+    }
+  },
   "dashboard": {
     "title": "Панель",
     "welcomeBack": "З поверненням",
@@ -213,6 +246,8 @@
     "activeApps": "Активні застосунки",
     "dataReceived": "Отримано даних",
     "dataSent": "Надіслано даних",
+    "bytesSent": "Надіслано байтів",
+    "bytesReceived": "Отримано байтів",
     "spnIdentities": "Ідентичності SPN",
     "availableInPlus": "Доступно в Portmaster Plus",
     "availableInPro": "Доступно в Portmaster Pro",
@@ -840,7 +875,9 @@
     "protection": "Захист",
     "enabled": "Увімкнено",
     "disabled": "Вимкнено",
-    "paused": "Призупинено"
+    "paused": "Призупинено",
+    "secureSpnPaused": "Безпечно (SPN призупинено)",
+    "insecurePaused": "Незахищено: призупинено"
   },
   "time": {
     "created": "Створено",
@@ -987,7 +1024,11 @@
       "warningOverwriteProfile": "Цей експорт перезапише наявний профіль.",
       "deleteMergedProfiles": "І видаляє {{count}} раніше об’єднаних профілів",
       "warningRestart": "Для застосування цього експорту потрібен перезапуск Portmaster.",
-      "chooseFile": "Вибрати файл"
+      "chooseFile": "Вибрати файл",
+      "imported": "Налаштування успішно імпортовано",
+      "restarted": "Portmaster буде перезапущено зараз.",
+      "restartNeeded": "Перезапустіть Portmaster, щоб застосувати нові налаштування.",
+      "importFailed": "Не вдалося імпортувати налаштування"
     },
     "processDetails": {
       "title": "Деталі процесу",
@@ -1029,6 +1070,11 @@
       "searchProfiles": "Пошук профілів",
       "add": "Додати",
       "copySettingsInfo": "Налаштування буде скопійовано з усіх указаних профілів по порядку, причому налаштування з профілів вище мають пріоритет. Наявні налаштування можуть бути перезаписані."
+    },
+    "editProfile": {
+      "imageMaxSize": "Максимальний розмір: {{size}} КБ",
+      "imageMaxDimensions": "Максимальні розміри: {{width}}×{{height}}px",
+      "imageBadType": "Дозволені лише файли JPG, PNG, SVG, GIF або TIFF"
     }
   },
   "config": {
@@ -1360,7 +1406,9 @@
       "too-many": "Виключено забагато папок. Дозволено не більше {{limit}} папок.",
       "duplicate": "Папка {{path}} вже у винятках.",
       "invalid-chars": "Шлях містить недопустимі символи.",
-      "empty": "Шлях не вказано."
+      "empty": "Шлях не вказано.",
+      "invalid-format": "Значення не відповідає потрібному формату.",
+      "not-allowed": "Це значення не дозволено."
     }
   },
   "folderExclusions": {
@@ -1456,6 +1504,16 @@
     "profile": "Застосунок",
     "path": "Шлях до бінарника",
     "scope": "Обсяг",
+    "scopeNames": {
+      "invalid": "Недійсний",
+      "undefined": "Не визначено",
+      "deviceLocal": "Локальний для пристрою",
+      "linkLocal": "Локальний для каналу",
+      "lan": "LAN",
+      "internet": "Інтернет",
+      "lanMulticast": "LAN-мультикаст",
+      "internetMulticast": "Інтернет-мультикаст"
+    },
     "as_owner": "Провайдер",
     "country": "Країна",
     "direction": "Напрямок",

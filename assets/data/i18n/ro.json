@@ -19,6 +19,7 @@
     "apply": "Aplică",
     "back": "Înapoi",
     "next": "Următorul",
+    "finish": "Finalizare",
     "previous": "Anteriorul",
     "enabled": "Activat",
     "enable": "Activează",
@@ -195,6 +196,38 @@
     "failedShutDown": "Oprirea a eșuat",
     "translationCoverage": "{{percent}}% tradus"
   },
+  "netquery": {
+    "reload": {
+      "title": "Reîncărcare automată",
+      "never": "Nu reîncărca automat",
+      "every10Seconds": "Reîncarcă la fiecare 10 secunde",
+      "every1Minute": "Reîncarcă în fiecare minut",
+      "every5Minutes": "Reîncarcă la fiecare 5 minute"
+    },
+    "menuTitle": {
+      "scope": "Sfera rețelei"
+    },
+    "quickDate": {
+      "last24Hours": "Ultimele 24 de ore",
+      "last7Days": "Ultimele 7 zile",
+      "lastMonth": "Ultima lună"
+    }
+  },
+  "networkScout": {
+    "sort": {
+      "static": "Statică",
+      "aToZ": "A-Z",
+      "zToA": "Z-A",
+      "totalConnections": "Total conexiuni",
+      "connectionsDenied": "Conexiuni refuzate",
+      "connectionsAllowed": "Conexiuni permise",
+      "spnIdentities": "Identități SPN",
+      "bytesSent": "Octeți trimiși",
+      "bytesReceived": "Octeți primiți",
+      "totalBytes": "Total octeți",
+      "staticHint": "Ordinea de sortare implicită: aplicațiile noi sunt adăugate la sfârșit"
+    }
+  },
   "dashboard": {
     "title": "Panou de control",
     "welcomeBack": "Bine ai revenit",
@@ -213,6 +246,8 @@
     "activeApps": "Aplicații active",
     "dataReceived": "Date primite",
     "dataSent": "Date trimise",
+    "bytesSent": "Octeți trimiși",
+    "bytesReceived": "Octeți primiți",
     "spnIdentities": "Identități SPN",
     "availableInPlus": "Disponibil în Portmaster Plus",
     "availableInPro": "Disponibil în Portmaster Pro",
@@ -840,7 +875,9 @@
     "protection": "Protecție",
     "enabled": "Activat",
     "disabled": "Dezactivat",
-    "paused": "Pe pauză"
+    "paused": "Pe pauză",
+    "secureSpnPaused": "Securizat (SPN în pauză)",
+    "insecurePaused": "Nesecurizat: în pauză"
   },
   "time": {
     "created": "Creat",
@@ -987,7 +1024,11 @@
       "warningOverwriteProfile": "Acest export va suprascrie un profil existent.",
       "deleteMergedProfiles": "Și șterge {{count}} profil(uri) îmbinat(e) anterior",
       "warningRestart": "Acest export va necesita o repornire a Portmaster pentru a intra în vigoare.",
-      "chooseFile": "Alege fișierul"
+      "chooseFile": "Alege fișierul",
+      "imported": "Setările au fost importate cu succes",
+      "restarted": "Portmaster va fi repornit acum.",
+      "restartNeeded": "Repornește Portmaster pentru a aplica noile setări.",
+      "importFailed": "Importul setărilor a eșuat"
     },
     "processDetails": {
       "title": "Detaliile procesului",
@@ -1029,6 +1070,11 @@
       "searchProfiles": "Caută profiluri",
       "add": "Adaugă",
       "copySettingsInfo": "Setările vor fi copiate din toate profilurile specificate, în ordine, setările din profilurile superioare având prioritate. Setările existente pot fi suprascrise."
+    },
+    "editProfile": {
+      "imageMaxSize": "Dimensiunea maximă permisă este {{size}} KB",
+      "imageMaxDimensions": "Dimensiunile maxime permise sunt {{width}}×{{height}}px",
+      "imageBadType": "Sunt permise doar fișiere JPG, PNG, SVG, GIF sau TIFF"
     }
   },
   "config": {
@@ -1360,7 +1406,9 @@
       "too-many": "Sunt prea multe dosare excluse. Sunt permise cel mult {{limit}} dosare.",
       "duplicate": "Dosarul {{path}} este deja exclus.",
       "invalid-chars": "Calea conține caractere nepermise.",
-      "empty": "Calea este goală."
+      "empty": "Calea este goală.",
+      "invalid-format": "Valoarea nu corespunde formatului cerut.",
+      "not-allowed": "Această valoare nu este permisă."
     }
   },
   "folderExclusions": {
@@ -1456,6 +1504,16 @@
     "profile": "Aplicație",
     "path": "Cale binar",
     "scope": "Sferă",
+    "scopeNames": {
+      "invalid": "Nevalid",
+      "undefined": "Nedefinit",
+      "deviceLocal": "Local pe dispozitiv",
+      "linkLocal": "Local pe legătură",
+      "lan": "LAN",
+      "internet": "Internet",
+      "lanMulticast": "Multicast în LAN",
+      "internetMulticast": "Multicast prin internet"
+    },
     "as_owner": "Furnizor",
     "country": "Țară",
     "direction": "Direcție",

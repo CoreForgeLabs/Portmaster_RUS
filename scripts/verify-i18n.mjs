@@ -65,14 +65,47 @@ function walk(dir, cb) {
 }
 const refs = new Map();
 const addRef = (k, where) => { const s = refs.get(k) || new Set(); s.add(where); refs.set(k, s); };
+// Ссылки из выражений перед | translate. Они шире, чем addRef: в окно выражения
+// может попасть и не-ключ, поэтому мёртвые ключи считаются по ним, а проверка
+// «ссылки на несуществующие ключи» - по строгим совпадениям refs.
+const refsInExpressions = new Map();
+const addRefWide = (k, where) => { const s = refsInExpressions.get(k) || new Set(); s.add(where); refsInExpressions.set(k, s); };
+// Пайп translate в любом месте строки: нужен, чтобы найти литералы, которые
+// стоят не рядом с ним, а в начале выражения:
+//   {{ (x ? 'a' : 'b') | translate }}   [prop]="cond ? 'a' : 'b' | translate"
+// Простое совпадение "литерал + пайп" их не видит, из-за чего живые ключи
+// тернарников попадали в мёртвые.
+const pipeTailRe = /\|\s*translate\b/g;
+const keyLiteralRe = /["'\x60]([A-Za-z0-9_][A-Za-z0-9_.\/-]{1,})["'\x60]/g;
+const EXPR_WINDOW = 400;
+const EXPR_MARKERS = ['{{', '="', "='", '=', '}}'];
+// Начало выражения-биндинга, в котором стоит пайп: отрезаем всё до последней
+// границы {{ ... }}, кавычки атрибута или знака равенства.
+function expressionHead(text, pipeIndex) {
+  const head = text.slice(Math.max(0, pipeIndex - EXPR_WINDOW), pipeIndex);
+  let cut = 0;
+  for (const marker of EXPR_MARKERS) {
+    const i = head.lastIndexOf(marker);
+    if (i >= 0) cut = Math.max(cut, i + marker.length);
+  }
+  return head.slice(cut);
+}
 const pipeRe = /["'\x60]([A-Za-z0-9_][A-Za-z0-9_.\/-]{1,})["'\x60]\s*\|\s*translate/g;
 const callRe = /translate\s*\.\s*(?:instant|get|stream)\s*\(\s*["'\x60]([^"'\x60]+)["'\x60]/g;
 walk(path.join(repo, 'desktop', 'angular', 'src'), (p) => {
   if (!/\.(html|ts)$/.test(p)) return;
+  const rel = path.relative(repo, p);
   const s = fs.readFileSync(p, 'utf8');
   let m;
-  while ((m = pipeRe.exec(s))) addRef(m[1], path.relative(repo, p));
-  while ((m = callRe.exec(s))) addRef(m[1], path.relative(repo, p));
+  while ((m = pipeRe.exec(s))) { addRef(m[1], rel); addRefWide(m[1], rel); }
+  // Литералы-ключи в выражении перед пайпом: тернарники, скобки, конкатенации.
+  let t;
+  while ((t = pipeTailRe.exec(s))) {
+    const head = expressionHead(s, t.index);
+    let k;
+    while ((k = keyLiteralRe.exec(head))) addRefWide(k[1], rel);
+  }
+  while ((m = callRe.exec(s))) { addRef(m[1], rel); addRefWide(m[1], rel); }
 });
 
 // Ключи, которые собираются в рантайме из настроек/перечислений: статически не видны.
@@ -88,6 +121,10 @@ const dynamicPrefixes = [
   'features.',
   // netquery/utils.ts собирает "connectionFields." + ключ поля соединения
   'connectionFields.',
+  // netquery.component.html: 'monitor.results.' + pluralForm(count)
+  'monitor.results.',
+  // validation-error.ts: 'config.errors.' + код ошибки ядра (base/config/errcode.go)
+  'config.errors.',
 ];
 // Ключи, которые используются, но собираются в константу и рендерятся переменной
 // (exit.service.ts -> app.component.html): статический поиск их не видит.
@@ -96,14 +133,21 @@ const isDynamicOk = (k) => dynamicKeys.includes(k) || dynamicPrefixes.some((pref
 const isReferenced = (k) =>
   k.endsWith('.') ? [...enL.keys()].some((x) => x.startsWith(k)) : enL.has(k);
 const referencedButMissing = [...refs.keys()].filter((k) => !isReferenced(k) && !isDynamicOk(k));
-const deadKeys = [...enL.keys()].filter((k) => !refs.has(k) && !isDynamicOk(k));
+const deadKeys = [...enL.keys()].filter((k) => !refsInExpressions.has(k) && !isDynamicOk(k));
 
 // языки: все словари каталога, кроме служебного реестра
 const codes = fs.readdirSync(i18nDir)
   .filter(f => f.endsWith('.json') && f !== 'languages.json')
   .map(f => f.slice(0, -5));
 
-const report = { languages: [], referencedKeys: refs.size, referencedButMissing };
+const report = {
+  languages: [],
+  // строгие ссылки: литерал вплотную к пайпу или translate.instant(...)
+  referencedKeys: refs.size,
+  // все ключи, найденные в выражениях перед | translate (по ним считаются мёртвые)
+  referencedKeysInExpressions: refsInExpressions.size,
+  referencedButMissing,
+};
 for (const code of codes.sort((a, b) => (a === DEFAULT_LANGUAGE ? -1 : b === DEFAULT_LANGUAGE ? 1 : a.localeCompare(b)))) {
   const dict = leaves(readJson(path.join(i18nDir, code + '.json')));
   const missing = [...enL.keys()].filter(k => !dict.has(k));
@@ -270,7 +314,11 @@ report.coreTranslations = {
 };
 
 report.deadKeyCount = deadKeys.length;
-report.deadKeys = deadKeys.slice(0, 25);
+// Отдаём ВЕСЬ список: машина-потребитель (--json) не должна молча получать
+// усечённую выборку. Если появится причина резать - режем и здесь, и в текстовом
+// выводе, и ставим deadKeysTruncated: true.
+report.deadKeys = deadKeys;
+report.deadKeysTruncated = false;
 
 const problems = [];
 if (referencedButMissing.length) problems.push('ссылки на отсутствующие ключи: ' + referencedButMissing.length);

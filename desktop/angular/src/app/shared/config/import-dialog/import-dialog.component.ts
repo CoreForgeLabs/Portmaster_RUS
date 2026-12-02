@@ -11,6 +11,7 @@ import { SFNG_DIALOG_REF, SfngDialogRef } from '@safing/ui';
 import { ActionIndicatorService } from '../../action-indicator';
 import { getSelectionOffset, setSelectionOffset } from './selection';
 import { Observable } from 'rxjs';
+import { TranslateService } from '@ngx-translate/core';
 
 export interface ImportConfig {
   key: string;
@@ -33,6 +34,8 @@ export interface ImportConfig {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ImportDialogComponent {
+  private readonly translate = inject(TranslateService);
+
   readonly dialogRef: SfngDialogRef<
     ImportDialogComponent,
     unknown,
@@ -115,18 +118,18 @@ export class ImportDialogComponent {
         if (result.restartRequired) {
           if (this.triggerRestart) {
             this.portapi.restartPortmaster().subscribe();
-            msg = 'Portmaster will be restarted now.';
+            msg = this.translate.instant('dialogs.importDialog.restarted');
           } else {
-            msg = 'Please restart Portmaster to apply the new settings.';
+            msg = this.translate.instant('dialogs.importDialog.restartNeeded');
           }
         }
 
-        this.uai.success('Settings Imported Successfully', msg);
+        this.uai.success(this.translate.instant('dialogs.importDialog.imported'), msg);
         this.dialogRef.close();
       },
       error: (err) => {
         this.uai.error(
-          'Failed To Import Settings',
+          this.translate.instant('dialogs.importDialog.importFailed'),
           this.uai.getErrorMessgae(err)
         );
       },

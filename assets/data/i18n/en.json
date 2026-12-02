@@ -19,6 +19,7 @@
     "apply": "Apply",
     "back": "Back",
     "next": "Next",
+    "finish": "Finish",
     "previous": "Previous",
     "enabled": "Enabled",
     "enable": "Enable",
@@ -195,6 +196,38 @@
     "failedShutDown": "Failed to Shut Down",
     "translationCoverage": "{{percent}}% translated"
   },
+  "netquery": {
+    "reload": {
+      "title": "Auto-reload",
+      "never": "Don't auto-reload",
+      "every10Seconds": "Reload every 10 seconds",
+      "every1Minute": "Reload every 1 minute",
+      "every5Minutes": "Reload every 5 minutes"
+    },
+    "menuTitle": {
+      "scope": "Network Scope"
+    },
+    "quickDate": {
+      "last24Hours": "Last 24 Hours",
+      "last7Days": "Last 7 Days",
+      "lastMonth": "Last Month"
+    }
+  },
+  "networkScout": {
+    "sort": {
+      "static": "Static",
+      "aToZ": "A-Z",
+      "zToA": "Z-A",
+      "totalConnections": "Total Connections",
+      "connectionsDenied": "Denied Connections",
+      "connectionsAllowed": "Allowed Connections",
+      "spnIdentities": "SPN Identities",
+      "bytesSent": "Bytes Sent",
+      "bytesReceived": "Bytes Received",
+      "totalBytes": "Total Bytes",
+      "staticHint": "The default sort order which adds new apps to the bottom"
+    }
+  },
   "dashboard": {
     "title": "Dashboard",
     "welcomeBack": "Welcome back",
@@ -213,6 +246,8 @@
     "activeApps": "Active Apps",
     "dataReceived": "Data Received",
     "dataSent": "Data Sent",
+    "bytesSent": "Bytes Sent",
+    "bytesReceived": "Bytes Received",
     "spnIdentities": "SPN Identities",
     "availableInPlus": "Available in Portmaster Plus",
     "availableInPro": "Available in Portmaster Pro",
@@ -840,7 +875,9 @@
     "protection": "Protection",
     "enabled": "Enabled",
     "disabled": "Disabled",
-    "paused": "Paused"
+    "paused": "Paused",
+    "secureSpnPaused": "Secure (SPN Paused)",
+    "insecurePaused": "Insecure: Paused"
   },
   "time": {
     "created": "Created",
@@ -987,7 +1024,11 @@
       "warningOverwriteProfile": "This export will overwrite an existing profile.",
       "deleteMergedProfiles": "And deletes {{count}} previously merged profile(s)",
       "warningRestart": "This export will require a restart of the Portmaster to take effect.",
-      "chooseFile": "Choose File"
+      "chooseFile": "Choose File",
+      "imported": "Settings Imported Successfully",
+      "restarted": "Portmaster will be restarted now.",
+      "restartNeeded": "Please restart Portmaster to apply the new settings.",
+      "importFailed": "Failed To Import Settings"
     },
     "processDetails": {
       "title": "Process Details",
@@ -1029,6 +1070,11 @@
       "searchProfiles": "Search Profiles",
       "add": "Add",
       "copySettingsInfo": "Settings will be copied from all specified profiles in order with settings from higher profiles taking precedence. Existing settings may be overwritten."
+    },
+    "editProfile": {
+      "imageMaxSize": "Maximum size allowed is {{size}} KB",
+      "imageMaxDimensions": "Maximum dimensions allowed are {{width}}×{{height}}px",
+      "imageBadType": "Only JPG, PNG, SVG, GIF or TIFF files are allowed"
     }
   },
   "config": {
@@ -1360,7 +1406,9 @@
       "too-many": "Too many folders are excluded. At most {{limit}} folders are allowed.",
       "duplicate": "The folder {{path}} is already excluded.",
       "invalid-chars": "The path contains characters that are not allowed.",
-      "empty": "The path is empty."
+      "empty": "The path is empty.",
+      "invalid-format": "The value does not match the required format.",
+      "not-allowed": "This value is not allowed."
     }
   },
   "folderExclusions": {
@@ -1456,6 +1504,16 @@
     "profile": "App",
     "path": "Binary Path",
     "scope": "Scope",
+    "scopeNames": {
+      "invalid": "Invalid",
+      "undefined": "Undefined",
+      "deviceLocal": "Device Local",
+      "linkLocal": "Link Local",
+      "lan": "LAN",
+      "internet": "Internet",
+      "lanMulticast": "LAN Multicast",
+      "internetMulticast": "Internet Multicast"
+    },
     "as_owner": "Provider",
     "country": "Country",
     "direction": "Direction",

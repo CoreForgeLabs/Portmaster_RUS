@@ -1,6 +1,7 @@
 import { animate, style, transition, trigger } from "@angular/animations";
 import { CdkPortalOutlet, ComponentPortal, ComponentType } from "@angular/cdk/portal";
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ComponentRef, Inject, InjectionToken, Injector, isDevMode, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ComponentRef, Inject, InjectionToken, Injector, inject, isDevMode, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { TranslateService } from "@ngx-translate/core";
 import { Subject } from "rxjs";
 import { SfngDialogRef, SFNG_DIALOG_REF } from "../dialog";
 import { StepperControl, StepRef, STEP_REF } from "./refs";
@@ -75,6 +76,26 @@ export class OverlayStepperContainerComponent implements OnInit, OnDestroy, Step
 
   /** The component instance of the current step */
   currentStep: Step | null = null;
+
+  private translate = inject(TranslateService);
+
+  /** The label of the "go back" button. */
+  get backButtonText(): string {
+    return this.translate.instant('common.back');
+  }
+
+  /**
+   * The label of the primary button. A step may provide its own label,
+   * otherwise the translated label of the current language is used.
+   */
+  get nextButtonText(): string {
+    const customLabel = this.currentStep?.nextButtonLabel;
+    if (customLabel) {
+      return customLabel;
+    }
+
+    return this.isLast ? this.translate.instant('common.finish') : this.translate.instant('common.next');
+  }
 
   /** A reference to the portalOutlet used to render our steps */
   @ViewChild(CdkPortalOutlet, { static: true })

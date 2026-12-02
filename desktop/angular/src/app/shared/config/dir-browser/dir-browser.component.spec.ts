@@ -375,6 +375,29 @@ describe('DirBrowserComponent', () => {
 
       expect(component.errorMsg).toBe('The folder could not be loaded (HTTP 500).');
     });
+
+    it('keeps the message translated when the language changes', () => {
+      flushDrives();
+
+      component.open('C:\\Games');
+      httpMock.expectOne(request => request.params.get('path') === 'C:\\Games')
+        .error(new ProgressEvent('error'));
+      fixture.detectChanges();
+
+      const message = () => fixture.nativeElement.querySelector('.error span').textContent.trim();
+      expect(message()).toBe('The Portmaster service is not reachable.');
+
+      // the message is stored as a key and translated by the template, so a new
+      // language applies without repeating the request
+      const translate = TestBed.inject(TranslateService);
+      translate.setTranslation('de', {
+        folderExclusions: { errorUnreachable: 'Der Portmaster-Dienst ist nicht erreichbar.' },
+      });
+      translate.use('de');
+      fixture.detectChanges();
+
+      expect(message()).toBe('Der Portmaster-Dienst ist nicht erreichbar.');
+    });
   });
 
   describe('selection', () => {

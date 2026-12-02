@@ -19,6 +19,7 @@
     "apply": "Áp dụng",
     "back": "Quay lại",
     "next": "Tiếp theo",
+    "finish": "Hoàn tất",
     "previous": "Trước đó",
     "enabled": "Đã bật",
     "enable": "Bật",
@@ -195,6 +196,38 @@
     "failedShutDown": "Tắt thất bại",
     "translationCoverage": "Đã dịch {{percent}}%"
   },
+  "netquery": {
+    "reload": {
+      "title": "Tự động tải lại",
+      "never": "Không tự động tải lại",
+      "every10Seconds": "Tải lại mỗi 10 giây",
+      "every1Minute": "Tải lại mỗi phút",
+      "every5Minutes": "Tải lại mỗi 5 phút"
+    },
+    "menuTitle": {
+      "scope": "Phạm vi mạng"
+    },
+    "quickDate": {
+      "last24Hours": "24 giờ qua",
+      "last7Days": "7 ngày qua",
+      "lastMonth": "Tháng trước"
+    }
+  },
+  "networkScout": {
+    "sort": {
+      "static": "Cố định",
+      "aToZ": "A-Z",
+      "zToA": "Z-A",
+      "totalConnections": "Tổng số kết nối",
+      "connectionsDenied": "Kết nối bị từ chối",
+      "connectionsAllowed": "Kết nối được phép",
+      "spnIdentities": "Danh tính SPN",
+      "bytesSent": "Byte đã gửi",
+      "bytesReceived": "Byte đã nhận",
+      "totalBytes": "Tổng số byte",
+      "staticHint": "Thứ tự sắp xếp mặc định: ứng dụng mới được thêm vào cuối"
+    }
+  },
   "dashboard": {
     "title": "Bảng điều khiển",
     "welcomeBack": "Chào mừng trở lại",
@@ -213,6 +246,8 @@
     "activeApps": "Ứng dụng đang hoạt động",
     "dataReceived": "Dữ liệu nhận",
     "dataSent": "Dữ liệu gửi",
+    "bytesSent": "Byte đã gửi",
+    "bytesReceived": "Byte đã nhận",
     "spnIdentities": "Danh tính SPN",
     "availableInPlus": "Có trong Portmaster Plus",
     "availableInPro": "Có trong Portmaster Pro",
@@ -840,7 +875,9 @@
     "protection": "Bảo vệ",
     "enabled": "Đã bật",
     "disabled": "Đã tắt",
-    "paused": "Đã tạm dừng"
+    "paused": "Đã tạm dừng",
+    "secureSpnPaused": "An toàn (SPN đã tạm dừng)",
+    "insecurePaused": "Không an toàn: đã tạm dừng"
   },
   "time": {
     "created": "Đã tạo",
@@ -987,7 +1024,11 @@
       "warningOverwriteProfile": "Bản xuất này sẽ ghi đè một hồ sơ hiện có.",
       "deleteMergedProfiles": "Và xóa {{count}} hồ sơ đã gộp trước đó",
       "warningRestart": "Bản xuất này sẽ cần khởi động lại Portmaster để có hiệu lực.",
-      "chooseFile": "Chọn tệp"
+      "chooseFile": "Chọn tệp",
+      "imported": "Đã nhập cài đặt thành công",
+      "restarted": "Portmaster sẽ khởi động lại ngay bây giờ.",
+      "restartNeeded": "Vui lòng khởi động lại Portmaster để áp dụng cài đặt mới.",
+      "importFailed": "Nhập cài đặt thất bại"
     },
     "processDetails": {
       "title": "Chi tiết tiến trình",
@@ -1029,6 +1070,11 @@
       "searchProfiles": "Tìm hồ sơ",
       "add": "Thêm",
       "copySettingsInfo": "Cài đặt sẽ được sao chép từ tất cả hồ sơ đã chỉ định theo thứ tự, với cài đặt từ hồ sơ đứng trước được ưu tiên. Cài đặt hiện có có thể bị ghi đè."
+    },
+    "editProfile": {
+      "imageMaxSize": "Kích thước tối đa cho phép là {{size}} KB",
+      "imageMaxDimensions": "Kích thước tối đa cho phép là {{width}}×{{height}}px",
+      "imageBadType": "Chỉ cho phép tệp JPG, PNG, SVG, GIF hoặc TIFF"
     }
   },
   "config": {
@@ -1360,7 +1406,9 @@
       "too-many": "Có quá nhiều thư mục bị loại trừ. Chỉ cho phép tối đa {{limit}} thư mục.",
       "duplicate": "Thư mục {{path}} đã bị loại trừ.",
       "invalid-chars": "Đường dẫn chứa ký tự không được phép.",
-      "empty": "Đường dẫn trống."
+      "empty": "Đường dẫn trống.",
+      "invalid-format": "Giá trị không khớp với định dạng yêu cầu.",
+      "not-allowed": "Giá trị này không được phép."
     }
   },
   "folderExclusions": {
@@ -1456,6 +1504,16 @@
     "profile": "Ứng dụng",
     "path": "Đường dẫn tệp chạy",
     "scope": "Phạm vi",
+    "scopeNames": {
+      "invalid": "Không hợp lệ",
+      "undefined": "Chưa xác định",
+      "deviceLocal": "Cục bộ thiết bị",
+      "linkLocal": "Cục bộ liên kết",
+      "lan": "Mạng cục bộ",
+      "internet": "Internet",
+      "lanMulticast": "LAN đa điểm",
+      "internetMulticast": "Internet đa điểm"
+    },
     "as_owner": "Nhà cung cấp",
     "country": "Quốc gia",
     "direction": "Hướng",

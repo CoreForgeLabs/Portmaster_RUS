@@ -19,6 +19,7 @@
     "apply": "Terapkan",
     "back": "Kembali",
     "next": "Berikutnya",
+    "finish": "Selesai",
     "previous": "Sebelumnya",
     "enabled": "Aktif",
     "enable": "Aktifkan",
@@ -195,6 +196,38 @@
     "failedShutDown": "Gagal Mematikan",
     "translationCoverage": "{{percent}}% diterjemahkan"
   },
+  "netquery": {
+    "reload": {
+      "title": "Muat ulang otomatis",
+      "never": "Jangan muat ulang otomatis",
+      "every10Seconds": "Muat ulang setiap 10 detik",
+      "every1Minute": "Muat ulang setiap menit",
+      "every5Minutes": "Muat ulang setiap 5 menit"
+    },
+    "menuTitle": {
+      "scope": "Cakupan Jaringan"
+    },
+    "quickDate": {
+      "last24Hours": "24 Jam Terakhir",
+      "last7Days": "7 Hari Terakhir",
+      "lastMonth": "Bulan Terakhir"
+    }
+  },
+  "networkScout": {
+    "sort": {
+      "static": "Statis",
+      "aToZ": "A-Z",
+      "zToA": "Z-A",
+      "totalConnections": "Total koneksi",
+      "connectionsDenied": "Koneksi ditolak",
+      "connectionsAllowed": "Koneksi diizinkan",
+      "spnIdentities": "Identitas SPN",
+      "bytesSent": "Byte terkirim",
+      "bytesReceived": "Byte diterima",
+      "totalBytes": "Total byte",
+      "staticHint": "Urutan pengurutan default: aplikasi baru ditambahkan di bagian bawah"
+    }
+  },
   "dashboard": {
     "title": "Dasbor",
     "welcomeBack": "Selamat datang kembali",
@@ -213,6 +246,8 @@
     "activeApps": "Aplikasi Aktif",
     "dataReceived": "Data Diterima",
     "dataSent": "Data Dikirim",
+    "bytesSent": "Byte terkirim",
+    "bytesReceived": "Byte diterima",
     "spnIdentities": "Identitas SPN",
     "availableInPlus": "Tersedia di Portmaster Plus",
     "availableInPro": "Tersedia di Portmaster Pro",
@@ -840,7 +875,9 @@
     "protection": "Perlindungan",
     "enabled": "Aktif",
     "disabled": "Nonaktif",
-    "paused": "Dijeda"
+    "paused": "Dijeda",
+    "secureSpnPaused": "Aman (SPN dijeda)",
+    "insecurePaused": "Tidak aman: dijeda"
   },
   "time": {
     "created": "Dibuat",
@@ -987,7 +1024,11 @@
       "warningOverwriteProfile": "Ekspor ini akan menimpa profil yang sudah ada.",
       "deleteMergedProfiles": "Dan menghapus {{count}} profil yang sebelumnya digabungkan",
       "warningRestart": "Ekspor ini memerlukan mulai ulang Portmaster agar berlaku.",
-      "chooseFile": "Pilih File"
+      "chooseFile": "Pilih File",
+      "imported": "Pengaturan berhasil diimpor",
+      "restarted": "Portmaster akan dimulai ulang sekarang.",
+      "restartNeeded": "Mulai ulang Portmaster untuk menerapkan pengaturan baru.",
+      "importFailed": "Gagal mengimpor pengaturan"
     },
     "processDetails": {
       "title": "Detail Proses",
@@ -1029,6 +1070,11 @@
       "searchProfiles": "Cari Profil",
       "add": "Tambah",
       "copySettingsInfo": "Pengaturan akan disalin dari semua profil yang ditentukan secara berurutan, dengan pengaturan dari profil yang lebih tinggi diutamakan. Pengaturan yang ada dapat ditimpa."
+    },
+    "editProfile": {
+      "imageMaxSize": "Ukuran maksimum yang diizinkan adalah {{size}} KB",
+      "imageMaxDimensions": "Dimensi maksimum yang diizinkan adalah {{width}}×{{height}}px",
+      "imageBadType": "Hanya file JPG, PNG, SVG, GIF, atau TIFF yang diizinkan"
     }
   },
   "config": {
@@ -1360,7 +1406,9 @@
       "too-many": "Terlalu banyak folder yang dikecualikan. Maksimal {{limit}} folder diizinkan.",
       "duplicate": "Folder {{path}} sudah dikecualikan.",
       "invalid-chars": "Jalur berisi karakter yang tidak diizinkan.",
-      "empty": "Jalur kosong."
+      "empty": "Jalur kosong.",
+      "invalid-format": "Nilai tidak sesuai dengan format yang diwajibkan.",
+      "not-allowed": "Nilai ini tidak diizinkan."
     }
   },
   "folderExclusions": {
@@ -1456,6 +1504,16 @@
     "profile": "Aplikasi",
     "path": "Jalur Biner",
     "scope": "Cakupan",
+    "scopeNames": {
+      "invalid": "Tidak valid",
+      "undefined": "Tidak ditentukan",
+      "deviceLocal": "Lokal Perangkat",
+      "linkLocal": "Lokal Tautan",
+      "lan": "Jaringan lokal",
+      "internet": "Internet",
+      "lanMulticast": "Multicast LAN",
+      "internetMulticast": "Multicast Internet"
+    },
     "as_owner": "Penyedia",
     "country": "Negara",
     "direction": "Arah",

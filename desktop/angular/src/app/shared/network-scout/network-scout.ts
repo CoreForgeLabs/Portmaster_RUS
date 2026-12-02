@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, OnIn
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { BoolSetting, Condition, ConfigService, ExpertiseLevel, IProfileStats, Netquery, Pin, SPNService } from "@safing/portmaster-api";
 import { Subject, combineLatest, debounceTime, filter, finalize, interval, retry, startWith, switchMap, take, takeUntil } from "rxjs";
+import { TranslateService } from "@ngx-translate/core";
 import { UIStateService } from "src/app/services";
 import { fadeInListAnimation } from "../animations";
 import { ExpertiseService } from './../expertise/expertise.service';
@@ -16,17 +17,51 @@ interface _Profile extends IProfileStats {
   expanded: boolean;
 }
 
+/**
+ * The sort orders of the network scout. The values are stable ids that are also
+ * persisted in the UI state, the visible label of an id is the translation key
+ * "networkScout.sort.<id>".
+ */
 export enum SortTypes {
-  static = 'Static',
-  aToZ = "A-Z",
-  zToA = "Z-A",
-  totalConnections = "Total Connections",
-  connectionsDenied = "Denied Connections",
-  connectionsAllowed = "Allowed Connections",
-  spnIdentities = "SPN Identities",
-  bytesSent = "Bytes Sent",
-  bytesReceived = "Bytes Received",
-  totalBytes = "Total Bytes"
+  static = 'static',
+  aToZ = 'aToZ',
+  zToA = 'zToA',
+  totalConnections = 'totalConnections',
+  connectionsDenied = 'connectionsDenied',
+  connectionsAllowed = 'connectionsAllowed',
+  spnIdentities = 'spnIdentities',
+  bytesSent = 'bytesSent',
+  bytesReceived = 'bytesReceived',
+  totalBytes = 'totalBytes'
+}
+
+/**
+ * The English labels that older versions stored in the UI state. They are mapped
+ * to the ids so that a saved sort order keeps working after the update.
+ */
+const LEGACY_SORT_ORDERS: { [label: string]: SortTypes } = {
+  'Static': SortTypes.static,
+  'A-Z': SortTypes.aToZ,
+  'Z-A': SortTypes.zToA,
+  'Total Connections': SortTypes.totalConnections,
+  'Denied Connections': SortTypes.connectionsDenied,
+  'Allowed Connections': SortTypes.connectionsAllowed,
+  'SPN Identities': SortTypes.spnIdentities,
+  'Bytes Sent': SortTypes.bytesSent,
+  'Bytes Received': SortTypes.bytesReceived,
+  'Total Bytes': SortTypes.totalBytes,
+};
+
+/** Returns the sort order that a saved state value means, or the default one. */
+export function normalizeSortOrder(stored: unknown): SortTypes {
+  const legacy = LEGACY_SORT_ORDERS[stored as string];
+  if (legacy !== undefined) {
+    return legacy;
+  }
+
+  return Object.values(SortTypes).includes(stored as SortTypes)
+    ? stored as SortTypes
+    : SortTypes.static;
 }
 
 const bandwidthSorts: SortTypes[] = [
@@ -71,8 +106,44 @@ export class NetworkScoutComponent implements OnInit {
     [SortTypes.totalBytes, (a: _Profile, b: _Profile) => (b.bytes_received + b.bytes_sent) - (a.bytes_received + a.bytes_sent)]
   ]);
 
+  private translate = inject(TranslateService);
+
   /** The current sort order */
   sortOrder: SortTypes = SortTypes.static;
+
+  /** Translated labels of the sort types, keyed by their id. */
+  private sortLabels: { [id: string]: string } = {};
+
+  /** The translated description of the default sort order. */
+  private sortStaticHint = '';
+
+  /** Returns the translated label of a sort type. */
+  sortLabel(sortType: SortTypes): string {
+    return this.sortLabels[sortType] || sortType;
+  }
+
+  /** Returns the translated description (hint) of a sort type. */
+  sortDescription(sortType: SortTypes): string {
+    return sortType === SortTypes.static ? this.sortStaticHint : '';
+  }
+
+  /** (Re)builds the translated labels of the sort types. */
+  private buildSortLabels() {
+    this.sortLabels = {
+      [SortTypes.static]: this.translate.instant('networkScout.sort.static'),
+      [SortTypes.aToZ]: this.translate.instant('networkScout.sort.aToZ'),
+      [SortTypes.zToA]: this.translate.instant('networkScout.sort.zToA'),
+      [SortTypes.totalConnections]: this.translate.instant('networkScout.sort.totalConnections'),
+      [SortTypes.connectionsDenied]: this.translate.instant('networkScout.sort.connectionsDenied'),
+      [SortTypes.connectionsAllowed]: this.translate.instant('networkScout.sort.connectionsAllowed'),
+      [SortTypes.spnIdentities]: this.translate.instant('networkScout.sort.spnIdentities'),
+      [SortTypes.bytesSent]: this.translate.instant('networkScout.sort.bytesSent'),
+      [SortTypes.bytesReceived]: this.translate.instant('networkScout.sort.bytesReceived'),
+      [SortTypes.totalBytes]: this.translate.instant('networkScout.sort.totalBytes'),
+    };
+
+    this.sortStaticHint = this.translate.instant('networkScout.sort.staticHint');
+  }
 
   get isByteSortOrder() {
     return bandwidthSorts.includes(this.sortOrder);
@@ -119,7 +190,16 @@ export class NetworkScoutComponent implements OnInit {
     private stateService: UIStateService,
     private expertise: ExpertiseService,
     private cdr: ChangeDetectorRef,
-  ) { }
+  ) {
+    this.buildSortLabels();
+
+    this.translate.onLangChange
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.buildSortLabels();
+        this.cdr.markForCheck();
+      });
+  }
 
   searchProfiles(term: string) {
     term = term.trim();
@@ -199,7 +279,7 @@ export class NetworkScoutComponent implements OnInit {
     this.stateService.uiState()
       .pipe(take(1))
       .subscribe(state => {
-        this.sortOrder = state.netscoutSortOrder;
+        this.sortOrder = normalizeSortOrder(state.netscoutSortOrder);
 
         this.searchProfiles(this.searchTerm);
       })

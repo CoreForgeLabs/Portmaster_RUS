@@ -28,8 +28,8 @@
       <sfng-select displayMode="inline" [ngModel]="sortOrder" (ngModelChange)="updateSortOrder($event)">
         <ng-container *ngFor="let sortMethod of sortTypes">
           <sfng-select-item
-            *sfngSelectValue="sortMethod; description:(sortMethod === 'Static' ? 'The default sort order which adds new apps to the bottom' : '')">
-            {{ sortMethod }}</sfng-select-item>
+            *sfngSelectValue="sortMethod; description:sortDescription(sortMethod)">
+            {{ sortLabel(sortMethod) }}</sfng-select-item>
         </ng-container>
       </sfng-select>
     </div>

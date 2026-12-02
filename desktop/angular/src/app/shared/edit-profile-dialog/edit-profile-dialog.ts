@@ -327,11 +327,14 @@ export class EditProfileDialog implements OnInit, OnDestroy {
       const file: File = fileInput.target.files[0];
 
       if (file.size > max_size) {
-        this.imageError = 'Maximum size allowed is ' + max_size / 1000 + 'KB';
+        this.imageError = this.translate.instant(
+          'dialogs.editProfile.imageMaxSize',
+          { size: max_size / 1000 }
+        );
       }
 
       if (!allowed_types.includes(file.type)) {
-        this.imageError = 'Only JPG, PNG, SVG, GIF or Tiff files are allowed';
+        this.imageError = this.translate.instant('dialogs.editProfile.imageBadType');
       }
 
       this.iconType = file.type;
@@ -350,12 +353,10 @@ export class EditProfileDialog implements OnInit, OnDestroy {
           const img_width = rs.currentTarget['width'];
 
           if (img_height > max_height && img_width > max_width) {
-            this.imageError =
-              'Maximum dimentions allowed ' +
-              max_height +
-              '*' +
-              max_width +
-              'px';
+            this.imageError = this.translate.instant(
+              'dialogs.editProfile.imageMaxDimensions',
+              { width: max_width, height: max_height }
+            );
           } else {
             this.iconData = content;
           }

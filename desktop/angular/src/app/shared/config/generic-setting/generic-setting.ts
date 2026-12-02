@@ -351,7 +351,7 @@ export class GenericSettingComponent<S extends BaseSetting<any, any>> implements
     if (this._setting?.Help) {
       this.sfngTipUpButtons = [
         {
-          name: 'Show More',
+          name: this.translate.instant('common.showMore'),
           action: {
             ID: '',
             Text: '',

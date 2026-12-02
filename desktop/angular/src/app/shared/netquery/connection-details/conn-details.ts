@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges, inject } from "@angular/core";
-import { BandwidthChartResult, ConnectionBandwidthChartResult, IPProtocol, IPScope, IsDenied, IsDNSRequest, Netquery, NetqueryConnection, PortapiService, Process, Verdict } from "@safing/portmaster-api";
+import { BandwidthChartResult, ConnectionBandwidthChartResult, IPProtocol, IPScope, IsDNSRequest, Netquery, NetqueryConnection, PortapiService, Process, Verdict } from "@safing/portmaster-api";
 import { SfngDialogService } from '@safing/ui';
 import { Subscription } from "rxjs";
 import { ProcessDetailsDialogComponent } from '../../process-details-dialog';
@@ -57,12 +57,10 @@ export class SfngNetqueryConnectionDetailsComponent implements OnInit, OnDestroy
     return `${sent}\n${received}`
   }
 
-  connectionNotice: string = '';
   bwData: ConnectionBandwidthChartResult[] = [];
 
   ngOnChanges(changes: SimpleChanges) {
     if (!!changes?.conn) {
-      this.updateConnectionNotice();
       this.loadBandwidthChart();
 
       if (this.conn?.extra_data?.pid !== undefined) {
@@ -85,7 +83,6 @@ export class SfngNetqueryConnectionDetailsComponent implements OnInit, OnDestroy
 
   ngOnInit() {
     this._subscription = this.helper.refresh.subscribe(() => {
-      this.updateConnectionNotice();
       this.loadBandwidthChart();
 
       this.cdr.markForCheck();
@@ -125,23 +122,4 @@ export class SfngNetqueryConnectionDetailsComponent implements OnInit, OnDestroy
       });
   }
 
-  private updateConnectionNotice() {
-    this.connectionNotice = '';
-    if (!this.conn) {
-      return;
-    }
-
-    if (this.conn!.verdict === Verdict.Failed) {
-      this.connectionNotice = 'Failed with previous settings.'
-      return;
-    }
-
-    if (IsDenied(this.conn!.verdict)) {
-      this.connectionNotice = 'Blocked by previous settings.';
-    } else {
-      this.connectionNotice = 'Allowed by previous settings.';
-    }
-
-    this.connectionNotice += ' You current settings could decide differently.'
-  }
 }

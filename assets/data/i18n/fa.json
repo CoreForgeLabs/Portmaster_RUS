@@ -19,6 +19,7 @@
     "apply": "اعمال",
     "back": "بازگشت",
     "next": "بعدی",
+    "finish": "پایان",
     "previous": "قبلی",
     "enabled": "فعال",
     "enable": "فعال کردن",
@@ -195,6 +196,38 @@
     "failedShutDown": "خاموش کردن ناموفق بود",
     "translationCoverage": "{{percent}}٪ ترجمه شده"
   },
+  "netquery": {
+    "reload": {
+      "title": "بارگذاری مجدد خودکار",
+      "never": "بارگذاری مجدد خودکار انجام نشود",
+      "every10Seconds": "هر ۱۰ ثانیه بارگذاری مجدد شود",
+      "every1Minute": "هر دقیقه بارگذاری مجدد شود",
+      "every5Minutes": "هر ۵ دقیقه بارگذاری مجدد شود"
+    },
+    "menuTitle": {
+      "scope": "دامنهٔ شبکه"
+    },
+    "quickDate": {
+      "last24Hours": "۲۴ ساعت گذشته",
+      "last7Days": "۷ روز گذشته",
+      "lastMonth": "ماه گذشته"
+    }
+  },
+  "networkScout": {
+    "sort": {
+      "static": "ثابت",
+      "aToZ": "A-Z",
+      "zToA": "Z-A",
+      "totalConnections": "کل اتصال‌ها",
+      "connectionsDenied": "اتصال‌های ردشده",
+      "connectionsAllowed": "اتصال‌های مجاز",
+      "spnIdentities": "شناسه‌های SPN",
+      "bytesSent": "بایت‌های ارسالی",
+      "bytesReceived": "بایت‌های دریافتی",
+      "totalBytes": "کل بایت‌ها",
+      "staticHint": "ترتیب مرتب‌سازی پیش‌فرض: برنامه‌های جدید در پایین اضافه می‌شوند"
+    }
+  },
   "dashboard": {
     "title": "داشبورد",
     "welcomeBack": "خوش آمدید",
@@ -213,6 +246,8 @@
     "activeApps": "برنامه‌های فعال",
     "dataReceived": "داده‌های دریافتی",
     "dataSent": "داده‌های ارسالی",
+    "bytesSent": "بایت‌های ارسالی",
+    "bytesReceived": "بایت‌های دریافتی",
     "spnIdentities": "شناسه‌های SPN",
     "availableInPlus": "موجود در Portmaster Plus",
     "availableInPro": "موجود در Portmaster Pro",
@@ -840,7 +875,9 @@
     "protection": "محافظت",
     "enabled": "فعال",
     "disabled": "غیرفعال",
-    "paused": "متوقف موقت"
+    "paused": "متوقف موقت",
+    "secureSpnPaused": "ایمن (SPN متوقف موقت)",
+    "insecurePaused": "ناایمن: متوقف موقت"
   },
   "time": {
     "created": "ایجادشده",
@@ -987,7 +1024,11 @@
       "warningOverwriteProfile": "این برون‌بری یک نمایهٔ موجود را بازنویسی می‌کند.",
       "deleteMergedProfiles": "و {{count}} نمایهٔ قبلاً ادغام‌شده را حذف می‌کند",
       "warningRestart": "برای اعمال این برون‌بری، راه‌اندازی مجدد Portmaster لازم است.",
-      "chooseFile": "انتخاب فایل"
+      "chooseFile": "انتخاب فایل",
+      "imported": "تنظیمات با موفقیت وارد شد",
+      "restarted": "Portmaster همین حالا دوباره راه‌اندازی می‌شود.",
+      "restartNeeded": "برای اعمال تنظیمات جدید، Portmaster را دوباره راه‌اندازی کنید.",
+      "importFailed": "وارد کردن تنظیمات ناموفق بود"
     },
     "processDetails": {
       "title": "جزئیات فرآیند",
@@ -1029,6 +1070,11 @@
       "searchProfiles": "جستجوی نمایه‌ها",
       "add": "افزودن",
       "copySettingsInfo": "تنظیمات از همهٔ نمایه‌های مشخص‌شده به ترتیب کپی می‌شوند و تنظیمات نمایه‌های بالاتر اولویت دارند. تنظیمات موجود ممکن است بازنویسی شوند."
+    },
+    "editProfile": {
+      "imageMaxSize": "بیشترین اندازه مجاز {{size}} کیلوبایت است",
+      "imageMaxDimensions": "بیشترین ابعاد مجاز {{width}}×{{height}} پیکسل است",
+      "imageBadType": "فقط فایل‌های JPG، PNG، SVG، GIF یا TIFF مجاز هستند"
     }
   },
   "config": {
@@ -1360,7 +1406,9 @@
       "too-many": "پوشه‌های بیش از حدی مستثنی شده‌اند. حداکثر {{limit}} پوشه مجاز است.",
       "duplicate": "پوشه {{path}} از قبل مستثنی شده است.",
       "invalid-chars": "مسیر شامل نویسه‌های غیرمجاز است.",
-      "empty": "مسیر خالی است."
+      "empty": "مسیر خالی است.",
+      "invalid-format": "مقدار با قالب موردنیاز مطابقت ندارد.",
+      "not-allowed": "این مقدار مجاز نیست."
     }
   },
   "folderExclusions": {
@@ -1456,6 +1504,16 @@
     "profile": "برنامه",
     "path": "مسیر فایل اجرایی",
     "scope": "محدوده",
+    "scopeNames": {
+      "invalid": "نامعتبر",
+      "undefined": "تعریف‌نشده",
+      "deviceLocal": "محلی دستگاه",
+      "linkLocal": "محلی پیوند",
+      "lan": "شبکه محلی",
+      "internet": "اینترنت",
+      "lanMulticast": "چندنشانی LAN",
+      "internetMulticast": "چندنشانی اینترنت"
+    },
     "as_owner": "ارائه‌دهنده",
     "country": "کشور",
     "direction": "جهت",

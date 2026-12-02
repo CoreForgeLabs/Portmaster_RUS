@@ -97,9 +97,9 @@ export class DashboardPageComponent implements OnInit, AfterViewInit {
     seriesKey: 'series',
     seriesLabel: d => {
       if (d === 'sent') {
-        return 'Bytes Sent'
+        return this.translate.instant('dashboard.bytesSent')
       }
-      return 'Bytes Received'
+      return this.translate.instant('dashboard.bytesReceived')
     },
     value: 'value',
     ticks: 3,
@@ -117,7 +117,9 @@ export class DashboardPageComponent implements OnInit, AfterViewInit {
     },
     formatValue: (stack, series, value, data) => {
       const bytes = new BytesPipe().transform
-      return `${data?.profile_name || stack}\nSent: ${bytes(data?.sent)}\nReceived: ${bytes(data?.received)}`
+      const sent = this.translate.instant('dashboard.bytesSent')
+      const received = this.translate.instant('dashboard.bytesReceived')
+      return `${data?.profile_name || stack}\n${sent}: ${bytes(data?.sent)}\n${received}: ${bytes(data?.received)}`
     },
     formatStack: (sel, data) => {
       const bytes = new BytesPipe().transform

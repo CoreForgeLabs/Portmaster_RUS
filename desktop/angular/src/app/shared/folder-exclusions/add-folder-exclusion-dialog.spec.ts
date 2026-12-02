@@ -138,6 +138,45 @@ describe('AddFolderExclusionDialog', () => {
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
   }
 
+  it('moves the focus into the dialog, so Tab does not start on the page below', () => {
+    setup();
+
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('input.chosen');
+    expect(input).not.toBeNull();
+    expect(document.activeElement).toBe(input);
+  });
+
+  it('traps the Tab key inside the dialog', () => {
+    setup();
+
+    const buttons = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('button'),
+    );
+    const enabled = buttons.filter(button => !button.disabled);
+    expect(enabled.length).toBeGreaterThan(1);
+
+    // the last element of the dialog wraps around to its first element
+    const first = enabled[0];
+    const last = enabled[enabled.length - 1];
+    last.focus();
+
+    const event = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true });
+    document.dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBeTrue();
+    expect(document.activeElement).toBe(first);
+  });
+
+  it('ignores a key that a dialog on top of it handled already', () => {
+    setup();
+
+    const event = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+    event.preventDefault();
+    document.dispatchEvent(event);
+
+    expect(dialogRef.close).not.toHaveBeenCalled();
+  });
+
   beforeEach(async () => {
     exclusions = new FakeExclusionsService();
     dialog = new FakeDialogService();

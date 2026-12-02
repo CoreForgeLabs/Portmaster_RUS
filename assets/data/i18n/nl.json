@@ -19,6 +19,7 @@
     "apply": "Toepassen",
     "back": "Terug",
     "next": "Volgende",
+    "finish": "Voltooien",
     "previous": "Vorige",
     "enabled": "Ingeschakeld",
     "enable": "Inschakelen",
@@ -195,6 +196,38 @@
     "failedShutDown": "Afsluiten mislukt",
     "translationCoverage": "{{percent}}% vertaald"
   },
+  "netquery": {
+    "reload": {
+      "title": "Automatisch herladen",
+      "never": "Niet automatisch herladen",
+      "every10Seconds": "Elke 10 seconden herladen",
+      "every1Minute": "Elke minuut herladen",
+      "every5Minutes": "Elke 5 minuten herladen"
+    },
+    "menuTitle": {
+      "scope": "Netwerkbereik"
+    },
+    "quickDate": {
+      "last24Hours": "Laatste 24 uur",
+      "last7Days": "Laatste 7 dagen",
+      "lastMonth": "Afgelopen maand"
+    }
+  },
+  "networkScout": {
+    "sort": {
+      "static": "Statisch",
+      "aToZ": "A-Z",
+      "zToA": "Z-A",
+      "totalConnections": "Totaal aantal verbindingen",
+      "connectionsDenied": "Geweigerde verbindingen",
+      "connectionsAllowed": "Toegestane verbindingen",
+      "spnIdentities": "SPN-identiteiten",
+      "bytesSent": "Verzonden bytes",
+      "bytesReceived": "Ontvangen bytes",
+      "totalBytes": "Totaal bytes",
+      "staticHint": "De standaard sorteervolgorde: nieuwe apps komen onderaan"
+    }
+  },
   "dashboard": {
     "title": "Overzicht",
     "welcomeBack": "Welkom terug",
@@ -213,6 +246,8 @@
     "activeApps": "Actieve apps",
     "dataReceived": "Ontvangen gegevens",
     "dataSent": "Verzonden gegevens",
+    "bytesSent": "Verzonden bytes",
+    "bytesReceived": "Ontvangen bytes",
     "spnIdentities": "SPN-identiteiten",
     "availableInPlus": "Beschikbaar in Portmaster Plus",
     "availableInPro": "Beschikbaar in Portmaster Pro",
@@ -840,7 +875,9 @@
     "protection": "Bescherming",
     "enabled": "Ingeschakeld",
     "disabled": "Uitgeschakeld",
-    "paused": "Gepauzeerd"
+    "paused": "Gepauzeerd",
+    "secureSpnPaused": "Veilig (SPN gepauzeerd)",
+    "insecurePaused": "Onveilig: gepauzeerd"
   },
   "time": {
     "created": "Aangemaakt",
@@ -987,7 +1024,11 @@
       "warningOverwriteProfile": "Deze export overschrijft een bestaand profiel.",
       "deleteMergedProfiles": "En verwijdert {{count}} eerder samengevoegde profiel(en)",
       "warningRestart": "Deze export vereist een herstart van Portmaster om van kracht te worden.",
-      "chooseFile": "Bestand kiezen"
+      "chooseFile": "Bestand kiezen",
+      "imported": "Instellingen succesvol geïmporteerd",
+      "restarted": "Portmaster wordt nu opnieuw gestart.",
+      "restartNeeded": "Start Portmaster opnieuw om de nieuwe instellingen toe te passen.",
+      "importFailed": "Importeren van instellingen mislukt"
     },
     "processDetails": {
       "title": "Procesdetails",
@@ -1029,6 +1070,11 @@
       "searchProfiles": "Profielen zoeken",
       "add": "Toevoegen",
       "copySettingsInfo": "Instellingen worden in volgorde van alle opgegeven profielen gekopieerd, waarbij instellingen van hogere profielen voorrang krijgen. Bestaande instellingen kunnen worden overschreven."
+    },
+    "editProfile": {
+      "imageMaxSize": "Maximaal toegestane grootte is {{size}} KB",
+      "imageMaxDimensions": "Maximaal toegestane afmetingen zijn {{width}}×{{height}}px",
+      "imageBadType": "Alleen JPG-, PNG-, SVG-, GIF- of TIFF-bestanden zijn toegestaan"
     }
   },
   "config": {
@@ -1360,7 +1406,9 @@
       "too-many": "Er zijn te veel mappen uitgesloten. Maximaal {{limit}} mappen zijn toegestaan.",
       "duplicate": "De map {{path}} is al uitgesloten.",
       "invalid-chars": "Het pad bevat niet-toegestane tekens.",
-      "empty": "Het pad is leeg."
+      "empty": "Het pad is leeg.",
+      "invalid-format": "De waarde komt niet overeen met het vereiste formaat.",
+      "not-allowed": "Deze waarde is niet toegestaan."
     }
   },
   "folderExclusions": {
@@ -1456,6 +1504,16 @@
     "profile": "Toepassing",
     "path": "Pad naar programma",
     "scope": "Bereik",
+    "scopeNames": {
+      "invalid": "Ongeldig",
+      "undefined": "Niet gedefinieerd",
+      "deviceLocal": "Lokaal op apparaat",
+      "linkLocal": "Lokaal op link",
+      "lan": "LAN",
+      "internet": "Internet",
+      "lanMulticast": "LAN-multicast",
+      "internetMulticast": "Internet-multicast"
+    },
     "as_owner": "Aanbieder",
     "country": "Land",
     "direction": "Richting",

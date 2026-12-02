@@ -217,6 +217,8 @@ export function folderExclusionCodeFor(coreCode: CoreValidationErrorCode): Folde
       return 'unavailablePath';
     case 'too-long':
     case 'invalid-chars':
+    case 'invalid-format':
+    case 'not-allowed':
       return undefined;
   }
 }

@@ -19,6 +19,7 @@
     "apply": "Применить",
     "back": "Назад",
     "next": "Далее",
+    "finish": "Готово",
     "previous": "Предыдущий",
     "enabled": "Включено",
     "enable": "Включить",
@@ -195,6 +196,38 @@
     "failedShutDown": "Не удалось остановить Portmaster",
     "translationCoverage": "Переведено {{percent}}%"
   },
+  "netquery": {
+    "reload": {
+      "title": "Автообновление",
+      "never": "Не обновлять автоматически",
+      "every10Seconds": "Обновлять каждые 10 секунд",
+      "every1Minute": "Обновлять каждую минуту",
+      "every5Minutes": "Обновлять каждые 5 минут"
+    },
+    "menuTitle": {
+      "scope": "Сетевой охват"
+    },
+    "quickDate": {
+      "last24Hours": "Последние 24 часа",
+      "last7Days": "Последние 7 дней",
+      "lastMonth": "Последний месяц"
+    }
+  },
+  "networkScout": {
+    "sort": {
+      "static": "Статическая",
+      "aToZ": "A-Z",
+      "zToA": "Z-A",
+      "totalConnections": "Всего соединений",
+      "connectionsDenied": "Отклонённые соединения",
+      "connectionsAllowed": "Разрешённые соединения",
+      "spnIdentities": "Идентификаторы SPN",
+      "bytesSent": "Отправлено байт",
+      "bytesReceived": "Получено байт",
+      "totalBytes": "Всего байт",
+      "staticHint": "Порядок по умолчанию: новые приложения добавляются в конец"
+    }
+  },
   "dashboard": {
     "title": "Панель управления",
     "welcomeBack": "С возвращением",
@@ -213,6 +246,8 @@
     "activeApps": "Активных приложений",
     "dataReceived": "Получено данных",
     "dataSent": "Отправлено данных",
+    "bytesSent": "Отправлено байт",
+    "bytesReceived": "Получено байт",
     "spnIdentities": "Идентификаторы SPN",
     "availableInPlus": "Доступно в Portmaster Plus",
     "availableInPro": "Доступно в Portmaster Pro",
@@ -840,7 +875,9 @@
     "protection": "Защита",
     "enabled": "Включена",
     "disabled": "Отключена",
-    "paused": "Приостановлена"
+    "paused": "Приостановлена",
+    "secureSpnPaused": "Защищено (SPN приостановлен)",
+    "insecurePaused": "Не защищено: приостановлено"
   },
   "time": {
     "created": "Создано",
@@ -987,7 +1024,11 @@
       "warningOverwriteProfile": "Этот экспорт перезапишет существующий профиль.",
       "deleteMergedProfiles": "И удаляет {{count}} ранее объединённых профилей",
       "warningRestart": "Этот экспорт потребует перезапуска Portmaster для применения изменений.",
-      "chooseFile": "Выбрать файл"
+      "chooseFile": "Выбрать файл",
+      "imported": "Настройки успешно импортированы",
+      "restarted": "Portmaster будет перезапущен сейчас.",
+      "restartNeeded": "Перезапустите Portmaster, чтобы применить новые настройки.",
+      "importFailed": "Не удалось импортировать настройки"
     },
     "processDetails": {
       "title": "Детали процесса",
@@ -1029,6 +1070,11 @@
       "searchProfiles": "Поиск профилей",
       "add": "Добавить",
       "copySettingsInfo": "Настройки будут скопированы из всех указанных профилей по порядку, при этом настройки из верхних профилей имеют приоритет. Существующие настройки могут быть перезаписаны."
+    },
+    "editProfile": {
+      "imageMaxSize": "Максимальный размер: {{size}} КБ",
+      "imageMaxDimensions": "Максимальные размеры: {{width}}×{{height}}px",
+      "imageBadType": "Допустимы только файлы JPG, PNG, SVG, GIF или TIFF"
     }
   },
   "config": {
@@ -1360,7 +1406,9 @@
       "too-many": "Исключено слишком много папок. Допускается не более {{limit}} папок.",
       "duplicate": "Папка {{path}} уже в исключениях.",
       "invalid-chars": "Путь содержит недопустимые символы.",
-      "empty": "Путь не указан."
+      "empty": "Путь не указан.",
+      "invalid-format": "Значение не соответствует требуемому формату.",
+      "not-allowed": "Такое значение не разрешено."
     }
   },
   "folderExclusions": {
@@ -1456,6 +1504,16 @@
     "profile": "Приложение",
     "path": "Путь к файлу",
     "scope": "Область",
+    "scopeNames": {
+      "invalid": "Недопустимый",
+      "undefined": "Не определён",
+      "deviceLocal": "Локальное устройство",
+      "linkLocal": "Локальный канал",
+      "lan": "LAN",
+      "internet": "Интернет",
+      "lanMulticast": "LAN (мультикаст)",
+      "internetMulticast": "Интернет (мультикаст)"
+    },
     "as_owner": "Провайдер",
     "country": "Страна",
     "direction": "Направление",

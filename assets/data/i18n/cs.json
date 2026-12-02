@@ -19,6 +19,7 @@
     "apply": "Použít",
     "back": "Zpět",
     "next": "Další",
+    "finish": "Dokončit",
     "previous": "Předchozí",
     "enabled": "Zapnuto",
     "enable": "Zapnout",
@@ -195,6 +196,38 @@
     "failedShutDown": "Vypnutí se nezdařilo",
     "translationCoverage": "Přeloženo z {{percent}} %"
   },
+  "netquery": {
+    "reload": {
+      "title": "Automatické obnovování",
+      "never": "Neobnovovat automaticky",
+      "every10Seconds": "Obnovovat každých 10 sekund",
+      "every1Minute": "Obnovovat každou minutu",
+      "every5Minutes": "Obnovovat každých 5 minut"
+    },
+    "menuTitle": {
+      "scope": "Rozsah sítě"
+    },
+    "quickDate": {
+      "last24Hours": "Posledních 24 hodin",
+      "last7Days": "Posledních 7 dní",
+      "lastMonth": "Poslední měsíc"
+    }
+  },
+  "networkScout": {
+    "sort": {
+      "static": "Statické",
+      "aToZ": "A-Z",
+      "zToA": "Z-A",
+      "totalConnections": "Celkem připojení",
+      "connectionsDenied": "Zamítnutá připojení",
+      "connectionsAllowed": "Povolená připojení",
+      "spnIdentities": "Identity SPN",
+      "bytesSent": "Odeslané bajty",
+      "bytesReceived": "Přijaté bajty",
+      "totalBytes": "Celkem bajtů",
+      "staticHint": "Výchozí řazení: nové aplikace se přidávají na konec"
+    }
+  },
   "dashboard": {
     "title": "Přehled",
     "welcomeBack": "Vítejte zpět",
@@ -213,6 +246,8 @@
     "activeApps": "Aktivní aplikace",
     "dataReceived": "Přijatá data",
     "dataSent": "Odeslaná data",
+    "bytesSent": "Odeslané bajty",
+    "bytesReceived": "Přijaté bajty",
     "spnIdentities": "Identity SPN",
     "availableInPlus": "K dispozici v Portmaster Plus",
     "availableInPro": "K dispozici v Portmaster Pro",
@@ -840,7 +875,9 @@
     "protection": "Ochrana",
     "enabled": "Zapnuto",
     "disabled": "Vypnuto",
-    "paused": "Pozastaveno"
+    "paused": "Pozastaveno",
+    "secureSpnPaused": "Zabezpečeno (SPN pozastaveno)",
+    "insecurePaused": "Nezabezpečeno: pozastaveno"
   },
   "time": {
     "created": "Vytvořeno",
@@ -987,7 +1024,11 @@
       "warningOverwriteProfile": "Tento export přepíše existující profil.",
       "deleteMergedProfiles": "A smaže {{count}} dříve sloučených profilů",
       "warningRestart": "Tento export vyžaduje restart Portmasteru, aby se projevil.",
-      "chooseFile": "Vybrat soubor"
+      "chooseFile": "Vybrat soubor",
+      "imported": "Nastavení bylo úspěšně importováno",
+      "restarted": "Portmaster bude nyní restartován.",
+      "restartNeeded": "Restartujte Portmaster, aby se nová nastavení projevila.",
+      "importFailed": "Import nastavení se nezdařil"
     },
     "processDetails": {
       "title": "Podrobnosti procesu",
@@ -1029,6 +1070,11 @@
       "searchProfiles": "Hledat profily",
       "add": "Přidat",
       "copySettingsInfo": "Nastavení budou zkopírována ze všech uvedených profilů v pořadí, přičemž nastavení z vyšších profilů mají přednost. Existující nastavení mohou být přepsána."
+    },
+    "editProfile": {
+      "imageMaxSize": "Maximální povolená velikost je {{size}} KB",
+      "imageMaxDimensions": "Maximální povolené rozměry jsou {{width}}×{{height}}px",
+      "imageBadType": "Povoleny jsou pouze soubory JPG, PNG, SVG, GIF nebo TIFF"
     }
   },
   "config": {
@@ -1360,7 +1406,9 @@
       "too-many": "Je vyloučeno příliš mnoho složek. Povoleno je nejvýše {{limit}} složek.",
       "duplicate": "Složka {{path}} je již vyloučena.",
       "invalid-chars": "Cesta obsahuje nepovolené znaky.",
-      "empty": "Cesta je prázdná."
+      "empty": "Cesta je prázdná.",
+      "invalid-format": "Hodnota neodpovídá požadovanému formátu.",
+      "not-allowed": "Tato hodnota není povolena."
     }
   },
   "folderExclusions": {
@@ -1456,6 +1504,16 @@
     "profile": "Aplikace",
     "path": "Cesta ke spustitelnému souboru",
     "scope": "Rozsah",
+    "scopeNames": {
+      "invalid": "Neplatný",
+      "undefined": "Nedefinovaný",
+      "deviceLocal": "Místní v zařízení",
+      "linkLocal": "Místní na lince",
+      "lan": "LAN",
+      "internet": "Internet",
+      "lanMulticast": "LAN multicast",
+      "internetMulticast": "Internetový multicast"
+    },
     "as_owner": "Poskytovatel",
     "country": "Země",
     "direction": "Směr",

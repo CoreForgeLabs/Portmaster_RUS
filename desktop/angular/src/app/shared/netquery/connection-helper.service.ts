@@ -21,6 +21,38 @@ export const IPScopeNames: { [key in IPScope]: string } = {
   [IPScope.GlobalMulitcast]: "Internet Multicast"
 }
 
+/**
+ * Translation keys of the pretty IP scope names. The English names above stay
+ * canonical: typed search values are matched against them, the keys are only
+ * used to display a scope in the current UI language.
+ */
+export const IPScopeNameKeys: { [key in IPScope]: string } = {
+  [IPScope.Invalid]: 'connectionFields.scopeNames.invalid',
+  [IPScope.Undefined]: 'connectionFields.scopeNames.undefined',
+  [IPScope.HostLocal]: 'connectionFields.scopeNames.deviceLocal',
+  [IPScope.LinkLocal]: 'connectionFields.scopeNames.linkLocal',
+  [IPScope.SiteLocal]: 'connectionFields.scopeNames.lan',
+  [IPScope.Global]: 'connectionFields.scopeNames.internet',
+  [IPScope.LocalMulticast]: 'connectionFields.scopeNames.lanMulticast',
+  [IPScope.GlobalMulitcast]: 'connectionFields.scopeNames.internetMulticast',
+}
+
+/**
+ * Returns the translated display name of an IP scope. When the translation is
+ * missing the canonical English name is used instead.
+ */
+export function ipScopeDisplayName(translate: TranslateService, scope: IPScope): string {
+  const key = IPScopeNameKeys[scope];
+  if (key) {
+    const translated = translate.instant(key);
+    if (translated && translated !== key) {
+      return translated;
+    }
+  }
+
+  return IPScopeNames[scope] || IPScope[scope] || '';
+}
+
 export interface LocalAppProfile extends AppProfile {
   FlatConfig: { [key: string]: any }
 }
@@ -125,9 +157,17 @@ export class NetqueryHelper {
           return scopeValue;
         }
 
-        // otherwise check if it's pretty name of the scope translation
+        // otherwise check if it's the pretty name of the scope: either the
+        // canonical English name or the translated one of the current language.
         val = `${val}`.toLocaleLowerCase();
-        return objKeys(IPScopeNames).find(scope => IPScopeNames[scope].toLocaleLowerCase() === val)
+        return objKeys(IPScopeNames).find(scope => {
+          if (IPScopeNames[scope].toLocaleLowerCase() === val) {
+            return true;
+          }
+
+          const key = IPScopeNameKeys[scope];
+          return !!key && this.translate.instant(key).toLocaleLowerCase() === val;
+        })
       }).filter(value => value !== undefined);
     }
 
@@ -260,7 +300,7 @@ export class NetqueryHelper {
             }
 
             return {
-              Name: IPScopeNames[item.scope!],
+              Name: ipScopeDisplayName(this.translate, item.scope!),
               Value: item.scope,
               Description: '',
               ...item

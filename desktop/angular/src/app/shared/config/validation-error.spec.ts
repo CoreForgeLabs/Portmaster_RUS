@@ -68,6 +68,17 @@ describe('validation-error', () => {
       expect(parsed.path).toBe('C:\\Program Files');
     });
 
+    it('keeps the quotes of a path that is quoted twice', () => {
+      // The core quotes the path with %q, so a quote inside the path arrives as
+      // \" and a separator as \\. decodeCodeTagValue undoes that already, so a
+      // second unquote would strip the quotes that belong to the path itself.
+      const tag = String.raw`not-exists path="\"C:\\Games\""`;
+      const parsed = parseValidationError(coreMessage('validation of filter/excludePaths failed', tag));
+
+      expect(parsed.params['path']).toBe('"C:\\Games"');
+      expect(parsed.path).toBe('"C:\\Games"');
+    });
+
     it('reads the limit of a limit error', () => {
       const parsed = parseValidationError(coreMessage('too many folders', 'too-many limit=64'));
 
@@ -139,6 +150,25 @@ describe('validation-error', () => {
       expect(unquoteGoString('C:\\Games')).toBe('C:\\Games');
       expect(unquoteGoString('')).toBe('');
       expect(unquoteGoString('"')).toBe('"');
+    });
+
+    it('supports all escapes of strconv.Unquote', () => {
+      expect(unquoteGoString('"\\a"')).toBe('\x07');
+      expect(unquoteGoString('"\\b"')).toBe('\b');
+      expect(unquoteGoString('"\\f"')).toBe('\f');
+      expect(unquoteGoString('"\\v"')).toBe('\v');
+      expect(unquoteGoString('"\\x41"')).toBe('A');
+      expect(unquoteGoString('"\\u00e9"')).toBe('é');
+      // a code point above the BMP is written with an upper case U
+      expect(unquoteGoString('"\\U000e0001"')).toBe('\u{e0001}');
+    });
+
+    it('keeps the backslash of an escape that Go does not know', () => {
+      // "\z" is not an escape of Go: dropping the backslash changes the path
+      expect(unquoteGoString('"a\\zb"')).toBe('a\\zb');
+      expect(unquoteGoString('"C:\\Games\\z"')).toBe('C:\\Games\\z');
+      // an incomplete hex escape must not become a NUL character
+      expect(unquoteGoString('"\\xZZ"')).toBe('\\xZZ');
     });
   });
 
@@ -217,17 +247,45 @@ describe('validation-error', () => {
       expect(hasRequiredCoreParams('too-many', { limit: 64 })).toBeTrue();
       expect(hasRequiredCoreParams('too-many', { path: 'C:\\a' })).toBeFalse();
       expect(hasRequiredCoreParams('empty')).toBeTrue();
+      expect(hasRequiredCoreParams('invalid-format')).toBeTrue();
+      expect(hasRequiredCoreParams('not-allowed', {})).toBeTrue();
     });
   });
 
   describe('codes', () => {
     it('has one translation key per code', () => {
-      expect(CORE_VALIDATION_ERROR_CODES.length).toBe(10);
+      expect(CORE_VALIDATION_ERROR_CODES.length).toBe(12);
 
       const keys = CORE_VALIDATION_ERROR_CODES.map(code => coreValidationErrorKey(code));
       expect(new Set(keys).size).toBe(CORE_VALIDATION_ERROR_CODES.length);
       expect(keys).toContain('config.errors.not-absolute');
       expect(keys).toContain('config.errors.empty');
+      expect(keys).toContain('config.errors.invalid-format');
+      expect(keys).toContain('config.errors.not-allowed');
+    });
+
+    it('translates a value that fails the format or the value list of the option', () => {
+      const translate = new FakeTranslate();
+      translate.dict['config.errors.invalid-format'] = 'The value does not match the required format.';
+      translate.dict['config.errors.not-allowed'] = 'This value is not allowed.';
+
+      // neither code needs a parameter, so no "{{entry}}" ever reaches the user
+      expect(hasRequiredCoreParams('invalid-format')).toBeTrue();
+      expect(hasRequiredCoreParams('not-allowed', {})).toBeTrue();
+      expect(hasRequiredCoreParams('invalid-format', { entry: 2 })).toBeTrue();
+
+      expect(translateCoreValidationCode(translate, 'invalid-format'))
+        .toBe('The value does not match the required format.');
+      expect(translateCoreValidationCode(translate, 'not-allowed', { entry: 3 }))
+        .toBe('This value is not allowed.');
+    });
+
+    it('keeps the message readable when a new code has no translation yet', () => {
+      const translate = new FakeTranslate();
+      const message = coreMessage('value is not allowed', 'not-allowed');
+
+      expect(translateCoreValidationCode(translate, 'not-allowed')).toBe('');
+      expect(translateValidationError(translate, message)).toBe('value is not allowed');
     });
 
     it('stays in sync with the parameters of the codes', () => {

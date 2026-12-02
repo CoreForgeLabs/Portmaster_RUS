@@ -19,6 +19,7 @@
     "apply": "تطبيق",
     "back": "رجوع",
     "next": "التالي",
+    "finish": "إنهاء",
     "previous": "السابق",
     "enabled": "مُفعَّل",
     "enable": "تفعيل",
@@ -195,6 +196,38 @@
     "failedShutDown": "تعذر إيقاف التشغيل",
     "translationCoverage": "تمت ترجمة {{percent}}%"
   },
+  "netquery": {
+    "reload": {
+      "title": "إعادة التحميل التلقائي",
+      "never": "عدم إعادة التحميل تلقائيًا",
+      "every10Seconds": "إعادة التحميل كل 10 ثوانٍ",
+      "every1Minute": "إعادة التحميل كل دقيقة",
+      "every5Minutes": "إعادة التحميل كل 5 دقائق"
+    },
+    "menuTitle": {
+      "scope": "نطاق الشبكة"
+    },
+    "quickDate": {
+      "last24Hours": "آخر 24 ساعة",
+      "last7Days": "آخر 7 أيام",
+      "lastMonth": "الشهر الماضي"
+    }
+  },
+  "networkScout": {
+    "sort": {
+      "static": "ثابت",
+      "aToZ": "A-Z",
+      "zToA": "Z-A",
+      "totalConnections": "إجمالي الاتصالات",
+      "connectionsDenied": "الاتصالات المرفوضة",
+      "connectionsAllowed": "الاتصالات المسموح بها",
+      "spnIdentities": "هويات SPN",
+      "bytesSent": "بايتات مرسلة",
+      "bytesReceived": "بايتات مستلمة",
+      "totalBytes": "إجمالي البايتات",
+      "staticHint": "ترتيب الفرز الافتراضي: تُضاف التطبيقات الجديدة في الأسفل"
+    }
+  },
   "dashboard": {
     "title": "لوحة التحكم",
     "welcomeBack": "مرحبًا بعودتك",
@@ -213,6 +246,8 @@
     "activeApps": "التطبيقات النشطة",
     "dataReceived": "البيانات المستلمة",
     "dataSent": "البيانات المرسلة",
+    "bytesSent": "بايتات مرسلة",
+    "bytesReceived": "بايتات مستلمة",
     "spnIdentities": "هويات SPN",
     "availableInPlus": "متاح في Portmaster Plus",
     "availableInPro": "متاح في Portmaster Pro",
@@ -840,7 +875,9 @@
     "protection": "الحماية",
     "enabled": "مُفعَّلة",
     "disabled": "مُعطَّلة",
-    "paused": "متوقفة مؤقتًا"
+    "paused": "متوقفة مؤقتًا",
+    "secureSpnPaused": "آمن (SPN متوقفة مؤقتًا)",
+    "insecurePaused": "غير آمن: متوقف مؤقتًا"
   },
   "time": {
     "created": "أُنشئ",
@@ -987,7 +1024,11 @@
       "warningOverwriteProfile": "سيستبدل هذا التصدير ملفًا شخصيًا موجودًا.",
       "deleteMergedProfiles": "ويحذف {{count}} ملف شخصي مدموج سابقًا",
       "warningRestart": "سيتطلب هذا التصدير إعادة تشغيل Portmaster ليسري مفعوله.",
-      "chooseFile": "اختيار ملف"
+      "chooseFile": "اختيار ملف",
+      "imported": "تم استيراد الإعدادات بنجاح",
+      "restarted": "سيُعاد تشغيل Portmaster الآن.",
+      "restartNeeded": "يرجى إعادة تشغيل Portmaster لتطبيق الإعدادات الجديدة.",
+      "importFailed": "تعذّر استيراد الإعدادات"
     },
     "processDetails": {
       "title": "تفاصيل العملية",
@@ -1029,6 +1070,11 @@
       "searchProfiles": "البحث في الملفات الشخصية",
       "add": "إضافة",
       "copySettingsInfo": "ستُنسخ الإعدادات من جميع الملفات الشخصية المحددة بالترتيب، مع أسبقية الإعدادات القادمة من ملفات أعلى. قد تُستبدل الإعدادات الموجودة."
+    },
+    "editProfile": {
+      "imageMaxSize": "أقصى حجم مسموح هو {{size}} ك.ب",
+      "imageMaxDimensions": "أقصى أبعاد مسموحة هي {{width}}×{{height}} بكسل",
+      "imageBadType": "يُسمح فقط بملفات JPG أو PNG أو SVG أو GIF أو TIFF"
     }
   },
   "config": {
@@ -1360,7 +1406,9 @@
       "too-many": "تم استثناء عدد كبير جدًا من المجلدات. يُسمح بحد أقصى {{limit}} مجلدًا.",
       "duplicate": "المجلد {{path}} مستثنى بالفعل.",
       "invalid-chars": "المسار يحتوي على أحرف غير مسموح بها.",
-      "empty": "المسار فارغ."
+      "empty": "المسار فارغ.",
+      "invalid-format": "القيمة لا تطابق التنسيق المطلوب.",
+      "not-allowed": "هذه القيمة غير مسموح بها."
     }
   },
   "folderExclusions": {
@@ -1456,6 +1504,16 @@
     "profile": "التطبيق",
     "path": "مسار الملف التنفيذي",
     "scope": "المجال",
+    "scopeNames": {
+      "invalid": "غير صالح",
+      "undefined": "غير محدد",
+      "deviceLocal": "محلي على الجهاز",
+      "linkLocal": "محلي على الرابط",
+      "lan": "شبكة محلية",
+      "internet": "الإنترنت",
+      "lanMulticast": "بث متعدد في الشبكة المحلية",
+      "internetMulticast": "بث متعدد عبر الإنترنت"
+    },
     "as_owner": "المزوّد",
     "country": "البلد",
     "direction": "الاتجاه",
