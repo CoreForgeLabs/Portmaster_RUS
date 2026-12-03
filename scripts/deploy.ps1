@@ -44,6 +44,7 @@ if (-not $env:TEMP)         { $env:TEMP = Join-Path $env:LOCALAPPDATA 'Temp' }
 $__sysPath = Join-Path $env:SystemRoot 'system32'
 if (-not $env:PATH) { $env:PATH = $__sysPath + ';' + $env:SystemRoot }
 
+elseif ($env:PATH -notlike ('*' + $__sysPath + '*')) { $env:PATH = $__sysPath + ';' + $env:PATH }
 # PSModulePath: в пустом окружении (задача Планировщика, агент, дочерний процесс без
 # родительских переменных) PowerShell не находит свои модули, и Get-FileHash падает с
 # CommandNotFoundException - сборка обрывается на подсчёте SHA-256 уже после успешного
@@ -72,7 +73,6 @@ function Get-Sha256Hex([string]$Path) {
     if ($sha) { $sha.Dispose() }
   }
 }
-elseif ($env:PATH -notlike ('*' + $__sysPath + '*')) { $env:PATH = $__sysPath + ';' + $env:PATH }
 
 $ErrorActionPreference = "Stop"
 $repo = Split-Path $PSScriptRoot -Parent
