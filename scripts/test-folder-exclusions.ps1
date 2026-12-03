@@ -40,6 +40,19 @@ if (-not $env:LOCALAPPDATA) { $env:LOCALAPPDATA = Join-Path $env:USERPROFILE 'Ap
 if (-not $env:TEMP)         { $env:TEMP = Join-Path $env:LOCALAPPDATA 'Temp' }
 $__sysPath = Join-Path $env:SystemRoot 'system32'
 if (-not $env:PATH) { $env:PATH = $__sysPath + ';' + $env:SystemRoot }
+
+# PSModulePath: в пустом окружении (задача Планировщика, агент, дочерний процесс без
+# родительских переменных) PowerShell не находит свои модули, и Get-FileHash падает с
+# CommandNotFoundException - сборка обрывается на подсчёте SHA-256 уже после успешного
+# go build. Восстанавливаем путь к модулям явно.
+if (-not $env:PSModulePath) {
+  $__pf = if ($env:ProgramFiles) { $env:ProgramFiles } else { 'C:\Program Files' }
+  $__winPs = if ($env:SystemRoot) { $env:SystemRoot } else { 'C:\Windows' }
+  $env:PSModulePath = (@(
+    (Join-Path $__pf 'WindowsPowerShell\Modules'),
+    (Join-Path $__winPs 'system32\WindowsPowerShell\v1.0\Modules')
+  ) | Where-Object { Test-Path -LiteralPath $_ }) -join ';'
+}
 elseif ($env:PATH -notlike ('*' + $__sysPath + '*')) { $env:PATH = $__sysPath + ';' + $env:PATH }
 
 $ErrorActionPreference = "Stop"

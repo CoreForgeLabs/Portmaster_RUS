@@ -107,6 +107,35 @@ if (-not $env:TMP)                 { $env:TMP = $env:TEMP }
 if (-not $env:PATHEXT -or $env:PATHEXT -notmatch '(?i)(^|;)\.EXE(;|$)') { $env:PATHEXT = '.COM;.EXE;.BAT;.CMD' }
 if (-not $env:PATH)                { $env:PATH = (Join-Path $env:SystemRoot 'system32') + ';' + $env:SystemRoot }
 
+# PSModulePath: в пустом окружении (задача Планировщика, агент, дочерний процесс без
+# родительских переменных) PowerShell не находит свои модули, и Get-FileHash падает с
+# CommandNotFoundException - сборка обрывается на подсчёте SHA-256 уже после успешного
+# go build. Восстанавливаем путь к модулям явно.
+if (-not $env:PSModulePath) {
+  $__pf = if ($env:ProgramFiles) { $env:ProgramFiles } else { 'C:\Program Files' }
+  $__winPs = if ($env:SystemRoot) { $env:SystemRoot } else { 'C:\Windows' }
+  $env:PSModulePath = (@(
+    (Join-Path $__pf 'WindowsPowerShell\Modules'),
+    (Join-Path $__winPs 'system32\WindowsPowerShell\v1.0\Modules')
+  ) | Where-Object { Test-Path -LiteralPath $_ }) -join ';'
+}
+
+# SHA-256 без зависимости от модулей PowerShell: Get-FileHash живёт в
+# Microsoft.PowerShell.Utility и в урезанном окружении недоступен - сборка обрывалась
+# на подсчёте хеша уже после успешного go build. Считаем напрямую через .NET.
+function Get-Sha256Hex([string]$Path) {
+  $stream = $null
+  $sha = $null
+  try {
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    $stream = [System.IO.File]::OpenRead($Path)
+    return ([System.BitConverter]::ToString($sha.ComputeHash($stream)) -replace '-', '')
+  } finally {
+    if ($stream) { $stream.Dispose() }
+    if ($sha) { $sha.Dispose() }
+  }
+}
+
 # --- git ---------------------------------------------------------------------
 # Путь к git определяем явно: в служебном контексте (Task Scheduler, сервисный
 # запуск) переменная PATHEXT может быть пуста, и тогда простое "git" не находится,
@@ -265,7 +294,7 @@ foreach ($f in (Get-ChildItem -LiteralPath $ArtifactsDir -File | Sort-Object Nam
     Write-Log ("  пропуск (не артефакт сборки): " + $f.Name + " " + $f.Length + " б")
     continue
   }
-  $sha = (Get-FileHash -LiteralPath $f.FullName -Algorithm SHA256).Hash
+  $sha = Get-Sha256Hex $f.FullName
   $platform = "any"
   $installPath = ""
   $unpack = ""

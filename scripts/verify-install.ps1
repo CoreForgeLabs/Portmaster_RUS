@@ -94,6 +94,35 @@ if (-not $env:LOCALAPPDATA) { $env:LOCALAPPDATA = Join-Path $env:USERPROFILE 'Ap
 if (-not $env:TEMP)         { $env:TEMP = Join-Path $env:LOCALAPPDATA 'Temp' }
 $__sysPath = Join-Path $env:SystemRoot 'system32'
 if (-not $env:PATH) { $env:PATH = $__sysPath + ';' + $env:SystemRoot }
+
+# PSModulePath: в пустом окружении (задача Планировщика, агент, дочерний процесс без
+# родительских переменных) PowerShell не находит свои модули, и Get-FileHash падает с
+# CommandNotFoundException - сборка обрывается на подсчёте SHA-256 уже после успешного
+# go build. Восстанавливаем путь к модулям явно.
+if (-not $env:PSModulePath) {
+  $__pf = if ($env:ProgramFiles) { $env:ProgramFiles } else { 'C:\Program Files' }
+  $__winPs = if ($env:SystemRoot) { $env:SystemRoot } else { 'C:\Windows' }
+  $env:PSModulePath = (@(
+    (Join-Path $__pf 'WindowsPowerShell\Modules'),
+    (Join-Path $__winPs 'system32\WindowsPowerShell\v1.0\Modules')
+  ) | Where-Object { Test-Path -LiteralPath $_ }) -join ';'
+}
+
+# SHA-256 без зависимости от модулей PowerShell: Get-FileHash живёт в
+# Microsoft.PowerShell.Utility и в урезанном окружении недоступен - сборка обрывалась
+# на подсчёте хеша уже после успешного go build. Считаем напрямую через .NET.
+function Get-Sha256Hex([string]$Path) {
+  $stream = $null
+  $sha = $null
+  try {
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    $stream = [System.IO.File]::OpenRead($Path)
+    return ([System.BitConverter]::ToString($sha.ComputeHash($stream)) -replace '-', '')
+  } finally {
+    if ($stream) { $stream.Dispose() }
+    if ($sha) { $sha.Dispose() }
+  }
+}
 elseif ($env:PATH -notlike ('*' + $__sysPath + '*')) { $env:PATH = $__sysPath + ';' + $env:PATH }
 
 try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch { }
@@ -110,7 +139,7 @@ function Say([string]$m) { Write-Host $m }
 function Ok([string]$m)   { $script:checks++; Write-Host ('  OK   ' + $m) }
 function Fail([string]$m) { $script:checks++; [void]$problems.Add($m); Write-Host ('  FAIL ' + $m) -ForegroundColor Red }
 function Warn([string]$m) { [void]$warnings.Add($m); Write-Host ('  WARN ' + $m) -ForegroundColor Yellow }
-function Hash([string]$p) { (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToUpper() }
+function Hash([string]$p) { (Get-Sha256Hex $p).ToUpper() }
 
 if (-not $Target) { $Target = Join-Path $env:ProgramFiles 'Portmaster' }
 

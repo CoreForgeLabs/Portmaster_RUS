@@ -136,6 +136,19 @@ if (-not $env:PATH) {
   if ($missing.Count -gt 0) { $env:PATH = $env:PATH + ';' + ($missing -join ';') }
 }
 
+# PSModulePath: в пустом окружении (задача Планировщика, агент, дочерний процесс без
+# родительских переменных) PowerShell не находит свои модули, и Get-FileHash падает с
+# CommandNotFoundException - сборка обрывается на подсчёте SHA-256 уже после успешного
+# go build. Восстанавливаем путь к модулям явно.
+if (-not $env:PSModulePath) {
+  $__pf = if ($env:ProgramFiles) { $env:ProgramFiles } else { 'C:\Program Files' }
+  $__winPs = if ($env:SystemRoot) { $env:SystemRoot } else { 'C:\Windows' }
+  $env:PSModulePath = (@(
+    (Join-Path $__pf 'WindowsPowerShell\Modules'),
+    (Join-Path $__winPs 'system32\WindowsPowerShell\v1.0\Modules')
+  ) | Where-Object { Test-Path -LiteralPath $_ }) -join ';'
+}
+
 function Resolve-ToolPath {
   param([string]$Name, [string[]]$Candidates)
   foreach ($c in $Candidates) {

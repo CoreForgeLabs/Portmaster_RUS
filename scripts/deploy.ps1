@@ -43,6 +43,35 @@ if (-not $env:LOCALAPPDATA) { $env:LOCALAPPDATA = Join-Path $env:USERPROFILE 'Ap
 if (-not $env:TEMP)         { $env:TEMP = Join-Path $env:LOCALAPPDATA 'Temp' }
 $__sysPath = Join-Path $env:SystemRoot 'system32'
 if (-not $env:PATH) { $env:PATH = $__sysPath + ';' + $env:SystemRoot }
+
+# PSModulePath: в пустом окружении (задача Планировщика, агент, дочерний процесс без
+# родительских переменных) PowerShell не находит свои модули, и Get-FileHash падает с
+# CommandNotFoundException - сборка обрывается на подсчёте SHA-256 уже после успешного
+# go build. Восстанавливаем путь к модулям явно.
+if (-not $env:PSModulePath) {
+  $__pf = if ($env:ProgramFiles) { $env:ProgramFiles } else { 'C:\Program Files' }
+  $__winPs = if ($env:SystemRoot) { $env:SystemRoot } else { 'C:\Windows' }
+  $env:PSModulePath = (@(
+    (Join-Path $__pf 'WindowsPowerShell\Modules'),
+    (Join-Path $__winPs 'system32\WindowsPowerShell\v1.0\Modules')
+  ) | Where-Object { Test-Path -LiteralPath $_ }) -join ';'
+}
+
+# SHA-256 без зависимости от модулей PowerShell: Get-FileHash живёт в
+# Microsoft.PowerShell.Utility и в урезанном окружении недоступен - сборка обрывалась
+# на подсчёте хеша уже после успешного go build. Считаем напрямую через .NET.
+function Get-Sha256Hex([string]$Path) {
+  $stream = $null
+  $sha = $null
+  try {
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    $stream = [System.IO.File]::OpenRead($Path)
+    return ([System.BitConverter]::ToString($sha.ComputeHash($stream)) -replace '-', '')
+  } finally {
+    if ($stream) { $stream.Dispose() }
+    if ($sha) { $sha.Dispose() }
+  }
+}
 elseif ($env:PATH -notlike ('*' + $__sysPath + '*')) { $env:PATH = $__sysPath + ';' + $env:PATH }
 
 $ErrorActionPreference = "Stop"
@@ -115,8 +144,8 @@ foreach ($j in $jobs) {
     $replaced += [pscustomobject]@{ Name = $j.Name; Dst = $dst; Bak = $bak }
   }
   Copy-Item $j.Src $dst -Force
-  $srcHash = (Get-FileHash $j.Src -Algorithm SHA256).Hash
-  $dstHash = (Get-FileHash $dst -Algorithm SHA256).Hash
+  $srcHash = Get-Sha256Hex $j.Src
+  $dstHash = Get-Sha256Hex $dst
   $same = ($srcHash -eq $dstHash)
   Log ("replaced " + $j.Name + ": " + (Get-Item $dst).Length + " b, sha256 " + $srcHash.Substring(0,16) + ", совпадает=" + $same)
   if (-not $same) { throw ("хеш после копирования не совпал: " + $j.Name) }
